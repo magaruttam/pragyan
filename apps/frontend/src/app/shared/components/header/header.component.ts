@@ -3,6 +3,7 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   effect,
   ElementRef,
@@ -75,6 +76,10 @@ export class HeaderComponent {
     { initialValue: '/' },
   );
 
+  protected readonly isHomePage = computed(() => this.currentPath() === '/');
+  protected readonly isHeroOverlay = computed(
+    () => this.isHomePage() && !this.isScrolled() && !this.menuOpen(),
+  );
   protected readonly isUpdatesPage = () => /^\/(?:events|notices)(?:\/|$)/.test(this.currentPath());
 
   protected isChildActive(children?: { to: string }[]): boolean {
@@ -238,7 +243,7 @@ export class HeaderComponent {
     this.lastLogoClickAt = now;
     if (this.logoClickTimer) clearTimeout(this.logoClickTimer);
 
-    if (this.logoClickCount >= 12) {
+    if (this.logoClickCount >= 3) {
       this.showAdminLogin.set(true);
       this.logoClickCount = 0;
       this.lastLogoClickAt = 0;

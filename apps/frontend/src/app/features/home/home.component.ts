@@ -17,10 +17,9 @@ import {
   LucideArrowLeft,
   LucideArrowRight,
   LucideCalendarDays,
+  LucideChevronDown,
   LucideChevronLeft,
   LucideChevronRight,
-  LucideMapPin,
-  LucideSparkles,
 } from '@lucide/angular';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -44,10 +43,9 @@ import { NoticeListComponent } from '../../shared/components/notice-list/notice-
     FilmGalleryReelComponent,
     NoticeListComponent,
     ContactPanelComponent,
-    LucideSparkles,
-    LucideMapPin,
     LucideArrowLeft,
     LucideArrowRight,
+    LucideChevronDown,
     LucideChevronLeft,
     LucideChevronRight,
     LucideCalendarDays,
@@ -270,7 +268,25 @@ export class HomeComponent {
     }));
   });
 
-  protected readonly heroSlides = computed(() => this.content.dynamicHeroSlides());
+  private readonly defaultHeroSlides = [
+    {
+      src: '/assets/images/learning-together.webp',
+      alt: 'Pragyan Paathshala students collaborating and learning together in a supportive classroom',
+    },
+    {
+      src: '/assets/images/classroom.webp',
+      alt: 'Students engaged in interactive classroom learning at Pragyan Paathshala',
+    },
+    {
+      src: '/assets/images/outdoor.webp',
+      alt: 'Children exploring and discovering outdoors at Pragyan Paathshala',
+    },
+  ];
+
+  protected readonly heroSlides = computed(() => {
+    const dynamic = this.content.dynamicHeroSlides();
+    return dynamic.length > 0 ? dynamic : this.defaultHeroSlides;
+  });
   protected readonly activeHero = signal(0);
   private heroPointerStartX: number | null = null;
   private heroPaused = false;
@@ -433,6 +449,11 @@ export class HomeComponent {
 
   protected setHeroPaused(paused: boolean): void {
     this.heroPaused = paused;
+  }
+
+  protected scrollToAbout(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    document.getElementById('home-about')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   protected readonly topNotices = computed(() => this.content.noticeUpdates().slice(0, 4));

@@ -10,15 +10,19 @@
 <header
   #siteHeader
   [class]="
-    'sticky z-40 top-0 bg-white/90 backdrop-blur-md border-b border-[var(--line)] transition-[box-shadow,background-color] duration-200 ' +
-    (isScrolled() ? 'shadow-[0_10px_30px_-10px_rgba(13,27,42,0.12)]' : '')
+    'z-40 top-0 transition-[background-color,border-color,box-shadow,color] duration-300 ' +
+    (isHomePage() ? 'fixed inset-x-0 ' : 'sticky ') +
+    (isHeroOverlay()
+      ? 'hero-overlay bg-gradient-to-b from-[#0d1b2a]/60 via-[#0d1b2a]/25 to-transparent border-b border-transparent'
+      : 'bg-white/95 backdrop-blur-md border-b border-[var(--line)] ') +
+    (isScrolled() && !isHeroOverlay() ? 'shadow-[0_10px_30px_-10px_rgba(13,27,42,0.12)]' : '')
   "
   (keydown.escape)="onEscape()"
 >
   <div
     [class]="
-      'mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] flex items-center justify-between gap-4 min-[1191px]:gap-6 transition-[min-height] duration-200 ' +
-      (isScrolled() ? 'min-h-[62px]' : 'min-h-[72px]')
+      'mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] flex items-center justify-between gap-4 min-[1191px]:gap-6 transition-[min-height] duration-300 ' +
+      (isScrolled() ? 'min-h-[64px]' : 'min-h-[76px] min-[961px]:min-h-[84px]')
     "
   >
     <app-brand data-header-brand (click)="onLogoClick()" />
@@ -26,12 +30,15 @@
     <nav
       #desktopNav
       aria-label="Main navigation"
-      class="relative hidden min-[711px]:flex items-stretch gap-[clamp(4px,0.7vw,10px)] self-stretch"
+      class="relative hidden min-[961px]:flex items-stretch gap-[clamp(4px,0.7vw,12px)] self-stretch"
       (mouseleave)="onNavLeave()"
     >
       <span
         #navPill
-        class="pointer-events-none absolute top-1/2 -translate-y-1/2 left-0 h-9 rounded-full bg-[var(--blue-light)]/75 opacity-0 -z-10"
+        [class]="
+          'pointer-events-none absolute top-1/2 -translate-y-1/2 left-0 h-9 rounded-full opacity-0 -z-10 transition-colors duration-200 ' +
+          (isHeroOverlay() ? 'bg-white/15' : 'bg-[var(--blue-light)]/75')
+        "
         aria-hidden="true"
       ></span>
       @for (item of navigation; track item.to) {
@@ -45,7 +52,12 @@
               [routerLink]="item.to"
               routerLinkActive="active"
               [class.active]="isChildActive(item.children)"
-              class="relative flex items-center gap-1 px-2.5 whitespace-nowrap text-[#3b4860] text-[13.5px] font-semibold transition-colors duration-180 hover:text-[var(--blue-deep)] [&.active]:text-[var(--blue-deep)] [&.active]:after:content-[''] [&.active]:after:absolute [&.active]:after:h-[2.5px] [&.active]:after:rounded-full [&.active]:after:bg-[var(--gold)] [&.active]:after:-bottom-px [&.active]:after:inset-x-2"
+              [class]="
+                'relative flex items-center gap-1 px-2.5 whitespace-nowrap text-[13.5px] font-semibold transition-colors duration-180 [&.active]:after:content-[\'\'] [&.active]:after:absolute [&.active]:after:h-[2.5px] [&.active]:after:rounded-full [&.active]:after:bg-[var(--gold)] [&.active]:after:-bottom-px [&.active]:after:inset-x-2 ' +
+                (isHeroOverlay()
+                  ? 'text-white/90 hover:text-white [&.active]:text-white'
+                  : 'text-[#3b4860] hover:text-[var(--blue-deep)] [&.active]:text-[var(--blue-deep)]')
+              "
             >
               {{ item.title }}
               <svg
@@ -105,7 +117,12 @@
         } @else {
           <a
             data-header-nav
-            class="relative flex items-center px-2.5 whitespace-nowrap text-[#3b4860] text-[13.5px] font-semibold transition-colors duration-180 hover:text-[var(--blue-deep)] [&.active]:text-[var(--blue-deep)] [&.active]:after:content-[''] [&.active]:after:absolute [&.active]:after:h-[2.5px] [&.active]:after:rounded-full [&.active]:after:bg-[var(--gold)] [&.active]:after:-bottom-px [&.active]:after:inset-x-2"
+            [class]="
+              'relative flex items-center px-2.5 whitespace-nowrap text-[13.5px] font-semibold transition-colors duration-180 [&.active]:after:content-[\'\'] [&.active]:after:absolute [&.active]:after:h-[2.5px] [&.active]:after:rounded-full [&.active]:after:bg-[var(--gold)] [&.active]:after:-bottom-px [&.active]:after:inset-x-2 ' +
+              (isHeroOverlay()
+                ? 'text-white/90 hover:text-white [&.active]:text-white'
+                : 'text-[#3b4860] hover:text-[var(--blue-deep)] [&.active]:text-[var(--blue-deep)]')
+            "
             [routerLink]="item.to"
             routerLinkActive="active"
             [routerLinkActiveOptions]="{ exact: item.to === '/' }"
@@ -122,14 +139,24 @@
       @if (showAdminLogin()) {
         <a
           routerLink="/admin"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border-[1.5px] border-[var(--blue)]/45 bg-[var(--blue-light)]/35 text-xs font-semibold text-[var(--blue-deep)] hover:border-[var(--blue)] hover:bg-[var(--blue-light)] transition-colors"
+          [class]="
+            'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border-[1.5px] text-xs font-semibold transition-colors ' +
+            (isHeroOverlay()
+              ? 'border-white/35 bg-white/10 text-white hover:bg-white/20'
+              : 'border-[var(--blue)]/45 bg-[var(--blue-light)]/35 text-[var(--blue-deep)] hover:border-[var(--blue)] hover:bg-[var(--blue-light)]')
+          "
         >
-          <svg class="text-[var(--blue)]" lucideLogIn [size]="14"></svg> Login
+          <svg [class]="isHeroOverlay() ? 'text-white' : 'text-[var(--blue)]'" lucideLogIn [size]="14"></svg> Login
         </a>
       }
       <a
         routerLink="/admissions"
-        class="group inline-flex w-fit justify-center items-center gap-2 px-4 py-2.5 rounded-full font-semibold text-[13px] leading-none whitespace-nowrap text-white bg-gradient-to-r from-[var(--blue)] to-[var(--blue-deep)] shadow-[0_4px_14px_rgba(28,98,158,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(18,76,123,0.35)] active:scale-[0.98]"
+        [class]="
+          'group inline-flex w-fit justify-center items-center gap-2 px-4 py-2.5 rounded-full font-semibold text-[13px] leading-none whitespace-nowrap text-white bg-gradient-to-r from-[var(--blue)] to-[var(--blue-deep)] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] ' +
+          (isHeroOverlay()
+            ? 'border border-white/25 shadow-[0_6px_20px_rgba(0,0,0,0.28)] hover:brightness-110'
+            : 'shadow-[0_4px_14px_rgba(28,98,158,0.25)] hover:shadow-[0_6px_18px_rgba(18,76,123,0.35)]')
+        "
       >
         <svg class="shrink-0" lucideGraduationCap [size]="16"></svg>
         Admission Inquiry
@@ -139,7 +166,12 @@
     <button
       #toggleBtn
       type="button"
-      class="inline-grid min-[711px]:hidden place-items-center shrink-0 w-[42px] h-[42px] rounded-[9px] text-[var(--ink)] bg-[#f1f5fb] hover:bg-[var(--blue-light)] hover:text-[var(--blue-deep)]"
+      [class]="
+        'inline-grid min-[961px]:hidden place-items-center shrink-0 w-[42px] h-[42px] rounded-[9px] transition-colors ' +
+        (isHeroOverlay()
+          ? 'text-white bg-white/15 border border-white/25 hover:bg-white/25'
+          : 'text-[var(--ink)] bg-[#f1f5fb] hover:bg-[var(--blue-light)] hover:text-[var(--blue-deep)]')
+      "
       [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
       [attr.aria-expanded]="menuOpen()"
       aria-controls="mobile-navigation"
@@ -156,7 +188,7 @@
   <nav
     id="mobile-navigation"
     aria-label="Mobile navigation"
-    class="min-[711px]:hidden border-t border-[var(--line)] bg-white py-3.5 pb-5"
+    class="min-[961px]:hidden border-t border-[var(--line)] bg-white py-3.5 pb-5 shadow-lg"
     [hidden]="!menuOpen()"
   >
     <div
@@ -219,11 +251,13 @@
   </nav>
 
   <!-- Reading progress bar -->
-  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden" aria-hidden="true">
-    <div
-      class="h-full bg-gradient-to-r from-[var(--blue)] via-[var(--gold)] to-[var(--blue-deep)] transition-[width] duration-75"
-      [style.width.%]="scrollProgress()"
-    ></div>
-  </div>
+  @if (!isHeroOverlay()) {
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden" aria-hidden="true">
+      <div
+        class="h-full bg-gradient-to-r from-[var(--blue)] via-[var(--gold)] to-[var(--blue-deep)] transition-[width] duration-75"
+        [style.width.%]="scrollProgress()"
+      ></div>
+    </div>
+  }
 </header>
   

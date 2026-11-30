@@ -1,6 +1,6 @@
 <!-- Hero -->
 <section
-  class="relative isolate overflow-hidden bg-[var(--navy)] text-white select-none touch-pan-y cursor-grab active:cursor-grabbing [&_:focus-visible]:outline-[var(--gold)]"
+  class="relative isolate overflow-hidden bg-black text-white select-none touch-pan-y [&_:focus-visible]:outline-[var(--gold)]"
   aria-label="Welcome to Pragyan Paathshala"
   aria-roledescription="carousel"
   (pointerdown)="onHeroPointerDown($event)"
@@ -11,54 +11,52 @@
 >
   <div class="absolute inset-0 -z-10 overflow-hidden">
     <div
-      class="flex h-full w-full transition-transform duration-500 ease-out"
+      class="flex h-full w-full transition-transform duration-700 ease-out"
       [style.transform]="'translateX(-' + activeHero() * 100 + '%)'"
     >
-      @for (slide of heroSlides(); track slide.src; let first = $first) {
-        <img
-          [src]="slide.src"
-          [alt]="slide.alt"
-          [attr.loading]="first ? 'eager' : 'lazy'"
-          [attr.fetchpriority]="first ? 'high' : 'auto'"
-          draggable="false"
-          class="h-full w-full shrink-0 object-cover object-center"
-        />
+      @for (slide of heroSlides(); track slide.src) {
+        <div
+          role="img"
+          [attr.aria-label]="slide.alt"
+          class="h-full w-full shrink-0 bg-cover bg-no-repeat bg-[68%_center] sm:bg-[72%_center] lg:bg-center"
+          [style.backgroundImage]="'url(' + slide.src + ')'"
+        ></div>
       }
     </div>
-    <!-- Subtle gradient overlay for text contrast while keeping the photo natural and prominent -->
+    <!-- Subtle neutral gradient overlay for crisp text readability while keeping subjects natural -->
     <div
-      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0d1b2a]/72 via-[#0d1b2a]/58 to-[#0d1b2a]/72 min-[621px]:bg-gradient-to-r min-[621px]:from-[#0d1b2a]/80 min-[621px]:via-[#0d1b2a]/45 min-[621px]:to-transparent"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/70 md:bg-gradient-to-r md:from-black/75 md:via-black/40 md:to-transparent"
       aria-hidden="true"
     ></div>
   </div>
 
   <div
-    class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] min-h-[calc(100dvh-73px)] flex items-center pt-10 pb-14 min-[621px]:py-[clamp(52px,5.5vw,92px)]"
+    class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] min-h-[100dvh] flex items-center pt-28 pb-24 sm:pt-32 sm:pb-28"
   >
-    <div class="max-w-[620px]">
+    <div class="max-w-[650px]">
       <p
         data-hero-stagger
-        class="inline-flex items-center gap-2 border border-white/20 rounded-full bg-[#0d1b2a]/60 px-3 py-1.5 text-[var(--gold-light)] text-[10px] min-[621px]:text-[11px] font-semibold tracking-[0.08em] uppercase"
+        class="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[var(--gold-light)]"
       >
-        <svg class="text-[var(--gold)] flex-none" lucideSparkles [size]="14"></svg>
-        Child-Centered School in Surkhet
+        <span class="h-[2px] w-7 rounded-full bg-[var(--gold)]" aria-hidden="true"></span>
+        WELCOME TO PRAGYAN PAATHSHALA
       </p>
       <h1
         data-hero-stagger
-        class="mt-4 min-[621px]:mt-5 text-[clamp(2rem,8.5vw,2.85rem)] min-[621px]:text-[clamp(2.75rem,4.5vw,4.2rem)] font-bold leading-[1.08] tracking-[-0.025em] [text-wrap:balance]"
+        class="mt-4 sm:mt-5 text-[clamp(2.1rem,7vw,3rem)] md:text-[clamp(2.9rem,4.3vw,4.25rem)] font-bold leading-[1.08] tracking-[-0.025em] text-white [text-wrap:balance]"
         style="font-family: var(--heading)"
       >
-        Where curiosity grows and
-        <span class="block text-[var(--gold)]">futures begin.</span>
+        Inspiring Young Minds,
+        <span class="block text-[var(--gold)]">Building Brighter Futures.</span>
       </h1>
       <p
         data-hero-stagger
-        class="max-w-[520px] mt-4 min-[621px]:mt-5 text-white/90 text-sm sm:text-[15px] min-[621px]:text-[17px] leading-[1.65]"
+        class="max-w-[540px] mt-5 sm:mt-6 text-white/90 text-[15px] sm:text-[17px] lg:text-[18px] leading-[1.65]"
       >
-        At Pragyan Paathshala, students from Early Childhood through Grade 10 learn by exploring,
-        creating and growing together in a caring school community.
+        Where curiosity meets creativity, every child is encouraged to explore, discover, and grow
+        in a supportive learning environment.
       </p>
-      <div data-hero-stagger class="flex flex-wrap items-center gap-3 mt-6 min-[621px]:mt-7">
+      <div data-hero-stagger class="flex flex-wrap items-center gap-3.5 mt-7 sm:mt-9">
         <app-action-link to="/about" variant="gold">
           Explore Our School
         </app-action-link>
@@ -66,27 +64,14 @@
           Admission Inquiry
         </app-action-link>
       </div>
-      <div
-        data-hero-stagger
-        class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-6 min-[621px]:mt-8 pt-4 min-[621px]:pt-5 border-t border-white/15 text-white/80 text-xs sm:text-[13px]"
-      >
-        <span class="inline-flex items-center gap-1.5">
-          <svg class="text-[var(--gold)] shrink-0" lucideMapPin [size]="14"></svg>
-          Latikoili, Birendranagar-9, Surkhet
-        </span>
-        <span class="hidden sm:inline w-1 h-1 rounded-full bg-[var(--gold)]" aria-hidden="true"></span>
-        <span>Est. {{ school().established }}</span>
-        <span class="hidden sm:inline w-1 h-1 rounded-full bg-[var(--gold)]" aria-hidden="true"></span>
-        <span>Early Childhood – Grade 10</span>
-      </div>
     </div>
   </div>
 
-  <!-- Hero swipe controls -->
+  <!-- Hero slide controls (kept minimal) -->
   @if (heroSlides().length > 1) {
     <button
       type="button"
-      class="hidden min-[621px]:inline-grid place-items-center absolute top-1/2 left-5 -translate-y-1/2 z-10 w-10 h-10 rounded-full border border-white/25 bg-[#0d1b2a]/55 text-white transition hover:bg-[var(--gold)] hover:text-[var(--navy)] hover:border-[var(--gold)]"
+      class="hidden lg:inline-grid place-items-center absolute top-1/2 left-5 -translate-y-1/2 z-10 w-10 h-10 rounded-full border border-white/25 bg-[#0d1b2a]/45 text-white transition hover:bg-[var(--gold)] hover:text-[var(--navy)] hover:border-[var(--gold)]"
       aria-label="Previous hero image"
       (click)="setHeroSlide(activeHero() - 1)"
     >
@@ -94,7 +79,7 @@
     </button>
     <button
       type="button"
-      class="hidden min-[621px]:inline-grid place-items-center absolute top-1/2 right-5 -translate-y-1/2 z-10 w-10 h-10 rounded-full border border-white/25 bg-[#0d1b2a]/55 text-white transition hover:bg-[var(--gold)] hover:text-[var(--navy)] hover:border-[var(--gold)]"
+      class="hidden lg:inline-grid place-items-center absolute top-1/2 right-5 -translate-y-1/2 z-10 w-10 h-10 rounded-full border border-white/25 bg-[#0d1b2a]/45 text-white transition hover:bg-[var(--gold)] hover:text-[var(--navy)] hover:border-[var(--gold)]"
       aria-label="Next hero image"
       (click)="setHeroSlide(activeHero() + 1)"
     >
@@ -102,7 +87,7 @@
     </button>
 
     <div
-      class="flex items-center justify-center gap-1.5 absolute bottom-4 min-[621px]:bottom-5 left-1/2 -translate-x-1/2 z-10"
+      class="hidden sm:flex items-center gap-1.5 absolute bottom-7 right-8 z-10"
       role="group"
       aria-label="Choose hero image"
     >
@@ -113,18 +98,34 @@
           [attr.aria-current]="activeHero() === idx ? 'true' : null"
           (click)="setHeroSlide(idx)"
           [class]="
-            'h-2 rounded-full transition-all duration-200 ' +
-            (activeHero() === idx ? 'w-6 bg-[var(--gold)]' : 'w-2 bg-white/50 hover:bg-white/80')
+            'h-1.5 rounded-full transition-all duration-200 ' +
+            (activeHero() === idx ? 'w-6 bg-[var(--gold)]' : 'w-2 bg-white/45 hover:bg-white/80')
           "
         ></button>
       }
     </div>
   }
+
+  <!-- Scroll-down indicator -->
+  <button
+    type="button"
+    (click)="scrollToAbout()"
+    aria-label="Scroll down to explore"
+    class="group absolute bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 z-10 inline-flex flex-col items-center gap-1 text-white/75 hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)]"
+  >
+    <span class="text-[10px] font-semibold tracking-[0.2em] uppercase">Scroll</span>
+    <span
+      class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#0d1b2a]/35 backdrop-blur-xs transition-transform duration-300 group-hover:translate-y-0.5 group-hover:border-[var(--gold)]/70"
+    >
+      <svg class="animate-bounce" lucideChevronDown [size]="16"></svg>
+    </span>
+  </button>
 </section>
 
 <!-- 1. Welcome to Pragyan Paathshala -->
 <section
-  class="bg-white py-8 sm:py-12 border-b border-[var(--line)]"
+  id="home-about"
+  class="bg-white py-8 sm:py-12 border-b border-[var(--line)] scroll-mt-20"
   aria-labelledby="home-about-heading"
 >
   <div
