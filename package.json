@@ -2,6 +2,14 @@
   "name": "pragaya",
   "version": "0.0.0",
   "private": true,
+  "scripts": {
+    "dev": "nx run-many -t serve",
+    "dev:frontend": "nx serve frontend",
+    "dev:backend": "nx serve backend",
+    "build": "nx build frontend",
+    "lint": "nx lint frontend",
+    "test": "nx run-many -t test"
+  },
   "devDependencies": {
     "nx": "24.1.0"
   }
