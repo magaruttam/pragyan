@@ -1,20 +1,21 @@
 {
   "name": "backend",
-  "root": "backend",
+  "root": "apps/backend",
   "projectType": "application",
+  "tags": ["type:app", "scope:backend"],
   "targets": {
     "serve": {
       "executor": "nx:run-commands",
       "options": {
         "command": "php artisan serve",
-        "cwd": "backend"
+        "cwd": "apps/backend"
       }
     },
     "test": {
       "executor": "nx:run-commands",
       "options": {
         "command": "php artisan test",
-        "cwd": "backend"
+        "cwd": "apps/backend"
       }
     }
   }

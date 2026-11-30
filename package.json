@@ -6,9 +6,14 @@
     "dev": "nx run-many -t serve",
     "dev:frontend": "nx serve frontend",
     "dev:backend": "nx serve backend",
-    "build": "nx build frontend",
-    "lint": "nx lint frontend",
-    "test": "nx run-many -t test"
+    "build": "nx run-many -t build",
+    "lint": "nx run-many -t lint",
+    "test": "nx run-many -t test",
+    "affected:build": "nx affected -t build",
+    "affected:lint": "nx affected -t lint",
+    "affected:test": "nx affected -t test",
+    "deploy:frontend": "nx deploy frontend",
+    "graph": "nx graph"
   },
   "devDependencies": {
     "nx": "24.1.0"

@@ -1,4 +1,5 @@
 {
+  "extends": "../../tsconfig.base.json",
   "compileOnSave": false,
   "compilerOptions": {
     "noImplicitOverride": true,
@@ -12,6 +13,7 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
+      "@pragaya/utils": ["../../packages/utils/src/index.ts"],
       "@spartan-ng/helm/button": ["./src/app/shared/ui/button/src/index.ts"],
       "@spartan-ng/helm/utils": ["./src/app/shared/ui/utils/src/index.ts"],
       "@spartan-ng/helm/input": ["./src/app/shared/ui/input/src/index.ts"],

@@ -1,34 +1,45 @@
 {
   "name": "frontend",
-  "root": "frontend",
+  "root": "apps/frontend",
+  "sourceRoot": "apps/frontend/src",
   "projectType": "application",
+  "tags": ["type:app", "scope:frontend"],
   "targets": {
     "serve": {
       "executor": "nx:run-commands",
       "options": {
         "command": "npm start",
-        "cwd": "frontend"
+        "cwd": "apps/frontend"
       }
     },
     "build": {
       "executor": "nx:run-commands",
+      "outputs": ["{projectRoot}/dist"],
       "options": {
         "command": "npm run build",
-        "cwd": "frontend"
+        "cwd": "apps/frontend"
       }
     },
     "test": {
       "executor": "nx:run-commands",
       "options": {
         "command": "npm test",
-        "cwd": "frontend"
+        "cwd": "apps/frontend"
       }
     },
     "lint": {
       "executor": "nx:run-commands",
       "options": {
         "command": "npm run lint",
-        "cwd": "frontend"
+        "cwd": "apps/frontend"
+      }
+    },
+    "deploy": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "options": {
+        "command": "npx wrangler deploy",
+        "cwd": "apps/frontend"
       }
     }
   }
