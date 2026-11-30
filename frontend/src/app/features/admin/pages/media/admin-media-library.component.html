@@ -1,0 +1,385 @@
+<div class="ui-page">
+  <app-admin-page-header
+    title="Media Library"
+    subtitle="Upload, review, confirm consent and publish photographs for Public Gallery and website pages."
+  >
+    <ng-container actions>
+      @if (canUpload()) {
+        <button type="button" class="ui-btn ui-btn-primary" (click)="openUpload()">
+          <svg lucidePlus [size]="16" aria-hidden="true"></svg>
+          Upload image
+        </button>
+      }
+    </ng-container>
+  </app-admin-page-header>
+
+  <div class="ui-alert ui-alert-info" role="status">
+    <svg lucideShieldCheck [size]="18" class="mt-0.5 shrink-0" aria-hidden="true"></svg>
+    <span>
+      Images must have meaningful alt text (or be marked decorative), consent confirmed (or marked
+      not required), and be published before they can appear in a Public Gallery album.
+    </span>
+  </div>
+
+  @if (loading()) {
+    <div class="ui-card p-8 text-center text-sm text-slate-500">Loading Media Library...</div>
+  } @else if (assets().length === 0) {
+    <app-admin-empty-state
+      [icon]="emptyIcon"
+      title="No media assets yet"
+      message="Upload photographs to start building your school's approved media library."
+    />
+  } @else {
+    <section class="ui-card overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="ui-table">
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th>Status</th>
+              <th>Consent</th>
+              <th>Updated</th>
+              <th class="text-right">Workflow &amp; Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (asset of assets(); track asset.id) {
+              <tr>
+                <td>
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="flex h-12 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-100"
+                    >
+                      @if (previewUrl(asset); as url) {
+                        <img
+                          [src]="url"
+                          [alt]="asset.default_alt_text || asset.title || asset.original_filename"
+                          class="h-full w-full object-cover"
+                          loading="lazy"
+                        />
+                      } @else {
+                        <svg lucideImage [size]="18" class="text-slate-400"></svg>
+                      }
+                    </div>
+                    <div class="min-w-0">
+                      <p class="truncate font-semibold text-slate-900">
+                        {{ asset.title || asset.original_filename }}
+                      </p>
+                      <p class="mt-0.5 text-xs text-slate-500">
+                        {{ asset.width }}&times;{{ asset.height }}
+                        @if (asset.category) {
+                          &bull; {{ asset.category }}
+                        }
+                        @if (asset.attachments_count) {
+                          &bull; Used {{ asset.attachments_count }}&times;
+                        }
+                      </p>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <app-admin-badge [tone]="statusTone(asset)">
+                    {{ asset.archived_at ? 'archived' : asset.status }}
+                  </app-admin-badge>
+                </td>
+                <td>
+                  <app-admin-badge [tone]="consentTone(asset.consent_state)">
+                    {{ asset.consent_state }}
+                  </app-admin-badge>
+                </td>
+                <td class="whitespace-nowrap text-xs text-slate-500">
+                  {{ asset.updated_at | date: 'd MMM y' }}
+                </td>
+                <td class="text-right">
+                  <div class="inline-flex flex-wrap justify-end gap-1.5">
+                    @if (!asset.archived_at && asset.status === 'draft' && canUpload()) {
+                      <button
+                        type="button"
+                        class="ui-btn ui-btn-secondary px-2.5 py-1 text-xs"
+                        [disabled]="busyId() === asset.id"
+                        (click)="openEdit(asset)"
+                      >
+                        <svg lucidePencil [size]="13"></svg> Edit
+                      </button>
+                      <button
+                        type="button"
+                        class="ui-btn ui-btn-secondary px-2.5 py-1 text-xs"
+                        [disabled]="busyId() === asset.id"
+                        (click)="runAction(asset.id, 'submit')"
+                      >
+                        <svg lucideSend [size]="13"></svg> Submit
+                      </button>
+                    }
+
+                    @if (!asset.archived_at && asset.status === 'review' && canReview()) {
+                      <button
+                        type="button"
+                        class="ui-btn ui-btn-secondary px-2.5 py-1 text-xs"
+                        [disabled]="busyId() === asset.id"
+                        (click)="runAction(asset.id, 'approve')"
+                      >
+                        <svg lucideCheck [size]="13"></svg> Approve
+                      </button>
+                    }
+
+                    @if (!asset.archived_at && asset.status === 'review' && canPublish()) {
+                      <button
+                        type="button"
+                        class="ui-btn ui-btn-primary px-2.5 py-1 text-xs"
+                        [disabled]="busyId() === asset.id"
+                        (click)="runAction(asset.id, 'publish')"
+                      >
+                        Publish
+                      </button>
+                    }
+
+                    @if (!asset.archived_at && canReview() && asset.consent_state !== 'withdrawn') {
+                      <button
+                        type="button"
+                        class="ui-btn ui-btn-secondary px-2.5 py-1 text-xs"
+                        [disabled]="busyId() === asset.id"
+                        (click)="setConsent(asset.id, 'confirmed')"
+                      >
+                        Confirm consent
+                      </button>
+                    }
+
+                    @if (!asset.archived_at && canPublish() && asset.consent_state !== 'withdrawn') {
+                      <button
+                        type="button"
+                        class="ui-btn ui-btn-secondary px-2.5 py-1 text-xs text-red-700"
+                        [disabled]="busyId() === asset.id"
+                        (click)="setConsent(asset.id, 'withdrawn')"
+                      >
+                        Withdraw consent
+                      </button>
+                    }
+
+                    @if (!asset.archived_at && canPublish()) {
+                      <button
+                        type="button"
+                        class="ui-btn ui-btn-secondary px-2.5 py-1 text-xs"
+                        [disabled]="busyId() === asset.id"
+                        (click)="runAction(asset.id, 'archive')"
+                      >
+                        <svg lucideArchive [size]="13"></svg> Archive
+                      </button>
+                    } @else if (asset.archived_at && canPublish()) {
+                      <button
+                        type="button"
+                        class="ui-btn ui-btn-secondary px-2.5 py-1 text-xs"
+                        [disabled]="busyId() === asset.id"
+                        (click)="runAction(asset.id, 'restore')"
+                      >
+                        <svg lucideRotateCcw [size]="13"></svg> Restore
+                      </button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (lastPage() > 1) {
+        <div class="flex items-center justify-between border-t border-slate-200 px-4 py-3 text-sm">
+          <span class="text-slate-600">Page {{ currentPage() }} of {{ lastPage() }}</span>
+          <div class="flex gap-2">
+            <button
+              type="button"
+              class="ui-btn ui-btn-secondary px-3 py-1 text-xs"
+              [disabled]="currentPage() <= 1"
+              (click)="load(currentPage() - 1)"
+            >
+              Previous
+            </button>
+            <button
+              type="button"
+              class="ui-btn ui-btn-secondary px-3 py-1 text-xs"
+              [disabled]="currentPage() >= lastPage()"
+              (click)="load(currentPage() + 1)"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      }
+    </section>
+  }
+</div>
+
+@if (uploadOpen()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-lg font-bold text-slate-900">Upload Image to Media Library</h2>
+        <button type="button" class="text-slate-500 hover:text-slate-900" (click)="uploadOpen.set(false)">
+          <svg lucideX [size]="20"></svg>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-700">Image file *</label>
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+            class="block w-full text-sm text-slate-700"
+            (change)="onFileSelected($event)"
+          />
+        </div>
+
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-700">Title</label>
+          <input
+            type="text"
+            class="ui-input w-full"
+            [ngModel]="uploadTitle()"
+            (ngModelChange)="uploadTitle.set($event)"
+            placeholder="e.g. Science Exhibition 2026"
+          />
+        </div>
+
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-700">Default alt text *</label>
+          <input
+            type="text"
+            class="ui-input w-full"
+            [ngModel]="uploadAlt()"
+            (ngModelChange)="uploadAlt.set($event)"
+            placeholder="Describe what appears in the photograph"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Category</label>
+            <select
+              class="ui-input w-full"
+              [ngModel]="uploadCategory()"
+              (ngModelChange)="uploadCategory.set($event)"
+            >
+              @for (cat of categories(); track cat) {
+                <option [value]="cat">{{ cat }}</option>
+              }
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Photographer credit</label>
+            <input
+              type="text"
+              class="ui-input w-full"
+              [ngModel]="uploadCredit()"
+              (ngModelChange)="uploadCredit.set($event)"
+            />
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs font-medium text-slate-700">
+          <input
+            type="checkbox"
+            [ngModel]="uploadDecorative()"
+            (ngModelChange)="uploadDecorative.set($event)"
+          />
+          Mark as decorative (no alt text required)
+        </label>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2">
+        <button type="button" class="ui-btn ui-btn-secondary" (click)="uploadOpen.set(false)">
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="ui-btn ui-btn-primary"
+          [disabled]="uploading()"
+          (click)="submitUpload()"
+        >
+          <svg lucideUpload [size]="15"></svg>
+          {{ uploading() ? 'Uploading...' : 'Upload draft' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+@if (editingAsset(); as asset) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-lg font-bold text-slate-900">Edit Media Details</h2>
+        <button type="button" class="text-slate-500 hover:text-slate-900" (click)="editingAsset.set(null)">
+          <svg lucideX [size]="20"></svg>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-700">Title</label>
+          <input
+            type="text"
+            class="ui-input w-full"
+            [ngModel]="editTitle()"
+            (ngModelChange)="editTitle.set($event)"
+          />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-700">Default alt text</label>
+          <input
+            type="text"
+            class="ui-input w-full"
+            [ngModel]="editAlt()"
+            (ngModelChange)="editAlt.set($event)"
+          />
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Category</label>
+            <select
+              class="ui-input w-full"
+              [ngModel]="editCategory()"
+              (ngModelChange)="editCategory.set($event)"
+            >
+              <option value="">None</option>
+              @for (cat of categories(); track cat) {
+                <option [value]="cat">{{ cat }}</option>
+              }
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Photographer credit</label>
+            <input
+              type="text"
+              class="ui-input w-full"
+              [ngModel]="editCredit()"
+              (ngModelChange)="editCredit.set($event)"
+            />
+          </div>
+        </div>
+        <label class="flex items-center gap-2 text-xs font-medium text-slate-700">
+          <input
+            type="checkbox"
+            [ngModel]="editDecorative()"
+            (ngModelChange)="editDecorative.set($event)"
+          />
+          Mark as decorative
+        </label>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2">
+        <button type="button" class="ui-btn ui-btn-secondary" (click)="editingAsset.set(null)">
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="ui-btn ui-btn-primary"
+          [disabled]="savingMeta()"
+          (click)="saveEdit()"
+        >
+          {{ savingMeta() ? 'Saving...' : 'Save changes' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

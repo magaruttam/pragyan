@@ -1,0 +1,537 @@
+<!-- Section 1: Hero / About Introduction -->
+<section
+  class="relative isolate overflow-hidden bg-gradient-to-b from-[var(--sunlight)] via-white to-[#f4f8fe] py-8 sm:py-12 lg:py-14"
+  aria-label="About Pragyan Paathshala"
+>
+  <!-- Subtle decorative shapes -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-[var(--blue-light)]/80 blur-3xl"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -bottom-24 left-0 -z-10 h-72 w-72 rounded-full bg-[var(--gold-light)]/70 blur-3xl"
+  ></div>
+
+  <div
+    class="mx-auto grid w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
+  >
+    <!-- Left Content -->
+    <div class="lg:col-span-6">
+      <app-eyebrow>About Pragyan Paathshala</app-eyebrow>
+
+      <h1
+        class="mt-4 text-4xl font-extrabold tracking-tight text-[var(--navy)] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]"
+        style="font-family: var(--heading)"
+      >
+        Growing Minds.<br />
+        <span class="text-[var(--blue)]">Building Futures.</span>
+      </h1>
+
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-[#46536a] sm:text-lg">
+        At Pragyan Paathshala, we believe every child has the potential to learn, grow, explore
+        and achieve. We provide a nurturing and engaging learning environment that inspires
+        curiosity, creativity, confidence and a lifelong love for learning.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-4">
+        <button
+          type="button"
+          (click)="scrollToStory()"
+          class="inline-flex items-center gap-2 rounded-xl bg-[var(--blue)] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--blue-deep)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--blue)]"
+        >
+          <span>Discover Our School</span>
+          <svg lucideArrowDown [size]="16"></svg>
+        </button>
+
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white px-4 py-2 text-xs font-semibold text-[var(--navy)] shadow-xs"
+        >
+          <svg lucideMapPin [size]="14" class="text-[var(--blue)]"></svg>
+          <span>Latikoili, Birendranagar-9, Surkhet</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Right Visual Collage -->
+    <div class="relative lg:col-span-6">
+      <div
+        aria-hidden="true"
+        class="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-tr from-[var(--blue-light)] via-white to-[var(--gold-light)]"
+      ></div>
+      <div class="overflow-hidden rounded-3xl border border-[var(--line)] bg-white p-2 shadow-lg">
+        <img
+          src="/assets/images/learning-together.webp"
+          alt="Children working together and learning in a Pragyan Paathshala classroom"
+          class="aspect-[4/3] w-full rounded-2xl object-cover"
+        />
+      </div>
+
+      <!-- Floating Trust Card -->
+      <div
+        class="mt-4 flex items-center gap-3.5 rounded-2xl border border-[var(--line)] bg-white px-4 py-3 shadow-md sm:absolute sm:-bottom-5 sm:left-6 sm:mt-0"
+      >
+        <div
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--navy)] text-xs font-extrabold text-[var(--gold)]"
+        >
+          2073
+        </div>
+        <div>
+          <p class="text-xs font-bold text-[var(--navy)]">Established in 2073 BS</p>
+          <p class="text-[11px] text-[var(--muted-ink)]">
+            Early Childhood through Grade 10
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: Our Story -->
+<section
+  id="our-story"
+  class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] scroll-mt-20 py-8 sm:py-12"
+>
+  <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+    <!-- Image & 2073 BS Badge Column -->
+    <div class="order-2 lg:order-1 lg:col-span-5">
+      <div class="relative overflow-hidden rounded-3xl border border-[var(--line)] bg-white p-2 shadow-md">
+        <img
+          src="/assets/images/classroom.webp"
+          alt="Students engaged in collaborative learning at Pragyan Paathshala"
+          loading="lazy"
+          class="aspect-[4/5] w-full rounded-2xl object-cover"
+        />
+        <div
+          class="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/30 bg-[var(--navy)]/90 p-4 text-white backdrop-blur-sm"
+        >
+          <p class="text-[11px] font-bold uppercase tracking-widest text-[var(--gold)]">
+            Since 2073 BS
+          </p>
+          <p class="mt-1 text-sm font-semibold">
+            Guiding learners from early childhood foundations through Grade 10 in Surkhet.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story Text Column -->
+    <div class="order-1 lg:order-2 lg:col-span-7">
+      <app-eyebrow>Our Story</app-eyebrow>
+      <h2
+        class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
+        style="font-family: var(--heading)"
+      >
+        Where Learning Inspires Growth
+      </h2>
+
+      <div class="mt-6 space-y-4 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
+        <p>
+          Established in <strong class="font-semibold text-[var(--navy)]">2073 BS</strong>,
+          Pragyan Paathshala is committed to creating a joyful, meaningful, practical and
+          child-friendly learning environment where every child is encouraged to discover their
+          potential and grow with confidence.
+        </p>
+        <p>
+          Located in
+          <strong class="font-semibold text-[var(--navy)]"
+            >Latikoili, Birendranagar-9, Surkhet</strong
+          >, Pragyan Paathshala believes that education is more than acquiring knowledge from
+          textbooks. It is about nurturing curiosity, creativity, discipline, compassion, critical
+          thinking and the confidence to face life&apos;s challenges.
+        </p>
+        <p>
+          With a student-centered approach to teaching and learning, we provide educational
+          opportunities that support the intellectual, emotional, social, physical and creative
+          development of every student. From the foundational years of early childhood education to
+          <strong class="font-semibold text-[var(--blue)]">Grade 10</strong>, we are dedicated to
+          guiding students through every stage of their educational journey.
+        </p>
+        <p>
+          At Pragyan Paathshala, we strive to create an environment where students feel valued,
+          motivated, supported and inspired to become responsible individuals and capable citizens
+          of society.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: Our Vision and Mission -->
+<section class="bg-[#f4f8fe] py-8 sm:py-12">
+  <div
+    class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)]"
+  >
+    <div class="mx-auto max-w-2xl text-center">
+      <app-eyebrow>Purpose &amp; Direction</app-eyebrow>
+      <h2
+        class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
+        style="font-family: var(--heading)"
+      >
+        Our Vision and Mission
+      </h2>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <!-- Vision Card -->
+      <article
+        class="flex flex-col rounded-3xl border border-[var(--line)] bg-white p-7 shadow-sm transition hover:shadow-md sm:p-9"
+      >
+        <div
+          class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--blue-light)] text-[var(--blue)]"
+        >
+          <svg lucideEye [size]="24"></svg>
+        </div>
+        <h3
+          class="mt-5 text-2xl font-bold text-[var(--navy)]"
+          style="font-family: var(--heading)"
+        >
+          Our Vision
+        </h3>
+        <p class="mt-3 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
+          To become a model school with a strong sense of social responsibility, committed to
+          identifying and nurturing the inherent talents of every child, empowering them to make the
+          most of opportunities for personal growth, and inspiring them to become capable,
+          responsible and good citizens of society and the nation.
+        </p>
+      </article>
+
+      <!-- Mission Card -->
+      <article
+        class="flex flex-col rounded-3xl border border-[var(--line)] bg-[var(--navy)] p-7 text-white shadow-sm transition hover:shadow-md sm:p-9"
+      >
+        <div
+          class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-[var(--gold)]"
+        >
+          <svg lucideTarget [size]="24"></svg>
+        </div>
+        <h3 class="mt-5 text-2xl font-bold text-white" style="font-family: var(--heading)">
+          Our Mission
+        </h3>
+        <div class="mt-3 space-y-3 text-[15px] leading-relaxed text-slate-200 sm:text-base">
+          <p>
+            To provide quality education through a child-friendly, inclusive and engaging learning
+            environment that encourages students to learn according to their interests, abilities
+            and individual needs.
+          </p>
+          <p>
+            We aim to promote meaningful learning experiences, develop essential life skills,
+            nurture creativity and curiosity, encourage discipline and self-reliance, and foster
+            respect, empathy, cooperation and social responsibility in every student.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: Our Educational Journey -->
+<section
+  class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] py-8 sm:py-12"
+>
+  <div class="mx-auto max-w-3xl text-center">
+    <app-eyebrow>Our Educational Journey</app-eyebrow>
+    <h2
+      class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
+      style="font-family: var(--heading)"
+    >
+      A Journey of Learning from Early Childhood to Grade 10
+    </h2>
+    <div class="mt-5 space-y-3 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
+      <p>
+        Pragyan Paathshala provides a continuous learning journey from early childhood education
+        through Grade 10, supporting students as they grow from curious young learners into
+        confident, responsible and independent individuals.
+      </p>
+      <p>
+        Our educational journey is designed to build strong foundations in the early years,
+        strengthen academic understanding in the middle grades, and prepare students for the
+        academic challenges, responsibilities and opportunities of secondary education.
+      </p>
+      <p>
+        Through supportive teachers, engaging learning activities, academic guidance and a
+        nurturing environment, we encourage our students to develop the knowledge, skills,
+        confidence and values they need for the next chapter of their lives.
+      </p>
+    </div>
+  </div>
+
+  <!-- 4-Step Pathway -->
+  <div class="relative mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    @for (item of journeySteps; track item.step; let last = $last) {
+      <article
+        [class]="
+          'relative flex flex-col rounded-2xl border p-6 transition hover:-translate-y-0.5 hover:shadow-md ' +
+          (item.highlight
+            ? 'border-[var(--blue)] bg-gradient-to-br from-[var(--navy)] to-[var(--blue-deep)] text-white shadow-md'
+            : 'border-[var(--line)] bg-white text-[var(--navy)] shadow-xs')
+        "
+      >
+        <div class="flex items-center justify-between">
+          <span
+            [class]="
+              'flex h-11 w-11 items-center justify-center rounded-xl ' +
+              (item.highlight
+                ? 'bg-white/15 text-[var(--gold)]'
+                : 'bg-[var(--blue-light)] text-[var(--blue)]')
+            "
+          >
+            <ng-container *ngComponentOutlet="item.icon; inputs: { size: 20 }" />
+          </span>
+          <span
+            [class]="
+              'text-xs font-extrabold tracking-widest ' +
+              (item.highlight ? 'text-[var(--gold)]' : 'text-[var(--muted-ink)]')
+            "
+          >
+            STEP {{ item.step }}
+          </span>
+        </div>
+
+        <h3
+          class="mt-5 text-base font-bold tracking-wide"
+          [class.text-white]="item.highlight"
+          style="font-family: var(--heading)"
+        >
+          {{ item.stage }}
+        </h3>
+
+        <p
+          [class]="
+            'mt-2 text-sm leading-relaxed ' +
+            (item.highlight ? 'text-slate-200' : 'text-[#53627a]')
+          "
+        >
+          {{ item.subtitle }}
+        </p>
+
+        @if (!last) {
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -right-3.5 top-1/2 z-10 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--line)] bg-white text-[var(--blue)] shadow-xs lg:flex"
+          >
+            <svg lucideArrowRight [size]="14"></svg>
+          </div>
+        }
+      </article>
+    }
+  </div>
+</section>
+
+<!-- Section 5: Our Teaching and Learning Approach -->
+<section class="bg-[var(--sunlight)] py-8 sm:py-12">
+  <div
+    class="mx-auto grid w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
+  >
+    <div class="lg:col-span-6">
+      <app-eyebrow>Teaching &amp; Learning Approach</app-eyebrow>
+      <h2
+        class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
+        style="font-family: var(--heading)"
+      >
+        Learning Beyond the Classroom
+      </h2>
+
+      <div class="mt-5 space-y-3.5 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
+        <p>
+          At Pragyan Paathshala, we believe every child is unique and deserves an opportunity to
+          learn, explore and grow at their own pace. Our teaching-learning approach focuses on
+          making education engaging, practical, interactive and meaningful.
+        </p>
+        <p>
+          We integrate child-centered teaching methods, creative activities, collaborative learning,
+          technology and diverse learning resources to make the learning process more effective and
+          enjoyable.
+        </p>
+        <p>
+          By recognizing students&apos; interests, abilities and individual strengths, we aim to
+          create learning experiences that encourage confidence, independence, curiosity and
+          lifelong learning.
+        </p>
+        <p>
+          Our commitment goes beyond academic achievement. We focus on nurturing well-rounded
+          individuals equipped with knowledge, values, practical skills and a positive attitude
+          toward life.
+        </p>
+      </div>
+
+      <!-- 6 Feature Highlights -->
+      <div class="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        @for (item of approachHighlights; track item.title) {
+          <div
+            class="flex items-center gap-3 rounded-xl border border-[var(--line)] bg-white px-4 py-3 shadow-xs transition hover:border-[var(--blue)]/40 hover:shadow-sm"
+          >
+            <span
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--blue-light)] text-[var(--blue)]"
+            >
+              <ng-container *ngComponentOutlet="item.icon; inputs: { size: 17 }" />
+            </span>
+            <span class="text-sm font-semibold text-[var(--navy)]">{{ item.title }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="lg:col-span-6">
+      <div class="grid grid-cols-2 gap-4">
+        <div class="overflow-hidden rounded-3xl border border-[var(--line)] bg-white p-2 shadow-sm">
+          <img
+            src="/assets/images/early-learning.webp"
+            alt="Students exploring hands-on learning materials"
+            loading="lazy"
+            class="aspect-[3/4] w-full rounded-2xl object-cover"
+          />
+        </div>
+        <div
+          class="mt-8 overflow-hidden rounded-3xl border border-[var(--line)] bg-white p-2 shadow-sm"
+        >
+          <img
+            src="/assets/images/art.webp"
+            alt="Student engaged in creative painting activity"
+            loading="lazy"
+            class="aspect-[3/4] w-full rounded-2xl object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: Our Core Values -->
+<section
+  class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] py-8 sm:py-12"
+>
+  <div class="mx-auto max-w-2xl text-center">
+    <app-eyebrow>Our Core Values</app-eyebrow>
+    <h2
+      class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
+      style="font-family: var(--heading)"
+    >
+      Values That Shape Every Learner
+    </h2>
+  </div>
+
+  <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    @for (val of coreValues; track val.title) {
+      <article
+        class="group rounded-2xl border border-[var(--line)] bg-white p-6 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-[var(--blue)]/40 hover:shadow-md"
+      >
+        <div
+          class="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--blue-light)] text-[var(--blue)] transition group-hover:bg-[var(--blue)] group-hover:text-white"
+        >
+          <ng-container *ngComponentOutlet="val.icon; inputs: { size: 20 }" />
+        </div>
+        <h3
+          class="mt-4 text-lg font-bold text-[var(--navy)]"
+          style="font-family: var(--heading)"
+        >
+          {{ val.title }}
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-[#53627a]">
+          {{ val.description }}
+        </p>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- Section 7: Our Learning Environment -->
+<section class="bg-[#f4f8fe] py-8 sm:py-12">
+  <div
+    class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)]"
+  >
+    <div class="mx-auto max-w-3xl text-center">
+      <app-eyebrow>Our Learning Environment</app-eyebrow>
+      <h2
+        class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
+        style="font-family: var(--heading)"
+      >
+        A Supportive Environment for Every Child
+      </h2>
+      <div class="mt-4 space-y-3 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
+        <p>
+          We strive to create a welcoming, supportive and engaging environment where students feel
+          comfortable expressing themselves, exploring ideas, developing friendships and
+          discovering their strengths.
+        </p>
+        <p>
+          At Pragyan Paathshala, learning is encouraged through meaningful interactions,
+          participation, exploration and supportive guidance, helping every student grow
+          academically and personally.
+        </p>
+      </div>
+    </div>
+
+    <!-- Asymmetric Gallery Grid -->
+    <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
+      @for (photo of environmentPhotos; track photo.src) {
+        <figure
+          [class]="
+            'group relative overflow-hidden rounded-2xl border border-[var(--line)] bg-white shadow-xs ' +
+            photo.spanClass
+          "
+        >
+          <img
+            [src]="photo.src"
+            [alt]="photo.alt"
+            loading="lazy"
+            class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+          />
+          <figcaption
+            class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[var(--navy)]/85 via-[var(--navy)]/35 to-transparent px-4 pb-3 pt-8 text-xs font-semibold text-white"
+          >
+            {{ photo.caption }}
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Section 8: Final Call-to-Action -->
+<section
+  class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] py-8 sm:py-12"
+>
+  <div
+    class="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--navy)] via-[var(--blue-deep)] to-[var(--blue)] px-6 py-12 text-center text-white shadow-lg sm:px-12 sm:py-16"
+  >
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -right-16 -top-16 -z-10 h-64 w-64 rounded-full bg-[var(--gold)]/15 blur-3xl"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -bottom-20 -left-16 -z-10 h-64 w-64 rounded-full bg-white/10 blur-3xl"
+    ></div>
+
+    <p class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--gold)]">
+      Join Our Community
+    </p>
+    <h2
+      class="mx-auto mt-3 max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+      style="font-family: var(--heading)"
+    >
+      Every Child. Every Potential. Every Future.
+    </h2>
+    <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
+      We welcome families to become part of the Pragyan Paathshala learning community, where every
+      child is encouraged to learn, grow and discover their potential.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+      <a
+        routerLink="/academics"
+        class="inline-flex items-center gap-2 rounded-xl bg-[var(--gold)] px-6 py-3 text-sm font-bold text-[var(--navy)] shadow-sm transition hover:bg-[#ffe14d]"
+      >
+        <span>Explore Our School</span>
+        <svg lucideArrowRight [size]="16"></svg>
+      </a>
+      <a
+        routerLink="/contact"
+        class="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/20"
+      >
+        <span>Contact Us</span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,428 @@
+<div class="ui-page">
+  @if (selectedAlbum(); as album) {
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <button type="button" class="ui-btn ui-btn-secondary" (click)="closeEditor()">
+        <svg lucideArrowLeft [size]="16"></svg>
+        Back to albums
+      </button>
+
+      <div class="flex items-center gap-2">
+        <app-admin-badge [tone]="album.is_active ? 'success' : 'neutral'">
+          {{ album.is_active ? 'Active' : 'Hidden' }}
+        </app-admin-badge>
+        <button
+          type="button"
+          class="ui-btn ui-btn-secondary text-red-700"
+          [disabled]="busy()"
+          (click)="deleteAlbum(album.id)"
+        >
+          <svg lucideTrash2 [size]="15"></svg> Delete album
+        </button>
+      </div>
+    </div>
+
+    @if (editorMode() === 'details') {
+      <section class="ui-card mx-auto max-w-2xl p-6 sm:p-8">
+        <div class="mb-6 border-b border-slate-100 pb-4">
+          <h2 class="text-lg font-bold text-slate-900">Album Details</h2>
+          <p class="mt-0.5 text-xs text-slate-500">
+            Update the album title, URL slug, category, event date and visibility.
+          </p>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <label class="mb-1.5 block text-xs font-semibold text-slate-700">Title *</label>
+            <input
+              type="text"
+              class="ui-input w-full"
+              placeholder="e.g. Annual Sports Day 2026"
+              [ngModel]="formTitle()"
+              (ngModelChange)="formTitle.set($event)"
+            />
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-xs font-semibold text-slate-700">URL Slug</label>
+            <input
+              type="text"
+              class="ui-input w-full"
+              placeholder="e.g. annual-sports-day-2026"
+              [ngModel]="formSlug()"
+              (ngModelChange)="formSlug.set($event)"
+            />
+            <p class="mt-1 text-[11px] text-slate-400">
+              Public link: /gallery/{{ formSlug() || 'album-slug' }}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1.5 block text-xs font-semibold text-slate-700">Category</label>
+              <select
+                class="ui-input w-full"
+                [ngModel]="formCategoryId()"
+                (ngModelChange)="formCategoryId.set($event ? +$event : null)"
+              >
+                <option [ngValue]="null">Uncategorized</option>
+                @for (cat of categories(); track cat.id) {
+                  <option [ngValue]="cat.id">{{ cat.name }}</option>
+                }
+              </select>
+            </div>
+            <div>
+              <label class="mb-1.5 block text-xs font-semibold text-slate-700">Event date</label>
+              <input
+                type="date"
+                class="ui-input w-full"
+                [ngModel]="formEventDate()"
+                (ngModelChange)="formEventDate.set($event)"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-xs font-semibold text-slate-700">Description</label>
+            <textarea
+              rows="3"
+              class="ui-input w-full"
+              placeholder="Short summary of the event or moments in this album..."
+              [ngModel]="formDescription()"
+              (ngModelChange)="formDescription.set($event)"
+            ></textarea>
+          </div>
+
+          <label class="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs font-medium text-slate-700">
+            <input
+              type="checkbox"
+              class="h-4 w-4 rounded border-slate-300 text-blue-600"
+              [ngModel]="formIsActive()"
+              (ngModelChange)="formIsActive.set($event)"
+            />
+            Visible on public website
+          </label>
+
+          <div class="flex items-center justify-end gap-2 border-t border-slate-100 pt-4">
+            <button type="button" class="ui-btn ui-btn-secondary" (click)="closeEditor()">
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="ui-btn ui-btn-primary"
+              [disabled]="savingAlbum()"
+              (click)="saveAlbum()"
+            >
+              {{ savingAlbum() ? 'Saving...' : 'Save changes' }}
+            </button>
+          </div>
+        </div>
+      </section>
+    }
+  } @else {
+    <app-admin-page-header
+      title="Gallery"
+      subtitle="Manage gallery categories, photo albums and ordered photographs."
+    >
+      <ng-container actions>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="ui-btn ui-btn-secondary" (click)="categoriesOpen.set(true)">
+            <svg lucideFolderPlus [size]="16"></svg> Categories
+          </button>
+          <button type="button" class="ui-btn ui-btn-primary" (click)="openCreate()">
+            <svg lucidePlus [size]="16" aria-hidden="true"></svg> New album
+          </button>
+        </div>
+      </ng-container>
+    </app-admin-page-header>
+
+    @if (loading()) {
+      <div class="ui-card p-8 text-center text-sm text-slate-500">Loading Gallery albums...</div>
+    } @else if (albums().length === 0) {
+      <app-admin-empty-state
+        [icon]="emptyIcon"
+        title="No gallery albums yet"
+        message="Create your first album to showcase school events and student learning."
+      />
+    } @else {
+      <section class="ui-card mt-6 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="ui-table">
+            <thead>
+              <tr>
+                <th class="w-12 text-center">#</th>
+                <th>Album</th>
+                <th>Category</th>
+                <th>Photos</th>
+                <th>Event Date</th>
+                <th>Visibility</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (album of albums(); track album.id; let idx = $index) {
+                <tr class="transition-colors hover:bg-slate-50/70">
+                  <td class="text-center text-xs font-medium text-slate-400">
+                    {{ (currentPage() - 1) * 30 + idx + 1 }}
+                  </td>
+                  <td>
+                    <a
+                      [routerLink]="['/admin/gallery', album.id]"
+                      class="group flex items-center gap-3"
+                    >
+                      <div
+                        class="flex h-11 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-100"
+                      >
+                        @if (album.cover_url) {
+                          <img
+                            [src]="album.cover_url"
+                            [alt]="album.title"
+                            class="h-full w-full object-cover"
+                            loading="lazy"
+                          />
+                        } @else {
+                          <svg lucideImage [size]="16" class="text-slate-400"></svg>
+                        }
+                      </div>
+                      <div class="min-w-0">
+                        <p class="truncate font-semibold text-slate-900 group-hover:text-blue-700 group-hover:underline">
+                          {{ album.title }}
+                        </p>
+                        <p class="mt-0.5 truncate text-xs text-slate-500">
+                          /gallery/{{ album.slug }}
+                          @if (featuredAlbumId() === album.id) {
+                            <span
+                              class="ml-1.5 inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800"
+                            >
+                              Homepage Featured
+                            </span>
+                          }
+                        </p>
+                      </div>
+                    </a>
+                  </td>
+                  <td>
+                    @if (album.category?.name; as catName) {
+                      <span
+                        class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700"
+                      >
+                        {{ catName }}
+                      </span>
+                    } @else {
+                      <span class="text-xs text-slate-400">Uncategorized</span>
+                    }
+                  </td>
+                  <td>
+                    <span class="text-xs font-semibold text-slate-700">
+                      {{ album.photos_count }} {{ album.photos_count === 1 ? 'photo' : 'photos' }}
+                    </span>
+                  </td>
+                  <td class="whitespace-nowrap text-xs text-slate-600">
+                    {{ album.event_date ? (album.event_date | date: 'd MMM y') : 'Not set' }}
+                  </td>
+                  <td>
+                    <app-admin-badge [tone]="album.is_active ? 'success' : 'neutral'">
+                      {{ album.is_active ? 'Visible' : 'Hidden' }}
+                    </app-admin-badge>
+                  </td>
+                  <td class="text-right">
+                    <div class="inline-flex flex-wrap justify-end gap-1.5">
+                      <button
+                        type="button"
+                        class="ui-btn ui-btn-secondary px-2.5 py-1 text-xs"
+                        (click)="openEditor(album.id, 'details')"
+                      >
+                        <svg lucidePencil [size]="13"></svg> Edit
+                      </button>
+                      @if (album.is_active) {
+                        <button
+                          type="button"
+                          class="ui-btn ui-btn-secondary px-2.5 py-1 text-xs"
+                          [disabled]="busy()"
+                          (click)="toggleFeature(album)"
+                        >
+                          <svg lucideStar [size]="13"></svg>
+                          {{ featuredAlbumId() === album.id ? 'Unfeature' : 'Feature' }}
+                        </button>
+                      }
+                      <button
+                        type="button"
+                        class="ui-btn ui-btn-secondary px-2.5 py-1 text-xs text-red-700"
+                        [disabled]="busy()"
+                        (click)="deleteAlbum(album.id)"
+                      >
+                        <svg lucideTrash2 [size]="13"></svg> Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        @if (lastPage() > 1) {
+          <div class="flex items-center justify-between border-t border-slate-200 px-4 py-3 text-sm">
+            <span class="text-slate-600">Page {{ currentPage() }} of {{ lastPage() }}</span>
+            <div class="flex gap-2">
+              <button
+                type="button"
+                class="ui-btn ui-btn-secondary px-3 py-1 text-xs"
+                [disabled]="currentPage() <= 1"
+                (click)="loadAlbums(currentPage() - 1)"
+              >
+                Previous
+              </button>
+              <button
+                type="button"
+                class="ui-btn ui-btn-secondary px-3 py-1 text-xs"
+                [disabled]="currentPage() >= lastPage()"
+                (click)="loadAlbums(currentPage() + 1)"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        }
+      </section>
+    }
+  }
+</div>
+
+@if (createOpen()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-[1px]">
+    <div class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+      <div class="mb-5 flex items-start justify-between border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">New Gallery Album</h2>
+          <p class="mt-0.5 text-xs text-slate-500">
+            Create an album first, then upload photos into it.
+          </p>
+        </div>
+        <button
+          type="button"
+          class="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+          (click)="createOpen.set(false)"
+        >
+          <svg lucideX [size]="20"></svg>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="mb-1.5 block text-xs font-semibold text-slate-700">Title *</label>
+          <input
+            type="text"
+            class="ui-input w-full"
+            placeholder="e.g. Annual Sports Day 2026"
+            [ngModel]="formTitle()"
+            (ngModelChange)="formTitle.set($event)"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label class="mb-1.5 block text-xs font-semibold text-slate-700">Category</label>
+            <select
+              class="ui-input w-full"
+              [ngModel]="formCategoryId()"
+              (ngModelChange)="formCategoryId.set($event ? +$event : null)"
+            >
+              <option [ngValue]="null">Uncategorized</option>
+              @for (cat of categories(); track cat.id) {
+                <option [ngValue]="cat.id">{{ cat.name }}</option>
+              }
+            </select>
+          </div>
+          <div>
+            <label class="mb-1.5 block text-xs font-semibold text-slate-700">Event date</label>
+            <input
+              type="date"
+              class="ui-input w-full"
+              [ngModel]="formEventDate()"
+              (ngModelChange)="formEventDate.set($event)"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="mb-1.5 block text-xs font-semibold text-slate-700">Description</label>
+          <textarea
+            rows="3"
+            class="ui-input w-full"
+            placeholder="Short summary of the event or moments in this album..."
+            [ngModel]="formDescription()"
+            (ngModelChange)="formDescription.set($event)"
+          ></textarea>
+        </div>
+
+        <label class="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs font-medium text-slate-700">
+          <input
+            type="checkbox"
+            class="h-4 w-4 rounded border-slate-300 text-blue-600"
+            [ngModel]="formIsActive()"
+            (ngModelChange)="formIsActive.set($event)"
+          />
+          Visible on public website
+        </label>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2 border-t border-slate-100 pt-4">
+        <button type="button" class="ui-btn ui-btn-secondary" (click)="createOpen.set(false)">
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="ui-btn ui-btn-primary"
+          [disabled]="savingAlbum()"
+          (click)="submitCreate()"
+        >
+          {{ savingAlbum() ? 'Creating...' : 'Create album' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+@if (categoriesOpen()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-lg font-bold text-slate-900">Gallery Categories</h2>
+        <button type="button" class="text-slate-500 hover:text-slate-900" (click)="categoriesOpen.set(false)">
+          <svg lucideX [size]="20"></svg>
+        </button>
+      </div>
+
+      <div class="mb-4 flex gap-2">
+        <input
+          type="text"
+          class="ui-input flex-1"
+          placeholder="New category name"
+          [ngModel]="newCategoryName()"
+          (ngModelChange)="newCategoryName.set($event)"
+        />
+        <button type="button" class="ui-btn ui-btn-primary" [disabled]="busy()" (click)="createCategory()">
+          Add
+        </button>
+      </div>
+
+      <div class="max-h-64 space-y-2 overflow-y-auto">
+        @for (cat of categories(); track cat.id) {
+          <div class="flex items-center justify-between rounded-xl border border-slate-200 px-3 py-2">
+            <span class="text-sm font-medium text-slate-900">{{ cat.name }}</span>
+            <button
+              type="button"
+              class="text-xs font-semibold text-red-700 hover:underline"
+              [disabled]="busy()"
+              (click)="deleteCategory(cat.id)"
+            >
+              Delete
+            </button>
+          </div>
+        } @empty {
+          <p class="py-4 text-center text-sm text-slate-500">No categories yet.</p>
+        }
+      </div>
+    </div>
+  </div>
+}

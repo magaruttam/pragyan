@@ -1,0 +1,280 @@
+<div class="font-sans antialiased bg-slate-100 text-slate-800">
+  <a
+    href="#mainContent"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-slate-900 focus:shadow-lg"
+  >
+    Skip to content
+  </a>
+
+  <div class="flex min-h-screen">
+    @if (mobileOpen()) {
+      <div
+        id="sidebarBackdrop"
+        class="fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm md:hidden"
+        aria-hidden="true"
+        (click)="closeMobile()"
+      ></div>
+    }
+
+    <aside
+      id="sidebar"
+      aria-label="Primary navigation"
+      [class.collapsed]="collapsed()"
+      [class.-translate-x-full]="!mobileOpen()"
+      [class.translate-x-0]="mobileOpen()"
+      class="print:hidden fixed inset-y-0 left-0 z-50 flex h-screen w-64 shrink-0 flex-col overflow-hidden border-r border-[#e4eaf2] bg-white text-[#46536a] md:sticky md:top-0 md:z-auto md:translate-x-0"
+    >
+      <!-- Brand Header -->
+      <div
+        [class]="
+          'flex h-16 shrink-0 items-center border-b border-[#e4eaf2] px-3 ' +
+          (collapsed() ? 'justify-center' : 'justify-between gap-2')
+        "
+      >
+        <a
+          routerLink="/admin/dashboard"
+          [class]="
+            'flex min-w-0 items-center ' +
+            (collapsed() ? 'hidden' : 'flex-1 justify-center')
+          "
+        >
+          <img
+            src="/images/school-wordmark.png"
+            alt="Pragyan Pathashala"
+            class="sb-brand-tile h-[52px] w-auto max-w-full shrink-0 bg-transparent object-contain"
+          />
+        </a>
+        <div class="flex shrink-0 items-center gap-1">
+          <button
+            type="button"
+            aria-label="Close navigation"
+            class="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e4eaf2] bg-[#f8fafc] text-[#123552] transition hover:bg-[#eaf4fb] md:hidden"
+            (click)="closeMobile()"
+          >
+            <svg lucideX [size]="15"></svg>
+          </button>
+          <button
+            type="button"
+            [title]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+            [attr.aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+            aria-controls="sidebar"
+            [attr.aria-expanded]="!collapsed()"
+            class="sb-collapse hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#e4eaf2] bg-[#f8fafc] text-[#123552] transition hover:border-[#c8dce9] hover:bg-[#eaf4fb] md:flex"
+            (click)="toggleCollapse()"
+          >
+            <svg lucideChevronLeft [size]="15" class="transition"></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav
+        id="sidebarNav"
+        aria-label="Main navigation"
+        class="flex-1 overflow-y-auto px-3 pb-3 text-[13px] font-medium"
+      >
+        @for (group of menuSections; track group.section) {
+          <p
+            class="sb-section px-3 pb-1.5 pt-4 text-[10px] font-bold uppercase tracking-widest text-[#64748b]"
+          >
+            {{ group.section }}
+          </p>
+          @for (item of group.items; track item.route) {
+            <a
+              [routerLink]="item.route"
+              [title]="item.label"
+              routerLinkActive="sb-active !bg-[#1c629e] !text-white font-semibold shadow-sm"
+              #rla="routerLinkActive"
+              [attr.aria-current]="rla.isActive ? 'page' : null"
+              class="sb-item relative my-0.5 flex items-center rounded-lg px-3 py-2 text-[#46536a] transition hover:bg-[#eaf4fb] hover:text-[#124c7b]"
+            >
+              <span class="mr-3 flex w-4 shrink-0 items-center justify-center">
+                <ng-container *ngComponentOutlet="item.icon; inputs: { size: 15 }" />
+              </span>
+              <span class="sb-label flex-1 truncate">{{ item.label }}</span>
+              @if (item.badgeKey && badges()[item.badgeKey]) {
+                <span
+                  class="sb-badge ml-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white"
+                >
+                  {{ badges()[item.badgeKey] }}
+                </span>
+              }
+            </a>
+          }
+        }
+      </nav>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex min-w-0 flex-1 flex-col">
+      <header
+        class="print:hidden sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-4 shadow-sm backdrop-blur sm:px-6"
+      >
+        <div class="flex min-w-0 items-center gap-3">
+          <button
+            type="button"
+            aria-label="Open navigation"
+            aria-controls="sidebar"
+            [attr.aria-expanded]="mobileOpen()"
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 md:hidden"
+            (click)="openMobile()"
+          >
+            <svg lucideMenu [size]="18"></svg>
+          </button>
+          <div #searchMenu class="relative w-64 sm:w-80 md:w-96">
+            <div class="relative flex items-center">
+              <svg
+                lucideSearch
+                [size]="16"
+                class="pointer-events-none absolute left-3.5 text-[#46536a]"
+              ></svg>
+              <input
+                type="search"
+                [value]="searchQuery()"
+                (focus)="openSearch()"
+                (input)="onSearchInput($any($event.target).value)"
+                (keydown)="onSearchKeydown($event)"
+                placeholder="Search pages... (Students, Teachers, Notices)"
+                aria-label="Quick search admin pages"
+                class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-[#f1f5f9] pl-10 pr-3.5 text-sm font-medium text-[#123552] placeholder:text-slate-500 shadow-xs transition hover:border-[#94a3b8] focus:border-[#1c629e] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1c629e]/20"
+              />
+            </div>
+
+            @if (searchOpen()) {
+              <div
+                role="listbox"
+                aria-label="Matching admin pages"
+                class="absolute left-0 top-full z-50 mt-1.5 w-full overflow-hidden rounded-xl border border-[#e4eaf2] bg-white py-1 shadow-lg"
+              >
+                @if (searchResults().length === 0) {
+                  <p class="px-3.5 py-2.5 text-xs text-slate-500">No matching pages found.</p>
+                } @else {
+                  @for (item of searchResults(); track item.route) {
+                    <button
+                      type="button"
+                      role="option"
+                      (click)="selectSearchItem(item.route)"
+                      class="flex w-full items-center justify-between gap-2 px-3.5 py-2 text-left text-sm transition hover:bg-[#f0f7fc]"
+                    >
+                      <span class="flex min-w-0 items-center gap-2.5">
+                        <span class="flex w-4 shrink-0 items-center justify-center text-[#1c629e]">
+                          <ng-container *ngComponentOutlet="item.icon; inputs: { size: 15 }" />
+                        </span>
+                        <span class="truncate font-medium text-[#123552]">{{ item.label }}</span>
+                      </span>
+                      <span
+                        class="shrink-0 rounded bg-[#f1f5f9] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500"
+                      >
+                        {{ item.section }}
+                      </span>
+                    </button>
+                  }
+                }
+              </div>
+            }
+          </div>
+        </div>
+
+        <div #profileMenu class="relative flex items-center">
+          <button
+            type="button"
+            (click)="toggleProfileMenu()"
+            [attr.aria-expanded]="profileMenuOpen()"
+            aria-haspopup="menu"
+            [title]="user()?.name ? user()?.name + ' · Account menu' : 'Account menu'"
+            aria-label="Account menu"
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-[#123552] text-white shadow-sm transition hover:bg-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/40"
+          >
+            @if (user()?.avatarUrl; as avatar) {
+              <img [src]="avatar" alt="" class="h-9 w-9 rounded-full object-cover" />
+            } @else {
+              <svg lucideUser [size]="16"></svg>
+            }
+          </button>
+
+          @if (profileMenuOpen()) {
+            <div
+              role="menu"
+              aria-label="Account options"
+              class="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-xl border border-[#e4eaf2] bg-white py-1.5 shadow-lg"
+            >
+              <div class="border-b border-[#e4eaf2] px-3.5 py-2.5">
+                <p class="truncate text-sm font-semibold text-[#123552]">
+                  {{ user()?.name || 'School Admin' }}
+                </p>
+                <p class="truncate text-xs text-slate-500">
+                  {{ user()?.roleLabel || 'Admin' }}
+                </p>
+              </div>
+
+              <div class="py-1">
+                <a
+                  routerLink="/admin/profile"
+                  role="menuitem"
+                  (click)="closeProfileMenu()"
+                  class="flex items-center gap-2.5 px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-[#f0f7fc] hover:text-[#123552]"
+                >
+                  <svg lucideUser [size]="15" class="text-[#1c629e]"></svg>
+                  <span>My Profile</span>
+                </a>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  (click)="toggleDarkMode()"
+                  class="flex w-full items-center justify-between px-3.5 py-2 text-left text-sm font-medium text-slate-700 transition hover:bg-[#f0f7fc] hover:text-[#123552]"
+                >
+                  <span class="flex items-center gap-2.5">
+                    @if (darkMode()) {
+                      <svg lucideSun [size]="15" class="text-[#1c629e]"></svg>
+                      <span>Light Theme</span>
+                    } @else {
+                      <svg lucideMoon [size]="15" class="text-[#1c629e]"></svg>
+                      <span>Dark Theme</span>
+                    }
+                  </span>
+                  <span
+                    class="rounded-full bg-[#eaf4fb] px-2 py-0.5 text-[11px] font-semibold text-[#1c629e]"
+                  >
+                    {{ darkMode() ? 'Dark' : 'Light' }}
+                  </span>
+                </button>
+              </div>
+
+              <div class="border-t border-[#e4eaf2] pt-1">
+                <button
+                  type="button"
+                  role="menuitem"
+                  (click)="closeProfileMenu(); logout()"
+                  class="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-sm font-medium text-rose-600 transition hover:bg-rose-50"
+                >
+                  <svg lucideLogOut [size]="15"></svg>
+                  <span>Logout</span>
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </header>
+
+      <main id="mainContent" class="flex-1 p-4 sm:p-6 lg:p-8 print:p-0">
+        <div class="mx-auto w-full max-w-7xl">
+          <app-admin-flash />
+          <router-outlet />
+        </div>
+      </main>
+
+      <footer
+        class="print:hidden border-t border-slate-200 bg-white px-4 py-4 text-center text-xs text-slate-500 sm:px-6"
+      >
+        <p>
+          &copy; {{ currentYear }} {{ schoolName() }}. All rights reserved.
+          <span class="mx-1 text-slate-300">|</span>
+          Developed by <span class="font-semibold text-slate-700">Saurav Acharya</span>
+          <span class="mx-1 text-slate-300">|</span>
+          <a routerLink="/admin/about" class="ui-link">About App</a>
+        </p>
+      </footer>
+    </div>
+  </div>
+</div>

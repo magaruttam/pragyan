@@ -1,0 +1,197 @@
+<div class="ui-page">
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <a routerLink="/admin/gallery" class="ui-btn ui-btn-secondary">
+      <svg lucideArrowLeft [size]="16"></svg>
+      Back to albums
+    </a>
+
+    @if (album(); as current) {
+      <div class="flex items-center gap-2">
+        @if (current.category?.name) {
+          <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+            {{ current.category?.name }}
+          </span>
+        }
+        <app-admin-badge [tone]="current.is_active ? 'success' : 'neutral'">
+          {{ current.is_active ? 'Visible' : 'Hidden' }}
+        </app-admin-badge>
+      </div>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="ui-card p-8 text-center text-sm text-slate-500">Loading album photos...</div>
+  } @else if (album(); as current) {
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-xl font-bold text-slate-900">{{ current.title }}</h1>
+        <p class="mt-0.5 text-xs text-slate-500">
+          /gallery/{{ current.slug }}
+          @if (current.event_date) {
+            &bull; {{ current.event_date | date: 'd MMM y' }}
+          }
+          &bull; {{ current.photos?.length ?? 0 }}
+          {{ (current.photos?.length ?? 0) === 1 ? 'photo' : 'photos' }}
+        </p>
+      </div>
+      <button type="button" class="ui-btn ui-btn-primary" (click)="openUpload()">
+        <svg lucidePlus [size]="16"></svg>
+        Upload photos
+      </button>
+    </div>
+
+    <!-- Photos Grid -->
+    <section class="ui-card p-6">
+        <h2 class="mb-4 text-base font-bold text-slate-900">
+          Album Photos ({{ current.photos?.length ?? 0 }})
+        </h2>
+
+        @if (!current.photos || current.photos.length === 0) {
+          <div class="rounded-xl border border-dashed border-slate-200 py-10 text-center">
+            <svg lucideImages [size]="28" class="mx-auto mb-2 text-slate-400"></svg>
+            <p class="text-sm text-slate-500">No photos in this album yet. Upload images above.</p>
+          </div>
+        } @else {
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            @for (photo of current.photos; track photo.id; let idx = $index; let last = $last) {
+              <article class="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white">
+                <div class="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-slate-100">
+                  <img
+                    [src]="photo.url"
+                    [alt]="photo.alt || current.title"
+                    class="block h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                  @if (isCover(photo, idx)) {
+                    <span
+                      class="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-blue-600 px-2.5 py-0.5 text-[11px] font-semibold text-white shadow"
+                    >
+                      <svg lucideCheck [size]="12"></svg> Cover image
+                    </span>
+                  }
+                </div>
+
+                <div class="flex flex-1 flex-col justify-between gap-3 p-3">
+                  <div>
+                    <p class="truncate text-sm font-semibold text-slate-900">
+                      {{ photo.caption || photo.alt || 'Photo #' + (idx + 1) }}
+                    </p>
+                    <p class="text-xs text-slate-500">Order #{{ idx + 1 }}</p>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <label
+                      class="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-700"
+                    >
+                      <input
+                        type="checkbox"
+                        class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                        [checked]="isCover(photo, idx)"
+                        [disabled]="busy() || isCover(photo, idx)"
+                        (change)="setAsCover(photo)"
+                      />
+                      <span>Cover image</span>
+                    </label>
+
+                    <button
+                      type="button"
+                      class="ui-btn ui-btn-secondary p-1.5 text-red-700"
+                      [disabled]="busy()"
+                      (click)="removePhoto(photo)"
+                      aria-label="Delete photo"
+                    >
+                      <svg lucideTrash2 [size]="14"></svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </section>
+  }
+</div>
+
+@if (uploadOpen()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-[1px]">
+    <div class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+      <div class="mb-5 flex items-start justify-between border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Upload Photos</h2>
+          <p class="mt-0.5 text-xs text-slate-500">
+            Select one or multiple images to add to this album.
+          </p>
+        </div>
+        <button
+          type="button"
+          class="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+          (click)="uploadOpen.set(false)"
+        >
+          <svg lucideX [size]="20"></svg>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <label
+          class="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 px-4 py-6 text-center transition hover:border-blue-400 hover:bg-blue-50/40"
+        >
+          <svg lucideUpload [size]="22" class="mb-1.5 text-slate-500"></svg>
+          <span class="text-sm font-semibold text-slate-700">
+            @if (selectedFiles().length > 0) {
+              {{ selectedFiles().length }}
+              {{ selectedFiles().length === 1 ? 'photo' : 'photos' }} selected
+            } @else {
+              Click to choose album photos
+            }
+          </span>
+          <span class="mt-0.5 text-xs text-slate-500">JPG, PNG, WebP or GIF (multiple allowed)</span>
+          <input
+            type="file"
+            multiple
+            accept="image/jpeg,image/png,image/webp,image/gif"
+            class="hidden"
+            (change)="onFilesSelected($event)"
+          />
+        </label>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Alt text</label>
+            <input
+              type="text"
+              class="ui-input w-full"
+              placeholder="Optional description"
+              [ngModel]="photoAlt()"
+              (ngModelChange)="photoAlt.set($event)"
+            />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Caption</label>
+            <input
+              type="text"
+              class="ui-input w-full"
+              placeholder="Optional caption"
+              [ngModel]="photoCaption()"
+              (ngModelChange)="photoCaption.set($event)"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2 border-t border-slate-100 pt-4">
+        <button type="button" class="ui-btn ui-btn-secondary" (click)="uploadOpen.set(false)">
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="ui-btn ui-btn-primary"
+          [disabled]="uploading()"
+          (click)="uploadPhotos()"
+        >
+          <svg lucideUpload [size]="15"></svg>
+          {{ uploading() ? 'Uploading...' : 'Upload to album' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,318 @@
+<div class="space-y-6">
+  <!-- Page Header & Add Button -->
+  <div class="flex items-center justify-between">
+    <div class="flex items-center space-x-2">
+      <svg lucideBuilding2 [size]="20" class="text-slate-700"></svg>
+      <h3 class="text-xl font-bold text-gray-800">Classes &amp; Sections</h3>
+    </div>
+    <button
+      hlmBtn
+      type="button"
+      (click)="openModal.set(true)"
+      class="flex items-center space-x-1 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+    >
+      <span>+ Add Class</span>
+    </button>
+  </div>
+
+  <!-- Add Class Modal -->
+  @if (openModal()) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+      (click)="openModal.set(false)"
+    >
+      <div
+        class="w-full max-w-2xl overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="flex items-center justify-between bg-slate-900 px-6 py-4 text-white">
+          <div class="flex items-center space-x-2">
+            <svg lucideBuilding2 [size]="18"></svg>
+            <h3 class="text-base font-bold">Add Class</h3>
+          </div>
+          <button
+            type="button"
+            (click)="openModal.set(false)"
+            class="text-lg font-bold text-slate-400 hover:text-white"
+          >
+            &times;
+          </button>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="addClass()" class="space-y-4 p-6">
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-bold uppercase text-gray-700">
+                Class Name *
+              </label>
+              <input
+                type="text"
+                formControlName="name"
+                required
+                class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                placeholder="e.g. Class 1"
+              />
+              <p class="mt-1 text-[11px] text-gray-400">Class + Section + Year must be unique</p>
+            </div>
+
+            <div>
+              <label class="mb-1 block text-xs font-bold uppercase text-gray-700">Section *</label>
+              <select
+                formControlName="section"
+                required
+                class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+              >
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="mb-1 block text-xs font-bold uppercase text-gray-700">
+                Academic Year *
+              </label>
+              <input
+                type="text"
+                formControlName="academicYear"
+                class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                placeholder="2082-2083"
+              />
+            </div>
+
+            <div>
+              <label class="mb-1 block text-xs font-bold uppercase text-gray-700">Capacity</label>
+              <input
+                type="number"
+                formControlName="capacity"
+                class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                placeholder="35"
+              />
+            </div>
+
+            <div>
+              <label class="mb-1 block text-xs font-bold uppercase text-gray-700">
+                Location / Room
+              </label>
+              <input
+                type="text"
+                formControlName="room"
+                class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                placeholder="e.g. Room 101"
+              />
+            </div>
+
+            <div>
+              <label class="mb-1 block text-xs font-bold uppercase text-gray-700">
+                Class Teacher
+              </label>
+              <select
+                formControlName="classTeacher"
+                class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+              >
+                <option value="">Select teacher...</option>
+                @for (t of teachers(); track t.id) {
+                  <option [value]="t.firstName + ' ' + t.lastName">
+                    {{ t.firstName }} {{ t.lastName }}
+                  </option>
+                }
+              </select>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="mb-1 block text-xs font-bold uppercase text-gray-700">Status</label>
+              <select
+                formControlName="status"
+                class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+              >
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-6 flex justify-end space-x-3 border-t border-gray-200 pt-4">
+            <button
+              type="button"
+              (click)="openModal.set(false)"
+              class="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-200"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="rounded-lg bg-emerald-600 px-5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-emerald-700"
+            >
+              Add Class
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- Data Table Card -->
+  <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+    <!-- Table Toolbar -->
+    <div
+      class="flex flex-col items-center justify-between gap-4 border-b border-gray-200 bg-gray-50/50 p-4 sm:flex-row"
+    >
+      <div class="flex items-center space-x-2 text-sm">
+        <button
+          type="button"
+          (click)="exportCsv()"
+          class="rounded bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-emerald-700"
+        >
+          CSV
+        </button>
+        <button
+          type="button"
+          (click)="printPage()"
+          class="rounded bg-rose-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-rose-700"
+        >
+          PDF
+        </button>
+        <button
+          type="button"
+          (click)="printPage()"
+          class="rounded bg-blue-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-blue-700"
+        >
+          PRINT
+        </button>
+        <div class="flex items-center space-x-1 pl-4 text-xs text-gray-500">
+          <span>Show</span>
+          <select
+            [value]="pageSize()"
+            (change)="pageSize.set(+$any($event.target).value)"
+            class="rounded border border-gray-300 px-2 py-1 text-xs"
+          >
+            <option value="10">10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+          </select>
+          <span>entries</span>
+        </div>
+      </div>
+      <div>
+        <input
+          type="text"
+          [value]="searchQuery()"
+          (input)="searchQuery.set($any($event.target).value)"
+          placeholder="Search..."
+          class="rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse text-left text-sm">
+        <thead>
+          <tr class="bg-[#123552] text-xs uppercase tracking-wider text-white">
+            <th class="p-4">Class</th>
+            <th class="p-4">Academic Year</th>
+            <th class="p-4">Location / Room</th>
+            <th class="p-4">Capacity</th>
+            <th class="p-4">Strength</th>
+            <th class="p-4">Class Teacher</th>
+            <th class="p-4">Status</th>
+            <th class="p-4 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          @for (item of filteredClasses(); track item.id) {
+            <tr class="transition hover:bg-gray-50">
+              <td class="p-4 font-bold text-gray-800">{{ item.name }} - {{ item.section }}</td>
+              <td class="p-4">
+                <span
+                  class="rounded-md border border-sky-100 bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700"
+                >
+                  {{ item.academicYear }}
+                </span>
+              </td>
+              <td class="p-4 text-gray-600">{{ item.room }}</td>
+              <td class="p-4 text-gray-600">{{ item.capacity }}</td>
+              <td class="p-4 font-medium text-gray-600">
+                {{ item.strength }} / {{ item.capacity }}
+              </td>
+              <td class="p-4 text-gray-600">{{ item.classTeacher }}</td>
+              <td class="p-4">
+                <span
+                  [class]="
+                    'rounded-full px-2.5 py-1 text-xs font-bold uppercase ' +
+                    (item.status === 'active'
+                      ? 'bg-emerald-50 text-emerald-700'
+                      : 'bg-gray-100 text-gray-700')
+                  "
+                >
+                  {{ item.status }}
+                </span>
+              </td>
+              <td class="p-4 text-right">
+                <div class="inline-flex items-center space-x-2">
+                  <button
+                    type="button"
+                    class="rounded bg-sky-50 p-1.5 text-xs text-sky-600 hover:bg-sky-100"
+                    title="View Timetable"
+                  >
+                    <svg lucideCalendar [size]="14"></svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="rounded bg-emerald-50 p-1.5 text-xs text-emerald-600 hover:bg-emerald-100"
+                    title="Manage Students"
+                  >
+                    <svg lucideUsers [size]="14"></svg>
+                  </button>
+                  <button
+                    type="button"
+                    (click)="deleteClass(item.id, item.name + ' - ' + item.section)"
+                    class="rounded bg-rose-50 p-1.5 text-xs text-rose-600 hover:bg-rose-100"
+                    title="Delete"
+                  >
+                    <svg lucideTrash2 [size]="14"></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="8" class="p-8 text-center text-gray-400">
+                No classes found in the system yet.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table Footer Pagination -->
+    <div
+      class="flex items-center justify-between border-t border-gray-200 bg-gray-50/50 p-4 text-xs text-gray-500"
+    >
+      <span>
+        Showing 1 to {{ filteredClasses().length }} of {{ filteredClasses().length }} entries
+      </span>
+      <div class="flex space-x-1">
+        <button
+          type="button"
+          disabled
+          class="rounded border border-gray-300 bg-white px-3 py-1 text-gray-600 hover:bg-gray-100 disabled:opacity-50"
+        >
+          Previous
+        </button>
+        <button type="button" class="rounded bg-indigo-600 px-3 py-1 font-bold text-white">
+          1
+        </button>
+        <button
+          type="button"
+          disabled
+          class="rounded border border-gray-300 bg-white px-3 py-1 text-gray-600 hover:bg-gray-100 disabled:opacity-50"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

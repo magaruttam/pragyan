@@ -1,0 +1,38 @@
+:root {
+  --pp-ink-blue: #1F3A93;
+  --pp-sunrise-orange: #F28C28;
+  --pp-cream: #FFF8EA;
+  --pp-text: #202536;
+  --pp-muted-text: #555e70;
+  --pp-border: #d8d6ce;
+  --pp-success: #216844;
+  --pp-error: #a72b32;
+
+  --pp-font-heading: 'Fraunces', serif;
+  --pp-font-body: 'Mukta', sans-serif;
+  --pp-font-devanagari: var(--pp-font-body);
+  --pp-font-size-1: 0.75rem;
+  --pp-font-size-2: 0.875rem;
+  --pp-font-size-3: 1rem;
+  --pp-font-size-4: 1.25rem;
+  --pp-font-size-5: 1.5rem;
+  --pp-font-size-6: 2rem;
+  --pp-font-size-7: 3rem;
+  --pp-font-size-8: 4rem;
+
+  --pp-space-4: 4px;
+  --pp-space-8: 8px;
+  --pp-space-12: 12px;
+  --pp-space-16: 16px;
+  --pp-space-24: 24px;
+  --pp-space-32: 32px;
+  --pp-space-48: 48px;
+  --pp-space-64: 64px;
+  --pp-space-96: 96px;
+
+  --pp-radius-sm: 4px;
+  --pp-radius-md: 8px;
+  --pp-radius-lg: 16px;
+  --pp-shadow-sm: 0 1px 3px rgb(31 58 147 / 10%);
+  --pp-shadow-md: 0 4px 16px rgb(31 58 147 / 14%);
+}

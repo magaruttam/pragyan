@@ -1,0 +1,38 @@
+<app-page-intro
+  label="Admissions"
+  [title]="introTitle()"
+  description="Explore schooling from Nursery to Grade 10. Please confirm availability and all admission details with the school."
+/>
+
+<section
+  class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] py-8 sm:py-12 grid grid-cols-1 min-[961px]:grid-cols-[0.82fr_1.18fr] gap-8 lg:gap-12 items-start"
+>
+  <div class="rounded-2xl border border-[var(--line)] bg-[var(--bg)]/70 p-6 sm:p-8">
+    <app-eyebrow>Before you apply</app-eyebrow>
+    <h2 class="mt-3 text-2xl sm:text-[28px] font-bold leading-tight tracking-[-0.02em] text-[var(--navy)]">
+      Start with a conversation
+    </h2>
+    <p class="mt-2 text-sm leading-relaxed text-[var(--muted-ink)]">
+      We are happy to walk you through grade availability, campus visits, and enrollment steps.
+    </p>
+
+    <app-admission-steps />
+
+    <div class="mt-6 pt-5 border-t border-[var(--line)]">
+      <a
+        routerLink="/contact"
+        class="group inline-flex items-center gap-2 rounded-xl border border-[var(--line)] bg-white px-4 py-2.5 text-[13px] font-bold text-[var(--navy)] shadow-2xs transition hover:border-[var(--blue)] hover:text-[var(--blue)]"
+      >
+        Find the school
+        <svg
+          class="shrink-0 transition-transform duration-150 group-hover:translate-x-[3px]"
+          lucideArrowRight
+          [size]="16"
+        ></svg>
+      </a>
+    </div>
+  </div>
+
+  <app-inquiry-form mode="admissions" />
+</section>
+  

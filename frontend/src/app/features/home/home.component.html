@@ -1,0 +1,751 @@
+<!-- Hero -->
+<section
+  class="relative isolate overflow-hidden bg-[var(--navy)] text-white select-none touch-pan-y cursor-grab active:cursor-grabbing [&_:focus-visible]:outline-[var(--gold)]"
+  aria-label="Welcome to Pragyan Paathshala"
+  aria-roledescription="carousel"
+  (pointerdown)="onHeroPointerDown($event)"
+  (pointerup)="onHeroPointerUp($event)"
+  (pointercancel)="onHeroPointerCancel()"
+  (mouseenter)="setHeroPaused(true)"
+  (mouseleave)="setHeroPaused(false)"
+>
+  <div class="absolute inset-0 -z-10 overflow-hidden">
+    <div
+      class="flex h-full w-full transition-transform duration-500 ease-out"
+      [style.transform]="'translateX(-' + activeHero() * 100 + '%)'"
+    >
+      @for (slide of heroSlides(); track slide.src; let first = $first) {
+        <img
+          [src]="slide.src"
+          [alt]="slide.alt"
+          [attr.loading]="first ? 'eager' : 'lazy'"
+          [attr.fetchpriority]="first ? 'high' : 'auto'"
+          draggable="false"
+          class="h-full w-full shrink-0 object-cover object-center"
+        />
+      }
+    </div>
+    <!-- Subtle gradient overlay for text contrast while keeping the photo natural and prominent -->
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0d1b2a]/72 via-[#0d1b2a]/58 to-[#0d1b2a]/72 min-[621px]:bg-gradient-to-r min-[621px]:from-[#0d1b2a]/80 min-[621px]:via-[#0d1b2a]/45 min-[621px]:to-transparent"
+      aria-hidden="true"
+    ></div>
+  </div>
+
+  <div
+    class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] min-h-[calc(100dvh-73px)] flex items-center pt-10 pb-14 min-[621px]:py-[clamp(52px,5.5vw,92px)]"
+  >
+    <div class="max-w-[620px]">
+      <p
+        data-hero-stagger
+        class="inline-flex items-center gap-2 border border-white/20 rounded-full bg-[#0d1b2a]/60 px-3 py-1.5 text-[var(--gold-light)] text-[10px] min-[621px]:text-[11px] font-semibold tracking-[0.08em] uppercase"
+      >
+        <svg class="text-[var(--gold)] flex-none" lucideSparkles [size]="14"></svg>
+        Child-Centered School in Surkhet
+      </p>
+      <h1
+        data-hero-stagger
+        class="mt-4 min-[621px]:mt-5 text-[clamp(2rem,8.5vw,2.85rem)] min-[621px]:text-[clamp(2.75rem,4.5vw,4.2rem)] font-bold leading-[1.08] tracking-[-0.025em] [text-wrap:balance]"
+        style="font-family: var(--heading)"
+      >
+        Where curiosity grows and
+        <span class="block text-[var(--gold)]">futures begin.</span>
+      </h1>
+      <p
+        data-hero-stagger
+        class="max-w-[520px] mt-4 min-[621px]:mt-5 text-white/90 text-sm sm:text-[15px] min-[621px]:text-[17px] leading-[1.65]"
+      >
+        At Pragyan Paathshala, students from Early Childhood through Grade 10 learn by exploring,
+        creating and growing together in a caring school community.
+      </p>
+      <div data-hero-stagger class="flex flex-wrap items-center gap-3 mt-6 min-[621px]:mt-7">
+        <app-action-link to="/about" variant="gold">
+          Explore Our School
+        </app-action-link>
+        <app-action-link to="/admissions" variant="light-outline" icon="diagonal">
+          Admission Inquiry
+        </app-action-link>
+      </div>
+      <div
+        data-hero-stagger
+        class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-6 min-[621px]:mt-8 pt-4 min-[621px]:pt-5 border-t border-white/15 text-white/80 text-xs sm:text-[13px]"
+      >
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="text-[var(--gold)] shrink-0" lucideMapPin [size]="14"></svg>
+          Latikoili, Birendranagar-9, Surkhet
+        </span>
+        <span class="hidden sm:inline w-1 h-1 rounded-full bg-[var(--gold)]" aria-hidden="true"></span>
+        <span>Est. {{ school().established }}</span>
+        <span class="hidden sm:inline w-1 h-1 rounded-full bg-[var(--gold)]" aria-hidden="true"></span>
+        <span>Early Childhood – Grade 10</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero swipe controls -->
+  @if (heroSlides().length > 1) {
+    <button
+      type="button"
+      class="hidden min-[621px]:inline-grid place-items-center absolute top-1/2 left-5 -translate-y-1/2 z-10 w-10 h-10 rounded-full border border-white/25 bg-[#0d1b2a]/55 text-white transition hover:bg-[var(--gold)] hover:text-[var(--navy)] hover:border-[var(--gold)]"
+      aria-label="Previous hero image"
+      (click)="setHeroSlide(activeHero() - 1)"
+    >
+      <svg lucideChevronLeft [size]="20"></svg>
+    </button>
+    <button
+      type="button"
+      class="hidden min-[621px]:inline-grid place-items-center absolute top-1/2 right-5 -translate-y-1/2 z-10 w-10 h-10 rounded-full border border-white/25 bg-[#0d1b2a]/55 text-white transition hover:bg-[var(--gold)] hover:text-[var(--navy)] hover:border-[var(--gold)]"
+      aria-label="Next hero image"
+      (click)="setHeroSlide(activeHero() + 1)"
+    >
+      <svg lucideChevronRight [size]="20"></svg>
+    </button>
+
+    <div
+      class="flex items-center justify-center gap-1.5 absolute bottom-4 min-[621px]:bottom-5 left-1/2 -translate-x-1/2 z-10"
+      role="group"
+      aria-label="Choose hero image"
+    >
+      @for (slide of heroSlides(); track slide.src; let idx = $index) {
+        <button
+          type="button"
+          [attr.aria-label]="'Show hero image ' + (idx + 1)"
+          [attr.aria-current]="activeHero() === idx ? 'true' : null"
+          (click)="setHeroSlide(idx)"
+          [class]="
+            'h-2 rounded-full transition-all duration-200 ' +
+            (activeHero() === idx ? 'w-6 bg-[var(--gold)]' : 'w-2 bg-white/50 hover:bg-white/80')
+          "
+        ></button>
+      }
+    </div>
+  }
+</section>
+
+<!-- 1. Welcome to Pragyan Paathshala -->
+<section
+  class="bg-white py-8 sm:py-12 border-b border-[var(--line)]"
+  aria-labelledby="home-about-heading"
+>
+  <div
+    class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
+  >
+    <div data-gsap-reveal class="lg:col-span-6 lg:self-start">
+      <app-eyebrow>About Our School</app-eyebrow>
+      <h2
+        id="home-about-heading"
+        class="mt-3 text-[clamp(1.75rem,3vw,2.65rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--navy)]"
+      >
+        Welcome to Pragyan Paathshala
+      </h2>
+      <p class="mt-4 text-[15px] sm:text-base leading-[1.7] text-[var(--muted-ink)]">
+        Established in {{ school().established }} in Latikoili, Birendranagar-9, Surkhet, Pragyan
+        Paathshala is a friendly, student-centered school offering quality education from Early
+        Childhood through Grade 10.
+      </p>
+      <p class="mt-3 text-[15px] sm:text-base leading-[1.7] text-[var(--muted-ink)]">
+       We focus on practical learning, curiosity, good character and individual attention to help every child grow with confidence, both at school and in life.
+      </p>
+      <div class="mt-6">
+        <app-action-link to="/about" variant="primary">
+          Learn More About Us
+        </app-action-link>
+      </div>
+    </div>
+
+    <div data-gsap-media class="lg:col-span-6 lg:self-center">
+      <div class="relative overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg)] shadow-sm">
+        <img
+          [src]="welcomePhoto().src"
+          [alt]="welcomePhoto().alt"
+          loading="lazy"
+          class="w-full aspect-[16/10] object-cover"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Explore Our Academic Programs -->
+<section
+  class="relative overflow-hidden bg-[var(--bg)] py-8 sm:py-12 border-b border-[var(--line)]"
+  aria-labelledby="home-academics-heading"
+>
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-white/70 to-transparent"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="relative mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)]"
+  >
+    <div data-gsap-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <app-eyebrow>Academics · Early Childhood to Grade 10</app-eyebrow>
+        <h2
+          id="home-academics-heading"
+          class="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--navy)]"
+        >
+          Explore Our Academic Programs
+        </h2>
+        <p class="mt-3 text-[15px] sm:text-base text-[var(--muted-ink)]">
+          A complete, well-guided learning journey that builds strong foundations in early years and
+          prepares students through Grade 10.
+        </p>
+      </div>
+      <div class="shrink-0">
+        <app-action-link to="/academics" variant="primary">
+          Explore Academics
+        </app-action-link>
+      </div>
+    </div>
+
+    <div class="relative mt-10">
+      <div
+        class="pointer-events-none hidden lg:block absolute left-10 right-10 top-12 h-px border-t border-dashed border-[var(--blue)]/25"
+        aria-hidden="true"
+      ></div>
+
+      <div data-gsap-stagger-group class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        @for (stage of academicStages; track stage.id) {
+          <a
+            data-gsap-card
+            routerLink="/academics/levels"
+            [fragment]="stage.id"
+            class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--line)] bg-white p-6 shadow-[0_6px_24px_-14px_rgba(18,53,82,0.14)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--blue)]/45 hover:shadow-[0_22px_44px_-20px_rgba(18,53,82,0.24)]"
+          >
+            <div
+              [class]="'absolute inset-x-0 top-0 h-1 bg-gradient-to-r transition-opacity duration-300 opacity-85 group-hover:opacity-100 ' + stage.accentClass"
+              aria-hidden="true"
+            ></div>
+
+            <span
+              class="pointer-events-none absolute right-5 top-16 select-none text-4xl font-extrabold tracking-tight text-[var(--navy)]/[0.045] transition-colors duration-300 group-hover:text-[var(--blue)]/[0.09]"
+              aria-hidden="true"
+            >
+              {{ stage.step }}
+            </span>
+
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-[11px] font-bold tracking-[0.12em] uppercase text-[var(--blue)]">
+                  Stage {{ stage.step }}
+                </span>
+                <span
+                  [class]="'relative z-10 rounded-full border px-3 py-1 text-[11px] font-bold tracking-wide ' + stage.badgeClass"
+                >
+                  {{ stage.grades }}
+                </span>
+              </div>
+
+              <p class="mt-4 text-[11px] font-medium text-[var(--muted-ink)]">
+                {{ stage.focus }}
+              </p>
+
+              <h3
+                class="mt-1 text-[19px] font-bold leading-snug tracking-[-0.01em] text-[var(--navy)] transition-colors group-hover:text-[var(--blue)]"
+              >
+                {{ stage.title }}
+              </h3>
+
+              <p class="mt-2.5 text-[14px] leading-[1.65] text-[var(--muted-ink)]">
+                {{ stage.shortDescription }}
+              </p>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between border-t border-[var(--line)]/80 pt-4">
+              <span class="text-sm font-semibold text-[var(--navy)] transition-colors group-hover:text-[var(--blue)]">
+                View stage
+              </span>
+              <span
+                class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--blue-light)] text-[var(--blue)] transition-all duration-300 group-hover:translate-x-0.5 group-hover:bg-[var(--blue)] group-hover:text-white"
+              >
+                <svg lucideArrowRight [size]="15" aria-hidden="true"></svg>
+              </span>
+            </div>
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Learning Beyond the Classroom -->
+<section
+  class="bg-white py-8 sm:py-12 border-b border-[var(--line)]"
+  aria-labelledby="home-beyond-heading"
+>
+  <div
+    class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)]"
+  >
+    <div data-gsap-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <app-eyebrow>Holistic Growth</app-eyebrow>
+        <h2
+          id="home-beyond-heading"
+          class="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--navy)]"
+        >
+          Learning Beyond the Classroom
+        </h2>
+        <p class="mt-3 text-[15px] sm:text-base text-[var(--muted-ink)]">
+          Children grow best when classroom lessons are paired with sports, creative arts, hands-on
+          discovery and teamwork.
+        </p>
+      </div>
+      <div class="shrink-0">
+        <app-action-link to="/activities" variant="primary">
+          Explore Student Life
+        </app-action-link>
+      </div>
+    </div>
+
+    <div data-gsap-stagger-group class="mt-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      @for (item of dynamicBeyondClassroom(); track item.title) {
+        <a
+          data-gsap-card
+          routerLink="/activities"
+          class="group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg)] transition hover:-translate-y-0.5 hover:shadow-md"
+        >
+          <div class="aspect-[4/3] overflow-hidden bg-[var(--bg)]">
+            <img
+              [src]="item.image"
+              [alt]="item.alt"
+              loading="lazy"
+              class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+            />
+          </div>
+          <div class="p-5">
+            <h3 class="text-base font-bold text-[var(--navy)] group-hover:text-[var(--blue)] transition-colors">
+              {{ item.title }}
+            </h3>
+            <p class="mt-1.5 text-sm leading-[1.55] text-[var(--muted-ink)]">
+              {{ item.description }}
+            </p>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 4. Trusted by Parents -->
+<section
+  class="bg-[var(--bg)] py-8 sm:py-12 border-b border-[var(--line)] overflow-hidden"
+  aria-labelledby="home-testimonials-heading"
+>
+  <div
+    class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)]"
+  >
+    <div data-gsap-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <app-eyebrow>Parent Voices</app-eyebrow>
+        <h2
+          id="home-testimonials-heading"
+          class="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--navy)]"
+        >
+          Trusted by Parents
+        </h2>
+        <p class="mt-2.5 text-[15px] sm:text-base text-[var(--muted-ink)]">
+          Hear directly from families who partner with us in shaping their children’s learning and character.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button
+          type="button"
+          (click)="prevTestimonial()"
+          aria-label="Previous parent testimonial"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] bg-white text-[var(--navy)] shadow-xs transition hover:border-[var(--blue)] hover:bg-[var(--blue)] hover:text-white cursor-pointer"
+        >
+          <svg lucideArrowLeft [size]="16" aria-hidden="true"></svg>
+        </button>
+        <button
+          type="button"
+          (click)="nextTestimonial()"
+          aria-label="Next parent testimonial"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] bg-white text-[var(--navy)] shadow-xs transition hover:border-[var(--blue)] hover:bg-[var(--blue)] hover:text-white cursor-pointer"
+        >
+          <svg lucideArrowRight [size]="16" aria-hidden="true"></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-5 sm:mt-6">
+      <div
+        class="grid justify-items-center items-stretch py-1 select-none"
+        (wheel)="onTestimonialWheel($event)"
+        (pointerdown)="onTestimonialPointerDown($event)"
+        (pointerup)="onTestimonialPointerUp($event)"
+        (pointercancel)="onTestimonialPointerCancel()"
+      >
+        @for (item of parentTestimonials; track item.id; let idx = $index) {
+          <article
+            #testimonialCard
+            (click)="idx !== activeTestimonial() && setTestimonial(idx)"
+            [style.z-index]="idx === activeTestimonial() ? 20 : 10"
+            [class]="
+              'col-start-1 row-start-1 w-[min(92vw,760px)] sm:w-[min(82vw,760px)] lg:w-[min(64vw,780px)] will-change-transform ' +
+              (idx !== activeTestimonial() ? 'cursor-pointer' : '')
+            "
+          >
+            <div
+              class="relative h-full overflow-hidden rounded-2xl border border-[var(--line)] bg-white shadow-[0_16px_40px_-20px_rgba(18,53,82,0.18)] grid grid-cols-1 grid-rows-[auto_1fr] md:grid-cols-12 md:grid-rows-1"
+            >
+              <div
+                class="pointer-events-none absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r from-[var(--blue)] via-[var(--navy)] to-[var(--gold)]"
+                aria-hidden="true"
+              ></div>
+
+              <div class="relative md:col-span-5 bg-[var(--bg)]">
+                <img
+                  [src]="item.photo"
+                  [alt]="item.parentName"
+                  loading="lazy"
+                  class="h-52 w-full object-cover object-top md:h-full md:min-h-[220px]"
+                />
+              </div>
+
+              <div
+                class="relative md:col-span-7 flex flex-col justify-start md:justify-center bg-gradient-to-br from-white via-white to-[var(--sunlight)] p-5 sm:p-6"
+              >
+                <div>
+                  <h3 class="text-[17px] sm:text-[19px] font-bold leading-snug tracking-[-0.015em] text-[var(--navy)]">
+                    {{ item.headline }}
+                  </h3>
+                  <p class="mt-2 text-sm leading-[1.6] text-[var(--muted-ink)]">
+                    {{ item.quote }}
+                  </p>
+                </div>
+
+                <div class="mt-auto md:mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-3">
+                  <div>
+                    <p class="text-sm font-bold text-[var(--navy)]">
+                      {{ item.parentName }}
+                    </p>
+                    <p class="mt-0.5 text-xs font-semibold text-[var(--blue)]">
+                      {{ item.parentRelation }}
+                    </p>
+                  </div>
+                  <span class="text-[11px] font-semibold tracking-wider uppercase text-[var(--muted-ink)]">
+                    Pragyan Paathshala
+                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+
+    <div class="mt-4 flex items-center justify-center gap-2" role="tablist" aria-label="Testimonial slides">
+      @for (item of parentTestimonials; track item.id; let idx = $index) {
+        <button
+          type="button"
+          (click)="setTestimonial(idx)"
+          [attr.aria-label]="'Go to testimonial ' + (idx + 1)"
+          [attr.aria-selected]="activeTestimonial() === idx"
+          [class]="
+            'h-2.5 rounded-full transition-all duration-300 cursor-pointer ' +
+            (activeTestimonial() === idx ? 'w-7 bg-[var(--blue)]' : 'w-2.5 bg-slate-300 hover:bg-slate-400')
+          "
+        ></button>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 5. Life at Our School -->
+<section
+  class="bg-white py-8 sm:py-12 border-b border-[var(--line)]"
+  aria-labelledby="home-life-heading"
+>
+  <div
+    class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)]"
+  >
+    <div data-gsap-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <app-eyebrow>Student Life</app-eyebrow>
+        <h2
+          id="home-life-heading"
+          class="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--navy)]"
+        >
+          Life at Our School
+        </h2>
+        <p class="mt-3 text-[15px] sm:text-base text-[var(--muted-ink)]">
+          From daily classroom discussions to outdoor play and creative projects, every school day
+          is built around active student participation.
+        </p>
+      </div>
+      <div class="shrink-0">
+        <app-action-link to="/activities" variant="primary">
+          Explore Student Life
+        </app-action-link>
+      </div>
+    </div>
+
+    <div data-gsap-stagger-group class="mt-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+      @for (item of dynamicLifePhotos(); track item.caption) {
+        <figure
+          data-gsap-card
+          [class]="
+            'group relative overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg)] ' +
+            item.spanClass
+          "
+        >
+          <img
+            [src]="item.src"
+            [alt]="item.alt"
+            loading="lazy"
+            class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+          />
+          <figcaption
+            class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d1b2acc] via-[#0d1b2a66] to-transparent px-4 py-3 text-sm font-semibold text-white"
+          >
+            {{ item.caption }}
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 6. What's Happening at Our School? -->
+<section
+  class="bg-[var(--bg)] py-8 sm:py-12 border-b border-[var(--line)]"
+  aria-labelledby="home-updates-heading"
+>
+  <div
+    class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)]"
+  >
+    <div data-gsap-reveal class="max-w-2xl">
+      <app-eyebrow>Events &amp; Notices</app-eyebrow>
+      <h2
+        id="home-updates-heading"
+        class="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--navy)]"
+      >
+        What's Happening at Our School?
+      </h2>
+      <p class="mt-3 text-[15px] sm:text-base text-[var(--muted-ink)]">
+        Stay informed about upcoming school events, important announcements and calendar dates for
+        parents and students.
+      </p>
+    </div>
+
+    <div data-gsap-stagger-group class="mt-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Upcoming Events -->
+      <div data-gsap-card class="lg:col-span-5 rounded-2xl border border-[var(--line)] bg-white p-6">
+        <div class="flex items-center justify-between gap-3 pb-4 border-b border-[var(--line)]">
+          <h3 class="text-lg font-bold text-[var(--navy)]">Upcoming Events</h3>
+          <a
+            routerLink="/events"
+            class="inline-flex items-center gap-1 text-sm font-semibold text-[var(--blue)] hover:text-[var(--navy)] transition-colors"
+          >
+            View All Events
+            <svg lucideArrowRight [size]="14"></svg>
+          </a>
+        </div>
+
+        @if (upcomingEvents().length > 0) {
+          <ul class="mt-4 divide-y divide-[var(--line)]">
+            @for (event of upcomingEvents(); track event.title + event.date) {
+              <li class="py-3.5 first:pt-1 last:pb-1">
+                <a routerLink="/events" class="group block">
+                  <div class="flex items-center gap-2 text-xs font-semibold text-[var(--blue)]">
+                    <svg lucideCalendarDays [size]="14"></svg>
+                    <span>{{ event.date }}</span>
+                  </div>
+                  <p class="mt-1 text-sm font-bold text-[var(--navy)] group-hover:text-[var(--blue)] transition-colors">
+                    {{ event.title }}
+                  </p>
+                  @if (event.summary) {
+                    <p class="mt-1 text-xs leading-[1.55] text-[var(--muted-ink)] line-clamp-2">
+                      {{ event.summary }}
+                    </p>
+                  }
+                </a>
+              </li>
+            }
+          </ul>
+        } @else {
+          <div class="py-8 text-center">
+            <p class="text-sm text-[var(--muted-ink)]">
+              No upcoming events are scheduled right now. Check the events page for school calendar
+              updates.
+            </p>
+            <a
+              routerLink="/events"
+              class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--blue)] hover:text-[var(--navy)]"
+            >
+              Visit Events Page
+              <svg lucideArrowRight [size]="14"></svg>
+            </a>
+          </div>
+        }
+      </div>
+
+      <!-- Latest Notices -->
+      <div data-gsap-card class="lg:col-span-7 rounded-2xl border border-[var(--line)] bg-white p-6">
+        <div class="flex items-center justify-between gap-3 pb-4 border-b border-[var(--line)]">
+          <h3 class="text-lg font-bold text-[var(--navy)]">Latest Notices</h3>
+          <a
+            routerLink="/notices"
+            class="inline-flex items-center gap-1 text-sm font-semibold text-[var(--blue)] hover:text-[var(--navy)] transition-colors"
+          >
+            View All Notices
+            <svg lucideArrowRight [size]="14"></svg>
+          </a>
+        </div>
+
+        <div class="mt-4">
+          <app-notice-list [items]="topNotices()" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Student Achievement Showcase -->
+<app-achievement-showcase [limit]="3" [showViewAll]="true" [compactIntro]="true" />
+
+<!-- 8. Explore Our School (Gallery) -->
+<section
+  class="bg-white py-8 sm:py-12 border-b border-[var(--line)]"
+  aria-labelledby="home-gallery-heading"
+>
+  <div
+    class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)]"
+  >
+    <div data-gsap-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <app-eyebrow>Photo Gallery</app-eyebrow>
+        <h2
+          id="home-gallery-heading"
+          class="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--navy)]"
+        >
+          Explore Our School
+        </h2>
+        <p class="mt-3 text-[15px] sm:text-base text-[var(--muted-ink)]">
+          A closer look at our classrooms, outdoor spaces and student activities in Surkhet.
+        </p>
+      </div>
+      <div class="shrink-0">
+        <app-action-link to="/gallery" variant="primary">
+          View Gallery
+        </app-action-link>
+      </div>
+    </div>
+
+    @if (featuredAlbum(); as album) {
+      <a
+        [routerLink]="['/gallery', album.slug]"
+        data-gsap-reveal
+        class="mt-8 group grid grid-cols-1 md:grid-cols-12 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow)]"
+      >
+        <div class="relative aspect-[16/9] md:aspect-auto md:col-span-6 overflow-hidden bg-slate-200">
+          @if (album.cover?.url; as coverUrl) {
+            <img
+              [src]="coverUrl"
+              [alt]="album.cover?.alt || album.title || 'Featured gallery album'"
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          }
+        </div>
+        <div class="flex flex-col justify-center p-6 sm:p-8 md:col-span-6">
+          <span class="inline-flex w-fit items-center rounded-full bg-[var(--blue-light)] px-3 py-1 text-xs font-semibold text-[var(--blue-deep)]">
+            Featured Album &bull; {{ album.photos_count }} {{ album.photos_count === 1 ? 'photo' : 'photos' }}
+          </span>
+          <h3 class="mt-3 text-xl sm:text-2xl font-bold text-[var(--navy)] group-hover:text-[var(--blue)]">
+            {{ album.title }}
+          </h3>
+          @if (album.description) {
+            <p class="mt-2 text-sm sm:text-[15px] leading-relaxed text-[var(--muted-ink)]">
+              {{ album.description }}
+            </p>
+          }
+          <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--blue)]">
+            Explore album
+            <svg lucideArrowRight [size]="16" class="transition-transform group-hover:translate-x-0.5"></svg>
+          </span>
+        </div>
+      </a>
+    }
+
+    @if (homeGalleryCategories().length > 0) {
+      <div
+        class="mt-8 flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+        role="group"
+        aria-label="Filter homepage photos by album category"
+      >
+        <button
+          type="button"
+          [attr.aria-pressed]="activeGalleryCategory() === 'all'"
+          (click)="activeGalleryCategory.set('all')"
+          [class]="
+            'shrink-0 whitespace-nowrap rounded-full border px-[15px] py-2 text-[13px] font-semibold transition-colors duration-150 ' +
+            (activeGalleryCategory() === 'all'
+              ? 'border-[var(--blue)] bg-[var(--blue)] text-white'
+              : 'border-[var(--line)] bg-white text-[#485770] hover:border-[#9eb8f1] hover:text-[var(--blue-deep)]')
+          "
+        >
+          All
+        </button>
+        @for (category of homeGalleryCategories(); track category.id) {
+          <button
+            type="button"
+            [attr.aria-pressed]="activeGalleryCategory() === category.slug"
+            (click)="activeGalleryCategory.set(category.slug)"
+            [class]="
+              'shrink-0 whitespace-nowrap rounded-full border px-[15px] py-2 text-[13px] font-semibold transition-colors duration-150 ' +
+              (activeGalleryCategory() === category.slug
+                ? 'border-[var(--blue)] bg-[var(--blue)] text-white'
+                : 'border-[var(--line)] bg-white text-[#485770] hover:border-[#9eb8f1] hover:text-[var(--blue-deep)]')
+            "
+          >
+            {{ category.name }}
+          </button>
+        }
+      </div>
+    }
+
+    <div class="mt-6">
+      <app-film-gallery-reel [photos]="displayedGalleryPhotos()" />
+    </div>
+  </div>
+</section>
+
+<!-- Contact Panel -->
+<app-contact-panel />
+
+<!-- Join Our School Community (Admissions CTA) -->
+<section
+  class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] pb-8 sm:pb-12"
+  aria-labelledby="home-cta-heading"
+>
+  <div
+    data-gsap-reveal
+    class="admission-band relative isolate overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-6 p-[clamp(25px,4.5vw,55px)] rounded-[22px] text-white bg-[var(--blue-deep)] after:content-[''] after:absolute after:-z-10 after:w-[390px] after:h-[390px] after:border after:border-[#fdd41936] after:rounded-full after:-right-[65px] after:-top-[190px] after:shadow-[0_0_0_28px_#fdd4190e,0_0_0_60px_#fdd4190e] [&_:focus-visible]:outline-[var(--gold)]"
+  >
+    <div class="max-w-2xl">
+      <app-eyebrow>Admissions · Early Childhood to Grade 10</app-eyebrow>
+      <h2
+        id="home-cta-heading"
+        class="mt-3 text-[clamp(1.55rem,3.1vw,2.6rem)] font-bold leading-[1.15] [text-wrap:initial]"
+      >
+        Join Our School Community
+      </h2>
+      <p class="mt-2.5 text-[#edf3ff] text-[15px] sm:text-base">
+        Give your child a supportive place to learn, grow and discover. Explore our admissions
+        process or contact our school office in Latikoili, Surkhet.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-[11px] shrink-0">
+      <app-action-link to="/admissions" variant="gold" icon="diagonal">
+        Explore Admissions
+      </app-action-link>
+      <app-action-link to="/contact" variant="light-outline" icon="none">
+        Contact Us
+      </app-action-link>
+    </div>
+  </div>
+</section>

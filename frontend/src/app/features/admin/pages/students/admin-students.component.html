@@ -1,0 +1,659 @@
+<div class="space-y-5">
+  <!-- Header & Add Button -->
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h2 class="text-xl font-bold tracking-tight text-[#123552] sm:text-2xl">
+      Students List
+    </h2>
+    <button
+      type="button"
+      (click)="openAddModal()"
+      class="inline-flex items-center gap-1.5 rounded-xl bg-[#1c629e] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#124c7b]"
+    >
+      <span>+ Add Student</span>
+    </button>
+  </div>
+
+  <!-- Unified Directory Card (Filters + Table) -->
+  <div class="overflow-hidden rounded-2xl border border-[#e4eaf2] bg-white shadow-sm">
+    <!-- Integrated Filter Bar -->
+    <div class="border-b border-[#e4eaf2] bg-[#f8fafc] px-4 py-3">
+      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-12">
+        <div class="lg:col-span-3">
+          <label class="mb-1 block text-[11px] font-semibold text-slate-600">Search</label>
+          <input
+            type="search"
+            [value]="searchFilter()"
+            (input)="searchFilter.set($any($event.target).value)"
+            placeholder="Name, Adm #, or Roll..."
+            class="h-9 w-full rounded-lg border border-[#cbd5e1] bg-white px-3 text-xs text-[#123552] placeholder:text-slate-400 focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+          />
+        </div>
+
+        <div class="lg:col-span-2">
+          <label class="mb-1 block text-[11px] font-semibold text-slate-600">Class</label>
+          <select
+            [value]="classFilter()"
+            (change)="classFilter.set($any($event.target).value)"
+            class="h-9 w-full rounded-lg border border-[#cbd5e1] bg-white px-2.5 text-xs text-[#123552] focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+          >
+            <option value="">All Classes</option>
+            @for (cls of classOptions(); track cls) {
+              <option [value]="cls">{{ cls }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="lg:col-span-2">
+          <label class="mb-1 block text-[11px] font-semibold text-slate-600">Gender</label>
+          <select
+            [value]="genderFilter()"
+            (change)="genderFilter.set($any($event.target).value)"
+            class="h-9 w-full rounded-lg border border-[#cbd5e1] bg-white px-2.5 text-xs text-[#123552] focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+          >
+            <option value="">All Genders</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-1">
+          <label class="mb-1 block text-[11px] font-semibold text-slate-600">House</label>
+          <select
+            [value]="houseFilter()"
+            (change)="houseFilter.set($any($event.target).value)"
+            class="h-9 w-full rounded-lg border border-[#cbd5e1] bg-white px-2 text-xs text-[#123552] focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+          >
+            <option value="">All</option>
+            <option value="Red">Red</option>
+            <option value="Blue">Blue</option>
+            <option value="Green">Green</option>
+            <option value="Yellow">Yellow</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-2">
+          <label class="mb-1 block text-[11px] font-semibold text-slate-600">Academic Year</label>
+          <select
+            [value]="yearFilter()"
+            (change)="onYearFilterChange($any($event.target).value)"
+            class="h-9 w-full rounded-lg border border-[#cbd5e1] bg-white px-2.5 text-xs text-[#123552] focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+          >
+            <option value="">All Years</option>
+            @for (year of academicYears(); track year) {
+              <option [value]="year">
+                {{ year }} {{ year === defaultAcademicYear() ? '(Current)' : '' }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="flex items-end justify-between gap-2 lg:col-span-2">
+          <label
+            class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[#cbd5e1] bg-white px-2.5 text-xs font-semibold text-rose-600 transition hover:bg-rose-50/60"
+          >
+            <input
+              type="checkbox"
+              [checked]="allergyFilter()"
+              (change)="allergyFilter.set($any($event.target).checked)"
+              class="rounded border-slate-300 text-rose-600 focus:ring-rose-500"
+            />
+            <span>Allergies</span>
+          </label>
+          <button
+            type="button"
+            (click)="clearFilters()"
+            class="h-9 rounded-lg border border-[#e4eaf2] bg-white px-3 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-[#123552]"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Students Table -->
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse text-left text-sm">
+        <thead>
+          <tr
+            class="border-b border-[#e4eaf2] bg-[#f8fafc] text-[11px] font-bold uppercase tracking-wider text-slate-500"
+          >
+            <th class="px-4 py-3">Adm #</th>
+            <th class="px-4 py-3">Student</th>
+            <th class="px-4 py-3">EAL</th>
+            <th class="px-4 py-3">Class</th>
+            <th class="px-4 py-3">Status</th>
+            <th class="px-4 py-3">House</th>
+            <th class="px-4 py-3">Allergies</th>
+            <th class="px-4 py-3 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 text-xs">
+          @for (student of filteredStudents(); track student.id) {
+            <tr
+              (click)="openDetail(student.id)"
+              class="cursor-pointer transition hover:bg-[#f0f7fc]/70"
+            >
+              <td class="p-4 font-bold text-indigo-600">{{ student.admNumber }}</td>
+              <td class="p-4">
+                <div class="flex items-center space-x-2">
+                  <span
+                    class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-900 text-[10px] font-bold text-white"
+                  >
+                    {{ initials(student) }}
+                  </span>
+                  <div class="font-semibold text-gray-900">
+                    {{ student.firstName }} {{ student.lastName }}
+                    <br />
+                    <span class="text-[10px] font-normal text-gray-400">
+                      Roll {{ student.rollNo }}
+                    </span>
+                  </div>
+                </div>
+              </td>
+              <td class="p-4">
+                <span class="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                  {{ student.eal }}
+                </span>
+              </td>
+              <td class="p-4 font-medium text-gray-700">{{ student.classApplied }}</td>
+              <td class="p-4">
+                <span
+                  [class]="
+                    'rounded-full px-2.5 py-1 text-[10px] font-bold uppercase ' +
+                    statusClass(student.status)
+                  "
+                >
+                  {{ student.status.replace('_', ' ') }}
+                </span>
+              </td>
+              <td class="p-4">
+                <span
+                  [class]="
+                    'rounded px-2 py-0.5 text-[10px] font-bold text-white ' +
+                    houseClass(student.house)
+                  "
+                >
+                  {{ student.house }}
+                </span>
+              </td>
+              <td class="p-4">
+                @if (student.hasAllergies) {
+                  <span class="inline-flex items-center gap-1 font-bold text-rose-600">
+                    <svg lucideAlertTriangle [size]="13"></svg> Allergy
+                  </span>
+                } @else {
+                  <span class="text-gray-400">&mdash;</span>
+                }
+              </td>
+              <td class="p-4 text-right" (click)="$event.stopPropagation()">
+                <div class="inline-flex items-center space-x-1">
+                  <button
+                    type="button"
+                    (click)="
+                      quickModal.set({
+                        type: 'Fee Summary',
+                        studentName: student.firstName + ' ' + student.lastName,
+                      })
+                    "
+                    class="rounded bg-emerald-50 p-1.5 text-emerald-600 hover:bg-emerald-100"
+                    title="Fee Summary"
+                  >
+                    <svg lucideCoins [size]="14"></svg>
+                  </button>
+                  <button
+                    type="button"
+                    (click)="
+                      quickModal.set({
+                        type: 'Attendance',
+                        studentName: student.firstName + ' ' + student.lastName,
+                      })
+                    "
+                    class="rounded bg-blue-50 p-1.5 text-blue-600 hover:bg-blue-100"
+                    title="Attendance"
+                  >
+                    <svg lucideCalendar [size]="14"></svg>
+                  </button>
+                  <button
+                    type="button"
+                    (click)="
+                      quickModal.set({
+                        type: 'Results',
+                        studentName: student.firstName + ' ' + student.lastName,
+                      })
+                    "
+                    class="rounded bg-purple-50 p-1.5 text-purple-600 hover:bg-purple-100"
+                    title="Results"
+                  >
+                    <svg lucideBarChart3 [size]="14"></svg>
+                  </button>
+                  <button
+                    type="button"
+                    (click)="
+                      quickModal.set({
+                        type: 'Parents',
+                        studentName: student.firstName + ' ' + student.lastName,
+                      })
+                    "
+                    class="rounded bg-sky-50 p-1.5 text-sky-600 hover:bg-sky-100"
+                    title="Parents"
+                  >
+                    <svg lucideUsers [size]="14"></svg>
+                  </button>
+                  <button
+                    type="button"
+                    (click)="
+                      quickModal.set({
+                        type: 'ID Card',
+                        studentName: student.firstName + ' ' + student.lastName,
+                      })
+                    "
+                    class="rounded bg-amber-50 p-1.5 text-amber-600 hover:bg-amber-100"
+                    title="ID Card"
+                  >
+                    <svg lucideContact [size]="14"></svg>
+                  </button>
+                  <button
+                    type="button"
+                    (click)="openEditModal(student)"
+                    class="rounded bg-indigo-50 p-1.5 text-indigo-600 hover:bg-indigo-100"
+                    title="Edit Student"
+                  >
+                    <svg lucidePencil [size]="14"></svg>
+                  </button>
+                  <select
+                    [value]="student.status"
+                    (change)="changeStatus(student.id, $event)"
+                    title="Change Status"
+                    class="w-24 rounded border-gray-300 p-1 text-[10px]"
+                  >
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                    <option value="transferred">Transferred</option>
+                    <option value="passed_out">Passed Out</option>
+                    <option value="suspended">Suspended</option>
+                  </select>
+                  <button
+                    type="button"
+                    (click)="deleteStudent(student.id, student.firstName + ' ' + student.lastName)"
+                    class="rounded bg-rose-50 p-1.5 text-rose-600 hover:bg-rose-100"
+                    title="Delete"
+                  >
+                    <svg lucideTrash2 [size]="14"></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="8" class="px-6 py-12 text-center">
+                @if (studentsLoading()) {
+                  <p class="text-sm font-semibold text-[#123552]">Loading students...</p>
+                  <p class="mt-1 text-xs text-slate-500">Fetching records from server.</p>
+                } @else {
+                  <p class="text-sm font-semibold text-[#123552]">No students found</p>
+                  <p class="mt-1 text-xs text-slate-500">
+                    Try clearing your filters or add a new student record.
+                  </p>
+                  <div class="mt-4 flex items-center justify-center gap-2">
+                    <button
+                      type="button"
+                      (click)="clearFilters()"
+                      class="rounded-lg border border-[#e4eaf2] bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+                    >
+                      Reset Filters
+                    </button>
+                    <button
+                      type="button"
+                      (click)="openAddModal()"
+                      class="rounded-lg bg-[#1c629e] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#124c7b]"
+                    >
+                      + Add Student
+                    </button>
+                  </div>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Add / Edit Student Modal -->
+  @if (addModalOpen() || editModalOpen()) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-[#123552]/40 p-4 backdrop-blur-xs"
+      (click)="closeAllModals()"
+    >
+      <div
+        class="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#e4eaf2] bg-white shadow-2xl"
+        (click)="$event.stopPropagation()"
+      >
+        <!-- Modal Header -->
+        <div class="flex shrink-0 items-center justify-between border-b border-[#e4eaf2] bg-white px-6 py-4">
+          <div>
+            <h3 class="text-lg font-bold tracking-tight text-[#123552]">
+              {{ editModalOpen() ? 'Edit Student' : 'Add Student' }}
+            </h3>
+            <p class="mt-0.5 text-xs text-slate-500">
+              Enter personal, academic, and medical details below.
+            </p>
+          </div>
+          <button
+            type="button"
+            aria-label="Close modal"
+            (click)="closeAllModals()"
+            class="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e4eaf2] bg-[#f8fafc] text-base font-semibold text-slate-500 transition hover:bg-slate-100 hover:text-[#123552]"
+          >
+            &times;
+          </button>
+        </div>
+
+        <form
+          [formGroup]="studentForm"
+          (ngSubmit)="editModalOpen() ? saveEditedStudent() : saveNewStudent()"
+          class="flex min-h-0 flex-1 flex-col"
+        >
+          <div class="flex-1 space-y-5 overflow-y-auto bg-[#f8fafc]/50 p-6">
+            @if (formError(); as errMsg) {
+              <div
+                role="alert"
+                class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700"
+              >
+                {{ errMsg }}
+              </div>
+            }
+            <!-- Personal Information -->
+            <section class="rounded-xl border border-[#e4eaf2] bg-white p-4 sm:p-5">
+              <h4
+                class="mb-4 border-b border-[#e4eaf2] pb-2 text-xs font-bold uppercase tracking-wider text-[#1c629e]"
+              >
+                Personal Information
+              </h4>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                    First Name <span class="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    formControlName="firstName"
+                    required
+                    placeholder="e.g. Aarav"
+                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  />
+                </div>
+                <div>
+                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                    Last Name <span class="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    formControlName="lastName"
+                    required
+                    placeholder="e.g. Sharma"
+                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  />
+                </div>
+                <div>
+                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                    Gender <span class="text-rose-500">*</span>
+                  </label>
+                  <select
+                    formControlName="gender"
+                    required
+                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3 text-sm text-[#123552] transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  >
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                    Date of Birth <span class="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="date"
+                    formControlName="dob"
+                    required
+                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  />
+                </div>
+                <div>
+                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                    Date of Birth (B.S.)
+                  </label>
+                  <input
+                    type="text"
+                    formControlName="dobBs"
+                    placeholder="e.g. 2069-01-15 (B.S.)"
+                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  />
+                </div>
+                <div>
+                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                    Languages Spoken
+                  </label>
+                  <input
+                    type="text"
+                    formControlName="languagesSpoken"
+                    placeholder="e.g. English, Nepali"
+                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">Address</label>
+                  <input
+                    type="text"
+                    formControlName="address"
+                    placeholder="e.g. Birendranagar, Surkhet"
+                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  />
+                </div>
+              </div>
+            </section>
+
+            <!-- Academic Information -->
+            <section class="rounded-xl border border-[#e4eaf2] bg-white p-4 sm:p-5">
+              <h4
+                class="mb-4 border-b border-[#e4eaf2] pb-2 text-xs font-bold uppercase tracking-wider text-[#1c629e]"
+              >
+                Academic Information
+              </h4>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                    Class <span class="text-rose-500">*</span>
+                  </label>
+                  <select
+                    formControlName="classApplied"
+                    required
+                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3 text-sm text-[#123552] transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  >
+                    @for (cls of classOptions(); track cls) {
+                      <option [value]="cls">{{ cls }}</option>
+                    }
+                  </select>
+                </div>
+                <div>
+                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">Roll No</label>
+                  <input
+                    type="number"
+                    formControlName="rollNo"
+                    min="1"
+                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  />
+                </div>
+                <div>
+                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                    Academic Year <span class="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    formControlName="academicYear"
+                    required
+                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  />
+                </div>
+                <div>
+                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">House</label>
+                  <select
+                    formControlName="house"
+                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3 text-sm text-[#123552] transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  >
+                    <option value="Red">Red</option>
+                    <option value="Blue">Blue</option>
+                    <option value="Green">Green</option>
+                    <option value="Yellow">Yellow</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                    English Level (EAL)
+                  </label>
+                  <input
+                    type="text"
+                    formControlName="eal"
+                    placeholder="e.g. Native, Beginner"
+                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  />
+                </div>
+                <div>
+                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                    Admission Date
+                  </label>
+                  <input
+                    type="date"
+                    formControlName="admissionDate"
+                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  />
+                </div>
+              </div>
+            </section>
+
+            <!-- Medical & Additional Details -->
+            <section class="rounded-xl border border-[#e4eaf2] bg-white p-4 sm:p-5">
+              <h4
+                class="mb-4 border-b border-[#e4eaf2] pb-2 text-xs font-bold uppercase tracking-wider text-[#1c629e]"
+              >
+                Medical &amp; Additional Details
+              </h4>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                    Blood Group
+                  </label>
+                  <input
+                    type="text"
+                    formControlName="bloodGroup"
+                    placeholder="e.g. A+"
+                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  />
+                </div>
+                <div>
+                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                    Emergency Contact
+                  </label>
+                  <input
+                    type="text"
+                    formControlName="emergencyContact"
+                    placeholder="Phone / Name"
+                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">Hobbies</label>
+                  <input
+                    type="text"
+                    formControlName="hobbies"
+                    placeholder="e.g. Football, Coding"
+                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  />
+                </div>
+                <div class="sm:col-span-2">
+                  <label
+                    for="student_has_allergies"
+                    class="inline-flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#e4eaf2] bg-[#f8fafc] px-3.5 py-2.5 text-xs font-semibold text-[#123552] transition hover:border-rose-200 hover:bg-rose-50/50"
+                  >
+                    <input
+                      type="checkbox"
+                      id="student_has_allergies"
+                      formControlName="hasAllergies"
+                      class="h-4 w-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500"
+                    />
+                    <span>Has Allergies / Medical Notes</span>
+                  </label>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Modal Footer -->
+          <div
+            class="flex shrink-0 items-center justify-end gap-2.5 border-t border-[#e4eaf2] bg-white px-6 py-4"
+          >
+            <button
+              type="button"
+              (click)="closeAllModals()"
+              class="rounded-xl border border-[#e4eaf2] bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-[#123552]"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              [disabled]="saving()"
+              class="rounded-xl bg-[#1c629e] px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#124c7b] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              @if (saving()) {
+                Saving...
+              } @else {
+                {{ editModalOpen() ? 'Update Student' : 'Save Student' }}
+              }
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- Quick Action Summary Modal -->
+  @if (quickModal(); as modal) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+      (click)="quickModal.set(null)"
+    >
+      <div
+        class="w-full max-w-md overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="flex items-center justify-between bg-slate-900 px-6 py-4 text-white">
+          <h3 class="text-base font-bold">{{ modal.type }} · {{ modal.studentName }}</h3>
+          <button
+            type="button"
+            (click)="quickModal.set(null)"
+            class="text-lg font-bold text-slate-400 hover:text-white"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="p-6 text-sm text-slate-600">
+          <p>
+            {{ modal.type }} records for <strong>{{ modal.studentName }}</strong> will appear here
+            once connected to the Laravel API.
+          </p>
+          <div class="mt-5 flex justify-end">
+            <button
+              type="button"
+              (click)="quickModal.set(null)"
+              class="rounded-lg bg-slate-900 px-4 py-2 text-xs font-bold text-white"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

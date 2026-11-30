@@ -1,0 +1,153 @@
+<section
+  class="mx-auto w-[min(100%-32px,1440px)] sm:w-[min(100%-64px,1440px)] py-[clamp(32px,4vw,52px)] grid grid-cols-1 min-[961px]:grid-cols-[0.88fr_1.12fr] items-start gap-[clamp(28px,5vw,72px)]"
+  aria-label="Contact and directions"
+>
+  <div>
+    <app-eyebrow>Visit or get in touch</app-eyebrow>
+    <h2 class="mt-3 text-[clamp(1.75rem,3vw,2.45rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--navy)]">
+      Find us in Surkhet
+    </h2>
+    <p class="mt-2.5 text-sm sm:text-[15px] leading-[1.65] text-[var(--muted-ink)] max-w-lg">
+      Reach our school office by phone, email, or WhatsApp, or visit our campus in Latikoili,
+      Birendranagar-9.
+    </p>
+
+    <dl class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="flex items-start gap-3 rounded-xl border border-[var(--line)] bg-white p-4">
+        <span
+          class="grid place-items-center shrink-0 w-9 h-9 rounded-lg bg-[var(--blue-light)] text-[var(--blue)]"
+        >
+          <svg lucidePhone [size]="17"></svg>
+        </span>
+        <div class="min-w-0">
+          <dt class="text-xs font-bold uppercase tracking-[0.06em] text-[var(--muted-ink)]">
+            Phone
+          </dt>
+          <dd class="mt-0.5 text-sm font-semibold text-[var(--navy)]">
+            @if (school().phone; as phone) {
+              <a class="hover:text-[var(--blue)] transition-colors" [href]="'tel:' + phone">
+                {{ phone }}
+              </a>
+            } @else {
+              <span class="text-[var(--muted-ink)] font-normal">Not yet published</span>
+            }
+          </dd>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3 rounded-xl border border-[var(--line)] bg-white p-4">
+        <span
+          class="grid place-items-center shrink-0 w-9 h-9 rounded-lg bg-[var(--blue-light)] text-[var(--blue)]"
+        >
+          <svg lucideMail [size]="17"></svg>
+        </span>
+        <div class="min-w-0">
+          <dt class="text-xs font-bold uppercase tracking-[0.06em] text-[var(--muted-ink)]">
+            Email
+          </dt>
+          <dd class="mt-0.5 text-sm font-semibold text-[var(--navy)] break-all">
+            @if (school().email; as email) {
+              <a class="hover:text-[var(--blue)] transition-colors" [href]="'mailto:' + email">
+                {{ email }}
+              </a>
+            } @else {
+              <span class="text-[var(--muted-ink)] font-normal">Not yet published</span>
+            }
+          </dd>
+        </div>
+      </div>
+
+      @if (school().whatsapp; as whatsapp) {
+        <div class="flex items-start gap-3 rounded-xl border border-[var(--line)] bg-white p-4">
+          <span
+            class="grid place-items-center shrink-0 w-9 h-9 rounded-lg bg-emerald-50"
+          >
+            <img
+              src="/assets/images/whatsapp-icon.avif"
+              alt=""
+              aria-hidden="true"
+              class="h-5 w-5 object-contain"
+            />
+          </span>
+          <div class="min-w-0">
+            <dt class="text-xs font-bold uppercase tracking-[0.06em] text-[var(--muted-ink)]">
+              WhatsApp
+            </dt>
+            <dd class="mt-0.5 text-sm font-semibold text-[var(--navy)]">
+              <a
+                class="hover:text-[var(--blue)] transition-colors"
+                [href]="'https://wa.me/' + whatsapp.replace(/[^0-9]/g, '')"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {{ whatsapp }}
+              </a>
+            </dd>
+          </div>
+        </div>
+      }
+
+      <div class="flex items-start gap-3 rounded-xl border border-[var(--line)] bg-white p-4">
+        <span
+          class="grid place-items-center shrink-0 w-9 h-9 rounded-lg bg-[var(--blue-light)] text-[var(--blue)]"
+        >
+          <svg lucideClock [size]="17"></svg>
+        </span>
+        <div class="min-w-0">
+          <dt class="text-xs font-bold uppercase tracking-[0.06em] text-[var(--muted-ink)]">
+            Office hours
+          </dt>
+          <dd class="mt-0.5 text-sm font-semibold text-[var(--navy)]">
+            {{ school().officeHours ?? 'Please confirm with the school' }}
+          </dd>
+        </div>
+      </div>
+
+      <div
+        class="sm:col-span-2 flex items-start gap-3 rounded-xl border border-[var(--line)] bg-white p-4"
+      >
+        <span
+          class="grid place-items-center shrink-0 w-9 h-9 rounded-lg bg-[var(--blue-light)] text-[var(--blue)]"
+        >
+          <svg lucideBuilding2 [size]="17"></svg>
+        </span>
+        <div class="min-w-0">
+          <dt class="text-xs font-bold uppercase tracking-[0.06em] text-[var(--muted-ink)]">
+            School address
+          </dt>
+          <dd class="mt-0.5 text-sm font-semibold text-[var(--navy)]">
+            {{ school().address }}
+          </dd>
+        </div>
+      </div>
+    </dl>
+
+    <a
+      class="group mt-4 flex items-center gap-3.5 p-4 border border-[var(--line)] rounded-xl bg-[var(--bg)] text-[var(--navy)] transition-all duration-180 hover:border-[var(--blue)] hover:bg-[var(--blue-light)]/50 hover:shadow-sm"
+      [href]="mapsUrl()"
+      target="_blank"
+      rel="noreferrer"
+    >
+      <span
+        class="grid place-items-center flex-none w-10 h-10 rounded-lg bg-[var(--blue-light)] text-[var(--blue)] transition-colors group-hover:bg-[var(--blue)] group-hover:text-white"
+      >
+        <svg lucideMapPin [size]="20"></svg>
+      </span>
+      <span class="min-w-0">
+        <strong class="block text-sm font-bold text-[var(--navy)]">
+          Open in Google Maps
+        </strong>
+        <small class="block text-xs text-[var(--muted-ink)]">
+          Latikoili, Birendranagar-9, Surkhet
+        </small>
+      </span>
+      <svg
+        class="ml-auto flex-none text-[var(--blue)] transition-transform duration-180 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        lucideArrowUpRight
+        [size]="18"
+      ></svg>
+    </a>
+  </div>
+
+  <app-inquiry-form mode="contact" />
+</section>

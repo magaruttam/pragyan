@@ -1,0 +1,229 @@
+<a
+  href="#main-content"
+  class="fixed top-2.5 left-2.5 z-[100] px-4 py-2.5 rounded-lg text-white bg-[var(--blue-deep)] -translate-y-[150%] focus:translate-y-0"
+>
+  Skip to content
+</a>
+
+<div #topBar class="h-0 w-full" aria-hidden="true"></div>
+
+<header
+  #siteHeader
+  [class]="
+    'sticky z-40 top-0 bg-white/90 backdrop-blur-md border-b border-[var(--line)] transition-[box-shadow,background-color] duration-200 ' +
+    (isScrolled() ? 'shadow-[0_10px_30px_-10px_rgba(13,27,42,0.12)]' : '')
+  "
+  (keydown.escape)="onEscape()"
+>
+  <div
+    [class]="
+      'mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] flex items-center justify-between gap-4 min-[1191px]:gap-6 transition-[min-height] duration-200 ' +
+      (isScrolled() ? 'min-h-[62px]' : 'min-h-[72px]')
+    "
+  >
+    <app-brand data-header-brand (click)="onLogoClick()" />
+
+    <nav
+      #desktopNav
+      aria-label="Main navigation"
+      class="relative hidden min-[711px]:flex items-stretch gap-[clamp(4px,0.7vw,10px)] self-stretch"
+      (mouseleave)="onNavLeave()"
+    >
+      <span
+        #navPill
+        class="pointer-events-none absolute top-1/2 -translate-y-1/2 left-0 h-9 rounded-full bg-[var(--blue-light)]/75 opacity-0 -z-10"
+        aria-hidden="true"
+      ></span>
+      @for (item of navigation; track item.to) {
+        @if (item.children?.length) {
+          <div
+            data-header-nav
+            class="group/dropdown relative flex items-stretch"
+            (mouseenter)="onNavHover($event)"
+          >
+            <a
+              [routerLink]="item.to"
+              routerLinkActive="active"
+              [class.active]="isChildActive(item.children)"
+              class="relative flex items-center gap-1 px-2.5 whitespace-nowrap text-[#3b4860] text-[13.5px] font-semibold transition-colors duration-180 hover:text-[var(--blue-deep)] [&.active]:text-[var(--blue-deep)] [&.active]:after:content-[''] [&.active]:after:absolute [&.active]:after:h-[2.5px] [&.active]:after:rounded-full [&.active]:after:bg-[var(--gold)] [&.active]:after:-bottom-px [&.active]:after:inset-x-2"
+            >
+              {{ item.title }}
+              <svg
+                class="transition-transform duration-180 group-hover/dropdown:rotate-180 group-focus-within/dropdown:rotate-180"
+                lucideChevronDown
+                [size]="14"
+              ></svg>
+            </a>
+            <div
+              [class]="
+                'absolute top-[calc(100%+1px)] -left-2.5 origin-top-left border border-[var(--line)] bg-white shadow-[0_20px_44px_-12px_rgba(13,27,42,0.18)] opacity-0 invisible scale-95 translate-y-2 transition-all duration-200 ease-out z-30 group-hover/dropdown:opacity-100 group-hover/dropdown:visible group-hover/dropdown:scale-100 group-hover/dropdown:translate-y-0 group-focus-within/dropdown:opacity-100 group-focus-within/dropdown:visible group-focus-within/dropdown:scale-100 group-focus-within/dropdown:translate-y-0 ' +
+                (hasRichChildren(item.children)
+                  ? 'w-[420px] rounded-2xl p-2.5'
+                  : 'min-w-[190px] rounded-xl p-1.5')
+              "
+            >
+              @for (child of item.children; track child.to) {
+                @if (hasRichChildren(item.children)) {
+                  <a
+                    data-dropdown-item
+                    class="group/sub flex items-start gap-3 rounded-xl px-3 py-2.5 text-[#46536a] transition-colors duration-180 hover:bg-[var(--blue-light)]/75 hover:text-[var(--blue-deep)] [&.active]:bg-[var(--blue-light)] [&.active]:text-[var(--blue-deep)]"
+                    [routerLink]="child.to"
+                    routerLinkActive="active"
+                    [routerLinkActiveOptions]="{ exact: child.to === item.to }"
+                  >
+                    @if (child.icon) {
+                      <span
+                        class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--blue-light)] text-[var(--blue)] transition-all duration-200 group-hover/sub:scale-105 group-hover/sub:bg-[var(--blue)] group-hover/sub:text-white"
+                      >
+                        <ng-container *ngComponentOutlet="child.icon; inputs: { size: 16 }" />
+                      </span>
+                    }
+                    <span class="min-w-0 transition-transform duration-150 group-hover/sub:translate-x-0.5">
+                      <span class="block text-[13px] font-bold text-[var(--navy)]">
+                        {{ child.title }}
+                      </span>
+                      @if (child.description) {
+                        <span class="mt-0.5 block text-[11.5px] leading-snug text-[var(--muted-ink)]">
+                          {{ child.description }}
+                        </span>
+                      }
+                    </span>
+                  </a>
+                } @else {
+                  <a
+                    data-dropdown-item
+                    class="relative flex items-center px-3 py-2 rounded-lg text-[#46536a] text-[13px] font-semibold whitespace-nowrap transition-all duration-180 hover:translate-x-0.5 hover:text-[var(--blue-deep)] hover:bg-[var(--blue-light)] [&.active]:text-[var(--blue-deep)] [&.active]:bg-[var(--blue-light)]"
+                    [routerLink]="child.to"
+                    routerLinkActive="active"
+                  >
+                    {{ child.title }}
+                  </a>
+                }
+              }
+            </div>
+          </div>
+        } @else {
+          <a
+            data-header-nav
+            class="relative flex items-center px-2.5 whitespace-nowrap text-[#3b4860] text-[13.5px] font-semibold transition-colors duration-180 hover:text-[var(--blue-deep)] [&.active]:text-[var(--blue-deep)] [&.active]:after:content-[''] [&.active]:after:absolute [&.active]:after:h-[2.5px] [&.active]:after:rounded-full [&.active]:after:bg-[var(--gold)] [&.active]:after:-bottom-px [&.active]:after:inset-x-2"
+            [routerLink]="item.to"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: item.to === '/' }"
+            [class.active]="item.to === '/events' && isUpdatesPage()"
+            (mouseenter)="onNavHover($event)"
+          >
+            {{ item.title }}
+          </a>
+        }
+      }
+    </nav>
+
+    <div data-header-cta class="hidden min-[961px]:flex items-center gap-2.5 shrink-0">
+      @if (showAdminLogin()) {
+        <a
+          routerLink="/admin"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border-[1.5px] border-[var(--blue)]/45 bg-[var(--blue-light)]/35 text-xs font-semibold text-[var(--blue-deep)] hover:border-[var(--blue)] hover:bg-[var(--blue-light)] transition-colors"
+        >
+          <svg class="text-[var(--blue)]" lucideLogIn [size]="14"></svg> Login
+        </a>
+      }
+      <a
+        routerLink="/admissions"
+        class="group inline-flex w-fit justify-center items-center gap-2 px-4 py-2.5 rounded-full font-semibold text-[13px] leading-none whitespace-nowrap text-white bg-gradient-to-r from-[var(--blue)] to-[var(--blue-deep)] shadow-[0_4px_14px_rgba(28,98,158,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(18,76,123,0.35)] active:scale-[0.98]"
+      >
+        <svg class="shrink-0" lucideGraduationCap [size]="16"></svg>
+        Admission Inquiry
+      </a>
+    </div>
+
+    <button
+      #toggleBtn
+      type="button"
+      class="inline-grid min-[711px]:hidden place-items-center shrink-0 w-[42px] h-[42px] rounded-[9px] text-[var(--ink)] bg-[#f1f5fb] hover:bg-[var(--blue-light)] hover:text-[var(--blue-deep)]"
+      [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobile-navigation"
+      (click)="toggleMenu()"
+    >
+      @if (menuOpen()) {
+        <svg lucideX [size]="23"></svg>
+      } @else {
+        <svg lucideMenu [size]="23"></svg>
+      }
+    </button>
+  </div>
+
+  <nav
+    id="mobile-navigation"
+    aria-label="Mobile navigation"
+    class="min-[711px]:hidden border-t border-[var(--line)] bg-white py-3.5 pb-5"
+    [hidden]="!menuOpen()"
+  >
+    <div
+      class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] flex flex-col gap-1"
+    >
+      @for (item of navigation; track item.to) {
+        @if (item.children?.length) {
+          <div class="flex flex-col">
+            <button
+              type="button"
+              (click)="toggleMobileAccordion(item.to)"
+              [attr.aria-expanded]="expandedMobileItem() === item.to"
+              class="flex w-full items-center justify-between px-2.5 py-2.5 rounded-lg text-left text-[#46536a] font-semibold text-sm hover:bg-[var(--blue-light)] hover:text-[var(--blue-deep)]"
+            >
+              <span>{{ item.title }}</span>
+              <svg
+                lucideChevronDown
+                [size]="16"
+                [class]="
+                  'transition-transform duration-180 ' +
+                  (expandedMobileItem() === item.to ? 'rotate-180' : '')
+                "
+              ></svg>
+            </button>
+            @if (expandedMobileItem() === item.to) {
+              <div class="pl-4 pb-1 flex flex-col gap-1">
+                @for (child of item.children; track child.to) {
+                  <a
+                    class="px-2.5 py-2 rounded-lg text-[var(--muted-ink)] font-semibold text-[13px] hover:bg-[var(--blue-light)] hover:text-[var(--blue-deep)] [&.active]:bg-[var(--blue-light)] [&.active]:text-[var(--blue-deep)]"
+                    [routerLink]="child.to"
+                    routerLinkActive="active"
+                    [routerLinkActiveOptions]="{ exact: child.to === item.to }"
+                    (click)="menuOpen.set(false)"
+                  >
+                    {{ child.title }}
+                  </a>
+                }
+              </div>
+            }
+          </div>
+        } @else {
+          <a
+            class="px-2.5 py-2.5 rounded-lg text-[#46536a] font-semibold text-sm hover:bg-[var(--blue-light)] hover:text-[var(--blue-deep)] [&.active]:bg-[var(--blue-light)] [&.active]:text-[var(--blue-deep)]"
+            [routerLink]="item.to"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: item.to === '/' }"
+            [class.active]="item.to === '/events' && isUpdatesPage()"
+            (click)="menuOpen.set(false)"
+          >
+            {{ item.title }}
+          </a>
+        }
+      }
+      <div class="mt-2">
+        <app-action-link to="/admissions" icon="diagonal">
+          Admission Inquiry
+        </app-action-link>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Reading progress bar -->
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden" aria-hidden="true">
+    <div
+      class="h-full bg-gradient-to-r from-[var(--blue)] via-[var(--gold)] to-[var(--blue-deep)] transition-[width] duration-75"
+      [style.width.%]="scrollProgress()"
+    ></div>
+  </div>
+</header>
+  
