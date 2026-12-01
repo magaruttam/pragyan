@@ -5,6 +5,13 @@
   "projectType": "application",
   "tags": ["type:app", "scope:frontend"],
   "targets": {
+    "setup": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npm install",
+        "cwd": "apps/frontend"
+      }
+    },
     "serve": {
       "executor": "nx:run-commands",
       "options": {

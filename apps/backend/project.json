@@ -4,6 +4,13 @@
   "projectType": "application",
   "tags": ["type:app", "scope:backend"],
   "targets": {
+    "setup": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "composer run setup",
+        "cwd": "apps/backend"
+      }
+    },
     "serve": {
       "executor": "nx:run-commands",
       "options": {

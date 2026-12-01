@@ -22,7 +22,16 @@ Monorepo for **Pragyan Paathshala**, managed with **Nx** and organized into `app
 
 ## First-Time Setup
 
-Each app manages its own dependencies independently:
+From the **root** folder:
+
+```bash
+npm install
+npm run setup
+```
+
+`npm run setup` runs `nx run-many -t setup`, which installs frontend dependencies (`apps/frontend`) and runs `composer run setup` in `apps/backend` (Composer install, `.env` creation, app key generation, database migrations, and Vite asset build).
+
+You can also set up a single app with `npx nx setup frontend` or `npx nx setup backend`, or run the steps manually:
 
 1. **Root (Nx):**
    ```bash
@@ -40,6 +49,7 @@ Each app manages its own dependencies independently:
    cd apps/backend
    composer install
    npm install
+   npm run build
    cp .env.example .env
    php artisan key:generate
    php artisan migrate
@@ -47,10 +57,11 @@ Each app manages its own dependencies independently:
 
 ## Running the Project
 
-Run these commands from the **root** folder (`/Users/pawan/apps/pragaya`):
+Run these commands from the **root** folder:
 
 | Command | Description |
 | --- | --- |
+| `npm run setup` | Install dependencies and set up both frontend and backend |
 | `npm run dev` | Serve both frontend and backend together |
 | `npm run dev:frontend` | Serve only the Angular frontend (`http://localhost:4200`) |
 | `npm run dev:backend` | Serve only the Laravel backend (`http://127.0.0.1:8000`) |
