@@ -8,8 +8,8 @@
       : variant() === 'outline'
         ? 'bg-white text-[var(--blue-deep)] border-[#c8dce9] hover:bg-[var(--blue-light)] hover:border-[#9abbcf]'
         : variant() === 'gold'
-          ? 'border-transparent text-[var(--navy)] bg-[var(--gold)] hover:bg-[#ffe46b]'
-          : 'text-white border-white/60 bg-[color-mix(in_srgb,var(--navy)_38%,transparent)] hover:text-[var(--navy)] hover:bg-white hover:border-white')
+          ? 'border-transparent text-[var(--navy)] bg-[var(--gold)] shadow-[0_6px_18px_rgba(0,0,0,0.22)] hover:bg-[#ffe46b]'
+          : 'text-white border-white/75 bg-white/15 backdrop-blur-sm shadow-[0_6px_18px_rgba(0,0,0,0.2)] hover:text-[var(--navy)] hover:bg-white hover:border-white')
   "
 >
   <ng-content />

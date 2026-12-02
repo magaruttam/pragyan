@@ -23,9 +23,9 @@
         ></div>
       }
     </div>
-    <!-- Subtle neutral gradient overlay for crisp text readability while keeping subjects natural -->
+    <!-- Rich directional scrim for crisp readability while keeping the campus photo natural -->
     <div
-      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/70 md:bg-gradient-to-r md:from-black/75 md:via-black/40 md:to-transparent"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/60 to-slate-950/80 md:bg-gradient-to-r md:from-slate-950/88 md:via-slate-950/55 md:to-slate-950/10"
       aria-hidden="true"
     ></div>
   </div>
@@ -36,27 +36,29 @@
     <div class="max-w-[650px]">
       <p
         data-hero-stagger
-        class="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[var(--gold-light)]"
+        class="inline-flex items-center gap-2.5 rounded-full border border-amber-300/35 bg-slate-950/55 backdrop-blur-md px-3.5 py-1.5 text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-amber-200 shadow-sm"
       >
-        <span class="h-[2px] w-7 rounded-full bg-[var(--gold)]" aria-hidden="true"></span>
+        <span class="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true"></span>
         {{ lang.pick('WELCOME TO PRAGYAN PAATHSHALA', 'प्रज्ञा पाठशालामा स्वागत छ') }}
       </p>
       <h1
         data-hero-stagger
         [class]="
-          'mt-4 sm:mt-5 text-[clamp(2.1rem,7vw,3rem)] md:text-[clamp(2.9rem,4.3vw,4.25rem)] font-bold tracking-[-0.025em] text-white [text-wrap:balance] ' +
+          'mt-4 sm:mt-5 text-[clamp(2.1rem,7vw,3rem)] md:text-[clamp(2.9rem,4.3vw,4.25rem)] tracking-[-0.025em] text-white [text-wrap:balance] [text-shadow:0_2px_20px_rgba(0,0,0,0.45)] ' +
           (lang.isNepali() ? 'leading-[1.22]' : 'leading-[1.08]')
         "
         style="font-family: var(--heading)"
       >
-        {{ lang.pick('Inspiring Young Minds,', 'कलिलो मस्तिष्कमा प्रेरणा,') }}
-        <span class="block text-[var(--gold)]">
+        <span class="font-bold text-white">
+          {{ lang.pick('Inspiring Young Minds,', 'कलिलो मस्तिष्कमा प्रेरणा,') }}
+        </span>
+        <span class="block font-extrabold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent [text-shadow:none] drop-shadow-[0_2px_14px_rgba(0,0,0,0.45)]">
           {{ lang.pick('Building Brighter Futures.', 'उज्यालो भविष्यको निर्माण।') }}
         </span>
       </h1>
       <p
         data-hero-stagger
-        class="max-w-[540px] mt-5 sm:mt-6 text-white/90 text-[15px] sm:text-[17px] lg:text-[18px] leading-[1.65]"
+        class="max-w-[540px] mt-5 sm:mt-6 text-amber-50/90 text-[15px] sm:text-[17px] lg:text-[18px] leading-[1.65] [text-shadow:0_1px_14px_rgba(0,0,0,0.55)]"
       >
         {{
           lang.pick(
@@ -66,10 +68,10 @@
         }}
       </p>
       <div data-hero-stagger class="flex flex-wrap items-center gap-3.5 mt-7 sm:mt-9">
-        <app-action-link to="/about" variant="gold">
+        <app-action-link to="/about" variant="primary">
           {{ lang.pick('Explore Our School', 'विद्यालयबारे जान्नुहोस्') }}
         </app-action-link>
-        <app-action-link to="/admissions" variant="light-outline" icon="diagonal">
+        <app-action-link to="/admissions" variant="outline" icon="diagonal">
           {{ lang.pick('Admission Inquiry', 'भर्ना सोधपुछ') }}
         </app-action-link>
       </div>
@@ -80,7 +82,7 @@
   @if (heroSlides().length > 1) {
     <button
       type="button"
-      class="hidden lg:inline-grid place-items-center absolute top-1/2 left-5 -translate-y-1/2 z-10 w-10 h-10 rounded-full border border-white/25 bg-[#0d1b2a]/45 text-white transition hover:bg-[var(--gold)] hover:text-[var(--navy)] hover:border-[var(--gold)]"
+      class="hidden lg:inline-grid place-items-center absolute top-1/2 left-5 -translate-y-1/2 z-10 w-10 h-10 rounded-full border border-white/30 bg-slate-950/45 backdrop-blur-sm text-white transition hover:bg-[var(--blue)] hover:text-white hover:border-[var(--blue)]"
       aria-label="Previous hero image"
       (click)="setHeroSlide(activeHero() - 1)"
     >
@@ -88,7 +90,7 @@
     </button>
     <button
       type="button"
-      class="hidden lg:inline-grid place-items-center absolute top-1/2 right-5 -translate-y-1/2 z-10 w-10 h-10 rounded-full border border-white/25 bg-[#0d1b2a]/45 text-white transition hover:bg-[var(--gold)] hover:text-[var(--navy)] hover:border-[var(--gold)]"
+      class="hidden lg:inline-grid place-items-center absolute top-1/2 right-5 -translate-y-1/2 z-10 w-10 h-10 rounded-full border border-white/30 bg-slate-950/45 backdrop-blur-sm text-white transition hover:bg-[var(--blue)] hover:text-white hover:border-[var(--blue)]"
       aria-label="Next hero image"
       (click)="setHeroSlide(activeHero() + 1)"
     >
@@ -108,7 +110,7 @@
           (click)="setHeroSlide(idx)"
           [class]="
             'h-1.5 rounded-full transition-all duration-200 ' +
-            (activeHero() === idx ? 'w-6 bg-[var(--gold)]' : 'w-2 bg-white/45 hover:bg-white/80')
+            (activeHero() === idx ? 'w-6 bg-white' : 'w-2 bg-white/45 hover:bg-white/80')
           "
         ></button>
       }
