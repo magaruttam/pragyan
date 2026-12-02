@@ -2,11 +2,11 @@
   <div class="mx-auto w-[min(100%-32px,1440px)] sm:w-[min(100%-64px,1440px)] pt-[18px]">
     <nav
       class="flex flex-wrap items-center gap-1.5 text-[12.5px] font-medium text-[var(--muted-ink)]"
-      aria-label="Breadcrumb"
+      [attr.aria-label]="lang.pick('Breadcrumb', 'ब्रेडक्रम्ब')"
     >
-      <a class="hover:text-[var(--blue-deep)] hover:underline" routerLink="/">Home</a>
+      <a class="hover:text-[var(--blue-deep)] hover:underline" routerLink="/">{{ lang.pick('Home', 'गृहपृष्ठ') }}</a>
       <svg class="opacity-60" lucideChevronRight [size]="14"></svg>
-      <a class="hover:text-[var(--blue-deep)] hover:underline" routerLink="/gallery">Gallery</a>
+      <a class="hover:text-[var(--blue-deep)] hover:underline" routerLink="/gallery">{{ lang.pick('Gallery', 'ग्यालरी') }}</a>
       @if (album(); as currentAlbum) {
         <svg class="opacity-60" lucideChevronRight [size]="14"></svg>
         <span class="font-semibold text-[var(--ink)]">{{ currentAlbum.title }}</span>
@@ -17,7 +17,7 @@
 
 <section
   class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] pt-6 pb-16"
-  aria-label="Gallery album details"
+  [attr.aria-label]="lang.pick('Gallery album details', 'ग्यालरी एल्बम विवरण')"
 >
   <div class="mb-6">
     <a
@@ -25,12 +25,12 @@
       class="inline-flex items-center gap-2 text-sm font-semibold text-[var(--blue)] transition hover:text-[var(--blue-deep)]"
     >
       <svg lucideArrowLeft [size]="16"></svg>
-      Back to all albums
+      {{ lang.pick('Back to all albums', 'सबै एल्बममा फर्कनुहोस्') }}
     </a>
   </div>
 
   @if (loading()) {
-    <div aria-busy="true" aria-label="Loading album">
+    <div aria-busy="true" [attr.aria-label]="lang.pick('Loading album', 'एल्बम लोड हुँदैछ')">
       <div class="mb-8 space-y-3">
         <div class="h-4 w-32 animate-pulse rounded bg-slate-200"></div>
         <div class="h-9 w-2/3 max-w-lg animate-pulse rounded bg-slate-200"></div>
@@ -49,16 +49,16 @@
       >
         <svg lucideImages [size]="22"></svg>
       </div>
-      <h1 class="text-xl font-bold text-[var(--navy)]">Album not found</h1>
+      <h1 class="text-xl font-bold text-[var(--navy)]">{{ lang.pick('Album not found', 'एल्बम फेला परेन') }}</h1>
       <p class="mt-2 text-sm text-[var(--muted-ink)]">
-        This album may have been moved or is not currently published.
+        {{ lang.pick('This album may have been moved or is not currently published.', 'यो एल्बम सारिएको हुन सक्छ वा हाल प्रकाशित छैन।') }}
       </p>
       <a
         routerLink="/gallery"
         class="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--blue)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--blue-deep)]"
       >
         <svg lucideArrowLeft [size]="16"></svg>
-        Return to Gallery
+        {{ lang.pick('Return to Gallery', 'ग्यालरीमा फर्कनुहोस्') }}
       </a>
     </div>
   } @else if (error(); as errorMessage) {
@@ -73,7 +73,7 @@
         class="mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--blue)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--blue-deep)]"
       >
         <svg lucideRefreshCw [size]="16"></svg>
-        Try again
+        {{ lang.pick('Try again', 'पुनः प्रयास गर्नुहोस्') }}
       </button>
     </div>
   } @else if (album(); as currentAlbum) {
@@ -110,14 +110,14 @@
         class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--blue-light)]/70 px-4 py-2 text-xs font-semibold text-[var(--blue-deep)]"
       >
         <svg lucideImages [size]="15" aria-hidden="true"></svg>
-        <span>{{ photos().length }} {{ photos().length === 1 ? 'Photo' : 'Photos' }}</span>
+        <span>{{ photos().length }} {{ photos().length === 1 ? lang.pick('Photo', 'फोटो') : lang.pick('Photos', 'फोटोहरू') }}</span>
       </div>
     </header>
 
     @if (photos().length === 0) {
       <div class="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-10 text-center">
         <p class="text-sm font-medium text-[var(--muted-ink)]">
-          No photos are currently available in this album.
+          {{ lang.pick('No photos are currently available in this album.', 'यस एल्बममा हाल कुनै फोटो उपलब्ध छैनन्।') }}
         </p>
       </div>
     } @else {
@@ -128,7 +128,7 @@
           >
             <img
               [src]="photo.url"
-              [alt]="photo.alt || currentAlbum.title || 'Gallery photograph'"
+              [alt]="photo.alt || currentAlbum.title || lang.pick('Gallery photograph', 'ग्यालरी तस्बिर')"
               loading="lazy"
               class="aspect-[4/3] h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
@@ -142,7 +142,7 @@
                   </strong>
                 } @else {
                   <small class="block text-[11px] font-semibold text-white/85">
-                    Photo {{ idx + 1 }} of {{ photos().length }}
+                    {{ lang.pick('Photo', 'फोटो') }} {{ idx + 1 }} / {{ photos().length }}
                   </small>
                 }
               </span>
@@ -154,8 +154,8 @@
               (click)="openLightbox(idx, $event)"
               [attr.aria-label]="
                 photo.caption
-                  ? 'View photograph: ' + photo.caption
-                  : 'View photograph ' + (idx + 1) + ' of ' + photos().length
+                  ? lang.pick('View photograph: ', 'तस्बिर हेर्नुहोस्: ') + photo.caption
+                  : lang.pick('View photograph ' + (idx + 1) + ' of ' + photos().length, 'तस्बिर ' + (idx + 1) + ' / ' + photos().length + ' हेर्नुहोस्')
               "
             ></button>
           </article>
@@ -168,7 +168,7 @@
 <dialog
   #lightboxDialog
   class="fixed inset-0 m-auto w-fit max-w-[90vw] max-h-[90dvh] overflow-hidden rounded-2xl border-0 bg-transparent p-0 text-white shadow-2xl backdrop:bg-slate-950/85 backdrop:backdrop-blur-sm"
-  aria-label="Photo viewer"
+  [attr.aria-label]="lang.pick('Photo viewer', 'फोटो प्रदर्शक')"
   (close)="onDialogClose()"
   (click)="onDialogBackdropClick($event)"
   (keydown)="onDialogKeydown($event)"
@@ -178,14 +178,14 @@
       <div class="relative leading-none">
         <img
           [src]="photo.url"
-          [alt]="photo.alt || album()?.title || 'Gallery photograph'"
+          [alt]="photo.alt || album()?.title || lang.pick('Gallery photograph', 'ग्यालरी तस्बिर')"
           class="block h-auto max-h-[80dvh] max-w-[88vw] rounded-2xl object-contain"
         />
 
         <button
           type="button"
           class="absolute top-3 right-3 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-slate-900/65 text-white backdrop-blur-md transition hover:border-white/45 hover:bg-slate-900/90 active:scale-95"
-          aria-label="Close image viewer"
+          [attr.aria-label]="lang.pick('Close image viewer', 'तस्बिर प्रदर्शक बन्द गर्नुहोस्')"
           (click)="closeLightbox()"
         >
           <svg lucideX [size]="20"></svg>
@@ -196,7 +196,7 @@
             type="button"
             class="absolute top-1/2 left-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-slate-900/65 text-white backdrop-blur-md transition hover:border-white/45 hover:bg-slate-900/90 active:scale-95"
             (click)="step(-1)"
-            aria-label="Previous image"
+            [attr.aria-label]="lang.pick('Previous image', 'अघिल्लो तस्बिर')"
           >
             <svg lucideChevronLeft [size]="22"></svg>
           </button>
@@ -204,7 +204,7 @@
             type="button"
             class="absolute top-1/2 right-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-slate-900/65 text-white backdrop-blur-md transition hover:border-white/45 hover:bg-slate-900/90 active:scale-95"
             (click)="step(1)"
-            aria-label="Next image"
+            [attr.aria-label]="lang.pick('Next image', 'अर्को तस्बिर')"
           >
             <svg lucideChevronRight [size]="22"></svg>
           </button>

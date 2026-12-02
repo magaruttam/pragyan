@@ -3,16 +3,16 @@
     class="admission-band relative isolate overflow-hidden flex flex-col items-start md:flex-row md:justify-between md:items-center gap-5 p-[clamp(25px,4.5vw,55px)] rounded-[22px] text-white bg-[var(--blue-deep)] after:content-[''] after:absolute after:-z-10 after:w-[390px] after:h-[390px] after:border after:border-[#fdd41936] after:rounded-full after:-right-[65px] after:-top-[190px] after:shadow-[0_0_0_28px_#fdd4190e,0_0_0_60px_#fdd4190e] [&_:focus-visible]:outline-[var(--gold)]"
   >
     <div>
-      <app-eyebrow>Start a conversation</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Start a conversation', 'कुराकानी सुरु गर्नुहोस्') }}</app-eyebrow>
       <h2 class="mt-3 max-w-[680px] text-[clamp(1.55rem,3.1vw,2.8rem)] [text-wrap:initial]">
-        Could Pragyan be the right fit for your child?
+        {{ lang.pick('Could Pragyan be the right fit for your child?', 'के प्रज्ञान तपाईंको नानीबाबुका लागि सही रोजाइ हुन सक्छ?') }}
       </h2>
       <p class="mt-2 text-[#edf3ff]">
-        Learn about Nursery to Grade 10 and what to confirm before applying.
+        {{ lang.pick('Learn about Nursery to Grade 10 and what to confirm before applying.', 'नर्सरीदेखि कक्षा १० सम्मको विवरण र आवेदन दिनुअघि बुझ्नुपर्ने कुराहरू जान्नुहोस्।') }}
       </p>
     </div>
     <app-action-link to="/admissions" variant="gold" icon="diagonal">
-      Admission Inquiry
+      {{ lang.pick('Admission Inquiry', 'भर्ना सोधपुछ') }}
     </app-action-link>
   </div>
 </section>

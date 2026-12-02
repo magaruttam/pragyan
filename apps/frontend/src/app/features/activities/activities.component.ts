@@ -13,6 +13,7 @@ import {
   LucideUsers,
   LucideX,
 } from '@lucide/angular';
+import { LanguageService } from '../../core/services/language.service';
 import { SchoolContentService } from '../../core/services/school-content.service';
 import { EyebrowComponent } from '../../shared/components/eyebrow/eyebrow.component';
 
@@ -49,6 +50,7 @@ interface StudentLifePhoto {
 })
 export class ActivitiesComponent {
   private readonly content = inject(SchoolContentService);
+  protected readonly lang = inject(LanguageService);
   protected readonly activePhoto = signal<StudentLifePhoto | null>(null);
 
   protected readonly activities = computed(() =>
@@ -69,7 +71,10 @@ export class ActivitiesComponent {
       ['student-life', 'student life', 'life', 'activities', 'sports'],
       0,
       '/assets/images/sports.webp',
-      'Students enjoying active games and school life at Pragyan Paathshala',
+      this.lang.pick(
+        'Students enjoying active games and school life at Pragyan Paathshala',
+        'प्रज्ञान पाठशालामा सक्रिय खेल र विद्यालय जीवनको आनन्द लिँदै विद्यार्थीहरू',
+      ),
     ),
   );
 
@@ -78,7 +83,10 @@ export class ActivitiesComponent {
       ['student-life', 'student life', 'life', 'classroom'],
       1,
       '/assets/images/learning-together.webp',
-      'Students working together happily in a classroom',
+      this.lang.pick(
+        'Students working together happily in a classroom',
+        'कक्षाकोठामा खुशीसाथ सँगै काम गरिरहेका विद्यार्थीहरू',
+      ),
     ),
   );
 
@@ -87,7 +95,10 @@ export class ActivitiesComponent {
       ['sports', 'games', 'student-life', 'student life'],
       0,
       '/assets/images/sports.webp',
-      'Students running together with a ball outdoors',
+      this.lang.pick(
+        'Students running together with a ball outdoors',
+        'बाहिर बल लिएर सँगै दौडिरहेका विद्यार्थीहरू',
+      ),
     ),
   );
 
@@ -96,7 +107,10 @@ export class ActivitiesComponent {
       ['sports', 'outdoor', 'student-life', 'student life'],
       1,
       '/assets/images/outdoor.webp',
-      'Students enjoying outdoor physical activity',
+      this.lang.pick(
+        'Students enjoying outdoor physical activity',
+        'बाहिरी शारीरिक गतिविधिमा रमाइरहेका विद्यार्थीहरू',
+      ),
     ),
   );
 
@@ -105,7 +119,7 @@ export class ActivitiesComponent {
       ['art', 'arts', 'creativity', 'student-life', 'student life'],
       0,
       '/assets/images/art.webp',
-      'Child painting with bright colors',
+      this.lang.pick('Child painting with bright colors', 'चम्किला रङहरूले चित्र बनाउँदै बालबालिका'),
     ),
   );
 
@@ -114,7 +128,10 @@ export class ActivitiesComponent {
       ['art', 'arts', 'early', 'student-life', 'student life'],
       1,
       '/assets/images/early-learning.webp',
-      'Children creating and exploring together',
+      this.lang.pick(
+        'Children creating and exploring together',
+        'सँगै सिर्जना र अन्वेषण गरिरहेका बालबालिकाहरू',
+      ),
     ),
   );
 
@@ -123,7 +140,10 @@ export class ActivitiesComponent {
       ['outdoor', 'activities', 'student-life', 'student life'],
       2,
       '/assets/images/outdoor.webp',
-      'Students observing plants and learning outdoors',
+      this.lang.pick(
+        'Students observing plants and learning outdoors',
+        'बाहिर बोटबिरुवा अवलोकन गर्दै र सिक्दै गरेका विद्यार्थीहरू',
+      ),
     ),
   );
 
@@ -132,7 +152,10 @@ export class ActivitiesComponent {
       ['events', 'celebration', 'student-life', 'student life'],
       0,
       '/assets/images/classroom.webp',
-      'Students participating together in school programs',
+      this.lang.pick(
+        'Students participating together in school programs',
+        'विद्यालय कार्यक्रममा सँगै सहभागी विद्यार्थीहरू',
+      ),
     ),
   );
 
@@ -141,7 +164,7 @@ export class ActivitiesComponent {
       ['events', 'celebration', 'art', 'student-life', 'student life'],
       1,
       '/assets/images/art.webp',
-      'Creative cultural expression',
+      this.lang.pick('Creative cultural expression', 'सिर्जनात्मक सांस्कृतिक अभिव्यक्ति'),
     ),
   );
 
@@ -150,7 +173,7 @@ export class ActivitiesComponent {
       ['events', 'celebration', 'student-life', 'student life'],
       2,
       '/assets/images/learning-together.webp',
-      'Students sharing happy school memories',
+      this.lang.pick('Students sharing happy school memories', 'खुसीका विद्यालय सम्झनाहरू साट्दै विद्यार्थीहरू'),
     ),
   );
 
@@ -159,7 +182,10 @@ export class ActivitiesComponent {
       ['student-life', 'student life', 'early', 'learning'],
       3,
       '/assets/images/early-learning.webp',
-      'Warm interaction between teacher and students',
+      this.lang.pick(
+        'Warm interaction between teacher and students',
+        'शिक्षक र विद्यार्थीहरूबीचको न्यानो अन्तरक्रिया',
+      ),
     ),
   );
 
@@ -169,9 +195,12 @@ export class ActivitiesComponent {
         ['student-life', 'student life', 'sports', 'events'],
         0,
         '/assets/images/sports.webp',
-        'Children playing and running together outdoors',
+        this.lang.pick(
+          'Children playing and running together outdoors',
+          'बाहिर सँगै खेल्दै र दौडँदै गरेका बालबालिकाहरू',
+        ),
       ),
-      caption: 'Sports & Active Play',
+      caption: this.lang.pick('Sports & Active Play', 'खेलकुद र सक्रिय खेल'),
       spanClass: 'md:col-span-2 md:row-span-2 min-h-[260px] md:min-h-[410px]',
     },
     {
@@ -179,9 +208,9 @@ export class ActivitiesComponent {
         ['student-life', 'student life', 'art', 'events'],
         1,
         '/assets/images/art.webp',
-        'Student painting with bright colors',
+        this.lang.pick('Student painting with bright colors', 'चम्किला रङहरूले चित्र बनाउँदै विद्यार्थी'),
       ),
-      caption: 'Creative Arts & Expression',
+      caption: this.lang.pick('Creative Arts & Expression', 'सिर्जनात्मक कला र अभिव्यक्ति'),
       spanClass: 'min-h-[195px]',
     },
     {
@@ -189,9 +218,12 @@ export class ActivitiesComponent {
         ['student-life', 'student life', 'activities', 'events'],
         2,
         '/assets/images/learning-together.webp',
-        'Students collaborating on a hands-on project',
+        this.lang.pick(
+          'Students collaborating on a hands-on project',
+          'व्यावहारिक परियोजनामा सहकार्य गरिरहेका विद्यार्थीहरू',
+        ),
       ),
-      caption: 'Working Together',
+      caption: this.lang.pick('Working Together', 'सँगै काम गर्ने बानी'),
       spanClass: 'min-h-[195px]',
     },
     {
@@ -199,9 +231,12 @@ export class ActivitiesComponent {
         ['student-life', 'student life', 'early', 'events'],
         3,
         '/assets/images/early-learning.webp',
-        'Teacher guiding young learners with wooden blocks',
+        this.lang.pick(
+          'Teacher guiding young learners with wooden blocks',
+          'काठका ब्लकहरू प्रयोग गरी साना सिकारुहरूलाई मार्गदर्शन गर्दै शिक्षक',
+        ),
       ),
-      caption: 'Caring Guidance',
+      caption: this.lang.pick('Caring Guidance', 'हेरचाहपूर्ण मार्गदर्शन'),
       spanClass: 'min-h-[195px]',
     },
     {
@@ -209,9 +244,9 @@ export class ActivitiesComponent {
         ['student-life', 'student life', 'outdoor', 'events'],
         4,
         '/assets/images/outdoor.webp',
-        'Students exploring nature outdoors',
+        this.lang.pick('Students exploring nature outdoors', 'बाहिर प्रकृति अन्वेषण गरिरहेका विद्यार्थीहरू'),
       ),
-      caption: 'Outdoor Discovery',
+      caption: this.lang.pick('Outdoor Discovery', 'बाहिरी खोज'),
       spanClass: 'min-h-[195px]',
     },
   ]);

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { LanguageService } from '../../core/services/language.service';
 import { ContactPanelComponent } from '../../shared/components/contact-panel/contact-panel.component';
 import { PageIntroComponent } from '../../shared/components/page-intro/page-intro.component';
 
@@ -9,4 +10,6 @@ import { PageIntroComponent } from '../../shared/components/page-intro/page-intr
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contact.component.html',
 })
-export class ContactComponent {}
+export class ContactComponent {
+  protected readonly lang = inject(LanguageService);
+}

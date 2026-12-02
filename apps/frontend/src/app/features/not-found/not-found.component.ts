@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { LanguageService } from '../../core/services/language.service';
 import { ActionLinkComponent } from '../../shared/components/action-link/action-link.component';
 import { PageIntroComponent } from '../../shared/components/page-intro/page-intro.component';
 
@@ -9,4 +10,6 @@ import { PageIntroComponent } from '../../shared/components/page-intro/page-intr
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './not-found.component.html',
 })
-export class NotFoundComponent {}
+export class NotFoundComponent {
+  protected readonly lang = inject(LanguageService);
+}

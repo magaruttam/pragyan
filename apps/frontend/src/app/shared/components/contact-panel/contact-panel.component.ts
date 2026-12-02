@@ -7,6 +7,7 @@ import {
   LucideMapPin,
   LucidePhone,
 } from '@lucide/angular';
+import { LanguageService } from '../../../core/services/language.service';
 import { SchoolContentService } from '../../../core/services/school-content.service';
 import { EyebrowComponent } from '../eyebrow/eyebrow.component';
 import { InquiryFormComponent } from '../inquiry-form/inquiry-form.component';
@@ -28,6 +29,7 @@ import { InquiryFormComponent } from '../inquiry-form/inquiry-form.component';
   templateUrl: './contact-panel.component.html',
 })
 export class ContactPanelComponent {
+  protected readonly lang = inject(LanguageService);
   private readonly content = inject(SchoolContentService);
   protected readonly school = this.content.school;
   protected readonly mapsUrl = this.content.mapsUrl;

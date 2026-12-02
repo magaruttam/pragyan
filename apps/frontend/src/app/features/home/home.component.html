@@ -31,7 +31,7 @@
   </div>
 
   <div
-    class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] min-h-[100dvh] flex items-center pt-28 pb-24 sm:pt-32 sm:pb-28"
+    class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] min-h-[520px] sm:min-h-[580px] lg:min-h-[calc(100dvh-73px)] max-h-[760px] flex items-center pt-12 pb-16 sm:pt-16 sm:pb-20"
   >
     <div class="max-w-[650px]">
       <p
@@ -39,29 +39,35 @@
         class="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[var(--gold-light)]"
       >
         <span class="h-[2px] w-7 rounded-full bg-[var(--gold)]" aria-hidden="true"></span>
-        WELCOME TO PRAGYAN PAATHSHALA
+        {{ lang.pick('WELCOME TO PRAGYAN PAATHSHALA', 'प्रज्ञा पाठशालामा स्वागत छ') }}
       </p>
       <h1
         data-hero-stagger
         class="mt-4 sm:mt-5 text-[clamp(2.1rem,7vw,3rem)] md:text-[clamp(2.9rem,4.3vw,4.25rem)] font-bold leading-[1.08] tracking-[-0.025em] text-white [text-wrap:balance]"
         style="font-family: var(--heading)"
       >
-        Inspiring Young Minds,
-        <span class="block text-[var(--gold)]">Building Brighter Futures.</span>
+        {{ lang.pick('Inspiring Young Minds,', 'जिज्ञासु मनलाई प्रेरित गर्दै,') }}
+        <span class="block text-[var(--gold)]">
+          {{ lang.pick('Building Brighter Futures.', 'उज्यालो भविष्य निर्माण गर्दै।') }}
+        </span>
       </h1>
       <p
         data-hero-stagger
         class="max-w-[540px] mt-5 sm:mt-6 text-white/90 text-[15px] sm:text-[17px] lg:text-[18px] leading-[1.65]"
       >
-        Where curiosity meets creativity, every child is encouraged to explore, discover, and grow
-        in a supportive learning environment.
+        {{
+          lang.pick(
+            'Where curiosity meets creativity, every child is encouraged to explore, discover, and grow in a supportive learning environment.',
+            'जहाँ जिज्ञासा र सिर्जनशीलताको संगम हुन्छ, त्यहाँ हरेक बालबालिकालाई सहयोगी सिकाइ वातावरणमा खोज, अन्वेषण र प्रगति गर्न प्रोत्साहित गरिन्छ।'
+          )
+        }}
       </p>
       <div data-hero-stagger class="flex flex-wrap items-center gap-3.5 mt-7 sm:mt-9">
         <app-action-link to="/about" variant="gold">
-          Explore Our School
+          {{ lang.pick('Explore Our School', 'हाम्रो विद्यालय हेर्नुहोस्') }}
         </app-action-link>
         <app-action-link to="/admissions" variant="light-outline" icon="diagonal">
-          Admission Inquiry
+          {{ lang.pick('Admission Inquiry', 'भर्ना सोधपुछ') }}
         </app-action-link>
       </div>
     </div>
@@ -113,7 +119,9 @@
     aria-label="Scroll down to explore"
     class="group absolute bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 z-10 inline-flex flex-col items-center gap-1 text-white/75 hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)]"
   >
-    <span class="text-[10px] font-semibold tracking-[0.2em] uppercase">Scroll</span>
+    <span class="text-[10px] font-semibold tracking-[0.2em] uppercase">
+      {{ lang.pick('Scroll', 'तल हेर्नुहोस्') }}
+    </span>
     <span
       class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#0d1b2a]/35 backdrop-blur-xs transition-transform duration-300 group-hover:translate-y-0.5 group-hover:border-[var(--gold)]/70"
     >
@@ -132,24 +140,36 @@
     class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
   >
     <div data-gsap-reveal class="lg:col-span-6 lg:self-start">
-      <app-eyebrow>About Our School</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('About Our School', 'हाम्रो विद्यालयबारे') }}</app-eyebrow>
       <h2
         id="home-about-heading"
         class="mt-3 text-[clamp(1.75rem,3vw,2.65rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--navy)]"
       >
-        Welcome to Pragyan Paathshala
+        {{ lang.pick('Welcome to Pragyan Paathshala', 'प्रज्ञा पाठशालामा स्वागत छ') }}
       </h2>
       <p class="mt-4 text-[15px] sm:text-base leading-[1.7] text-[var(--muted-ink)]">
-        Established in {{ school().established }} in Latikoili, Birendranagar-9, Surkhet, Pragyan
-        Paathshala is a friendly, student-centered school offering quality education from Early
-        Childhood through Grade 10.
+        {{
+          lang.pick(
+            'Established in ' +
+              school().established +
+              ' in Latikoili, Birendranagar-9, Surkhet, Pragyan Paathshala is a friendly, student-centered school offering quality education from Early Childhood through Grade 10.',
+            'वि.सं. ' +
+              school().established +
+              ' मा लाटीकोइली, वीरेन्द्रनगर-९, सुर्खेतमा स्थापित प्रज्ञा पाठशाला पूर्व-प्राथमिकदेखि कक्षा १० सम्म गुणस्तरीय शिक्षा प्रदान गर्ने बाल-मैत्री विद्यालय हो।'
+          )
+        }}
       </p>
       <p class="mt-3 text-[15px] sm:text-base leading-[1.7] text-[var(--muted-ink)]">
-       We focus on practical learning, curiosity, good character and individual attention to help every child grow with confidence, both at school and in life.
+        {{
+          lang.pick(
+            'We focus on practical learning, curiosity, good character and individual attention to help every child grow with confidence, both at school and in life.',
+            'हामी व्यावहारिक सिकाइ, जिज्ञासा, असल चरित्र र व्यक्तिगत हेरचाहमा ध्यान दिन्छौं जसले प्रत्येक बालबालिकालाई विद्यालय र जीवन दुवैमा आत्मविश्वासका साथ अघि बढ्न मद्दत गर्छ।'
+          )
+        }}
       </p>
       <div class="mt-6">
         <app-action-link to="/about" variant="primary">
-          Learn More About Us
+          {{ lang.pick('Learn More About Us', 'थप जानकारी हेर्नुहोस्') }}
         </app-action-link>
       </div>
     </div>
@@ -181,21 +201,20 @@
   >
     <div data-gsap-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div class="max-w-2xl">
-        <app-eyebrow>Academics · Early Childhood to Grade 10</app-eyebrow>
+        <app-eyebrow>{{ lang.pick('Academics · Early Childhood to Grade 10', 'शैक्षिक कार्यक्रम · पूर्व-प्राथमिकदेखि कक्षा १० सम्म') }}</app-eyebrow>
         <h2
           id="home-academics-heading"
           class="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--navy)]"
         >
-          Explore Our Academic Programs
+          {{ lang.pick('Explore Our Academic Programs', 'हाम्रा शैक्षिक कार्यक्रमहरू हेर्नुहोस्') }}
         </h2>
         <p class="mt-3 text-[15px] sm:text-base text-[var(--muted-ink)]">
-          A complete, well-guided learning journey that builds strong foundations in early years and
-          prepares students through Grade 10.
+          {{ lang.pick('A complete, well-guided learning journey that builds strong foundations in early years and prepares students through Grade 10.', 'प्रारम्भिक वर्षहरूमा बलियो आधार निर्माण गर्दै कक्षा १० सम्म विद्यार्थीहरूलाई तयार पार्ने पूर्ण र निर्देशित सिकाइ यात्रा।') }}
         </p>
       </div>
       <div class="shrink-0">
         <app-action-link to="/academics" variant="primary">
-          Explore Academics
+          {{ lang.pick('Explore Academics', 'शैक्षिक कार्यक्रम हेर्नुहोस्') }}
         </app-action-link>
       </div>
     </div>
@@ -207,7 +226,7 @@
       ></div>
 
       <div data-gsap-stagger-group class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        @for (stage of academicStages; track stage.id) {
+        @for (stage of academicStages(); track stage.id) {
           <a
             data-gsap-card
             routerLink="/academics/levels"
@@ -229,7 +248,7 @@
             <div>
               <div class="flex items-center justify-between gap-3">
                 <span class="text-[11px] font-bold tracking-[0.12em] uppercase text-[var(--blue)]">
-                  Stage {{ stage.step }}
+                  {{ lang.pick('Stage', 'तह') }} {{ stage.step }}
                 </span>
                 <span
                   [class]="'relative z-10 rounded-full border px-3 py-1 text-[11px] font-bold tracking-wide ' + stage.badgeClass"
@@ -255,7 +274,7 @@
 
             <div class="mt-6 flex items-center justify-between border-t border-[var(--line)]/80 pt-4">
               <span class="text-sm font-semibold text-[var(--navy)] transition-colors group-hover:text-[var(--blue)]">
-                View stage
+                {{ lang.pick('View stage', 'तह हेर्नुहोस्') }}
               </span>
               <span
                 class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--blue-light)] text-[var(--blue)] transition-all duration-300 group-hover:translate-x-0.5 group-hover:bg-[var(--blue)] group-hover:text-white"
@@ -280,21 +299,20 @@
   >
     <div data-gsap-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div class="max-w-2xl">
-        <app-eyebrow>Holistic Growth</app-eyebrow>
+        <app-eyebrow>{{ lang.pick('Holistic Growth', 'सर्वाङ्गीण विकास') }}</app-eyebrow>
         <h2
           id="home-beyond-heading"
           class="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--navy)]"
         >
-          Learning Beyond the Classroom
+          {{ lang.pick('Learning Beyond the Classroom', 'कक्षाकोठाबाहिरको सिकाइ') }}
         </h2>
         <p class="mt-3 text-[15px] sm:text-base text-[var(--muted-ink)]">
-          Children grow best when classroom lessons are paired with sports, creative arts, hands-on
-          discovery and teamwork.
+          {{ lang.pick('Children grow best when classroom lessons are paired with sports, creative arts, hands-on discovery and teamwork.', 'कक्षाकोठाको पढाइसँग खेलकुद, सिर्जनशील कला, प्रयोगात्मक खोज र सामूहिक सहकार्य जोडिँदा बालबालिकाको उत्तम विकास हुन्छ।') }}
         </p>
       </div>
       <div class="shrink-0">
         <app-action-link to="/activities" variant="primary">
-          Explore Student Life
+          {{ lang.pick('Explore Student Life', 'विद्यार्थी जीवन हेर्नुहोस्') }}
         </app-action-link>
       </div>
     </div>
@@ -338,15 +356,15 @@
   >
     <div data-gsap-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
       <div class="max-w-2xl">
-        <app-eyebrow>Parent Voices</app-eyebrow>
+        <app-eyebrow>{{ lang.pick('Parent Voices', 'अभिभावकका विचार') }}</app-eyebrow>
         <h2
           id="home-testimonials-heading"
           class="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--navy)]"
         >
-          Trusted by Parents
+          {{ lang.pick('Trusted by Parents', 'अभिभावकहरूको विश्वास') }}
         </h2>
         <p class="mt-2.5 text-[15px] sm:text-base text-[var(--muted-ink)]">
-          Hear directly from families who partner with us in shaping their children’s learning and character.
+          {{ lang.pick('Hear directly from families who partner with us in shaping their children’s learning and character.', 'आफ्ना नानीबाबुको सिकाइ र चरित्र निर्माणमा हामीसँग सहकार्य गर्ने परिवारहरूका अनुभव सुन्नुहोस्।') }}
         </p>
       </div>
 
@@ -354,7 +372,7 @@
         <button
           type="button"
           (click)="prevTestimonial()"
-          aria-label="Previous parent testimonial"
+          [attr.aria-label]="lang.pick('Previous parent testimonial', 'अघिल्लो अभिभावकको विचार')"
           class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] bg-white text-[var(--navy)] shadow-xs transition hover:border-[var(--blue)] hover:bg-[var(--blue)] hover:text-white cursor-pointer"
         >
           <svg lucideArrowLeft [size]="16" aria-hidden="true"></svg>
@@ -362,7 +380,7 @@
         <button
           type="button"
           (click)="nextTestimonial()"
-          aria-label="Next parent testimonial"
+          [attr.aria-label]="lang.pick('Next parent testimonial', 'अर्को अभिभावकको विचार')"
           class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] bg-white text-[var(--navy)] shadow-xs transition hover:border-[var(--blue)] hover:bg-[var(--blue)] hover:text-white cursor-pointer"
         >
           <svg lucideArrowRight [size]="16" aria-hidden="true"></svg>
@@ -378,7 +396,7 @@
         (pointerup)="onTestimonialPointerUp($event)"
         (pointercancel)="onTestimonialPointerCancel()"
       >
-        @for (item of parentTestimonials; track item.id; let idx = $index) {
+        @for (item of parentTestimonials(); track item.id; let idx = $index) {
           <article
             #testimonialCard
             (click)="idx !== activeTestimonial() && setTestimonial(idx)"
@@ -427,7 +445,7 @@
                     </p>
                   </div>
                   <span class="text-[11px] font-semibold tracking-wider uppercase text-[var(--muted-ink)]">
-                    Pragyan Paathshala
+                    {{ lang.pick('Pragyan Paathshala', 'प्रज्ञा पाठशाला') }}
                   </span>
                 </div>
               </div>
@@ -437,12 +455,12 @@
       </div>
     </div>
 
-    <div class="mt-4 flex items-center justify-center gap-2" role="tablist" aria-label="Testimonial slides">
-      @for (item of parentTestimonials; track item.id; let idx = $index) {
+    <div class="mt-4 flex items-center justify-center gap-2" role="tablist" [attr.aria-label]="lang.pick('Testimonial slides', 'अभिभावक विचार स्लाइडहरू')">
+      @for (item of parentTestimonials(); track item.id; let idx = $index) {
         <button
           type="button"
           (click)="setTestimonial(idx)"
-          [attr.aria-label]="'Go to testimonial ' + (idx + 1)"
+          [attr.aria-label]="lang.pick('Go to testimonial ' + (idx + 1), 'अभिभावक विचार ' + (idx + 1) + ' मा जानुहोस्')"
           [attr.aria-selected]="activeTestimonial() === idx"
           [class]="
             'h-2.5 rounded-full transition-all duration-300 cursor-pointer ' +
@@ -464,21 +482,20 @@
   >
     <div data-gsap-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div class="max-w-2xl">
-        <app-eyebrow>Student Life</app-eyebrow>
+        <app-eyebrow>{{ lang.pick('Student Life', 'विद्यार्थी जीवन') }}</app-eyebrow>
         <h2
           id="home-life-heading"
           class="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--navy)]"
         >
-          Life at Our School
+          {{ lang.pick('Life at Our School', 'हाम्रो विद्यालयको जीवन') }}
         </h2>
         <p class="mt-3 text-[15px] sm:text-base text-[var(--muted-ink)]">
-          From daily classroom discussions to outdoor play and creative projects, every school day
-          is built around active student participation.
+          {{ lang.pick('From daily classroom discussions to outdoor play and creative projects, every school day is built around active student participation.', 'दैनिक कक्षाकोठा छलफलदेखि बाहिरी खेलकुद र सिर्जनशील परियोजनासम्म, विद्यालयको हरेक दिन सक्रिय विद्यार्थी सहभागितामा आधारित हुन्छ।') }}
         </p>
       </div>
       <div class="shrink-0">
         <app-action-link to="/activities" variant="primary">
-          Explore Student Life
+          {{ lang.pick('Explore Student Life', 'विद्यार्थी जीवन हेर्नुहोस्') }}
         </app-action-link>
       </div>
     </div>
@@ -518,16 +535,15 @@
     class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)]"
   >
     <div data-gsap-reveal class="max-w-2xl">
-      <app-eyebrow>Events &amp; Notices</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Events & Notices', 'कार्यक्रम र सूचनाहरू') }}</app-eyebrow>
       <h2
         id="home-updates-heading"
         class="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--navy)]"
       >
-        What's Happening at Our School?
+        {{ lang.pick("What's Happening at Our School?", 'हाम्रो विद्यालयमा के भइरहेको छ?') }}
       </h2>
       <p class="mt-3 text-[15px] sm:text-base text-[var(--muted-ink)]">
-        Stay informed about upcoming school events, important announcements and calendar dates for
-        parents and students.
+        {{ lang.pick('Stay informed about upcoming school events, important announcements and calendar dates for parents and students.', 'अभिभावक र विद्यार्थीहरूका लागि आगामी विद्यालय कार्यक्रम, महत्त्वपूर्ण घोषणा र पात्रो मितिहरूबारे अद्यावधिक रहनुहोस्।') }}
       </p>
     </div>
 
@@ -535,12 +551,12 @@
       <!-- Upcoming Events -->
       <div data-gsap-card class="lg:col-span-5 rounded-2xl border border-[var(--line)] bg-white p-6">
         <div class="flex items-center justify-between gap-3 pb-4 border-b border-[var(--line)]">
-          <h3 class="text-lg font-bold text-[var(--navy)]">Upcoming Events</h3>
+          <h3 class="text-lg font-bold text-[var(--navy)]">{{ lang.pick('Upcoming Events', 'आगामी कार्यक्रमहरू') }}</h3>
           <a
             routerLink="/events"
             class="inline-flex items-center gap-1 text-sm font-semibold text-[var(--blue)] hover:text-[var(--navy)] transition-colors"
           >
-            View All Events
+            {{ lang.pick('View All Events', 'सबै कार्यक्रम हेर्नुहोस्') }}
             <svg lucideArrowRight [size]="14"></svg>
           </a>
         </div>
@@ -569,14 +585,13 @@
         } @else {
           <div class="py-8 text-center">
             <p class="text-sm text-[var(--muted-ink)]">
-              No upcoming events are scheduled right now. Check the events page for school calendar
-              updates.
+              {{ lang.pick('No upcoming events are scheduled right now. Check the events page for school calendar updates.', 'अहिले कुनै आगामी कार्यक्रम तय गरिएको छैन। विद्यालय पात्रो अद्यावधिकका लागि कार्यक्रम पृष्ठ हेर्नुहोस्।') }}
             </p>
             <a
               routerLink="/events"
               class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--blue)] hover:text-[var(--navy)]"
             >
-              Visit Events Page
+              {{ lang.pick('Visit Events Page', 'कार्यक्रम पृष्ठ हेर्नुहोस्') }}
               <svg lucideArrowRight [size]="14"></svg>
             </a>
           </div>
@@ -586,12 +601,12 @@
       <!-- Latest Notices -->
       <div data-gsap-card class="lg:col-span-7 rounded-2xl border border-[var(--line)] bg-white p-6">
         <div class="flex items-center justify-between gap-3 pb-4 border-b border-[var(--line)]">
-          <h3 class="text-lg font-bold text-[var(--navy)]">Latest Notices</h3>
+          <h3 class="text-lg font-bold text-[var(--navy)]">{{ lang.pick('Latest Notices', 'पछिल्ला सूचनाहरू') }}</h3>
           <a
             routerLink="/notices"
             class="inline-flex items-center gap-1 text-sm font-semibold text-[var(--blue)] hover:text-[var(--navy)] transition-colors"
           >
-            View All Notices
+            {{ lang.pick('View All Notices', 'सबै सूचना हेर्नुहोस्') }}
             <svg lucideArrowRight [size]="14"></svg>
           </a>
         </div>
@@ -617,20 +632,20 @@
   >
     <div data-gsap-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div class="max-w-2xl">
-        <app-eyebrow>Photo Gallery</app-eyebrow>
+        <app-eyebrow>{{ lang.pick('Photo Gallery', 'फोटो ग्यालेरी') }}</app-eyebrow>
         <h2
           id="home-gallery-heading"
           class="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--navy)]"
         >
-          Explore Our School
+          {{ lang.pick('Explore Our School', 'हाम्रो विद्यालय हेर्नुहोस्') }}
         </h2>
         <p class="mt-3 text-[15px] sm:text-base text-[var(--muted-ink)]">
-          A closer look at our classrooms, outdoor spaces and student activities in Surkhet.
+          {{ lang.pick('A closer look at our classrooms, outdoor spaces and student activities in Surkhet.', 'सुर्खेतस्थित हाम्रा कक्षाकोठा, बाहिरी परिसर र विद्यार्थी गतिविधिहरूको नजिकको झलक।') }}
         </p>
       </div>
       <div class="shrink-0">
         <app-action-link to="/gallery" variant="primary">
-          View Gallery
+          {{ lang.pick('View Gallery', 'ग्यालेरी हेर्नुहोस्') }}
         </app-action-link>
       </div>
     </div>
@@ -645,7 +660,7 @@
           @if (album.cover?.url; as coverUrl) {
             <img
               [src]="coverUrl"
-              [alt]="album.cover?.alt || album.title || 'Featured gallery album'"
+              [alt]="album.cover?.alt || album.title || lang.pick('Featured gallery album', 'विशेष ग्यालेरी एल्बम')"
               loading="lazy"
               class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
@@ -653,7 +668,7 @@
         </div>
         <div class="flex flex-col justify-center p-6 sm:p-8 md:col-span-6">
           <span class="inline-flex w-fit items-center rounded-full bg-[var(--blue-light)] px-3 py-1 text-xs font-semibold text-[var(--blue-deep)]">
-            Featured Album &bull; {{ album.photos_count }} {{ album.photos_count === 1 ? 'photo' : 'photos' }}
+            {{ lang.pick('Featured Album', 'विशेष एल्बम') }} &bull; {{ album.photos_count }} {{ album.photos_count === 1 ? lang.pick('photo', 'तस्बिर') : lang.pick('photos', 'तस्बिरहरू') }}
           </span>
           <h3 class="mt-3 text-xl sm:text-2xl font-bold text-[var(--navy)] group-hover:text-[var(--blue)]">
             {{ album.title }}
@@ -664,7 +679,7 @@
             </p>
           }
           <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--blue)]">
-            Explore album
+            {{ lang.pick('Explore album', 'एल्बम हेर्नुहोस्') }}
             <svg lucideArrowRight [size]="16" class="transition-transform group-hover:translate-x-0.5"></svg>
           </span>
         </div>
@@ -675,7 +690,7 @@
       <div
         class="mt-8 flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
         role="group"
-        aria-label="Filter homepage photos by album category"
+        [attr.aria-label]="lang.pick('Filter homepage photos by album category', 'एल्बम श्रेणीअनुसार तस्बिर छान्नुहोस्')"
       >
         <button
           type="button"
@@ -688,7 +703,7 @@
               : 'border-[var(--line)] bg-white text-[#485770] hover:border-[#9eb8f1] hover:text-[var(--blue-deep)]')
           "
         >
-          All
+          {{ lang.pick('All', 'सबै') }}
         </button>
         @for (category of homeGalleryCategories(); track category.id) {
           <button
@@ -727,25 +742,24 @@
     class="admission-band relative isolate overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-6 p-[clamp(25px,4.5vw,55px)] rounded-[22px] text-white bg-[var(--blue-deep)] after:content-[''] after:absolute after:-z-10 after:w-[390px] after:h-[390px] after:border after:border-[#fdd41936] after:rounded-full after:-right-[65px] after:-top-[190px] after:shadow-[0_0_0_28px_#fdd4190e,0_0_0_60px_#fdd4190e] [&_:focus-visible]:outline-[var(--gold)]"
   >
     <div class="max-w-2xl">
-      <app-eyebrow>Admissions · Early Childhood to Grade 10</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Admissions · Early Childhood to Grade 10', 'भर्ना · पूर्व-प्राथमिकदेखि कक्षा १० सम्म') }}</app-eyebrow>
       <h2
         id="home-cta-heading"
         class="mt-3 text-[clamp(1.55rem,3.1vw,2.6rem)] font-bold leading-[1.15] [text-wrap:initial]"
       >
-        Join Our School Community
+        {{ lang.pick('Join Our School Community', 'हाम्रो विद्यालय समुदायमा आबद्ध हुनुहोस्') }}
       </h2>
       <p class="mt-2.5 text-[#edf3ff] text-[15px] sm:text-base">
-        Give your child a supportive place to learn, grow and discover. Explore our admissions
-        process or contact our school office in Latikoili, Surkhet.
+        {{ lang.pick('Give your child a supportive place to learn, grow and discover. Explore our admissions process or contact our school office in Latikoili, Surkhet.', 'आफ्नो नानीबाबुलाई सिक्ने, हुर्कने र खोज गर्ने सहयोगी वातावरण दिनुहोस्। हाम्रो भर्ना प्रक्रिया हेर्नुहोस् वा लाटीकोइली, सुर्खेतस्थित विद्यालय कार्यालयमा सम्पर्क गर्नुहोस्।') }}
       </p>
     </div>
 
     <div class="flex flex-wrap items-center gap-[11px] shrink-0">
       <app-action-link to="/admissions" variant="gold" icon="diagonal">
-        Explore Admissions
+        {{ lang.pick('Explore Admissions', 'भर्ना विवरण हेर्नुहोस्') }}
       </app-action-link>
       <app-action-link to="/contact" variant="light-outline" icon="none">
-        Contact Us
+        {{ lang.pick('Contact Us', 'सम्पर्क गर्नुहोस्') }}
       </app-action-link>
     </div>
   </div>

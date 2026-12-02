@@ -14,6 +14,7 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmInput } from '@spartan-ng/helm/input';
 import { HlmLabel } from '@spartan-ng/helm/label';
 import { HlmTextarea } from '@spartan-ng/helm/textarea';
+import { LanguageService } from '../../../core/services/language.service';
 import { SchoolContentService } from '../../../core/services/school-content.service';
 
 let nextFormId = 0;
@@ -35,6 +36,7 @@ let nextFormId = 0;
   templateUrl: './inquiry-form.component.html',
 })
 export class InquiryFormComponent {
+  protected readonly lang = inject(LanguageService);
   private readonly fb = inject(FormBuilder);
   private readonly content = inject(SchoolContentService);
 

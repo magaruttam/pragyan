@@ -1,5 +1,5 @@
 <app-page-intro
-  label="Events & Notices"
+  [label]="lang.pick('Events & Notices', 'कार्यक्रम तथा सूचनाहरू')"
   [title]="sectionMeta().label"
   [description]="sectionMeta().description"
 />
@@ -8,7 +8,7 @@
   class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] pt-[39px] pb-[clamp(40px,4.5vw,68px)]"
   [attr.aria-label]="sectionMeta().label"
 >
-  <nav class="flex flex-wrap gap-2 mb-4" aria-label="School updates">
+  <nav class="flex flex-wrap gap-2 mb-4" [attr.aria-label]="lang.pick('School updates', 'विद्यालय अपडेटहरू')">
     @for (tab of tabs; track tab.key) {
       <a
         class="px-4 py-2 border border-[var(--line)] rounded-full text-[13px] font-semibold text-[#485770] bg-white transition-colors duration-150 hover:text-[var(--blue-deep)] hover:border-[#9eb8f1] [&.active]:text-white [&.active]:border-[var(--blue)] [&.active]:bg-[var(--blue)]"
@@ -22,14 +22,14 @@
 
   @if (!hasOfficialItems()) {
     <p class="mb-4 text-[13px] text-[var(--muted-ink)]">
-      No official {{ kind() }} have been published here. The entries below are sample content.
+      {{ lang.pick('No official ' + kind() + ' have been published here. The entries below are sample content.', 'यहाँ हालसम्म कुनै आधिकारिक ' + kindLabel() + ' प्रकाशित गरिएका छैनन्। तलका विवरणहरू नमुना सामग्री हुन्।') }}
     </p>
   }
 
   @if (items().length > 1) {
     <app-filters
       [categories]="categories()"
-      [label]="'Filter ' + kind() + ' by category'"
+      [label]="lang.pick('Filter ' + kind() + ' by category', 'वर्ग अनुसार ' + kindLabel() + ' छान्नुहोस्')"
       [active]="category()"
       (categoryChange)="category.set($event)"
     />
@@ -51,9 +51,9 @@
             <a
               class="group mt-auto inline-flex items-center w-fit gap-2 text-[var(--blue-deep)] text-[13px] font-bold hover:underline underline-offset-4"
               [routerLink]="content.updatePath(item)"
-              [attr.aria-label]="'View details: ' + item.title"
+              [attr.aria-label]="lang.pick('View details: ', 'विवरण हेर्नुहोस्: ') + item.title"
             >
-              View details
+              {{ lang.pick('View details', 'विवरण हेर्नुहोस्') }}
               <svg class="shrink-0 transition-transform duration-180 group-hover:translate-x-[3px]" lucideArrowRight [size]="16"></svg>
             </a>
           </div>

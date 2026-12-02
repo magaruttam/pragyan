@@ -23,6 +23,7 @@ import {
 } from '@lucide/angular';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { LanguageService } from '../../../core/services/language.service';
 import { SchoolContentService } from '../../../core/services/school-content.service';
 import {
   STUDENT_ACHIEVEMENTS,
@@ -49,6 +50,7 @@ import { EyebrowComponent } from '../eyebrow/eyebrow.component';
   templateUrl: './achievement-showcase.component.html',
 })
 export class AchievementShowcaseComponent {
+  protected readonly lang = inject(LanguageService);
   private readonly hostRef = inject(ElementRef<HTMLElement>);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);

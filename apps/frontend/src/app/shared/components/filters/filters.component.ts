@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import { LanguageService } from '../../../core/services/language.service';
 
 @Component({
   selector: 'app-filters',
@@ -7,6 +8,7 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
   templateUrl: './filters.component.html',
 })
 export class FiltersComponent {
+  protected readonly lang = inject(LanguageService);
   readonly categories = input.required<string[]>();
   readonly active = input.required<string>();
   readonly label = input.required<string>();

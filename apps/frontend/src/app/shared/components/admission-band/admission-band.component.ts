@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { LanguageService } from '../../../core/services/language.service';
 import { ActionLinkComponent } from '../action-link/action-link.component';
 import { EyebrowComponent } from '../eyebrow/eyebrow.component';
 
@@ -9,4 +10,6 @@ import { EyebrowComponent } from '../eyebrow/eyebrow.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './admission-band.component.html',
 })
-export class AdmissionBandComponent {}
+export class AdmissionBandComponent {
+  protected readonly lang = inject(LanguageService);
+}

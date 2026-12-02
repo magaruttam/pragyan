@@ -14,7 +14,7 @@
       class="group mb-[5px] inline-flex items-center w-fit gap-2 text-[var(--blue-deep)] text-[13px] font-bold hover:underline underline-offset-4"
     >
       <svg class="shrink-0 transition-transform duration-180 group-hover:-translate-x-[3px]" lucideArrowLeft [size]="17"></svg>
-      Back to {{ sectionLabel() }}
+      {{ lang.pick('Back to ' + sectionLabel(), sectionLabel() + 'मा फर्कनुहोस्') }}
     </a>
 
     <app-update-meta [item]="item" />
@@ -24,7 +24,7 @@
         class="flex items-start gap-2 px-[13px] py-[11px] rounded-lg text-[var(--blue-deep)] bg-[var(--blue-light)] text-[13px]"
       >
         <svg class="shrink-0 mt-px" lucideInfo [size]="19"></svg>
-        <p>Editable sample content. This is not an official school announcement.</p>
+        <p>{{ lang.pick('Editable sample content. This is not an official school announcement.', 'सम्पादन योग्य नमुना सामग्री। यो विद्यालयको आधिकारिक सूचना होइन।') }}</p>
       </div>
     }
 

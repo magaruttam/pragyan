@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { LucideArrowRight } from '@lucide/angular';
 import { map } from 'rxjs';
 import type { UpdateKind } from '../../core/models/school.models';
+import { LanguageService } from '../../core/services/language.service';
 import { SchoolContentService } from '../../core/services/school-content.service';
 import { FiltersComponent } from '../../shared/components/filters/filters.component';
 import { NoticeListComponent } from '../../shared/components/notice-list/notice-list.component';
@@ -30,6 +31,7 @@ import { UpdateMetaComponent } from '../../shared/components/update-meta/update-
 export class UpdatesDirectoryComponent {
   private readonly route = inject(ActivatedRoute);
   protected readonly content = inject(SchoolContentService);
+  protected readonly lang = inject(LanguageService);
 
   protected readonly kind = toSignal(
     this.route.data.pipe(map((data) => (data['kind'] as UpdateKind) ?? 'events')),
@@ -46,6 +48,13 @@ export class UpdatesDirectoryComponent {
     .map(([key, meta]) => ({ key, label: meta.label }));
 
   protected readonly sectionMeta = computed(() => this.content.updateSections[this.kind()]);
+
+  protected readonly kindLabel = computed(() => {
+    const k = this.kind();
+    if (k === 'events') return this.lang.pick('events', 'कार्यक्रमहरू');
+    if (k === 'notices') return this.lang.pick('notices', 'सूचनाहरू');
+    return this.lang.pick('updates', 'अपडेटहरू');
+  });
 
   protected readonly items = computed(() =>
     this.content.updates().filter((item) => item.kind === this.kind()),

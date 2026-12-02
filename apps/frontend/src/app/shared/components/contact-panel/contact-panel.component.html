@@ -1,15 +1,14 @@
 <section
   class="mx-auto w-[min(100%-32px,1440px)] sm:w-[min(100%-64px,1440px)] py-[clamp(32px,4vw,52px)] grid grid-cols-1 min-[961px]:grid-cols-[0.88fr_1.12fr] items-start gap-[clamp(28px,5vw,72px)]"
-  aria-label="Contact and directions"
+  [attr.aria-label]="lang.pick('Contact and directions', 'सम्पर्क र दिशा')"
 >
   <div>
-    <app-eyebrow>Visit or get in touch</app-eyebrow>
+    <app-eyebrow>{{ lang.pick('Visit or get in touch', 'भेट्नुहोस् वा सम्पर्क गर्नुहोस्') }}</app-eyebrow>
     <h2 class="mt-3 text-[clamp(1.75rem,3vw,2.45rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--navy)]">
-      Find us in Surkhet
+      {{ lang.pick('Find us in Surkhet', 'सुर्खेतमा हामीलाई भेट्नुहोस्') }}
     </h2>
     <p class="mt-2.5 text-sm sm:text-[15px] leading-[1.65] text-[var(--muted-ink)] max-w-lg">
-      Reach our school office by phone, email, or WhatsApp, or visit our campus in Latikoili,
-      Birendranagar-9.
+      {{ lang.pick('Reach our school office by phone, email, or WhatsApp, or visit our campus in Latikoili, Birendranagar-9.', 'फोन, इमेल वा ह्वाट्सएपमार्फत हाम्रो विद्यालय कार्यालयमा सम्पर्क गर्नुहोस्, वा लाटीकोइली, वीरेन्द्रनगर-९ स्थित हाम्रो परिसरमा आउनुहोस्।') }}
     </p>
 
     <dl class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -21,7 +20,7 @@
         </span>
         <div class="min-w-0">
           <dt class="text-xs font-bold uppercase tracking-[0.06em] text-[var(--muted-ink)]">
-            Phone
+            {{ lang.pick('Phone', 'फोन') }}
           </dt>
           <dd class="mt-0.5 text-sm font-semibold text-[var(--navy)]">
             @if (school().phone; as phone) {
@@ -29,7 +28,7 @@
                 {{ phone }}
               </a>
             } @else {
-              <span class="text-[var(--muted-ink)] font-normal">Not yet published</span>
+              <span class="text-[var(--muted-ink)] font-normal">{{ lang.pick('Not yet published', 'अझै प्रकाशित गरिएको छैन') }}</span>
             }
           </dd>
         </div>
@@ -43,7 +42,7 @@
         </span>
         <div class="min-w-0">
           <dt class="text-xs font-bold uppercase tracking-[0.06em] text-[var(--muted-ink)]">
-            Email
+            {{ lang.pick('Email', 'इमेल') }}
           </dt>
           <dd class="mt-0.5 text-sm font-semibold text-[var(--navy)] break-all">
             @if (school().email; as email) {
@@ -51,7 +50,7 @@
                 {{ email }}
               </a>
             } @else {
-              <span class="text-[var(--muted-ink)] font-normal">Not yet published</span>
+              <span class="text-[var(--muted-ink)] font-normal">{{ lang.pick('Not yet published', 'अझै प्रकाशित गरिएको छैन') }}</span>
             }
           </dd>
         </div>
@@ -71,7 +70,7 @@
           </span>
           <div class="min-w-0">
             <dt class="text-xs font-bold uppercase tracking-[0.06em] text-[var(--muted-ink)]">
-              WhatsApp
+              {{ lang.pick('WhatsApp', 'ह्वाट्सएप') }}
             </dt>
             <dd class="mt-0.5 text-sm font-semibold text-[var(--navy)]">
               <a
@@ -95,10 +94,10 @@
         </span>
         <div class="min-w-0">
           <dt class="text-xs font-bold uppercase tracking-[0.06em] text-[var(--muted-ink)]">
-            Office hours
+            {{ lang.pick('Office hours', 'कार्यालय समय') }}
           </dt>
           <dd class="mt-0.5 text-sm font-semibold text-[var(--navy)]">
-            {{ school().officeHours ?? 'Please confirm with the school' }}
+            {{ school().officeHours ?? lang.pick('Please confirm with the school', 'कृपया विद्यालयसँग यकिन गर्नुहोस्') }}
           </dd>
         </div>
       </div>
@@ -113,7 +112,7 @@
         </span>
         <div class="min-w-0">
           <dt class="text-xs font-bold uppercase tracking-[0.06em] text-[var(--muted-ink)]">
-            School address
+            {{ lang.pick('School address', 'विद्यालयको ठेगाना') }}
           </dt>
           <dd class="mt-0.5 text-sm font-semibold text-[var(--navy)]">
             {{ school().address }}
@@ -135,10 +134,10 @@
       </span>
       <span class="min-w-0">
         <strong class="block text-sm font-bold text-[var(--navy)]">
-          Open in Google Maps
+          {{ lang.pick('Open in Google Maps', 'गुगल म्यापमा खोल्नुहोस्') }}
         </strong>
         <small class="block text-xs text-[var(--muted-ink)]">
-          Latikoili, Birendranagar-9, Surkhet
+          {{ lang.pick('Latikoili, Birendranagar-9, Surkhet', 'लाटीकोइली, वीरेन्द्रनगर-९, सुर्खेत') }}
         </small>
       </span>
       <svg

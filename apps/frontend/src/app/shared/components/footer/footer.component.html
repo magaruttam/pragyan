@@ -5,50 +5,50 @@
     <div class="max-[960px]:col-span-full">
       <app-brand />
       <p class="max-w-[240px] mt-[15px]">
-        A child-centered school in Surkhet, Nepal, where curiosity and confidence grow together.
+        {{ lang.pick('A child-centered school in Surkhet, Nepal, where curiosity and confidence grow together.', 'सुर्खेत, नेपालस्थित बालकेन्द्रित विद्यालय, जहाँ जिज्ञासा र आत्मविश्वास सँगसँगै बढ्छन्।') }}
       </p>
     </div>
 
     <div>
-      <h2 class="text-white text-sm tracking-[-0.015em] mb-3.5">Explore</h2>
+      <h2 class="text-white text-sm tracking-[-0.015em] mb-3.5">{{ lang.pick('Explore', 'अन्वेषण गर्नुहोस्') }}</h2>
       <a class="flex w-fit items-center gap-1.5 mt-2 hover:text-white hover:underline" routerLink="/about">
-        About Us
+        {{ lang.pick('About Us', 'हाम्रो बारेमा') }}
       </a>
       <a class="flex w-fit items-center gap-1.5 mt-2 hover:text-white hover:underline" routerLink="/academics">
-        Academics
+        {{ lang.pick('Academics', 'शैक्षिक कार्यक्रम') }}
       </a>
       <a class="flex w-fit items-center gap-1.5 mt-2 hover:text-white hover:underline" routerLink="/activities">
-        Student Life
+        {{ lang.pick('Student Life', 'विद्यार्थी जीवन') }}
       </a>
       <a class="flex w-fit items-center gap-1.5 mt-2 hover:text-white hover:underline" routerLink="/gallery">
-        Gallery
+        {{ lang.pick('Gallery', 'ग्यालेरी') }}
       </a>
     </div>
 
     <div>
-      <h2 class="text-white text-sm tracking-[-0.015em] mb-3.5">School information</h2>
+      <h2 class="text-white text-sm tracking-[-0.015em] mb-3.5">{{ lang.pick('School information', 'विद्यालय जानकारी') }}</h2>
       <a class="flex w-fit items-center gap-1.5 mt-2 hover:text-white hover:underline" routerLink="/admissions">
-        Admissions
+        {{ lang.pick('Admissions', 'भर्ना') }}
       </a>
       <a class="flex w-fit items-center gap-1.5 mt-2 hover:text-white hover:underline" routerLink="/facilities">
-        Facilities
+        {{ lang.pick('Facilities', 'सुविधाहरू') }}
       </a>
       <a class="flex w-fit items-center gap-1.5 mt-2 hover:text-white hover:underline" routerLink="/teachers">
-        Teachers
+        {{ lang.pick('Teachers', 'शिक्षकहरू') }}
       </a>
       <a class="flex w-fit items-center gap-1.5 mt-2 hover:text-white hover:underline" routerLink="/news">
-        News
+        {{ lang.pick('News', 'समाचार') }}
       </a>
       <a class="flex w-fit items-center gap-1.5 mt-2 hover:text-white hover:underline" routerLink="/events">
-        Events
+        {{ lang.pick('Events', 'कार्यक्रमहरू') }}
       </a>
       <a class="flex w-fit items-center gap-1.5 mt-2 hover:text-white hover:underline" routerLink="/notices">
-        Notices
+        {{ lang.pick('Notices', 'सूचनाहरू') }}
       </a>
     </div>
 
     <div>
-      <h2 class="text-white text-sm tracking-[-0.015em] mb-3.5">Find us</h2>
+      <h2 class="text-white text-sm tracking-[-0.015em] mb-3.5">{{ lang.pick('Find us', 'हामीलाई भेट्नुहोस्') }}</h2>
       <p>{{ school().address }}</p>
       @if (school().phone; as phone) {
         <a class="flex w-fit items-center gap-1.5 mt-2 hover:text-white hover:underline" [href]="'tel:' + phone">
@@ -76,10 +76,10 @@
         target="_blank"
         rel="noreferrer"
       >
-        Get directions <svg lucideArrowUpRight [size]="14"></svg>
+        {{ lang.pick('Get directions', 'दिशा हेर्नुहोस्') }} <svg lucideArrowUpRight [size]="14"></svg>
       </a>
       <a class="flex w-fit items-center gap-1.5 mt-2 hover:text-white hover:underline" routerLink="/contact">
-        Contact
+        {{ lang.pick('Contact', 'सम्पर्क') }}
       </a>
     </div>
   </div>
@@ -88,7 +88,7 @@
     class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] flex flex-col min-[461px]:flex-row justify-between gap-0.5 min-[461px]:gap-3 py-[17px] border-t border-white/15 text-[13px]"
   >
     <span>© {{ year }} {{ school().name }}.</span>
-    <span>Surkhet, Karnali Province, Nepal</span>
+    <span>{{ lang.pick('Surkhet, Karnali Province, Nepal', 'सुर्खेत, कर्णाली प्रदेश, नेपाल') }}</span>
   </div>
 </footer>
   

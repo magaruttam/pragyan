@@ -4,6 +4,7 @@ import {
   computed,
   effect,
   HostListener,
+  inject,
   input,
   signal,
 } from '@angular/core';
@@ -14,6 +15,7 @@ import {
   LucideExpand,
   LucideX,
 } from '@lucide/angular';
+import { LanguageService } from '../../../core/services/language.service';
 
 export interface FilmGalleryItem {
   src: string;
@@ -29,6 +31,7 @@ export interface FilmGalleryItem {
   templateUrl: './film-gallery-reel.component.html',
 })
 export class FilmGalleryReelComponent {
+  protected readonly lang = inject(LanguageService);
   readonly photos = input<readonly FilmGalleryItem[]>([]);
 
   protected readonly activeIndex = signal(0);

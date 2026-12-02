@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideArrowRight } from '@lucide/angular';
+import { LanguageService } from '../../core/services/language.service';
 import { EyebrowComponent } from '../../shared/components/eyebrow/eyebrow.component';
 import { PageIntroComponent } from '../../shared/components/page-intro/page-intro.component';
 import type { PublicTeacher, PublicTeachersResponse } from './teachers.models';
@@ -23,6 +24,7 @@ const DEFAULT_SUBJECTS = [
 })
 export class TeachersComponent {
   private readonly http = inject(HttpClient);
+  protected readonly lang = inject(LanguageService);
 
   protected readonly loading = signal(true);
   protected readonly teachers = signal<PublicTeacher[]>([]);

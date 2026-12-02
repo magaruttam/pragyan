@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideArrowRight } from '@lucide/angular';
+import { LanguageService } from '../../core/services/language.service';
 import { SchoolContentService } from '../../core/services/school-content.service';
 import { AdmissionStepsComponent } from '../../shared/components/admission-steps/admission-steps.component';
 import { EyebrowComponent } from '../../shared/components/eyebrow/eyebrow.component';
@@ -23,5 +24,11 @@ import { PageIntroComponent } from '../../shared/components/page-intro/page-intr
 })
 export class AdmissionsComponent {
   private readonly content = inject(SchoolContentService);
-  protected readonly introTitle = computed(() => `Admissions at ${this.content.school().name}`);
+  protected readonly lang = inject(LanguageService);
+  protected readonly introTitle = computed(() =>
+    this.lang.pick(
+      `Admissions at ${this.content.school().name}`,
+      `${this.content.school().name}मा भर्ना`,
+    ),
+  );
 }

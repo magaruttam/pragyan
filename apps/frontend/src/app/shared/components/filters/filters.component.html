@@ -11,7 +11,7 @@
           : 'text-[#485770] border-[var(--line)] bg-white hover:text-[var(--blue-deep)] hover:border-[#9eb8f1]')
       "
     >
-      {{ category }}
+      {{ category === 'All' ? lang.pick('All', 'सबै') : category }}
     </button>
   }
 </div>

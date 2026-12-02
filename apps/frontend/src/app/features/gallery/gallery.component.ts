@@ -22,6 +22,7 @@ import {
 } from 'rxjs';
 import { PublicGalleryAlbum } from '../../core/models/gallery.models';
 import { GalleryService } from '../../core/services/gallery.service';
+import { LanguageService } from '../../core/services/language.service';
 import { FiltersComponent } from '../../shared/components/filters/filters.component';
 import { PageIntroComponent } from '../../shared/components/page-intro/page-intro.component';
 
@@ -47,6 +48,7 @@ export class GalleryComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly galleryService = inject(GalleryService);
+  protected readonly lang = inject(LanguageService);
   private readonly retry$ = new Subject<void>();
 
   protected readonly loading = signal(true);
@@ -102,7 +104,12 @@ export class GalleryComponent {
         switchMap(({ page, category }) =>
           this.galleryService.getAlbums(page, category).pipe(
             catchError(() => {
-              this.error.set('We could not load the gallery albums right now. Please try again.');
+              this.error.set(
+                this.lang.pick(
+                  'We could not load the gallery albums right now. Please try again.',
+                  'अहिले ग्यालरी एल्बमहरू लोड गर्न सकिएन। कृपया पुनः प्रयास गर्नुहोस्।',
+                ),
+              );
               this.loading.set(false);
               return of(null);
             }),

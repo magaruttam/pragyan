@@ -24,6 +24,7 @@ import {
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { animate } from 'motion';
+import { LanguageService } from '../../core/services/language.service';
 import { SchoolContentService } from '../../core/services/school-content.service';
 import { AchievementShowcaseComponent } from '../../shared/components/achievement-showcase/achievement-showcase.component';
 import { ActionLinkComponent } from '../../shared/components/action-link/action-link.component';
@@ -55,6 +56,7 @@ import { NoticeListComponent } from '../../shared/components/notice-list/notice-
 })
 export class HomeComponent {
   protected readonly content = inject(SchoolContentService);
+  protected readonly lang = inject(LanguageService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly hostRef = inject(ElementRef<HTMLElement>);
   private readonly platformId = inject(PLATFORM_ID);
@@ -66,41 +68,56 @@ export class HomeComponent {
   private testimonialPointerStartX: number | null = null;
   private testimonialTimer: number | null = null;
   protected readonly activeTestimonial = signal(0);
-  protected readonly parentTestimonials = [
+  protected readonly parentTestimonials = computed(() => [
     {
       id: 'parent-1',
-      headline: 'Choosing Pragyan Paathshala has been one of the best decisions for our child’s future.',
-      quote:
+      headline: this.lang.pick(
+        'Choosing Pragyan Paathshala has been one of the best decisions for our child’s future.',
+        'प्रज्ञा पाठशाला छनोट गर्नु हाम्रो नानीबाबुको भविष्यका लागि सबैभन्दा राम्रो निर्णयहरूमध्ये एक भएको छ।',
+      ),
+      quote: this.lang.pick(
         'We are delighted with the nurturing environment and quality education at Pragyan Paathshala. The dedicated teachers encourage our child to explore new ideas, develop confidence, enhance creativity, and grow with strong values. We truly appreciate the school’s commitment to shaping bright and confident individuals.',
-      parentName: 'Dhurba Prasad Dahal',
-      parentRelation: 'Parent of Grade 4 & Grade 7 Students',
+        'प्रज्ञा पाठशालाको हेरचाहपूर्ण वातावरण र गुणस्तरीय शिक्षाबाट हामी अत्यन्तै खुसी छौं। समर्पित शिक्षकहरूले हाम्रो नानीबाबुलाई नयाँ विचार खोज्न, आत्मविश्वास विकास गर्न, सिर्जनशीलता बढाउन र असल मूल्यमान्यतासहित हुर्कन प्रोत्साहन गर्नुहुन्छ।',
+      ),
+      parentName: this.lang.pick('Dhurba Prasad Dahal', 'ध्रुव प्रसाद दाहाल'),
+      parentRelation: this.lang.pick('Parent of Grade 4 & Grade 7 Students', 'कक्षा ४ र कक्षा ७ का विद्यार्थीका अभिभावक'),
       photo: '/assets/images/teacher-1.jpg',
       stars: [1, 2, 3, 4, 5],
     },
     {
       id: 'parent-2',
-      headline: 'A strong foundation in both academics and character.',
-      quote:
+      headline: this.lang.pick(
+        'A strong foundation in both academics and character.',
+        'पढाइ र चरित्र निर्माण दुवैमा बलियो आधार।',
+      ),
+      quote: this.lang.pick(
         'What stands out most is how closely the teachers know every student. Beyond classroom lessons, our daughter has gained remarkable confidence through group projects, cultural programs, and daily reading habits.',
-      parentName: 'Sita Kumari Sharma',
-      parentRelation: 'Parent of Grade 6 Student',
+        'शिक्षकहरूले प्रत्येक विद्यार्थीलाई कति नजिकबाट चिन्नुहुन्छ भन्ने कुरा सबैभन्दा विशेष लाग्छ। कक्षाकोठाको पढाइबाहेक सामूहिक परियोजना, सांस्कृतिक कार्यक्रम र दैनिक पठन बानीबाट हाम्री छोरीमा उल्लेखनीय आत्मविश्वास बढेको छ।',
+      ),
+      parentName: this.lang.pick('Sita Kumari Sharma', 'सीता कुमारी शर्मा'),
+      parentRelation: this.lang.pick('Parent of Grade 6 Student', 'कक्षा ६ का विद्यार्थीका अभिभावक'),
       photo: '/assets/images/teacher-2.jpg',
       stars: [1, 2, 3, 4, 5],
     },
     {
       id: 'parent-3',
-      headline: 'Warm, disciplined, and genuinely caring school community.',
-      quote:
+      headline: this.lang.pick(
+        'Warm, disciplined, and genuinely caring school community.',
+        'आत्मीय, अनुशासित र साँच्चै हेरचाह गर्ने विद्यालय समुदाय।',
+      ),
+      quote: this.lang.pick(
         'From the early childhood years onward, the school has kept us closely involved in our son’s progress. Seeing him excited to go to school every morning gives us complete peace of mind.',
-      parentName: 'Ramesh Bahadur Thapa',
-      parentRelation: 'Parent of Grade 2 Student',
+        'पूर्व-प्राथमिक तहदेखि नै विद्यालयले हाम्रो छोराको प्रगतिमा हामीलाई नजिकबाट सहभागी गराउँदै आएको छ। हरेक बिहान ऊ उत्साहित भएर विद्यालय गएको देख्दा हामीलाई पूर्ण सन्तोष मिल्छ।',
+      ),
+      parentName: this.lang.pick('Ramesh Bahadur Thapa', 'रमेश बहादुर थापा'),
+      parentRelation: this.lang.pick('Parent of Grade 2 Student', 'कक्षा २ का विद्यार्थीका अभिभावक'),
       photo: '/assets/images/teacher-3.jpg',
       stars: [1, 2, 3, 4, 5],
     },
-  ];
+  ]);
 
   protected setTestimonial(index: number, resetAutoplay = true): void {
-    const total = this.parentTestimonials.length;
+    const total = this.parentTestimonials().length;
     if (total === 0) return;
     this.activeTestimonial.set((index + total) % total);
     if (resetAutoplay) {
@@ -112,7 +129,7 @@ export class HomeComponent {
     this.stopTestimonialAutoplay();
     if (
       !isPlatformBrowser(this.platformId) ||
-      this.parentTestimonials.length <= 1 ||
+      this.parentTestimonials().length <= 1 ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
       return;
@@ -178,7 +195,7 @@ export class HomeComponent {
   }
 
   protected getTestimonialOffset(index: number): number {
-    const total = this.parentTestimonials.length;
+    const total = this.parentTestimonials().length;
     if (total <= 1) return 0;
     let diff = index - this.activeTestimonial();
     const half = total / 2;
@@ -187,52 +204,60 @@ export class HomeComponent {
     return diff;
   }
 
-  protected readonly academicStages = [
+  protected readonly academicStages = computed(() => [
     {
       id: 'early-childhood',
       step: '01',
-      title: 'Early Childhood Education',
-      grades: 'Nursery – UKG',
-      focus: 'Play-based foundation',
+      title: this.lang.pick('Early Childhood Education', 'पूर्व-प्राथमिक शिक्षा'),
+      grades: this.lang.pick('Nursery – UKG', 'नर्सरी – युकेजी'),
+      focus: this.lang.pick('Play-based foundation', 'खेलमा आधारित आधार'),
       accentClass: 'from-[#3898e6] to-[var(--blue)]',
       badgeClass: 'border-sky-200/80 bg-sky-50 text-[var(--blue-deep)]',
-      shortDescription:
+      shortDescription: this.lang.pick(
         'A warm, play-based start where young learners build communication, curiosity, creativity, and social confidence.',
+        'साना बालबालिकाले संवाद, जिज्ञासा, सिर्जनशीलता र सामाजिक आत्मविश्वास विकास गर्ने आत्मीय तथा खेलमा आधारित सुरुवात।',
+      ),
     },
     {
       id: 'primary',
       step: '02',
-      title: 'Primary Level',
-      grades: 'Grades 1–5',
-      focus: 'Core literacy & numeracy',
+      title: this.lang.pick('Primary Level', 'प्राथमिक तह'),
+      grades: this.lang.pick('Grades 1–5', 'कक्षा १–५'),
+      focus: this.lang.pick('Core literacy & numeracy', 'आधारभूत साक्षरता र गणित'),
       accentClass: 'from-[#3898e6] to-[var(--blue)]',
       badgeClass: 'border-sky-200/80 bg-sky-50 text-[var(--blue-deep)]',
-      shortDescription:
+      shortDescription: this.lang.pick(
         'Strong foundations in literacy, numeracy, core subjects, classroom discussions, and positive learning habits.',
+        'साक्षरता, गणित, मुख्य विषयहरू, कक्षाकोठा छलफल र सकारात्मक सिकाइ बानीमा बलियो आधार।',
+      ),
     },
     {
       id: 'lower-secondary',
       step: '03',
-      title: 'Lower Secondary Level',
-      grades: 'Grades 6–8',
-      focus: 'Inquiry & collaboration',
+      title: this.lang.pick('Lower Secondary Level', 'निम्न माध्यमिक तह'),
+      grades: this.lang.pick('Grades 6–8', 'कक्षा ६–८'),
+      focus: this.lang.pick('Inquiry & collaboration', 'अन्वेषण र सहकार्य'),
       accentClass: 'from-[var(--blue)] to-[var(--blue-deep)]',
       badgeClass: 'border-blue-200/80 bg-[#eef5fc] text-[var(--blue-deep)]',
-      shortDescription:
+      shortDescription: this.lang.pick(
         'Deeper subject understanding, critical thinking, project-based collaboration, and personal responsibility.',
+        'विषयगत गहिरो समझ, समालोचनात्मक सोच, परियोजनामा आधारित सहकार्य र व्यक्तिगत जिम्मेवारी।',
+      ),
     },
     {
       id: 'secondary',
       step: '04',
-      title: 'Secondary Level',
-      grades: 'Grades 9–10',
-      focus: 'SEE readiness & mastery',
+      title: this.lang.pick('Secondary Level', 'माध्यमिक तह'),
+      grades: this.lang.pick('Grades 9–10', 'कक्षा ९–१०'),
+      focus: this.lang.pick('SEE readiness & mastery', 'एसईई तयारी र दक्षता'),
       accentClass: 'from-[var(--blue)] to-[var(--blue-deep)]',
       badgeClass: 'border-blue-200/80 bg-[#eef5fc] text-[var(--blue-deep)]',
-      shortDescription:
+      shortDescription: this.lang.pick(
         'Structured subject learning, regular assessments, and focused guidance for Secondary Education Examination (SEE) readiness.',
+        'व्यवस्थित विषयगत सिकाइ, नियमित मूल्याङ्कन र माध्यमिक शिक्षा परीक्षा (SEE) तयारीका लागि विशेष मार्गदर्शन।',
+      ),
     },
-  ];
+  ]);
   protected readonly photos = this.content.photos;
   protected readonly featuredAlbum = this.content.featuredAlbum;
   protected readonly homeGalleryCategories = this.content.homeGalleryCategories;
@@ -484,55 +509,67 @@ export class HomeComponent {
 
   protected readonly dynamicBeyondClassroom = computed(() => [
     {
-      title: 'Sports and Games',
-      description: 'Staying healthy, active, and learning teamwork and fair play.',
+      title: this.lang.pick('Sports and Games', 'खेलकुद'),
+      description: this.lang.pick(
+        'Staying healthy, active, and learning teamwork and fair play.',
+        'स्वस्थ र सक्रिय रहँदै सामूहिक भावना र खेल अनुशासन सिक्ने।',
+      ),
       ...this.pickSectionPhoto(
         ['sports', 'games', 'athletics', 'physical'],
         0,
         '/assets/images/sports.webp',
-        'Students playing outdoor sports together',
+        this.lang.pick('Students playing outdoor sports together', 'विद्यार्थीहरू सँगै बाहिरी खेल खेल्दै'),
       ),
     },
     {
-      title: 'Arts and Creativity',
-      description: 'Expressing ideas through drawing, painting, music, and creative work.',
+      title: this.lang.pick('Arts and Creativity', 'कला र सिर्जनशीलता'),
+      description: this.lang.pick(
+        'Expressing ideas through drawing, painting, music, and creative work.',
+        'चित्रकला, रङ, सङ्गीत र सिर्जनात्मक कार्यमार्फत विचार व्यक्त गर्ने।',
+      ),
       ...this.pickSectionPhoto(
         ['art', 'arts', 'creativity', 'cultural', 'music'],
         1,
         '/assets/images/art.webp',
-        'Student painting with bright colors',
+        this.lang.pick('Student painting with bright colors', 'चम्किला रङहरूले चित्र बनाउँदै विद्यार्थी'),
       ),
     },
     {
-      title: 'Practical Learning',
-      description: 'Connecting classroom lessons with hands-on projects and real discovery.',
+      title: this.lang.pick('Practical Learning', 'व्यावहारिक सिकाइ'),
+      description: this.lang.pick(
+        'Connecting classroom lessons with hands-on projects and real discovery.',
+        'कक्षाकोठाको पाठलाई प्रयोगात्मक परियोजना र वास्तविक खोजसँग जोड्ने।',
+      ),
       ...this.pickSectionPhoto(
         ['science', 'lab', 'academic', 'learning', 'practical'],
         2,
         '/assets/images/outdoor.webp',
-        'Students observing nature outdoors',
+        this.lang.pick('Students observing nature outdoors', 'बाहिर प्रकृतिको अवलोकन गर्दै विद्यार्थीहरू'),
       ),
     },
     {
-      title: 'Extracurricular Activities',
-      description: 'Exploring new interests, building confidence, and working together.',
+      title: this.lang.pick('Extracurricular Activities', 'अतिरिक्त क्रियाकलाप'),
+      description: this.lang.pick(
+        'Exploring new interests, building confidence, and working together.',
+        'नयाँ रुचिहरू पत्ता लगाउने, आत्मविश्वास बढाउने र सँगै काम गर्ने।',
+      ),
       ...this.pickSectionPhoto(
         ['events', 'celebration', 'activities', 'extracurricular', 'clubs'],
         3,
         '/assets/images/learning-together.webp',
-        'Students collaborating on a group activity',
+        this.lang.pick('Students collaborating on a group activity', 'सामूहिक क्रियाकलापमा सहकार्य गर्दै विद्यार्थीहरू'),
       ),
     },
   ]);
 
-  protected readonly whyChoosePoints = [
-    'Supportive Learning Environment',
-    'Student-Centered Learning',
-    'Personal Growth and Development',
-    'Practical and Creative Learning',
-    'Positive Values and Discipline',
-    'Supportive Teachers and School Community',
-  ];
+  protected readonly whyChoosePoints = computed(() => [
+    this.lang.pick('Supportive Learning Environment', 'सहयोगी सिकाइ वातावरण'),
+    this.lang.pick('Student-Centered Learning', 'विद्यार्थी-केन्द्रित सिकाइ'),
+    this.lang.pick('Personal Growth and Development', 'व्यक्तिगत विकास र प्रगति'),
+    this.lang.pick('Practical and Creative Learning', 'व्यावहारिक र सिर्जनशील सिकाइ'),
+    this.lang.pick('Positive Values and Discipline', 'सकारात्मक मूल्यमान्यता र अनुशासन'),
+    this.lang.pick('Supportive Teachers and School Community', 'सहयोगी शिक्षक र विद्यालय समुदाय'),
+  ]);
 
   protected readonly dynamicLifePhotos = computed(() => [
     {
@@ -540,9 +577,9 @@ export class HomeComponent {
         ['classroom', 'campus', 'academic'],
         0,
         '/assets/images/classroom.webp',
-        'Students learning together in a classroom',
+        this.lang.pick('Students learning together in a classroom', 'कक्षाकोठामा सँगै सिक्दै विद्यार्थीहरू'),
       ),
-      caption: 'Classroom Collaboration',
+      caption: this.lang.pick('Classroom Collaboration', 'कक्षाकोठा सहकार्य'),
       spanClass: 'md:col-span-2 md:row-span-2 min-h-[240px] md:min-h-[380px]',
     },
     {
@@ -550,9 +587,9 @@ export class HomeComponent {
         ['art', 'arts', 'creativity', 'cultural'],
         1,
         '/assets/images/art.webp',
-        'Creative arts activity',
+        this.lang.pick('Creative arts activity', 'सिर्जनशील कला गतिविधि'),
       ),
-      caption: 'Creative Expression',
+      caption: this.lang.pick('Creative Expression', 'सिर्जनशील अभिव्यक्ति'),
       spanClass: 'min-h-[180px]',
     },
     {
@@ -560,9 +597,9 @@ export class HomeComponent {
         ['sports', 'games', 'athletics'],
         2,
         '/assets/images/sports.webp',
-        'Students playing outdoors',
+        this.lang.pick('Students playing outdoors', 'बाहिर खेल्दै विद्यार्थीहरू'),
       ),
-      caption: 'Sports & Play',
+      caption: this.lang.pick('Sports & Play', 'खेलकुद र मनोरञ्जन'),
       spanClass: 'min-h-[180px]',
     },
     {
@@ -570,9 +607,9 @@ export class HomeComponent {
         ['early', 'learning', 'teaching'],
         3,
         '/assets/images/early-learning.webp',
-        'Teacher guiding young learners',
+        this.lang.pick('Teacher guiding young learners', 'साना विद्यार्थीहरूलाई मार्गदर्शन गर्दै शिक्षक'),
       ),
-      caption: 'Caring Guidance',
+      caption: this.lang.pick('Caring Guidance', 'स्नेहपूर्ण मार्गदर्शन'),
       spanClass: 'min-h-[180px]',
     },
     {
@@ -580,9 +617,9 @@ export class HomeComponent {
         ['events', 'celebration', 'outdoor', 'activities'],
         4,
         '/assets/images/outdoor.webp',
-        'Outdoor discovery',
+        this.lang.pick('Outdoor discovery', 'बाहिरी अन्वेषण'),
       ),
-      caption: 'Outdoor Discovery',
+      caption: this.lang.pick('Outdoor Discovery', 'बाहिरी अन्वेषण'),
       spanClass: 'min-h-[180px]',
     },
   ]);

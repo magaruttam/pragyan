@@ -6,17 +6,21 @@
     class="mx-auto grid w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
   >
     <div class="lg:col-span-6">
-      <app-eyebrow>Curriculum</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Curriculum', 'पाठ्यक्रम') }}</app-eyebrow>
       <h1
         class="mt-4 text-4xl font-extrabold tracking-tight text-[var(--navy)] sm:text-5xl"
         style="font-family: var(--heading)"
       >
-        Learning That Builds<br />
-        <span class="text-[var(--blue)]">Knowledge and Skills</span>
+        {{ lang.pick('Learning That Builds', 'निर्माण गर्ने सिकाइ:') }}<br />
+        <span class="text-[var(--blue)]">{{ lang.pick('Knowledge and Skills', 'ज्ञान र सीप') }}</span>
       </h1>
       <p class="mt-5 max-w-xl text-base leading-relaxed text-[#46536a] sm:text-lg">
-        An effective learning journey encourages students to develop knowledge, strengthen
-        essential skills, explore new ideas, and build the confidence to face future challenges.
+        {{
+          lang.pick(
+            'An effective learning journey encourages students to develop knowledge, strengthen essential skills, explore new ideas, and build the confidence to face future challenges.',
+            'प्रभावकारी सिकाइ यात्राले विद्यार्थीहरूलाई ज्ञान विकास गर्न, आवश्यक सीप सुदृढ गर्न, नयाँ विचार अन्वेषण गर्न र भविष्यका चुनौतीहरूको सामना गर्ने आत्मविश्वास निर्माण गर्न प्रोत्साहन गर्दछ।'
+          )
+        }}
       </p>
     </div>
 
@@ -24,7 +28,12 @@
       <div class="overflow-hidden rounded-3xl border border-[var(--line)] bg-white p-2 shadow-lg">
         <img
           src="/assets/images/classroom.webp"
-          alt="Students engaged in classroom learning at Pragyan Paathshala"
+          [alt]="
+            lang.pick(
+              'Students engaged in classroom learning at Pragyan Paathshala',
+              'प्रज्ञान पाठशालामा कक्षाकोठा सिकाइमा संलग्न विद्यार्थीहरू'
+            )
+          "
           class="aspect-[4/3] w-full rounded-2xl object-cover"
         />
       </div>
@@ -37,23 +46,26 @@
   class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] py-8 sm:py-12"
 >
   <div class="mx-auto max-w-3xl text-center">
-    <app-eyebrow>Curriculum Introduction</app-eyebrow>
+    <app-eyebrow>{{ lang.pick('Curriculum Introduction', 'पाठ्यक्रम परिचय') }}</app-eyebrow>
     <h2
       class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
       style="font-family: var(--heading)"
     >
-      A Foundation for Meaningful Learning
+      {{ lang.pick('A Foundation for Meaningful Learning', 'अर्थपूर्ण सिकाइको आधार') }}
     </h2>
     <p class="mt-4 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
-      Learning is about developing an understanding of the world, building essential skills, and
-      discovering new possibilities. Our academic learning experiences aim to encourage students to
-      engage with different learning areas and develop knowledge that supports their growth.
+      {{
+        lang.pick(
+          'Learning is about developing an understanding of the world, building essential skills, and discovering new possibilities. Our academic learning experiences aim to encourage students to engage with different learning areas and develop knowledge that supports their growth.',
+          'सिकाइ भनेको संसारको बुझाइ विकास गर्नु, आवश्यक सीप निर्माण गर्नु र नयाँ सम्भावनाहरू पत्ता लगाउनु हो। हाम्रो शैक्षिक सिकाइ अनुभवहरूले विद्यार्थीहरूलाई विभिन्न सिकाइ क्षेत्रहरूमा संलग्न हुन र उनीहरूको विकासमा सहयोग पुग्ने ज्ञान आर्जन गर्न प्रोत्साहन गर्दछ।'
+        )
+      }}
     </p>
   </div>
 
   <!-- Learning Areas Grid -->
   <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-    @for (area of learningAreas; track area.title) {
+    @for (area of learningAreas(); track area.title) {
       <article
         class="flex flex-col rounded-2xl border border-[var(--line)] bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-[var(--blue)]/40 hover:shadow-md"
       >
@@ -79,19 +91,23 @@
     class="mx-auto grid w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] grid-cols-1 gap-8 lg:grid-cols-2"
   >
     <article class="rounded-3xl border border-[var(--line)] bg-white p-7 shadow-sm sm:p-9">
-      <app-eyebrow>Conceptual Depth</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Conceptual Depth', 'अवधारणात्मक गहिराइ') }}</app-eyebrow>
       <h2
         class="mt-3 text-2xl font-bold text-[var(--navy)] sm:text-3xl"
         style="font-family: var(--heading)"
       >
-        Beyond Memorizing, Toward Understanding
+        {{ lang.pick('Beyond Memorizing, Toward Understanding', 'कण्ठस्थभन्दा पर, बुझाइतर्फ') }}
       </h2>
       <p class="mt-3 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
-        Meaningful learning encourages students to understand concepts, ask questions, explore
-        ideas, apply knowledge, and develop skills that help them learn independently.
+        {{
+          lang.pick(
+            'Meaningful learning encourages students to understand concepts, ask questions, explore ideas, apply knowledge, and develop skills that help them learn independently.',
+            'अर्थपूर्ण सिकाइले विद्यार्थीहरूलाई अवधारणा बुझ्न, प्रश्न सोध्न, विचार अन्वेषण गर्न, ज्ञान प्रयोग गर्न र स्वतन्त्र रूपमा सिक्न मद्दत गर्ने सीप विकास गर्न प्रोत्साहन गर्दछ।'
+          )
+        }}
       </p>
       <ul class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        @for (point of understandingPoints; track point) {
+        @for (point of understandingPoints(); track point) {
           <li class="flex items-center gap-2 text-sm font-semibold text-[var(--navy)]">
             <svg lucideCheckCircle2 [size]="16" class="shrink-0 text-[var(--blue)]"></svg>
             <span>{{ point }}</span>
@@ -101,22 +117,25 @@
     </article>
 
     <article class="rounded-3xl border border-[var(--line)] bg-white p-7 shadow-sm sm:p-9">
-      <app-eyebrow>Academic Progress &amp; Assessment</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Academic Progress & Assessment', 'शैक्षिक प्रगति र मूल्याङ्कन') }}</app-eyebrow>
       <h2
         class="mt-3 text-2xl font-bold text-[var(--navy)] sm:text-3xl"
         style="font-family: var(--heading)"
       >
-        Understanding Progress, Encouraging Improvement
+        {{ lang.pick('Understanding Progress, Encouraging Improvement', 'प्रगतिको बुझाइ, सुधारमा प्रोत्साहन') }}
       </h2>
       <p class="mt-3 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
-        Academic progress is an important part of the learning journey. Assessments and learning
-        feedback can help students understand their progress, identify areas for improvement, and
-        continue developing their academic abilities.
+        {{
+          lang.pick(
+            'Academic progress is an important part of the learning journey. Assessments and learning feedback can help students understand their progress, identify areas for improvement, and continue developing their academic abilities.',
+            'शैक्षिक प्रगति सिकाइ यात्राको महत्वपूर्ण अंश हो। मूल्याङ्कन र सिकाइ प्रतिक्रियाले विद्यार्थीहरूलाई आफ्नो प्रगति बुझ्न, सुधारका क्षेत्रहरू पहिचान गर्न र शैक्षिक क्षमता निरन्तर विकास गर्न मद्दत गर्दछन्।'
+          )
+        }}
       </p>
       <div class="mt-6 overflow-hidden rounded-2xl border border-[var(--line)]">
         <img
           src="/assets/images/early-learning.webp"
-          alt="Guided learning and student feedback"
+          [alt]="lang.pick('Guided learning and student feedback', 'निर्देशित सिकाइ र विद्यार्थी प्रतिक्रिया')"
           loading="lazy"
           class="h-44 w-full object-cover"
         />
@@ -133,21 +152,21 @@
     class="rounded-3xl bg-gradient-to-br from-[var(--navy)] via-[var(--blue-deep)] to-[var(--blue)] px-6 py-12 text-center text-white shadow-lg sm:px-12"
   >
     <h2 class="text-2xl font-extrabold sm:text-3xl" style="font-family: var(--heading)">
-      Explore the Learning Journey
+      {{ lang.pick('Explore the Learning Journey', 'सिकाइ यात्रा अन्वेषण गर्नुहोस्') }}
     </h2>
     <div class="mt-7 flex flex-wrap justify-center gap-3.5">
       <a
         routerLink="/academics/levels"
         class="inline-flex items-center gap-2 rounded-xl bg-[var(--gold)] px-6 py-3 text-sm font-bold text-[var(--navy)] transition hover:bg-[#ffe14d]"
       >
-        <span>Academic Levels</span>
+        <span>{{ lang.pick('Academic Levels', 'शैक्षिक तहहरू') }}</span>
         <svg lucideArrowRight [size]="16"></svg>
       </a>
       <a
         routerLink="/contact"
         class="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/20"
       >
-        <span>Contact Our School</span>
+        <span>{{ lang.pick('Contact Our School', 'विद्यालयमा सम्पर्क गर्नुहोस्') }}</span>
       </a>
     </div>
   </div>

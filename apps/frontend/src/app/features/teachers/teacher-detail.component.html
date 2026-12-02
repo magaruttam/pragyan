@@ -6,7 +6,7 @@
     class="inline-flex items-center gap-2 text-[13px] font-semibold text-[var(--blue-deep)] transition hover:underline underline-offset-4"
   >
     <svg lucideArrowLeft [size]="15"></svg>
-    <span>Back to All Teachers</span>
+    <span>{{ lang.pick('Back to All Teachers', 'सबै शिक्षकमा फर्कनुहोस्') }}</span>
   </a>
 
   @if (loading()) {
@@ -23,15 +23,15 @@
     </div>
   } @else if (notFound() || !teacher()) {
     <div class="mt-8 rounded-2xl border border-[var(--line)] bg-white px-6 py-14 text-center">
-      <h1 class="text-2xl font-bold text-[var(--ink)]">Teacher Profile Not Found</h1>
+      <h1 class="text-2xl font-bold text-[var(--ink)]">{{ lang.pick('Teacher Profile Not Found', 'शिक्षकको प्रोफाइल फेला परेन') }}</h1>
       <p class="mt-2 text-sm text-[var(--muted-ink)]">
-        The requested teacher profile is unavailable or no longer listed.
+        {{ lang.pick('The requested teacher profile is unavailable or no longer listed.', 'अनुरोध गरिएको शिक्षकको प्रोफाइल उपलब्ध छैन वा सूचीबाट हटाइएको छ।') }}
       </p>
       <a
         routerLink="/teachers"
         class="mt-6 inline-flex items-center rounded-full bg-[var(--blue)] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[var(--blue-deep)]"
       >
-        View All Teachers
+        {{ lang.pick('View All Teachers', 'सबै शिक्षक हेर्नुहोस्') }}
       </a>
     </div>
   } @else {
@@ -59,7 +59,7 @@
 
       <!-- Profile Details Column -->
       <div class="lg:col-span-8">
-        <app-eyebrow>{{ profile.specialization || 'Faculty Member' }}</app-eyebrow>
+        <app-eyebrow>{{ profile.specialization || lang.pick('Faculty Member', 'संकाय सदस्य') }}</app-eyebrow>
 
         <h1 class="mt-3 text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
           {{ profile.fullName }}
@@ -75,16 +75,16 @@
         <dl class="mt-6 grid grid-cols-1 gap-4 border-y border-[var(--line)] py-5 sm:grid-cols-3">
           <div>
             <dt class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-ink)]">
-              Specialization
+              {{ lang.pick('Specialization', 'विशेषज्ञता') }}
             </dt>
             <dd class="mt-1 text-sm font-semibold text-[var(--ink)]">
-              {{ profile.specialization || 'General Studies' }}
+              {{ profile.specialization || lang.pick('General Studies', 'सामान्य अध्ययन') }}
             </dd>
           </div>
 
           <div>
             <dt class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-ink)]">
-              Academic Qualification
+              {{ lang.pick('Academic Qualification', 'शैक्षिक योग्यता') }}
             </dt>
             <dd class="mt-1 text-sm font-semibold text-[var(--ink)]">
               {{ profile.qualification || '—' }}
@@ -93,18 +93,18 @@
 
           <div>
             <dt class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-ink)]">
-              Teaching Experience
+              {{ lang.pick('Teaching Experience', 'शिक्षण अनुभव') }}
             </dt>
             <dd class="mt-1 text-sm font-semibold text-[var(--ink)]">
               @if (profile.experienceYears !== null && profile.experienceYears > 0) {
-                {{ profile.experienceYears }}+ {{ profile.experienceYears === 1 ? 'Year' : 'Years' }}
+                {{ profile.experienceYears }}+ {{ profile.experienceYears === 1 ? lang.pick('Year', 'वर्ष') : lang.pick('Years', 'वर्ष') }}
                 @if (profile.joiningDate) {
                   <span class="font-normal text-[var(--muted-ink)]">
-                    (Joined {{ profile.joiningDate }})
+                    ({{ lang.pick('Joined', 'संलग्न मिति') }} {{ profile.joiningDate }})
                   </span>
                 }
               } @else if (profile.joiningDate) {
-                Joined {{ profile.joiningDate }}
+                {{ lang.pick('Joined', 'संलग्न मिति') }} {{ profile.joiningDate }}
               } @else {
                 —
               }
@@ -114,15 +114,14 @@
 
         <!-- Biography -->
         <div class="mt-7">
-          <h2 class="text-base font-bold text-[var(--ink)]">Biography &amp; Teaching Approach</h2>
+          <h2 class="text-base font-bold text-[var(--ink)]">{{ lang.pick('Biography & Teaching Approach', 'जीवनी र शिक्षण शैली') }}</h2>
           @if (profile.bio) {
             <p class="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-[#53627a]">
               {{ profile.bio }}
             </p>
           } @else {
             <p class="mt-3 text-[15px] leading-relaxed text-[var(--muted-ink)]">
-              Dedicated educator at Pragyan Paathshala committed to nurturing curiosity, confidence,
-              and strong foundational understanding in every student.
+              {{ lang.pick('Dedicated educator at Pragyan Paathshala committed to nurturing curiosity, confidence, and strong foundational understanding in every student.', 'प्रत्येक विद्यार्थीमा जिज्ञासा, आत्मविश्वास र बलियो आधारभूत बुझाइ विकास गर्न प्रतिबद्ध प्रज्ञान पाठशालाका समर्पित शिक्षक।') }}
             </p>
           }
         </div>
@@ -133,12 +132,12 @@
     @if (otherTeachers().length > 0) {
       <div class="mt-16 border-t border-[var(--line)] pt-12">
         <div class="mb-6 flex items-center justify-between gap-4">
-          <h2 class="text-xl font-bold tracking-tight text-[var(--ink)]">More Teachers</h2>
+          <h2 class="text-xl font-bold tracking-tight text-[var(--ink)]">{{ lang.pick('More Teachers', 'अन्य शिक्षकहरू') }}</h2>
           <a
             routerLink="/teachers"
             class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--blue-deep)] hover:underline underline-offset-4"
           >
-            <span>All Teachers</span>
+            <span>{{ lang.pick('All Teachers', 'सबै शिक्षक') }}</span>
             <svg lucideArrowRight [size]="14"></svg>
           </a>
         </div>
@@ -168,7 +167,7 @@
               <div class="p-4">
                 <h3 class="text-base font-bold text-[var(--ink)]">{{ item.fullName }}</h3>
                 <p class="mt-0.5 text-xs font-medium text-[var(--blue-deep)]">
-                  {{ item.specialization || item.qualification || 'Faculty' }}
+                  {{ item.specialization || item.qualification || lang.pick('Faculty', 'संकाय') }}
                 </p>
               </div>
             </a>
