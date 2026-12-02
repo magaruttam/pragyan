@@ -120,18 +120,10 @@ export class SchoolContentService {
           icon: LucideHeartHandshake,
         },
         {
-          to: '/activities',
-          title: 'Student Life',
-          description:
-            'Explore sports, arts, clubs, outdoor learning and daily student experiences.',
-          icon: LucideVolleyball,
-        },
-        {
-          to: '/achievements',
-          title: 'Achievements',
-          description:
-            'Celebrating student milestones in academics, sports, creativity and competitions.',
-          icon: LucideTrophy,
+          to: '/teachers',
+          title: 'Our Team',
+          description: 'Meet the dedicated educators and staff guiding our students every day.',
+          icon: LucideUsersRound,
         },
       ],
     },
@@ -176,7 +168,26 @@ export class SchoolContentService {
         },
       ],
     },
-    { to: '/teachers', title: 'Our Team' },
+    {
+      to: '/activities',
+      title: 'Student Life',
+      children: [
+        {
+          to: '/activities',
+          title: 'Student Life Overview',
+          description:
+            'Explore sports, arts, clubs, outdoor learning and daily student experiences.',
+          icon: LucideVolleyball,
+        },
+        {
+          to: '/achievements',
+          title: 'Achievements',
+          description:
+            'Celebrating student milestones in academics, sports, creativity and competitions.',
+          icon: LucideTrophy,
+        },
+      ],
+    },
     { to: '/gallery', title: 'Gallery' },
     { to: '/events', title: 'Notices & Events' },
     { to: '/contact', title: 'Contact' },
@@ -199,16 +210,10 @@ export class SchoolContentService {
             icon: LucideHeartHandshake,
           },
           {
-            to: '/activities',
-            title: 'विद्यार्थी जीवन',
-            description: 'खेलकुद, कला, क्लब, बाह्य सिकाइ र दैनिक विद्यार्थी अनुभवहरू।',
-            icon: LucideVolleyball,
-          },
-          {
-            to: '/achievements',
-            title: 'उपलब्धिहरू',
-            description: 'शैक्षिक, खेलकुद, सिर्जनात्मकता र प्रतियोगितामा विद्यार्थी सफलताहरू।',
-            icon: LucideTrophy,
+            to: '/teachers',
+            title: 'हाम्रो टोली',
+            description: 'विद्यार्थीहरूलाई हरेक दिन मार्गदर्शन गर्ने समर्पित शिक्षक तथा कर्मचारीहरू।',
+            icon: LucideUsersRound,
           },
         ],
       },
@@ -248,7 +253,24 @@ export class SchoolContentService {
           },
         ],
       },
-      { to: '/teachers', title: 'हाम्रो टोली' },
+      {
+        to: '/activities',
+        title: 'विद्यार्थी जीवन',
+        children: [
+          {
+            to: '/activities',
+            title: 'विद्यार्थी जीवन सारांश',
+            description: 'खेलकुद, कला, क्लब, बाह्य सिकाइ र दैनिक विद्यार्थी अनुभवहरू।',
+            icon: LucideVolleyball,
+          },
+          {
+            to: '/achievements',
+            title: 'उपलब्धिहरू',
+            description: 'शैक्षिक, खेलकुद, सिर्जनात्मकता र प्रतियोगितामा विद्यार्थी सफलताहरू।',
+            icon: LucideTrophy,
+          },
+        ],
+      },
       { to: '/gallery', title: 'ग्यालेरी' },
       { to: '/events', title: 'सूचना र कार्यक्रम' },
       { to: '/contact', title: 'सम्पर्क' },

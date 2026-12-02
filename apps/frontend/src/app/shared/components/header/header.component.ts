@@ -39,6 +39,9 @@ import { BrandComponent } from '../brand/brand.component';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './header.component.html',
+  host: {
+    class: 'block sticky top-0 z-40',
+  },
 })
 export class HeaderComponent {
   private readonly router = inject(Router);
@@ -172,9 +175,9 @@ export class HeaderComponent {
       const delta = currentY - this.lastScrollY;
       if (currentY <= 40) {
         this.isHeaderHidden.set(false);
-      } else if (currentY > 80 && delta > 2) {
+      } else if (delta > 0 && currentY > 80) {
         this.isHeaderHidden.set(true);
-      } else if (delta < -2) {
+      } else if (delta < 0) {
         this.isHeaderHidden.set(false);
       }
       this.lastScrollY = currentY;

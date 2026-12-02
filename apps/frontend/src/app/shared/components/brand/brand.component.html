@@ -16,11 +16,18 @@
     >
       {{ lang.isNepali() ? school().nepali : school().name }}
     </strong>
-    <small
-      class="block truncate text-[var(--blue-deep)] in-[.site-footer]:text-[#ccd9ef] in-[.hero-overlay]:text-white/80 text-[7px] min-[380px]:text-[7.5px] sm:text-[8.5px] leading-none font-bold tracking-[0.03em] sm:tracking-[0.045em] uppercase transition-colors duration-200"
-    >
-      {{ lang.isNepali() ? 'अन्तर्राष्ट्रिय विद्यालय पुरस्कार २०२०-२३' : 'International School Award 2020-23' }}
-    </small>
+    <span class="flex min-w-0 items-center gap-1.5">
+      <img
+        class="block shrink-0 h-4 sm:h-5 w-auto object-contain in-[.site-footer]:rounded in-[.site-footer]:bg-white/95 in-[.site-footer]:p-px"
+        src="/assets/images/internation-logo.png"
+        alt=""
+      />
+      <small
+        class="block truncate text-[var(--blue-deep)] in-[.site-footer]:text-[#ccd9ef] in-[.hero-overlay]:text-white/80 text-[7px] min-[380px]:text-[7.5px] sm:text-[8.5px] leading-none font-bold tracking-[0.03em] sm:tracking-[0.045em] uppercase transition-colors duration-200"
+      >
+        {{ lang.isNepali() ? 'अन्तर्राष्ट्रिय विद्यालय पुरस्कार २०२०-२३' : 'International School Award 2020-23' }}
+      </small>
+    </span>
   </span>
 </a>
   
