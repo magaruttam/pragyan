@@ -4,7 +4,6 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Models\Concerns\HasSchoolRoles;
-use App\Support\Photo;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -41,11 +40,6 @@ class User extends Authenticatable
         return (int) ($this->status ?? 1) === 1;
     }
 
-    public function staff(): HasOne
-    {
-        return $this->hasOne(StaffMember::class);
-    }
-
     public function teacher(): HasOne
     {
         return $this->hasOne(Teacher::class);
@@ -60,7 +54,7 @@ class User extends Authenticatable
     {
         return $this->teacher?->profileImageUrl()
             ?: $this->student?->photoUrl()
-            ?: Photo::url($this->staff?->photo);
+            ?: null;
     }
 
     public function initials(): string

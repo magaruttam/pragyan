@@ -96,30 +96,14 @@ export class AdminDataService {
         { label: 'Students', icon: LucideGraduationCap, route: '/admin/students' },
         { label: 'Admission Inquiries', icon: LucideUserPlus, route: '/admin/admission-inquiries' },
         { label: 'Classes & Sections', icon: LucideLayers, route: '/admin/classes' },
-        { label: 'Assets', icon: LucideBox, route: '/admin/assets' },
-        { label: 'Stock / Inventory', icon: LucideBoxes, route: '/admin/inventory' },
         { label: 'Subjects', icon: LucideBook, route: '/admin/subjects' },
         { label: 'Teachers', icon: LucideBriefcase, route: '/admin/teachers' },
-        { label: 'Substitutes', icon: LucideRepeat, route: '/admin/substitutes' },
       ],
     },
     {
       section: 'Daily',
       items: [
-        { label: 'Timetable', icon: LucideCalendar, route: '/admin/timetable' },
-        { label: 'Attendance', icon: LucideUserCheck, route: '/admin/attendance' },
         { label: 'School Notices', icon: LucideMegaphone, route: '/admin/notices' },
-      ],
-    },
-    {
-      section: 'Academic',
-      items: [
-        { label: 'Exams', icon: LucideClipboardCheck, route: '/admin/exams' },
-        { label: 'Results / Marks', icon: LucideAward, route: '/admin/results' },
-        { label: 'Hall Tickets', icon: LucideTicket, route: '/admin/hall-tickets' },
-        { label: 'Discipline', icon: LucideShieldCheck, route: '/admin/discipline' },
-        { label: 'Conduct', icon: LucideBadgeCheck, route: '/admin/conduct' },
-        { label: 'Activities', icon: LucideTrophy, route: '/admin/activities' },
       ],
     },
     {

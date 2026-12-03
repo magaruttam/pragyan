@@ -2,38 +2,19 @@
 
 use App\Http\Controllers\Admin\AboutController;
 use App\Http\Controllers\Admin\AchievementController;
-use App\Http\Controllers\Admin\ActivityController;
-use App\Http\Controllers\Admin\AdmissionController;
 use App\Http\Controllers\Admin\AdmissionInquiryController;
-use App\Http\Controllers\Admin\AssetController;
-use App\Http\Controllers\Admin\AttendanceController;
-use App\Http\Controllers\Admin\ConductController;
-use App\Http\Controllers\Admin\DisciplineController;
-use App\Http\Controllers\Admin\ExamController;
-use App\Http\Controllers\Admin\ExamSetupController;
 use App\Http\Controllers\Admin\GalleryAlbumController;
-use App\Http\Controllers\Admin\HallTicketController;
 use App\Http\Controllers\Admin\HeroSlideController;
-use App\Http\Controllers\Admin\InventoryController;
-use App\Http\Controllers\Admin\MarksEntryController;
 use App\Http\Controllers\Admin\MediaFoundationController;
 use App\Http\Controllers\Admin\NewsStoryController;
 use App\Http\Controllers\Admin\NoticeController;
-use App\Http\Controllers\Admin\ParentController;
-use App\Http\Controllers\Admin\PublicAdmissionCycleController;
 use App\Http\Controllers\Admin\PublicIdentityController;
-use App\Http\Controllers\Admin\PublicPageController as AdminPublicPageController;
 use App\Http\Controllers\Admin\PublicPhotoSlotController;
-use App\Http\Controllers\Admin\PublicTeamProfileController;
-use App\Http\Controllers\Admin\PublicTranslationController;
-use App\Http\Controllers\Admin\ResultController;
 use App\Http\Controllers\Admin\SchoolClassController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\SubjectController;
-use App\Http\Controllers\Admin\SubstituteController;
 use App\Http\Controllers\Admin\TeacherController;
-use App\Http\Controllers\Admin\TimetableController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WebsiteSettingsController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
@@ -144,46 +125,9 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
 
         // Admissions
         Route::middleware('can:admissions.manage')->group(function (): void {
-            Route::get('/admin/admissions', [AdmissionController::class, 'index']);
-            Route::post('/admin/admissions', [AdmissionController::class, 'store']);
-            Route::patch('/admin/admissions/{admission}/status', [AdmissionController::class, 'updateStatus']);
-            Route::delete('/admin/admissions/{admission}', [AdmissionController::class, 'destroy']);
-
             Route::get('/admin/admission-inquiries', [AdmissionInquiryController::class, 'index']);
             Route::patch('/admin/admission-inquiries/{admissionInquiry}/status', [AdmissionInquiryController::class, 'updateStatus']);
             Route::delete('/admin/admission-inquiries/{admissionInquiry}', [AdmissionInquiryController::class, 'destroy']);
-        });
-
-        // Public Admissions Cycles
-        Route::prefix('admin/public-admissions')->middleware('can:public_admissions.manage')->group(function (): void {
-            Route::get('/', [PublicAdmissionCycleController::class, 'index']);
-            Route::post('/', [PublicAdmissionCycleController::class, 'store']);
-            Route::put('/{admissionCycle}', [PublicAdmissionCycleController::class, 'update']);
-            Route::patch('/{admissionCycle}/publish', [PublicAdmissionCycleController::class, 'publish']);
-            Route::patch('/{admissionCycle}/withdraw', [PublicAdmissionCycleController::class, 'withdraw']);
-            Route::patch('/{admissionCycle}/archive', [PublicAdmissionCycleController::class, 'archive']);
-        });
-
-        // Public Localisations
-        Route::prefix('admin/public-localisations')->group(function (): void {
-            Route::patch('/content/{translation}/revisions/{revision}/submit', [PublicTranslationController::class, 'submitContent']);
-            Route::patch('/content/{translation}/revisions/{revision}/approve', [PublicTranslationController::class, 'approveContent']);
-            Route::patch('/content/{translation}/revisions/{revision}/publish', [PublicTranslationController::class, 'publishContent']);
-            Route::patch('/content/{translation}/withdraw', [PublicTranslationController::class, 'withdrawContent']);
-            Route::patch('/content/{translation}/archive', [PublicTranslationController::class, 'archiveContent']);
-            Route::patch('/content/{translation}/restore', [PublicTranslationController::class, 'restoreContent']);
-            Route::patch('/site/{translation}/revisions/{revision}/submit', [PublicTranslationController::class, 'submitSite']);
-            Route::patch('/site/{translation}/revisions/{revision}/approve', [PublicTranslationController::class, 'approveSite']);
-            Route::patch('/site/{translation}/revisions/{revision}/publish', [PublicTranslationController::class, 'publishSite']);
-            Route::patch('/site/{translation}/withdraw', [PublicTranslationController::class, 'withdrawSite']);
-            Route::patch('/site/{translation}/archive', [PublicTranslationController::class, 'archiveSite']);
-            Route::patch('/site/{translation}/restore', [PublicTranslationController::class, 'restoreSite']);
-            Route::get('/site/{scope}', [PublicTranslationController::class, 'editSite'])->whereIn('scope', ['homepage', 'identity']);
-            Route::put('/site/{scope}', [PublicTranslationController::class, 'saveSite'])->whereIn('scope', ['homepage', 'identity']);
-            Route::get('/content/{contentType}/{contentId}', [PublicTranslationController::class, 'editContent'])
-                ->whereIn('contentType', PublicTranslationSource::TYPES)->whereNumber('contentId');
-            Route::put('/content/{contentType}/{contentId}', [PublicTranslationController::class, 'saveContent'])
-                ->whereIn('contentType', PublicTranslationSource::TYPES)->whereNumber('contentId');
         });
 
         // Public News
@@ -218,34 +162,6 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
             Route::delete('/{galleryAlbum}/feature', [GalleryAlbumController::class, 'unfeature'])->whereNumber('galleryAlbum');
         });
 
-        // Public Pages
-        Route::prefix('admin/public-pages')->group(function (): void {
-            Route::get('/', [AdminPublicPageController::class, 'index']);
-            Route::post('/{type}', [AdminPublicPageController::class, 'store'])->whereIn('type', ['about', 'academics']);
-            Route::put('/{publicPage}', [AdminPublicPageController::class, 'update']);
-            Route::patch('/{publicPage}/revisions/{revision}/submit', [AdminPublicPageController::class, 'submit']);
-            Route::patch('/{publicPage}/revisions/{revision}/approve', [AdminPublicPageController::class, 'approve']);
-            Route::patch('/{publicPage}/revisions/{revision}/publish', [AdminPublicPageController::class, 'publish']);
-            Route::patch('/{publicPage}/withdraw', [AdminPublicPageController::class, 'withdraw']);
-            Route::patch('/{publicPage}/cancel-schedule', [AdminPublicPageController::class, 'cancelSchedule']);
-            Route::patch('/{publicPage}/archive', [AdminPublicPageController::class, 'archive']);
-            Route::patch('/{publicPage}/restore', [AdminPublicPageController::class, 'restore']);
-        });
-
-        // Public Team
-        Route::prefix('admin/public-team')->group(function (): void {
-            Route::get('/', [PublicTeamProfileController::class, 'index']);
-            Route::post('/', [PublicTeamProfileController::class, 'store']);
-            Route::put('/{publicTeamProfile}', [PublicTeamProfileController::class, 'update']);
-            Route::patch('/{publicTeamProfile}/revisions/{revision}/submit', [PublicTeamProfileController::class, 'submit']);
-            Route::patch('/{publicTeamProfile}/revisions/{revision}/approve', [PublicTeamProfileController::class, 'approve']);
-            Route::patch('/{publicTeamProfile}/revisions/{revision}/publish', [PublicTeamProfileController::class, 'publish']);
-            Route::patch('/{publicTeamProfile}/withdraw', [PublicTeamProfileController::class, 'withdraw']);
-            Route::patch('/{publicTeamProfile}/cancel-schedule', [PublicTeamProfileController::class, 'cancelSchedule']);
-            Route::patch('/{publicTeamProfile}/archive', [PublicTeamProfileController::class, 'archive']);
-            Route::patch('/{publicTeamProfile}/restore', [PublicTeamProfileController::class, 'restore']);
-        });
-
         // Public Identity & Photos
         Route::get('/admin/public-identity', [PublicIdentityController::class, 'index']);
         Route::put('/admin/public-identity', [PublicIdentityController::class, 'update']);
@@ -260,12 +176,6 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
         Route::patch('/admin/hero-slides/{heroSlide}', [HeroSlideController::class, 'update'])->whereNumber('heroSlide');
         Route::delete('/admin/hero-slides/{heroSlide}', [HeroSlideController::class, 'destroy'])->whereNumber('heroSlide');
 
-        // Parents
-        Route::get('/admin/parents/export-csv', [ParentController::class, 'exportCsv']);
-        Route::post('/admin/parents/{parent}/link-child', [ParentController::class, 'linkChild']);
-        Route::delete('/admin/parents/{parent}/unlink-child/{student}', [ParentController::class, 'unlinkChild']);
-        Route::apiResource('/admin/parents', ParentController::class);
-
         // Subjects
         Route::get('/admin/subjects/export-csv', [SubjectController::class, 'exportCsv']);
         Route::apiResource('/admin/subjects', SubjectController::class);
@@ -278,32 +188,6 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
         Route::post('/admin/achievements/categories', [AchievementController::class, 'storeCategory']);
         Route::apiResource('/admin/achievements', AchievementController::class)->except(['show']);
 
-        // Assets
-        Route::post('/admin/assets/{asset}/issue', [AssetController::class, 'issueItem']);
-        Route::post('/admin/assets/{asset}/return', [AssetController::class, 'returnItem']);
-        Route::get('/admin/assets/export-csv', [AssetController::class, 'exportCsv']);
-        Route::apiResource('/admin/assets', AssetController::class)->except(['update']);
-
-        // Inventory
-        Route::post('/admin/inventory/{inventoryItem}/restock', [InventoryController::class, 'restock']);
-        Route::post('/admin/inventory/{inventoryItem}/dispense', [InventoryController::class, 'dispense']);
-        Route::apiResource('/admin/inventory', InventoryController::class)->parameters(['inventory' => 'inventoryItem']);
-
-        // Timetable
-        Route::prefix('admin/timetable')->group(function (): void {
-            Route::get('/', [TimetableController::class, 'index']);
-            Route::post('/', [TimetableController::class, 'store']);
-            Route::post('/periods', [TimetableController::class, 'storePeriodSlots']);
-            Route::delete('/periods/{period}', [TimetableController::class, 'destroyPeriodSlot']);
-        });
-
-        // Attendance
-        Route::prefix('admin/attendance')->group(function (): void {
-            Route::get('/', [AttendanceController::class, 'index']);
-            Route::post('/', [AttendanceController::class, 'store']);
-            Route::post('/copy-yesterday', [AttendanceController::class, 'copyFromYesterday']);
-        });
-
         // Notices
         Route::prefix('admin/notices')->group(function (): void {
             Route::get('/', [NoticeController::class, 'index']);
@@ -312,69 +196,6 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
             Route::patch('/{notice}/transition', [NoticeController::class, 'transition']);
             Route::delete('/{notice}', [NoticeController::class, 'destroy'])->middleware('can:notices.manage');
         });
-
-        // Substitutes
-        Route::apiResource('/admin/substitutes', SubstituteController::class)->except(['show', 'update']);
-    });
-
-    // Exams, Marks, Results & Hall Tickets
-    Route::prefix('admin')->group(function (): void {
-        Route::get('/exams', [ExamController::class, 'index'])->middleware('can:exams.view');
-        Route::middleware('can:exams.manage')->group(function (): void {
-            Route::post('/exams', [ExamController::class, 'store']);
-            Route::put('/exams/{exam}', [ExamController::class, 'update']);
-            Route::delete('/exams/{exam}', [ExamController::class, 'destroy']);
-            Route::get('/exams/{exam}/setup', [ExamSetupController::class, 'show']);
-            Route::put('/exams/{exam}/setup', [ExamSetupController::class, 'save']);
-            Route::post('/exams/{exam}/setup/load', [ExamSetupController::class, 'load']);
-            Route::post('/exams/{exam}/setup/add', [ExamSetupController::class, 'add']);
-            Route::post('/exams/{exam}/setup/copy', [ExamSetupController::class, 'copy']);
-            Route::delete('/exams/{exam}/setup/{examSubject}', [ExamSetupController::class, 'remove']);
-        });
-        Route::middleware('can:results.publish')->group(function (): void {
-            Route::post('/exams/{exam}/publish', [ExamController::class, 'publish']);
-            Route::post('/exams/{exam}/unpublish', [ExamController::class, 'unpublish']);
-        });
-
-        Route::get('/marks', [MarksEntryController::class, 'index'])->middleware('can:marks.view');
-        Route::put('/marks/{examSubject}', [MarksEntryController::class, 'save'])->middleware('can:marks.enter');
-        Route::post('/marks/{examSubject}/unlock', [MarksEntryController::class, 'unlock'])->middleware('can:marks.lock');
-        Route::get('/marks/assessments', [MarksEntryController::class, 'assessments'])->middleware('can:marks.view');
-        Route::put('/marks/{exam}/assessments', [MarksEntryController::class, 'saveAssessments'])->middleware('can:marks.enter');
-
-        Route::middleware('can:results.view')->group(function (): void {
-            Route::get('/results', [ResultController::class, 'index']);
-            Route::get('/results/{exam}/class/{schoolClass}/ledger', [ResultController::class, 'ledger']);
-            Route::get('/results/{exam}/class/{schoolClass}/marksheets', [ResultController::class, 'marksheets']);
-            Route::get('/results/{exam}/student/{student}/marksheet', [ResultController::class, 'marksheet']);
-        });
-
-        Route::get('/hall-tickets', [HallTicketController::class, 'index'])->middleware('can:exams.manage');
-    });
-
-    // Discipline
-    Route::prefix('admin')->group(function (): void {
-        Route::middleware('can:discipline.view')->group(function (): void {
-            Route::get('/discipline', [DisciplineController::class, 'index']);
-            Route::get('/discipline/csv', [DisciplineController::class, 'csv']);
-            Route::get('/discipline/{incident}/notice', [DisciplineController::class, 'notice']);
-        });
-        Route::post('/discipline', [DisciplineController::class, 'store'])->middleware('can:discipline.report');
-        Route::middleware('can:discipline.manage')->group(function (): void {
-            Route::put('/discipline/{incident}', [DisciplineController::class, 'update']);
-            Route::patch('/discipline/{incident}/close', [DisciplineController::class, 'close']);
-            Route::patch('/discipline/{incident}/notify', [DisciplineController::class, 'notify']);
-        });
-        Route::delete('/discipline/{incident}', [DisciplineController::class, 'destroy'])->middleware('can:discipline.delete');
-    });
-
-    // Conduct & Activities
-    Route::prefix('admin')->group(function (): void {
-        Route::get('/conduct', [ConductController::class, 'index'])->middleware('can:conduct.view');
-        Route::apiResource('/conduct', ConductController::class)->only(['store', 'update', 'destroy'])->middleware('can:conduct.manage');
-
-        Route::get('/activities', [ActivityController::class, 'index'])->middleware('can:activities.view');
-        Route::apiResource('/activities', ActivityController::class)->only(['store', 'update', 'destroy'])->middleware('can:activities.manage');
     });
 
     // Users
@@ -389,8 +210,6 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
             Route::post('/{user}/status', [UserController::class, 'toggleStatus']);
             Route::post('/{user}/reset-password', [UserController::class, 'resetPassword']);
             Route::post('/{user}/website', [UserController::class, 'toggleWebsite']);
-            Route::get('/{user}/editorial-access', [UserController::class, 'editorialAccess']);
-            Route::put('/{user}/editorial-access', [UserController::class, 'updateEditorialAccess']);
         });
         Route::delete('/{user}', [UserController::class, 'destroy'])->middleware('can:users.delete');
     });

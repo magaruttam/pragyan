@@ -5,9 +5,6 @@ namespace App\Services\Media;
 use App\Models\MediaAsset;
 use App\Models\MediaAttachment;
 use App\Models\PublicPhotoSlot;
-use App\Models\PublicPageRevision;
-use App\Models\PublicTeamProfileRevision;
-use App\Models\SchoolEvent;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -21,10 +18,7 @@ class MediaUsage
     // A class-string is intentionally safe before the News model is deployed.
     public const MORPH_MAP = [
         'homepage-hero' => Setting::class,
-        'public-event' => SchoolEvent::class,
         'news-story-revision' => 'App\\Models\\NewsStoryRevision',
-        'public-page-revision' => PublicPageRevision::class,
-        'public-team-profile-revision' => PublicTeamProfileRevision::class,
     ];
 
     public function owner(string $alias, int $id): Model

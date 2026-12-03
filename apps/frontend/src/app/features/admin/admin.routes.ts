@@ -145,23 +145,11 @@ export const ADMIN_ROUTES: Routes = [
         loadComponent: () =>
           import('./pages/settings/admin-settings.component').then((m) => m.AdminSettingsComponent),
       },
-      // Placeholder routes for all remaining Laravel admin modules
-      { path: 'assets', loadComponent: placeholder, data: { title: 'Assets', section: 'Records', icon: LucideBox } },
-      { path: 'inventory', loadComponent: placeholder, data: { title: 'Stock / Inventory', section: 'Records', icon: LucideBoxes } },
       {
         path: 'subjects',
         loadComponent: () =>
           import('./pages/subjects/admin-subjects.component').then((m) => m.AdminSubjectsComponent),
       },
-      { path: 'substitutes', loadComponent: placeholder, data: { title: 'Substitutes', section: 'Records', icon: LucideRepeat } },
-      { path: 'timetable', loadComponent: placeholder, data: { title: 'Timetable', section: 'Daily', icon: LucideCalendar } },
-      { path: 'attendance', loadComponent: placeholder, data: { title: 'Attendance', section: 'Daily', icon: LucideUserCheck } },
-      { path: 'exams', loadComponent: placeholder, data: { title: 'Exams', section: 'Academic', icon: LucideClipboardCheck } },
-      { path: 'results', loadComponent: placeholder, data: { title: 'Results / Marks', section: 'Academic', icon: LucideAward } },
-      { path: 'hall-tickets', loadComponent: placeholder, data: { title: 'Hall Tickets', section: 'Academic', icon: LucideTicket } },
-      { path: 'discipline', loadComponent: placeholder, data: { title: 'Discipline', section: 'Academic', icon: LucideShieldCheck } },
-      { path: 'conduct', loadComponent: placeholder, data: { title: 'Conduct', section: 'Academic', icon: LucideBadgeCheck } },
-      { path: 'activities', loadComponent: placeholder, data: { title: 'Activities', section: 'Academic', icon: LucideTrophy } },
       {
         path: 'users',
         loadComponent: () =>

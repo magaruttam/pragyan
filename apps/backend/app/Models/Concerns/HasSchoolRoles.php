@@ -2,7 +2,6 @@
 
 namespace App\Models\Concerns;
 
-use App\Models\PublicEditorialGrant;
 use App\Models\UserRole;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -51,11 +50,6 @@ trait HasSchoolRoles
             }
         }
 
-        return PublicEditorialGrant::allows($permission)
-            && PublicEditorialGrant::isEligibleRecipient($this)
-            && PublicEditorialGrant::query()
-                ->where('user_id', $this->getKey())
-                ->where('permission', $permission)
-                ->exists();
+        return false;
     }
 }

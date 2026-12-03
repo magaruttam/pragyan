@@ -1,14 +1,26 @@
 import { HttpClient } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
-  LucideArrowDown,
-  LucideArrowUp,
+  LucideArrowLeft,
+  LucideArrowRight,
   LucideCheck,
+  LucideEye,
+  LucideEyeOff,
   LucideImage,
+  LucidePlus,
   LucideTrash2,
   LucideUpload,
+  LucideX,
 } from '@lucide/angular';
+import { HlmAlertImports } from '@spartan-ng/helm/alert';
+import { HlmBadge } from '@spartan-ng/helm/badge';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmCardImports } from '@spartan-ng/helm/card';
+import { HlmInput } from '@spartan-ng/helm/input';
+import { HlmLabel } from '@spartan-ng/helm/label';
+import { HlmSkeleton } from '@spartan-ng/helm/skeleton';
+import { HlmTabsImports } from '@spartan-ng/helm/tabs';
 import { AdminConfirmService } from '../../services/admin-confirm.service';
 import { AdminFlashService } from '../../services/admin-flash.service';
 
@@ -20,17 +32,31 @@ export interface HeroSlideItem {
   isActive: boolean;
 }
 
+export type SlideFilterTab = 'all' | 'active' | 'hidden';
+
 @Component({
   selector: 'app-admin-public-photos',
   standalone: true,
   imports: [
     FormsModule,
+    HlmAlertImports,
+    HlmBadge,
+    HlmButton,
+    HlmCardImports,
+    HlmInput,
+    HlmLabel,
+    HlmSkeleton,
+    HlmTabsImports,
     LucideImage,
+    LucidePlus,
     LucideUpload,
-    LucideArrowUp,
-    LucideArrowDown,
+    LucideArrowLeft,
+    LucideArrowRight,
     LucideCheck,
+    LucideEye,
+    LucideEyeOff,
     LucideTrash2,
+    LucideX,
   ],
   templateUrl: './admin-public-photos.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -46,14 +72,31 @@ export class AdminPublicPhotosComponent {
   protected readonly slides = signal<HeroSlideItem[]>([]);
   protected readonly loading = signal(true);
   protected readonly uploading = signal(false);
+  protected readonly savingId = signal<number | null>(null);
   protected readonly uploadModalOpen = signal(false);
   protected readonly uploadError = signal<string | null>(null);
+  protected readonly filterTab = signal<SlideFilterTab>('all');
+  protected readonly isDragging = signal(false);
 
   protected readonly selectedFile = signal<File | null>(null);
   protected readonly previewUrl = signal<string | null>(null);
   protected readonly altText = signal('');
   protected readonly isActive = signal(true);
   protected readonly draftAltById = signal<Record<number, string>>({});
+
+  protected readonly activeCount = computed(
+    () => this.slides().filter((s) => s.isActive).length,
+  );
+  protected readonly hiddenCount = computed(
+    () => this.slides().filter((s) => !s.isActive).length,
+  );
+  protected readonly filteredSlides = computed(() => {
+    const tab = this.filterTab();
+    const list = this.slides();
+    if (tab === 'active') return list.filter((s) => s.isActive);
+    if (tab === 'hidden') return list.filter((s) => !s.isActive);
+    return list;
+  });
 
   constructor() {
     this.loadSlides();
@@ -94,19 +137,54 @@ export class AdminPublicPhotosComponent {
     this.uploadModalOpen.set(false);
   }
 
+  protected setFilterTab(tab: string): void {
+    if (tab === 'all' || tab === 'active' || tab === 'hidden') {
+      this.filterTab.set(tab);
+    }
+  }
+
+  protected isAltDirty(slide: HeroSlideItem): boolean {
+    const draft = (this.draftAltById()[slide.id] ?? slide.alt).trim();
+    return draft !== slide.alt.trim();
+  }
+
   protected onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0] ?? null;
-    this.selectedFile.set(file);
+    this.setSelectedFile(file);
+  }
 
+  protected onDragOver(event: DragEvent): void {
+    event.preventDefault();
+    this.isDragging.set(true);
+  }
+
+  protected onDragLeave(event: DragEvent): void {
+    event.preventDefault();
+    this.isDragging.set(false);
+  }
+
+  protected onDrop(event: DragEvent): void {
+    event.preventDefault();
+    this.isDragging.set(false);
+    const file = event.dataTransfer?.files?.[0] ?? null;
+    if (file) {
+      this.setSelectedFile(file);
+    }
+  }
+
+  protected clearSelectedFile(fileInput?: HTMLInputElement): void {
+    this.setSelectedFile(null);
+    if (fileInput) {
+      fileInput.value = '';
+    }
+  }
+
+  private setSelectedFile(file: File | null): void {
+    this.selectedFile.set(file);
     const prev = this.previewUrl();
     if (prev) URL.revokeObjectURL(prev);
-
-    if (file) {
-      this.previewUrl.set(URL.createObjectURL(file));
-    } else {
-      this.previewUrl.set(null);
-    }
+    this.previewUrl.set(file ? URL.createObjectURL(file) : null);
   }
 
   protected uploadSlide(fileInput: HTMLInputElement): void {
@@ -172,14 +250,20 @@ export class AdminPublicPhotosComponent {
 
   protected saveAlt(slide: HeroSlideItem): void {
     const alt = (this.draftAltById()[slide.id] ?? '').trim();
+    this.savingId.set(slide.id);
     this.http
       .patch<{ slide: HeroSlideItem }>(`/api/admin/hero-slides/${slide.id}`, { alt_text: alt })
       .subscribe({
         next: (res) => {
           this.slides.update((list) => list.map((s) => (s.id === slide.id ? res.slide : s)));
+          this.draftAltById.update((m) => ({ ...m, [slide.id]: res.slide.alt }));
+          this.savingId.set(null);
           this.flash.success('Slide caption updated.');
         },
-        error: () => this.flash.error('Failed to update slide.'),
+        error: () => {
+          this.savingId.set(null);
+          this.flash.error('Failed to update slide.');
+        },
       });
   }
 

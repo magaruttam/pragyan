@@ -2,8 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admission;
-use App\Models\DisciplineIncident;
+use App\Models\AdmissionInquiry;
 use App\Models\Notice;
 use App\Models\SchoolClass;
 use App\Models\Student;
@@ -28,20 +27,11 @@ class DashboardController extends Controller
             ];
 
             $stats[] = [
-                'label' => 'Pending admissions',
-                'value' => Admission::where('status', 'registered')->count(),
+                'label' => 'Pending inquiries',
+                'value' => AdmissionInquiry::where('status', 'pending')->count(),
                 'icon' => 'user-plus',
                 'tone' => 'sky',
             ];
-
-            if ($user->hasPermission('discipline.view')) {
-                $stats[] = [
-                    'label' => 'Open discipline cases',
-                    'value' => DisciplineIncident::whereIn('status', ['open', 'in_review'])->count(),
-                    'icon' => 'shield-alert',
-                    'tone' => 'rose',
-                ];
-            }
 
             if ($user->hasPermission('users.view')) {
                 $stats[] = [
