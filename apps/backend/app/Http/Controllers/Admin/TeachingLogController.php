@@ -62,7 +62,7 @@ class TeachingLogController extends Controller
             'perPage' => $perPage,
             'lessonPlans' => $lessonPlans,
             'teachers' => Teacher::orderBy('first_name')->get(),
-            'classes' => SchoolClass::orderBy('name')->get(),
+            'classes' => SchoolClass::orderBy('class_name')->get(),
             'subjects' => Subject::orderBy('name')->get(),
         ]);
     }
@@ -143,7 +143,7 @@ class TeachingLogController extends Controller
             'log_date' => ['required', 'date'],
             'period' => ['nullable', 'integer', 'min:1', 'max:12'],
             'teacher_id' => ['required', 'exists:teachers,id'],
-            'school_class_id' => ['required', 'exists:school_classes,id'],
+            'school_class_id' => ['required', 'exists:classes,id'],
             'subject_id' => ['required', 'exists:subjects,id'],
             'lesson_plan_id' => ['nullable', 'exists:lesson_plans,id'],
             'topic_covered' => ['required', 'string', 'max:255'],

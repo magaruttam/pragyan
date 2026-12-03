@@ -57,15 +57,25 @@ export interface AdminStudent {
   hasAllergies: boolean;
 }
 
+export interface AdminClassGroup {
+  id: number;
+  className: string;
+  level: string | null;
+  isActive: boolean;
+  sectionsCount: number;
+}
+
 export interface AdminSchoolClass {
   id: number;
+  classId: number;
   name: string;
-  section: 'A' | 'B' | 'C' | 'D';
-  academicYear: string;
+  level: string | null;
+  section: string;
   room: string;
-  capacity: number;
-  strength: number;
+  roomNumber: string | null;
   classTeacher: string;
+  classTeacherId: number | null;
+  isActive: boolean;
   status: 'active' | 'inactive';
 }
 

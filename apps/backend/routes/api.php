@@ -140,7 +140,11 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
         // Classes & Sections
         Route::get('/admin/classes', [SchoolClassController::class, 'index']);
         Route::post('/admin/classes', [SchoolClassController::class, 'store']);
+        Route::put('/admin/classes/{schoolClass}', [SchoolClassController::class, 'update']);
         Route::delete('/admin/classes/{id}', [SchoolClassController::class, 'destroy']);
+        Route::post('/admin/sections', [SchoolClassController::class, 'storeSection']);
+        Route::put('/admin/sections/{section}', [SchoolClassController::class, 'updateSection']);
+        Route::delete('/admin/sections/{section}', [SchoolClassController::class, 'destroySection']);
 
         // Admissions
         Route::middleware('can:admissions.manage')->group(function (): void {

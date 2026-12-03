@@ -20,11 +20,11 @@ class HallTicketController extends Controller
     {
         $request->validate([
             'exam_id' => 'nullable|exists:exams,id',
-            'class_id' => 'nullable|exists:school_classes,id',
+            'class_id' => 'nullable|exists:classes,id',
         ]);
 
         $exams = Exam::orderByDesc('id')->get();
-        $classes = SchoolClass::orderBy('name')->orderBy('section')->get();
+        $classes = SchoolClass::orderBy('class_name')->get();
 
         $classLabels = $classes->mapWithKeys(fn ($c) => [$c->id => $this->classLabel($c)]);
 

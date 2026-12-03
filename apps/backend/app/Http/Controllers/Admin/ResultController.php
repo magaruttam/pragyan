@@ -20,7 +20,7 @@ class ResultController extends Controller
         $exam = $exams->firstWhere('id', (int) $request->exam_id);
 
         $classes = $exam
-            ? SchoolClass::whereIn('id', ExamSubject::where('exam_id', $exam->id)->pluck('school_class_id'))->orderBy('name')->get()
+            ? SchoolClass::whereIn('id', ExamSubject::where('exam_id', $exam->id)->pluck('school_class_id'))->orderBy('class_name')->get()
             : collect();
         $class = $classes->firstWhere('id', (int) $request->class_id);
 

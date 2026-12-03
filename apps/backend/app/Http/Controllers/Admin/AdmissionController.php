@@ -26,7 +26,7 @@ class AdmissionController extends Controller
             'rejected' => Admission::where('status', 'rejected')->count(),
         ];
 
-        $classes = \App\Models\SchoolClass::pluck('name');
+        $classes = \App\Models\SchoolClass::pluck('class_name');
 
         return response()->json(compact('admissions', 'counts', 'status', 'classes'));
     }

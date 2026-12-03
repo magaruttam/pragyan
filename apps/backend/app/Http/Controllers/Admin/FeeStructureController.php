@@ -24,7 +24,7 @@ class FeeStructureController extends Controller
         $years = AcademicYear::options();
         $year = in_array($request->year, $years, true) ? $request->year : AcademicYear::current();
 
-        $classes = SchoolClass::orderBy('name')->get();
+        $classes = SchoolClass::orderBy('class_name')->get();
         $class = $classes->firstWhere('id', (int) $request->get('class_id', $classes->first()->id ?? 0));
 
         $heads = FeeHead::orderBy('id')->get();
@@ -58,7 +58,7 @@ class FeeStructureController extends Controller
     {
         $data = $request->validate([
             'academic_year' => ['required', 'regex:/^\d{4}-\d{4}$/'],
-            'class_id' => ['required', 'exists:school_classes,id'],
+            'class_id' => ['required', 'exists:classes,id'],
             'amounts' => ['nullable', 'array'],
             'amounts.*' => ['nullable', 'numeric', 'min:0', 'max:10000000'],
         ]);
@@ -95,10 +95,10 @@ class FeeStructureController extends Controller
     {
         $data = $request->validate([
             'from_year' => ['required', 'regex:/^\d{4}-\d{4}$/'],
-            'from_class_id' => ['required', 'exists:school_classes,id'],
+            'from_class_id' => ['required', 'exists:classes,id'],
             'to_year' => ['required', 'regex:/^\d{4}-\d{4}$/'],
             'target_ids' => ['required', 'array', 'min:1'],
-            'target_ids.*' => ['exists:school_classes,id'],
+            'target_ids.*' => ['exists:classes,id'],
             'increase_percent' => ['nullable', 'numeric', 'min:0', 'max:100'],
         ]);
 
@@ -149,7 +149,7 @@ class FeeStructureController extends Controller
     {
         $data = $request->validate([
             'academic_year' => ['required', 'regex:/^\d{4}-\d{4}$/'],
-            'class_id' => ['required', 'exists:school_classes,id'],
+            'class_id' => ['required', 'exists:classes,id'],
             'period' => ['required', Rule::in(AcademicYear::PERIODS)],
             'head_ids' => ['required', 'array', 'min:1'],
             'head_ids.*' => ['exists:fee_heads,id'],

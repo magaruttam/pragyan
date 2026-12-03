@@ -101,7 +101,7 @@ class FeeController extends Controller
             ->get()
             ->mapWithKeys(fn ($r) => [$r->student_id => ['due' => (float) $r->due, 'n' => (int) $r->n]]);
 
-        $classes = SchoolClass::orderBy('name')->get();
+        $classes = SchoolClass::orderBy('class_name')->get();
 
         $studentsJs = Student::all()->map(fn ($s) => [
             'id' => $s->id,
@@ -362,7 +362,7 @@ class FeeController extends Controller
         $rows = $this->applyTab($this->filtered($request), $request->get('tab', 'all'))
             ->orderByDesc('receipt_date')
             ->get();
-        $classNames = SchoolClass::pluck('name', 'id');
+        $classNames = SchoolClass::pluck('class_name', 'id');
 
         return response()->streamDownload(function () use ($rows, $classNames) {
             $out = fopen('php://output', 'w');

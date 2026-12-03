@@ -88,7 +88,7 @@ class DisciplineController extends Controller
             'class_id' => $s->school_class_id,
         ])->sortBy('name')->values();
 
-        $classes = SchoolClass::orderBy('name')->get();
+        $classes = SchoolClass::orderBy('class_name')->get();
 
         return response()->json([
             'incidents' => $incidents,
@@ -160,7 +160,7 @@ class DisciplineController extends Controller
     {
         $tab = $request->get('tab', 'all');
         $query = $this->applyTab($this->filtered($request), $tab)->orderByDesc('incident_date');
-        $classNames = SchoolClass::pluck('name', 'id');
+        $classNames = SchoolClass::pluck('class_name', 'id');
 
         return response()->streamDownload(function () use ($query, $classNames) {
             $out = fopen('php://output', 'w');

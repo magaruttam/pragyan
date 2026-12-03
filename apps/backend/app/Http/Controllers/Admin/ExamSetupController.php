@@ -14,7 +14,7 @@ class ExamSetupController extends Controller
 {
     public function show(Request $request, Exam $exam)
     {
-        $classes = SchoolClass::orderBy('name')->get();
+        $classes = SchoolClass::orderBy('class_name')->get();
         $class = $classes->firstWhere('id', (int) $request->get('class_id', $classes->first()->id ?? 0));
 
         $rows = $class
@@ -35,7 +35,7 @@ class ExamSetupController extends Controller
             return $r;
         }
 
-        $class = SchoolClass::findOrFail($request->validate(['class_id' => 'required|exists:school_classes,id'])['class_id']);
+        $class = SchoolClass::findOrFail($request->validate(['class_id' => 'required|exists:classes,id'])['class_id']);
 
         $subjects = Subject::orderBy('name')->get()->filter(function ($s) use ($class) {
             $ac = $s->assigned_classes;
@@ -66,7 +66,7 @@ class ExamSetupController extends Controller
         }
 
         $data = $request->validate([
-            'class_id' => 'required|exists:school_classes,id',
+            'class_id' => 'required|exists:classes,id',
             'subject_id' => 'required|exists:subjects,id',
         ]);
 
@@ -82,7 +82,7 @@ class ExamSetupController extends Controller
         }
 
         $data = $request->validate([
-            'class_id' => 'required|exists:school_classes,id',
+            'class_id' => 'required|exists:classes,id',
             'rows' => 'required|array',
             'rows.*.exam_date' => 'nullable|date',
             'rows.*.start_time' => 'nullable|date_format:H:i',
@@ -163,9 +163,9 @@ class ExamSetupController extends Controller
         }
 
         $data = $request->validate([
-            'class_id' => 'required|exists:school_classes,id',
+            'class_id' => 'required|exists:classes,id',
             'target_ids' => 'required|array|min:1',
-            'target_ids.*' => 'exists:school_classes,id',
+            'target_ids.*' => 'exists:classes,id',
         ]);
 
         $source = ExamSubject::where('exam_id', $exam->id)->where('school_class_id', $data['class_id'])->get();

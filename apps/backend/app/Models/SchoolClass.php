@@ -4,20 +4,45 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class SchoolClass extends Model
 {
     use HasFactory;
 
+    protected $table = 'classes';
+
     protected $fillable = [
-        'name',
-        'section',
+        'class_name',
+        'level',
+        'is_active',
     ];
 
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
+
+    public function sections(): HasMany
+    {
+        return $this->hasMany(Section::class, 'class_id');
+    }
+
+    public function getNameAttribute(): string
+    {
+        return (string) ($this->attributes['class_name'] ?? '');
+    }
+
+    public function getSectionAttribute(): ?string
+    {
+        if ($this->relationLoaded('sections')) {
+            return $this->sections->first()?->section_name;
+        }
+
+        return $this->sections()->orderBy('id')->value('section_name');
+    }
+
     /**
-     * Label shown in dropdowns / stored on students: "<name> <section>"
-     * (e.g. "Class 9 A"), trimmed — same format StudentController::index
-     * builds for the class filter.
+     * Label shown in dropdowns / stored on students: "<class_name>" or "<class_name> <section_name>".
      */
     public static function findByLabel(?string $label): ?self
     {
@@ -27,16 +52,19 @@ class SchoolClass extends Model
             return null;
         }
 
-        foreach (static::all() as $class) {
-            if (strcasecmp(trim($class->name.' '.$class->section), $label) === 0) {
-                return $class;
+        $exact = static::where('class_name', $label)->first();
+        if ($exact) {
+            return $exact;
+        }
+
+        foreach (static::with('sections')->get() as $class) {
+            foreach ($class->sections as $section) {
+                if (strcasecmp(trim($class->class_name.' '.$section->section_name), $label) === 0) {
+                    return $class;
+                }
             }
         }
 
-        // Fallback: the label may be the bare class name (only valid when
-        // that name is unambiguous, i.e. has a single section).
-        $matches = static::where('name', $label)->limit(2)->get();
-
-        return $matches->count() === 1 ? $matches->first() : null;
+        return null;
     }
 }

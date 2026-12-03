@@ -23,7 +23,7 @@ class MarksEntryController extends Controller
         $exam = $exams->firstWhere('id', (int) $request->exam_id);
 
         $classes = $exam
-            ? SchoolClass::whereIn('id', ExamSubject::where('exam_id', $exam->id)->pluck('school_class_id'))->orderBy('name')->get()
+            ? SchoolClass::whereIn('id', ExamSubject::where('exam_id', $exam->id)->pluck('school_class_id'))->orderBy('class_name')->get()
             : collect();
         $class = $classes->firstWhere('id', (int) $request->class_id);
 
@@ -157,7 +157,7 @@ class MarksEntryController extends Controller
         $exam = $exams->firstWhere('id', (int) $request->exam_id);
 
         $classes = $exam
-            ? SchoolClass::whereIn('id', ExamSubject::where('exam_id', $exam->id)->pluck('school_class_id'))->orderBy('name')->get()
+            ? SchoolClass::whereIn('id', ExamSubject::where('exam_id', $exam->id)->pluck('school_class_id'))->orderBy('class_name')->get()
             : collect();
         $class = $classes->firstWhere('id', (int) $request->class_id);
 
@@ -200,7 +200,7 @@ class MarksEntryController extends Controller
         Gate::authorize('marks.enter');
 
         $validated = $request->validate([
-            'class_id' => ['required', 'integer', Rule::exists('school_classes', 'id')],
+            'class_id' => ['required', 'integer', Rule::exists('classes', 'id')],
         ]);
 
         if ($exam->status === 'published') {

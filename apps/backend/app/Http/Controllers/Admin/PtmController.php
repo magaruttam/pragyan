@@ -24,7 +24,7 @@ class PtmController extends Controller
         }
 
         $meetings = $query->get();
-        $classes = SchoolClass::orderBy('name', 'asc')->get();
+        $classes = SchoolClass::orderBy('class_name', 'asc')->get();
 
         $totalCount = PtmMeeting::count();
         $scheduledCount = PtmMeeting::where('status', 'scheduled')->count();
@@ -40,7 +40,7 @@ class PtmController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
-            'school_class_id' => 'nullable|exists:school_classes,id',
+            'school_class_id' => 'nullable|exists:classes,id',
             'meeting_date' => 'required|date',
             'time_slot' => 'required|string|max:100',
             'venue' => 'required|string|max:255',
@@ -57,7 +57,7 @@ class PtmController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
-            'school_class_id' => 'nullable|exists:school_classes,id',
+            'school_class_id' => 'nullable|exists:classes,id',
             'meeting_date' => 'required|date',
             'time_slot' => 'required|string|max:100',
             'venue' => 'required|string|max:255',

@@ -77,7 +77,7 @@ class LessonPlanController extends Controller
             'tab' => $tab,
             'perPage' => $perPage,
             'teachers' => Teacher::orderBy('first_name')->get(),
-            'classes' => SchoolClass::orderBy('name')->get(),
+            'classes' => SchoolClass::orderBy('class_name')->get(),
             'subjects' => Subject::orderBy('name')->get(),
         ]);
     }
@@ -167,7 +167,7 @@ class LessonPlanController extends Controller
             'period' => ['nullable', 'integer', 'min:1', 'max:12'],
             'duration_minutes' => ['nullable', 'integer', 'min:5', 'max:240'],
             'teacher_id' => ['required', 'exists:teachers,id'],
-            'school_class_id' => ['required', 'exists:school_classes,id'],
+            'school_class_id' => ['required', 'exists:classes,id'],
             'subject_id' => ['required', 'exists:subjects,id'],
             'unit' => ['nullable', 'string', 'max:255'],
             'topic' => ['required', 'string', 'max:255'],

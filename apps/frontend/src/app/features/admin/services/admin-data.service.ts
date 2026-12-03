@@ -46,6 +46,7 @@ import {
 } from '@lucide/angular';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import type {
+  AdminClassGroup,
   AdminMenuSection,
   AdminNewsStory,
   AdminNotice,
@@ -207,6 +208,9 @@ export class AdminDataService {
   private readonly studentsSubject = new BehaviorSubject<AdminStudent[]>([]);
   readonly students = toSignal(this.studentsSubject.asObservable(), { initialValue: [] });
 
+  private readonly classGroupsSubject = new BehaviorSubject<AdminClassGroup[]>([]);
+  readonly classGroups = toSignal(this.classGroupsSubject.asObservable(), { initialValue: [] });
+
   private readonly classesSubject = new BehaviorSubject<AdminSchoolClass[]>([]);
   readonly classes = toSignal(this.classesSubject.asObservable(), { initialValue: [] });
 
@@ -312,9 +316,14 @@ export class AdminDataService {
   }
 
   loadClasses(): void {
-    this.http.get<{ classes: AdminSchoolClass[] }>('/api/admin/classes').subscribe({
-      next: (res) => this.classesSubject.next(res.classes),
-    });
+    this.http
+      .get<{ classGroups?: AdminClassGroup[]; classes: AdminSchoolClass[] }>('/api/admin/classes')
+      .subscribe({
+        next: (res) => {
+          this.classGroupsSubject.next(res.classGroups ?? []);
+          this.classesSubject.next(res.classes ?? []);
+        },
+      });
   }
 
   loadTeachers(): void {
@@ -391,27 +400,88 @@ export class AdminDataService {
   }
 
   // --- Class Mutations ---
-  addClass(payload: Omit<AdminSchoolClass, 'id' | 'strength'>): void {
-    this.http
-      .post<{ schoolClass: AdminSchoolClass }>('/api/admin/classes', {
-        name: payload.name,
-        section: payload.section,
-      })
-      .subscribe({
-        next: (res) => {
-          this.classesSubject.next([...this.classesSubject.value, res.schoolClass]);
+  addClass(payload: {
+    className: string;
+    level?: string | null;
+    isActive: boolean;
+    sectionName?: string | null;
+    roomNumber?: string | null;
+    classTeacherId?: number | null;
+  }): Observable<{ classGroup: AdminClassGroup; schoolClass: AdminSchoolClass | null }> {
+    return this.http
+      .post<{ classGroup: AdminClassGroup; schoolClass: AdminSchoolClass | null }>(
+        '/api/admin/classes',
+        payload,
+      )
+      .pipe(
+        tap(() => {
+          this.loadClasses();
           this.loadDashboard();
-        },
-      });
+        }),
+      );
   }
 
-  deleteClass(id: number): void {
-    this.http.delete(`/api/admin/classes/${id}`).subscribe({
-      next: () => {
-        this.classesSubject.next(this.classesSubject.value.filter((c) => c.id !== id));
+  updateClass(
+    classId: number,
+    payload: { className: string; level?: string | null; isActive: boolean },
+  ): Observable<{ classGroup: AdminClassGroup }> {
+    return this.http
+      .put<{ classGroup: AdminClassGroup }>(`/api/admin/classes/${classId}`, payload)
+      .pipe(
+        tap(() => {
+          this.loadClasses();
+        }),
+      );
+  }
+
+  deleteClass(classId: number): Observable<{ deleted: boolean }> {
+    return this.http.delete<{ deleted: boolean }>(`/api/admin/classes/${classId}`).pipe(
+      tap(() => {
+        this.loadClasses();
         this.loadDashboard();
-      },
-    });
+      }),
+    );
+  }
+
+  addSection(payload: {
+    classId: number;
+    sectionName: string;
+    roomNumber?: string | null;
+    classTeacherId?: number | null;
+    isActive: boolean;
+  }): Observable<{ section: AdminSchoolClass }> {
+    return this.http.post<{ section: AdminSchoolClass }>('/api/admin/sections', payload).pipe(
+      tap(() => {
+        this.loadClasses();
+      }),
+    );
+  }
+
+  updateSection(
+    sectionId: number,
+    payload: {
+      classId: number;
+      sectionName: string;
+      roomNumber?: string | null;
+      classTeacherId?: number | null;
+      isActive: boolean;
+    },
+  ): Observable<{ section: AdminSchoolClass }> {
+    return this.http
+      .put<{ section: AdminSchoolClass }>(`/api/admin/sections/${sectionId}`, payload)
+      .pipe(
+        tap(() => {
+          this.loadClasses();
+        }),
+      );
+  }
+
+  deleteSection(sectionId: number): Observable<{ deleted: boolean }> {
+    return this.http.delete<{ deleted: boolean }>(`/api/admin/sections/${sectionId}`).pipe(
+      tap(() => {
+        this.loadClasses();
+      }),
+    );
   }
 
   // --- Teacher Mutations ---

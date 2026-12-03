@@ -277,28 +277,31 @@
   <!-- Register / Edit Teacher Modal -->
   @if (addModalOpen() || editModalOpen()) {
     <div
-      class="fixed inset-0 z-50 flex items-center justify-center bg-[#123552]/45 p-4 backdrop-blur-xs"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
       (click)="closeModals()"
     >
       <div
-        class="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#e4eaf2] bg-white shadow-2xl"
+        class="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-2xl"
         (click)="$event.stopPropagation()"
       >
         <!-- Sticky Header -->
-        <div class="flex items-center justify-between border-b border-[#e4eaf2] bg-white px-6 py-4">
+        <div class="flex items-center justify-between border-b border-border bg-card px-6 py-4">
           <div>
-            <h3 class="text-lg font-bold tracking-tight text-[#123552]">
+            <h3 class="text-lg font-bold tracking-tight text-foreground">
               {{ editModalOpen() ? 'Edit Teacher Profile' : 'Register New Teacher' }}
             </h3>
-            <p class="mt-0.5 text-xs text-slate-500">
+            <p class="mt-0.5 text-xs text-muted-foreground">
               Add faculty portrait, academic details, contact information, and public visibility.
             </p>
           </div>
           <button
+            hlmBtn
+            variant="ghost"
+            size="icon"
             type="button"
             aria-label="Close modal"
             (click)="closeModals()"
-            class="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e4eaf2] bg-[#f8fafc] text-base font-semibold text-slate-500 transition hover:bg-slate-100 hover:text-[#123552]"
+            class="h-8 w-8 text-base"
           >
             &times;
           </button>
@@ -309,12 +312,12 @@
           id="teacherModalForm"
           [formGroup]="teacherForm"
           (ngSubmit)="editModalOpen() ? saveEditedTeacher() : saveNewTeacher()"
-          class="flex-1 space-y-6 overflow-y-auto p-6"
+          class="flex-1 space-y-6 overflow-y-auto bg-card p-6"
         >
           @if (formError()) {
             <div
               role="alert"
-              class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700"
+              class="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs font-medium text-destructive"
             >
               {{ formError() }}
             </div>
@@ -322,17 +325,17 @@
 
           <!-- Section 1: Portrait & Identity -->
           <div class="space-y-4">
-            <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
               Portrait &amp; Identity
             </h4>
 
-            <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
-              <!-- Portrait Upload -->
-              <div
-                class="flex shrink-0 flex-row items-center gap-4 rounded-xl border border-[#e4eaf2] bg-[#f8fafc] p-3.5 sm:w-44 sm:flex-col sm:items-center sm:text-center"
-              >
+            <!-- Compact Horizontal Portrait Upload -->
+            <div
+              class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-muted/30 p-3.5"
+            >
+              <div class="flex items-center gap-3.5">
                 <div
-                  class="aspect-[4/5] w-20 shrink-0 overflow-hidden rounded-xl border border-[#cbd5e1] bg-white sm:w-28"
+                  class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-background"
                 >
                   @if (imagePreviewUrl()) {
                     <img
@@ -341,158 +344,167 @@
                       class="h-full w-full object-cover object-top"
                     />
                   } @else {
-                    <div
-                      class="flex h-full w-full items-center justify-center text-[11px] font-semibold text-slate-400"
-                    >
-                      No photo
-                    </div>
+                    <span class="text-[10px] font-medium text-muted-foreground">No photo</span>
                   }
                 </div>
-                <div class="flex-1 sm:w-full">
-                  <p class="text-[11px] font-semibold text-[#123552]">Profile Photo</p>
-                  <p class="mt-0.5 text-[10px] text-slate-500">JPG, PNG, WEBP &middot; Max 5 MB</p>
+                <div>
+                  <p class="text-xs font-semibold text-foreground">Profile Photo</p>
+                  <p class="mt-0.5 text-[11px] text-muted-foreground">
+                    JPG, PNG, WEBP &middot; Max 5 MB
+                  </p>
                   @if (selectedImageMeta()) {
-                    <p class="mt-1 truncate text-[10px] font-medium text-[#1c629e]">
+                    <p class="mt-0.5 truncate text-[11px] font-medium text-primary">
                       {{ selectedImageMeta() }}
                     </p>
                   }
-                  <div class="mt-2.5 flex flex-wrap gap-1.5 sm:justify-center">
-                    <label
-                      class="inline-flex cursor-pointer items-center rounded-lg border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#123552] transition hover:bg-slate-50"
-                    >
-                      <span>{{ imagePreviewUrl() ? 'Change' : 'Upload' }}</span>
-                      <input
-                        type="file"
-                        accept="image/jpeg,image/png,image/webp"
-                        (change)="onProfileImageSelected($event)"
-                        class="sr-only"
-                      />
-                    </label>
-                    @if (imagePreviewUrl()) {
-                      <button
-                        type="button"
-                        (click)="clearProfileImage()"
-                        class="rounded-lg px-2 py-1.5 text-[11px] font-semibold text-rose-600 transition hover:bg-rose-50"
-                      >
-                        Remove
-                      </button>
-                    }
-                  </div>
                 </div>
               </div>
+              <div class="flex items-center gap-2">
+                <label
+                  hlmBtn
+                  variant="outline"
+                  size="sm"
+                  class="cursor-pointer"
+                >
+                  <span>{{ imagePreviewUrl() ? 'Change Photo' : 'Upload Photo' }}</span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    (change)="onProfileImageSelected($event)"
+                    class="sr-only"
+                  />
+                </label>
+                @if (imagePreviewUrl()) {
+                  <button
+                    hlmBtn
+                    variant="ghost"
+                    size="sm"
+                    type="button"
+                    (click)="clearProfileImage()"
+                    class="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                  >
+                    Remove
+                  </button>
+                }
+              </div>
+            </div>
 
-              <!-- Name, Gender, Slug -->
-              <div class="flex-1 space-y-3.5">
-                <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <div>
-                    <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
-                      First Name <span class="text-rose-500">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      formControlName="firstName"
-                      required
-                      placeholder="Ramesh"
-                      class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
-                    />
-                    @if (
-                      teacherForm.controls.firstName.touched &&
-                      teacherForm.controls.firstName.invalid
-                    ) {
-                      <p class="mt-1 text-[11px] text-rose-600">First name is required.</p>
-                    }
-                  </div>
-                  <div>
-                    <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
-                      Middle Name
-                    </label>
-                    <input
-                      type="text"
-                      formControlName="middleName"
-                      placeholder="Optional"
-                      class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
-                    />
-                  </div>
-                  <div>
-                    <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
-                      Last Name <span class="text-rose-500">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      formControlName="lastName"
-                      required
-                      placeholder="Adhikari"
-                      class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
-                    />
-                    @if (
-                      teacherForm.controls.lastName.touched &&
-                      teacherForm.controls.lastName.invalid
-                    ) {
-                      <p class="mt-1 text-[11px] text-rose-600">Last name is required.</p>
-                    }
-                  </div>
-                </div>
+            <!-- Name Fields -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div>
+                <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
+                  First Name <span class="text-destructive">*</span>
+                </label>
+                <input
+                  hlmInput
+                  type="text"
+                  formControlName="firstName"
+                  required
+                  placeholder="Ramesh"
+                  class="w-full"
+                />
+                @if (
+                  teacherForm.controls.firstName.touched &&
+                  teacherForm.controls.firstName.invalid
+                ) {
+                  <p class="mt-1 text-[11px] text-destructive">First name is required.</p>
+                }
+              </div>
+              <div>
+                <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
+                  Middle Name
+                </label>
+                <input
+                  hlmInput
+                  type="text"
+                  formControlName="middleName"
+                  placeholder="Optional"
+                  class="w-full"
+                />
+              </div>
+              <div>
+                <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
+                  Last Name <span class="text-destructive">*</span>
+                </label>
+                <input
+                  hlmInput
+                  type="text"
+                  formControlName="lastName"
+                  required
+                  placeholder="Adhikari"
+                  class="w-full"
+                />
+                @if (
+                  teacherForm.controls.lastName.touched &&
+                  teacherForm.controls.lastName.invalid
+                ) {
+                  <p class="mt-1 text-[11px] text-destructive">Last name is required.</p>
+                }
+              </div>
+            </div>
 
-                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div>
-                    <label class="mb-1.5 block text-xs font-semibold text-[#123552]">Gender</label>
-                    <hlm-select formControlName="gender" placeholder="Select gender">
-                      <hlm-select-trigger class="w-full">
-                        <hlm-select-value />
-                      </hlm-select-trigger>
-                      <hlm-select-content *hlmSelectPortal>
-                        <hlm-select-item value="">Select gender</hlm-select-item>
-                        <hlm-select-item value="male">Male</hlm-select-item>
-                        <hlm-select-item value="female">Female</hlm-select-item>
-                        <hlm-select-item value="other">Other</hlm-select-item>
-                      </hlm-select-content>
-                    </hlm-select>
-                  </div>
-                  <div>
-                    <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
-                      Profile URL Slug
-                    </label>
-                    <input
-                      type="text"
-                      formControlName="slug"
-                      placeholder="Auto-generated if blank"
-                      class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
-                    />
-                    <p class="mt-1 truncate font-mono text-[10px] text-slate-400">
-                      /teachers/{{ slugPreview() }}
-                    </p>
-                  </div>
-                </div>
+            <!-- Gender & Slug -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">Gender</label>
+                <hlm-select formControlName="gender" placeholder="Select gender">
+                  <hlm-select-trigger class="w-full">
+                    <hlm-select-value />
+                  </hlm-select-trigger>
+                  <hlm-select-content *hlmSelectPortal>
+                    <hlm-select-item value="">Select gender</hlm-select-item>
+                    <hlm-select-item value="male">Male</hlm-select-item>
+                    <hlm-select-item value="female">Female</hlm-select-item>
+                    <hlm-select-item value="other">Other</hlm-select-item>
+                  </hlm-select-content>
+                </hlm-select>
+              </div>
+              <div>
+                <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
+                  Profile URL Slug
+                </label>
+                <input
+                  hlmInput
+                  type="text"
+                  formControlName="slug"
+                  placeholder="Auto-generated if blank"
+                  class="w-full"
+                />
+                <p class="mt-1 truncate font-mono text-[10px] text-muted-foreground">
+                  /teachers/{{ slugPreview() }}
+                </p>
               </div>
             </div>
           </div>
 
           <!-- Section 2: Academic & Role -->
-          <div class="space-y-3.5 border-t border-[#e4eaf2] pt-5">
-            <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <div class="space-y-4 border-t border-border pt-5">
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
               Academic &amp; Role
             </h4>
 
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label class="mb-1.5 block text-xs font-semibold text-[#123552]">Qualification</label>
+                <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">Qualification</label>
                 <input
+                  hlmInput
                   type="text"
                   formControlName="qualification"
                   placeholder="e.g. M.Sc. Mathematics"
-                  class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  class="w-full"
                 />
               </div>
               <div>
-                <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
                   Subject Specialization
                 </label>
                 <input
+                  hlmInput
                   type="text"
                   list="teacher-subject-suggestions"
                   formControlName="specialization"
                   placeholder="e.g. Mathematics"
-                  class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  class="w-full"
                 />
                 <datalist id="teacher-subject-suggestions">
                   @for (subject of subjectSuggestions; track subject) {
@@ -500,20 +512,18 @@
                   }
                 </datalist>
               </div>
-            </div>
-
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label class="mb-1.5 block text-xs font-semibold text-[#123552]">Joining Date</label>
+                <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">Joining Date</label>
                 <input
+                  hlmInput
                   type="date"
                   formControlName="joiningDate"
-                  class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  class="w-full"
                 />
               </div>
               <div>
-                <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
-                  Status <span class="text-rose-500">*</span>
+                <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
+                  Status <span class="text-destructive">*</span>
                 </label>
                 <hlm-select formControlName="status" placeholder="Select status">
                   <hlm-select-trigger class="w-full">
@@ -529,77 +539,80 @@
           </div>
 
           <!-- Section 3: Contact & Address -->
-          <div class="space-y-3.5 border-t border-[#e4eaf2] pt-5">
-            <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <div class="space-y-4 border-t border-border pt-5">
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
               Contact Details
             </h4>
 
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label class="mb-1.5 block text-xs font-semibold text-[#123552]">Email Address</label>
+                <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">Email Address</label>
                 <input
+                  hlmInput
                   type="email"
                   formControlName="email"
                   placeholder="name@school.edu.np"
-                  class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  class="w-full"
                 />
                 @if (teacherForm.controls.email.touched && teacherForm.controls.email.invalid) {
-                  <p class="mt-1 text-[11px] text-rose-600">Enter a valid email address.</p>
+                  <p class="mt-1 text-[11px] text-destructive">Enter a valid email address.</p>
                 }
               </div>
               <div>
-                <label class="mb-1.5 block text-xs font-semibold text-[#123552]">Phone Number</label>
+                <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">Phone Number</label>
                 <input
+                  hlmInput
                   type="text"
                   formControlName="phone"
                   placeholder="e.g. 9841000000"
-                  class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  class="w-full"
                 />
               </div>
-            </div>
-
-            <div>
-              <label class="mb-1.5 block text-xs font-semibold text-[#123552]">Address</label>
-              <input
-                type="text"
-                formControlName="address"
-                placeholder="e.g. Birendranagar, Surkhet"
-                class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
-              />
+              <div class="sm:col-span-2">
+                <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">Address</label>
+                <input
+                  hlmInput
+                  type="text"
+                  formControlName="address"
+                  placeholder="e.g. Birendranagar, Surkhet"
+                  class="w-full"
+                />
+              </div>
             </div>
           </div>
 
           <!-- Section 4: Bio & Public Visibility -->
-          <div class="space-y-3.5 border-t border-[#e4eaf2] pt-5">
-            <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <div class="space-y-4 border-t border-border pt-5">
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
               Biography &amp; Visibility
             </h4>
 
             <div>
-              <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+              <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
                 Teacher Introduction (Bio)
               </label>
               <textarea
+                hlmTextarea
                 rows="3"
                 formControlName="bio"
                 placeholder="Short introduction about teaching experience and approach..."
-                class="w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 py-2.5 text-sm text-[#123552] placeholder:text-slate-400 focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                class="w-full"
               ></textarea>
             </div>
 
             <label
-              class="flex cursor-pointer items-start gap-3 rounded-xl border border-[#e4eaf2] bg-[#f8fafc] p-3.5 transition hover:border-[#cbd5e1]"
+              class="flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-muted/30 p-3.5 transition hover:bg-muted/50"
             >
               <input
                 type="checkbox"
                 formControlName="isVisible"
-                class="mt-0.5 h-4 w-4 rounded border-[#cbd5e1] text-[#1c629e] focus:ring-[#1c629e]"
+                class="mt-0.5 h-4 w-4 rounded border-input text-primary focus:ring-ring"
               />
               <div>
-                <span class="block text-xs font-semibold text-[#123552]">
+                <span class="block text-xs font-semibold text-foreground">
                   Visible on public website
                 </span>
-                <span class="mt-0.5 block text-[11px] text-slate-500">
+                <span class="mt-0.5 block text-[11px] text-muted-foreground">
                   When enabled and status is Active, this teacher appears on the public Teachers page.
                 </span>
               </div>
@@ -608,19 +621,21 @@
         </form>
 
         <!-- Sticky Footer -->
-        <div class="flex justify-end gap-2.5 border-t border-[#e4eaf2] bg-[#f8fafc] px-6 py-4">
+        <div class="flex justify-end gap-2.5 border-t border-border bg-card px-6 py-4">
           <button
+            hlmBtn
+            variant="outline"
             type="button"
             (click)="closeModals()"
-            class="rounded-xl border border-[#e4eaf2] bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
           >
             Cancel
           </button>
           <button
+            hlmBtn
+            variant="default"
             type="submit"
             form="teacherModalForm"
             [disabled]="saving()"
-            class="rounded-xl bg-[#1c629e] px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#124c7b] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {{ saving() ? 'Saving...' : editModalOpen() ? 'Update Teacher' : 'Save Teacher' }}
           </button>

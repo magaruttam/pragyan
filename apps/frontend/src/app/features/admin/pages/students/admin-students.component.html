@@ -225,7 +225,7 @@
   <!-- Add / Edit Student Modal -->
   @if (addModalOpen() || editModalOpen()) {
     <div
-      class="fixed inset-0 z-50 flex items-center justify-center bg-[#123552]/40 p-4 backdrop-blur-xs"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
       (click)="closeAllModals()"
     >
       <div
@@ -260,7 +260,7 @@
           (ngSubmit)="editModalOpen() ? saveEditedStudent() : saveNewStudent()"
           class="flex min-h-0 flex-1 flex-col"
         >
-          <div class="flex-1 space-y-5 overflow-y-auto bg-background/60 p-6">
+          <div class="flex-1 space-y-5 overflow-y-auto bg-card p-6">
             @if (formError(); as errMsg) {
               <div
                 role="alert"

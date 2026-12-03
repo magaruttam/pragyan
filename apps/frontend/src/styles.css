@@ -82,7 +82,7 @@
   --secondary: #202024;
   --secondary-foreground: #e4e4e7;
   --muted: #1e1e22;
-  --muted-foreground: #8a8f98;
+  --muted-foreground: #b4b9c2;
   --accent: #26262b;
   --accent-foreground: #f4f4f5;
   --destructive: #e5484d;
@@ -101,7 +101,7 @@
   --ui-dark-surface: #18181b;
   --ui-dark-border: rgb(255 255 255 / 8%);
   --ui-dark-text: #f4f4f5;
-  --ui-dark-muted: #8a8f98;
+  --ui-dark-muted: #b4b9c2;
 }
 
 @layer base {
@@ -185,7 +185,7 @@ app-photo {
   --ui-dark-surface: #18181b;
   --ui-dark-border: rgb(255 255 255 / 8%);
   --ui-dark-text: #f4f4f5;
-  --ui-dark-muted: #8a8f98;
+  --ui-dark-muted: #b4b9c2;
 }
 
 #sidebarNav::-webkit-scrollbar {
@@ -593,7 +593,7 @@ html.dark #mainContent [data-slot='table-header'] {
 }
 html.dark #mainContent .ui-table th,
 html.dark #mainContent [data-slot='table-head'] {
-  color: #a1a1aa;
+  color: #c4c8d0;
 }
 html.dark #mainContent .ui-table td,
 html.dark #mainContent [data-slot='table-cell'] {
@@ -640,7 +640,7 @@ html.dark #mainContent textarea {
 }
 html.dark #mainContent input::placeholder,
 html.dark #mainContent textarea::placeholder {
-  color: #6b7280;
+  color: #8e95a2;
 }
 html.dark #mainContent .bg-white {
   background-color: #18181b;
@@ -667,12 +667,12 @@ html.dark #mainContent .text-gray-700,
 html.dark #mainContent .text-slate-700,
 html.dark #mainContent .text-gray-600,
 html.dark #mainContent .text-slate-600 {
-  color: #d4d4d8;
+  color: #e4e4e7;
 }
 html.dark #mainContent .text-gray-500,
 html.dark #mainContent .text-gray-400,
 html.dark #mainContent .text-slate-400 {
-  color: #8a8f98;
+  color: #b4b9c2;
 }
 html.dark #mainContent .border-gray-200,
 html.dark #mainContent .border-slate-200,

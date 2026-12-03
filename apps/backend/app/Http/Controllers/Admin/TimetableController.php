@@ -14,7 +14,7 @@ class TimetableController extends Controller
 {
     public function index(Request $request)
     {
-        $classes = SchoolClass::orderBy('name')->get();
+        $classes = SchoolClass::orderBy('class_name')->get();
         $selectedClassId = $request->get('class_id');
 
         $timetableData = [];
@@ -62,7 +62,7 @@ class TimetableController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'school_class_id' => 'required|exists:school_classes,id',
+            'school_class_id' => 'required|exists:classes,id',
             'schedule' => 'required|array',
         ]);
 

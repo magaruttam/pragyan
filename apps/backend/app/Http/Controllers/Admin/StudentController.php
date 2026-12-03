@@ -70,10 +70,8 @@ class StudentController extends Controller
         }
 
         $classes = SchoolClass::query()
-            ->orderBy('name')
-            ->orderBy('section')
-            ->get()
-            ->map(fn ($schoolClass) => trim("{$schoolClass->name} {$schoolClass->section}"))
+            ->orderBy('class_name')
+            ->pluck('class_name')
             ->filter()
             ->values()
             ->all();

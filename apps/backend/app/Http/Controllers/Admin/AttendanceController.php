@@ -16,11 +16,11 @@ class AttendanceController extends Controller
     public function index(Request $request)
     {
         $request->validate([
-            'class_id' => 'nullable|exists:school_classes,id',
+            'class_id' => 'nullable|exists:classes,id',
             'date' => 'nullable|date',
         ]);
 
-        $classes = SchoolClass::orderBy('name')->get();
+        $classes = SchoolClass::orderBy('class_name')->get();
         $selectedClassId = $request->get('class_id');
         $date = $request->filled('date')
             ? Carbon::parse($request->get('date'))->toDateString()
@@ -55,7 +55,7 @@ class AttendanceController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'school_class_id' => 'required|exists:school_classes,id',
+            'school_class_id' => 'required|exists:classes,id',
             'date' => 'required|date',
             'attendance' => 'required|array|min:1',
             'attendance.*' => ['required', Rule::in(Attendance::STATUSES)],
@@ -86,7 +86,7 @@ class AttendanceController extends Controller
     public function copyFromYesterday(Request $request)
     {
         $validated = $request->validate([
-            'school_class_id' => 'required|exists:school_classes,id',
+            'school_class_id' => 'required|exists:classes,id',
             'date' => 'required|date',
         ]);
 
