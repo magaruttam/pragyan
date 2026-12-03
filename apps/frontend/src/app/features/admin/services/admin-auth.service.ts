@@ -42,6 +42,21 @@ export class AdminAuthService {
     );
   }
 
+  forgotPassword$(email: string): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>('/api/forgot-password', {
+      email: email.trim(),
+    });
+  }
+
+  resetPassword$(payload: {
+    token: string;
+    email: string;
+    password: string;
+    password_confirmation: string;
+  }): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>('/api/reset-password', payload);
+  }
+
   logout(): void {
     if (this.tokenSignal()) {
       this.http.post('/api/logout', {}).subscribe({ error: () => undefined });

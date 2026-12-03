@@ -51,6 +51,20 @@ export const ADMIN_ROUTES: Routes = [
       import('./pages/login/admin-login.component').then((m) => m.AdminLoginComponent),
   },
   {
+    path: 'forgot-password',
+    loadComponent: () =>
+      import('./pages/forgot-password/admin-forgot-password.component').then(
+        (m) => m.AdminForgotPasswordComponent,
+      ),
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () =>
+      import('./pages/reset-password/admin-reset-password.component').then(
+        (m) => m.AdminResetPasswordComponent,
+      ),
+  },
+  {
     path: '',
     component: AdminLayoutComponent,
     canActivate: [adminAuthGuard],
@@ -161,7 +175,11 @@ export const ADMIN_ROUTES: Routes = [
       { path: 'helpdesk', loadComponent: placeholder, data: { title: 'Helpdesk', section: 'Support', icon: LucideHeadset } },
       { path: 'complaints', loadComponent: placeholder, data: { title: 'Complaints', section: 'Support', icon: LucideMessageSquare } },
       { path: 'documents', loadComponent: placeholder, data: { title: 'Documents', section: 'Support', icon: LucideFolderOpen } },
-      { path: 'users', loadComponent: placeholder, data: { title: 'Users / Staff', section: 'Administration', icon: LucideUsers } },
+      {
+        path: 'users',
+        loadComponent: () =>
+          import('./pages/users/admin-users.component').then((m) => m.AdminUsersComponent),
+      },
       { path: 'settings/marksheet', loadComponent: placeholder, data: { title: 'Marksheet Layout', section: 'Administration', icon: LucideLayoutTemplate } },
       { path: 'settings/website', loadComponent: placeholder, data: { title: 'Website Content', section: 'Administration', icon: LucideGlobe } },
       {
@@ -204,7 +222,11 @@ export const ADMIN_ROUTES: Routes = [
       { path: 'public-pages', loadComponent: placeholder, data: { title: 'Public Pages', section: 'Administration', icon: LucideFileText } },
       { path: 'public-team', loadComponent: placeholder, data: { title: 'Public Team', section: 'Administration', icon: LucideUsers } },
       { path: 'public-identity', loadComponent: placeholder, data: { title: 'Public Identity & Visit', section: 'Administration', icon: LucideMapPin } },
-      { path: 'profile', loadComponent: placeholder, data: { title: 'My Account', section: 'Account', icon: LucideUserCircle } },
+      {
+        path: 'profile',
+        loadComponent: () =>
+          import('./pages/profile/admin-profile.component').then((m) => m.AdminProfileComponent),
+      },
       { path: 'about', loadComponent: placeholder, data: { title: 'About App', section: 'Account', icon: LucideInfo } },
     ],
   },

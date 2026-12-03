@@ -1,0 +1,233 @@
+<div class="flex flex-col gap-6">
+  <!-- Header -->
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-[#123552]">My Account</h1>
+      <p class="text-sm text-muted-foreground">
+        Manage your personal profile details and update your login password.
+      </p>
+    </div>
+  </div>
+
+  <!-- Summary Banner Card -->
+  <section hlmCard>
+    <div hlmCardContent class="flex flex-wrap items-center justify-between gap-4 pt-6">
+      <div class="flex items-center gap-4">
+        <hlm-avatar class="h-14 w-14">
+          <span hlmAvatarFallback class="bg-[#eaf4fb] text-base font-bold text-[#124c7b]">
+            {{ initials() }}
+          </span>
+        </hlm-avatar>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-lg font-bold text-foreground">
+              {{ profileForm.controls.name.value || auth.currentUser()?.name }}
+            </h2>
+            <span hlmBadge variant="secondary">{{ roleLabel() }}</span>
+            <span hlmBadge variant="secondary" class="bg-emerald-50 text-emerald-700 border-emerald-200">
+              {{ accountStatus() === 1 ? 'Active' : 'Inactive' }}
+            </span>
+          </div>
+          <p class="mt-0.5 text-sm text-muted-foreground">
+            {{ profileForm.controls.email.value || auth.currentUser()?.email }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two-Column Forms -->
+  <div class="grid gap-6 lg:grid-cols-2">
+    <!-- Personal Information -->
+    <section hlmCard>
+      <div hlmCardHeader>
+        <div class="flex items-center gap-2">
+          <svg lucideUser [size]="18" class="text-[#1c629e]" aria-hidden="true"></svg>
+          <h3 hlmCardTitle>Profile Information</h3>
+        </div>
+        <p hlmCardDescription>Update your name, email address, phone, and gender.</p>
+      </div>
+
+      <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+        <div hlmCardContent class="space-y-4 pb-6">
+          @if (profileError()) {
+            <div class="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs font-medium text-destructive">
+              {{ profileError() }}
+            </div>
+          }
+
+          <div>
+            <label hlmLabel for="profile_name">Full Name</label>
+            <input
+              hlmInput
+              id="profile_name"
+              type="text"
+              formControlName="name"
+              placeholder="Your full name"
+              class="mt-1.5 w-full"
+            />
+          </div>
+
+          <div>
+            <label hlmLabel for="profile_email">Email Address</label>
+            <input
+              hlmInput
+              id="profile_email"
+              type="email"
+              formControlName="email"
+              placeholder="name@gmail.com"
+              class="mt-1.5 w-full"
+            />
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label hlmLabel for="profile_phone">Phone</label>
+              <input
+                hlmInput
+                id="profile_phone"
+                type="text"
+                formControlName="phone"
+                placeholder="98XXXXXXXX"
+                class="mt-1.5 w-full"
+              />
+            </div>
+
+            <div>
+              <label hlmLabel>Gender</label>
+              <hlm-select
+                [value]="profileForm.controls.gender.value"
+                (valueChange)="profileForm.controls.gender.setValue($event || '')"
+              >
+                <hlm-select-trigger class="mt-1.5 w-full">
+                  <hlm-select-value placeholder="Select gender" />
+                </hlm-select-trigger>
+                <hlm-select-content *hlmSelectPortal>
+                  <hlm-select-item value="male">Male</hlm-select-item>
+                  <hlm-select-item value="female">Female</hlm-select-item>
+                  <hlm-select-item value="other">Other</hlm-select-item>
+                </hlm-select-content>
+              </hlm-select>
+            </div>
+          </div>
+        </div>
+
+        <div hlmCardFooter class="flex justify-end border-t border-border pt-4">
+          <button hlmBtn variant="default" type="submit" [disabled]="savingProfile() || loading()">
+            <svg lucideSave [size]="15" aria-hidden="true"></svg>
+            {{ savingProfile() ? 'Saving...' : 'Save Changes' }}
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Change Password -->
+    <section hlmCard>
+      <div hlmCardHeader>
+        <div class="flex items-center gap-2">
+          <svg lucideKeyRound [size]="18" class="text-[#1c629e]" aria-hidden="true"></svg>
+          <h3 hlmCardTitle>Change Password</h3>
+        </div>
+        <p hlmCardDescription>Use a strong password (at least 8 characters) to keep your account secure.</p>
+      </div>
+
+      <form [formGroup]="passwordForm" (ngSubmit)="savePassword()">
+        <div hlmCardContent class="space-y-4 pb-6">
+          @if (passwordError()) {
+            <div class="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs font-medium text-destructive">
+              {{ passwordError() }}
+            </div>
+          }
+
+          <div>
+            <label hlmLabel for="current_password">Current Password</label>
+            <div class="relative mt-1.5">
+              <input
+                hlmInput
+                id="current_password"
+                [type]="showCurrentPw() ? 'text' : 'password'"
+                formControlName="current_password"
+                autocomplete="current-password"
+                placeholder="Enter current password"
+                class="w-full pr-10"
+              />
+              <button
+                type="button"
+                (click)="showCurrentPw.set(!showCurrentPw())"
+                class="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground hover:text-foreground cursor-pointer"
+                aria-label="Toggle current password visibility"
+              >
+                @if (showCurrentPw()) {
+                  <svg lucideEyeOff [size]="16" aria-hidden="true"></svg>
+                } @else {
+                  <svg lucideEye [size]="16" aria-hidden="true"></svg>
+                }
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label hlmLabel for="new_password">New Password</label>
+            <div class="relative mt-1.5">
+              <input
+                hlmInput
+                id="new_password"
+                [type]="showNewPw() ? 'text' : 'password'"
+                formControlName="password"
+                autocomplete="new-password"
+                placeholder="Minimum 8 characters"
+                class="w-full pr-10"
+              />
+              <button
+                type="button"
+                (click)="showNewPw.set(!showNewPw())"
+                class="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground hover:text-foreground cursor-pointer"
+                aria-label="Toggle new password visibility"
+              >
+                @if (showNewPw()) {
+                  <svg lucideEyeOff [size]="16" aria-hidden="true"></svg>
+                } @else {
+                  <svg lucideEye [size]="16" aria-hidden="true"></svg>
+                }
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label hlmLabel for="confirm_password">Confirm New Password</label>
+            <div class="relative mt-1.5">
+              <input
+                hlmInput
+                id="confirm_password"
+                [type]="showConfirmPw() ? 'text' : 'password'"
+                formControlName="password_confirmation"
+                autocomplete="new-password"
+                placeholder="Re-enter new password"
+                class="w-full pr-10"
+              />
+              <button
+                type="button"
+                (click)="showConfirmPw.set(!showConfirmPw())"
+                class="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground hover:text-foreground cursor-pointer"
+                aria-label="Toggle confirm password visibility"
+              >
+                @if (showConfirmPw()) {
+                  <svg lucideEyeOff [size]="16" aria-hidden="true"></svg>
+                } @else {
+                  <svg lucideEye [size]="16" aria-hidden="true"></svg>
+                }
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div hlmCardFooter class="flex justify-end border-t border-border pt-4">
+          <button hlmBtn variant="default" type="submit" [disabled]="savingPassword()">
+            <svg lucideKeyRound [size]="15" aria-hidden="true"></svg>
+            {{ savingPassword() ? 'Updating...' : 'Update Password' }}
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>

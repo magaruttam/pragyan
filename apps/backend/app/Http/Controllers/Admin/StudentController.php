@@ -6,9 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\SchoolClass;
 use App\Models\Student;
 use App\Models\StudentMeasurement;
+use App\Services\PortalUserProvisioner;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class StudentController extends Controller
 {
@@ -19,7 +22,7 @@ class StudentController extends Controller
         $status = $request->get('status');
         $academicYear = trim((string) $request->get('academic_year', ''));
 
-        $query = Student::query();
+        $query = Student::query()->with('user.userRole');
 
         if ($academicYear !== '' && $academicYear !== 'all') {
             $query->where('academic_year', $academicYear);
@@ -84,9 +87,18 @@ class StudentController extends Controller
         ]);
     }
 
-    public function store(Request $request): JsonResponse
+    public function store(Request $request, PortalUserProvisioner $provisioner): JsonResponse
     {
         $validated = $this->validateStudent($request);
+        $password = $validated['password'] ?? null;
+        unset($validated['password'], $validated['remove_photo']);
+
+        if ($request->hasFile('photo')) {
+            $validated['photo'] = $this->storePhoto($request->file('photo'));
+        } else {
+            unset($validated['photo']);
+        }
+
         $nextNumber = (Student::max('id') ?? 0) + 1;
         $validated['adm_number'] = 'ADM-'.date('Y').'-'.str_pad((string) $nextNumber, 3, '0', STR_PAD_LEFT);
         $validated['status'] = $validated['status'] ?? 'active';
@@ -94,20 +106,61 @@ class StudentController extends Controller
 
         $student = Student::create($validated);
 
-        return response()->json(['student' => $this->formatStudent($student)], 201);
+        $provisioner->syncForPerson(
+            $student,
+            $student->full_name,
+            $student->email,
+            'student',
+            [
+                'gender' => $student->gender,
+                'status' => $student->status,
+                'password' => $password,
+            ],
+        );
+
+        return response()->json(['student' => $this->formatStudent($student->fresh('user.userRole'))], 201);
     }
 
     public function show(Student $student): JsonResponse
     {
+        $student->load('user.userRole');
+
         return response()->json(['student' => $this->formatStudent($student)]);
     }
 
-    public function update(Request $request, Student $student): JsonResponse
+    public function update(Request $request, Student $student, PortalUserProvisioner $provisioner): JsonResponse
     {
-        $validated = $this->validateStudent($request);
+        $validated = $this->validateStudent($request, $student);
+        $password = $validated['password'] ?? null;
+        $removePhoto = (bool) ($validated['remove_photo'] ?? false);
+        unset($validated['password'], $validated['remove_photo']);
+
+        if ($request->hasFile('photo')) {
+            $newPath = $this->storePhoto($request->file('photo'));
+            $this->deleteStoredPhoto($student->photo);
+            $validated['photo'] = $newPath;
+        } elseif ($removePhoto) {
+            $this->deleteStoredPhoto($student->photo);
+            $validated['photo'] = null;
+        } else {
+            unset($validated['photo']);
+        }
+
         $student->update($validated);
 
-        return response()->json(['student' => $this->formatStudent($student->fresh())]);
+        $provisioner->syncForPerson(
+            $student,
+            $student->full_name,
+            $student->email,
+            'student',
+            [
+                'gender' => $student->gender,
+                'status' => $student->status,
+                'password' => $password,
+            ],
+        );
+
+        return response()->json(['student' => $this->formatStudent($student->fresh('user.userRole'))]);
     }
 
     public function updateStatus(Request $request, Student $student): JsonResponse
@@ -139,16 +192,19 @@ class StudentController extends Controller
 
     public function destroy(Student $student): JsonResponse
     {
+        $this->deleteStoredPhoto($student->photo);
         $student->delete();
 
         return response()->json(['deleted' => true]);
     }
 
-    private function validateStudent(Request $request): array
+    private function validateStudent(Request $request, ?Student $student = null): array
     {
         return $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
+            'email' => ['nullable', 'email', 'max:150', Rule::unique('students', 'email')->ignore($student?->id)],
+            'password' => 'nullable|string|min:6|max:255',
             'gender' => 'required|string',
             'dob' => 'required|date',
             'dob_bs' => 'nullable|string|max:30',
@@ -166,16 +222,52 @@ class StudentController extends Controller
             'emergency_contact' => 'nullable|string|max:255',
             'hobbies' => 'nullable|string|max:255',
             'has_allergies' => 'nullable|boolean',
+            'photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'remove_photo' => 'sometimes|boolean',
         ]);
+    }
+
+    private function storePhoto(\Illuminate\Http\UploadedFile $file): string
+    {
+        try {
+            $path = $file->store('students/photos', 'r2');
+        } catch (\Throwable $e) {
+            throw ValidationException::withMessages([
+                'photo' => ['Cloudflare R2 upload failed: '.$e->getMessage()],
+            ]);
+        }
+
+        if (! $path) {
+            throw ValidationException::withMessages([
+                'photo' => ['Cloudflare R2 upload failed: storage returned an empty path.'],
+            ]);
+        }
+
+        return $path;
+    }
+
+    private function deleteStoredPhoto(?string $path): void
+    {
+        $trimmed = trim((string) $path);
+        if ($trimmed === '' || str_starts_with($trimmed, 'http://') || str_starts_with($trimmed, 'https://') || str_starts_with($trimmed, '/')) {
+            return;
+        }
+
+        if (Storage::disk('r2')->exists($trimmed)) {
+            Storage::disk('r2')->delete($trimmed);
+        }
     }
 
     private function formatStudent(Student $s): array
     {
         return [
             'id' => $s->id,
+            'userId' => $s->user_id,
+            'role' => $s->user?->userRole?->role ?? '',
             'admNumber' => $s->adm_number,
             'firstName' => $s->first_name,
             'lastName' => $s->last_name,
+            'email' => (string) ($s->email ?? ''),
             'gender' => $s->gender,
             'dob' => $s->dob ? (string) $s->dob : '',
             'dobBs' => (string) ($s->dob_bs ?? ''),
@@ -193,6 +285,7 @@ class StudentController extends Controller
             'emergencyContact' => (string) ($s->emergency_contact ?? ''),
             'hobbies' => (string) ($s->hobbies ?? ''),
             'hasAllergies' => (bool) $s->has_allergies,
+            'photo' => $s->photoUrl(),
         ];
     }
 }

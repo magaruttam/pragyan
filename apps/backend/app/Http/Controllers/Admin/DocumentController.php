@@ -23,11 +23,12 @@ class DocumentController extends Controller
         return (bool) auth()->user()?->can('documents.manage');
     }
 
-    /** Lower-case role names of the signed-in user, from the user_roles table. */
+    /** Lower-case role names of the signed-in user, from users.role_id -> user_roles.role. */
     private function roles(): array
     {
-        return DB::table('user_roles')->where('user_id', auth()->id())->pluck('role')
-            ->map(fn ($r) => strtolower((string) $r))->all();
+        $role = auth()->user()?->userRole?->role;
+
+        return $role ? [strtolower($role)] : [];
     }
 
     /** Everything this user is allowed to see. This is the single place audience rules are enforced. */

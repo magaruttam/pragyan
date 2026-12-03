@@ -27,16 +27,16 @@ class UserController extends Controller
 
     private function filtered(Request $request)
     {
-        return User::with(['userRoles', 'staff'])
+        return User::with(['userRole', 'staff'])
             ->when($request->filled('search'), function ($q) use ($request) {
                 $s = $request->search;
                 $q->where(fn ($q) => $q->where('name', 'like', "%{$s}%")
                     ->orWhere('email', 'like', "%{$s}%")
                     ->orWhere('phone', 'like', "%{$s}%"));
             })
-            ->when($request->role === 'none', fn ($q) => $q->whereDoesntHave('userRoles'))
+            ->when($request->role === 'none', fn ($q) => $q->whereNull('role_id'))
             ->when($request->filled('role') && $request->role !== 'none',
-                fn ($q) => $q->whereHas('userRoles', fn ($r) => $r->where('role', $request->role)))
+                fn ($q) => $q->whereHas('userRole', fn ($r) => $r->where('role', $request->role)))
             ->when($request->filled('gender') && isset(self::GENDERS[$request->gender]), fn ($q) => $q->where('gender', $request->gender))
             ->when($request->staff === 'staff', fn ($q) => $q->whereHas('staff'))
             ->when($request->staff === 'other', fn ($q) => $q->whereDoesntHave('staff'));
@@ -44,11 +44,12 @@ class UserController extends Controller
 
     public function index(Request $request)
     {
-        $tab = in_array($request->tab, ['active', 'suspended'], true) ? $request->tab : 'all';
+        $tab = in_array($request->tab, ['active', 'inactive', 'suspended'], true) ? $request->tab : 'all';
         $perPage = in_array((int) $request->per_page, [10, 25, 50, 100], true) ? (int) $request->per_page : 10;
 
         $users = $this->filtered($request)
-            ->when($tab !== 'all', fn ($q) => $q->where('status', $tab))
+            ->when($tab === 'active', fn ($q) => $q->where('status', 1))
+            ->when(in_array($tab, ['inactive', 'suspended'], true), fn ($q) => $q->where('status', 0))
             ->orderBy('name')
             ->paginate($perPage)
             ->withQueryString();
@@ -60,16 +61,16 @@ class UserController extends Controller
 
         $counts = [
             'all' => (int) $raw->sum(),
-            'active' => (int) ($raw['active'] ?? 0),
-            'suspended' => (int) ($raw['suspended'] ?? 0),
+            'active' => (int) ($raw[1] ?? 0),
+            'suspended' => (int) ($raw[0] ?? 0),
         ];
 
         $stats = [
             'total' => User::count(),
-            'active' => User::where('status', 'active')->count(),
-            'suspended' => User::where('status', 'suspended')->count(),
+            'active' => User::where('status', 1)->count(),
+            'suspended' => User::where('status', 0)->count(),
             'website' => StaffMember::website()->count(),
-            'no_role' => User::whereDoesntHave('userRoles')->count(),
+            'no_role' => User::whereNull('role_id')->count(),
             'staff_no_login' => StaffMember::where('status', 'active')->whereNull('user_id')->count(),
         ];
 
@@ -125,21 +126,21 @@ class UserController extends Controller
             return response()->json(["message" => "Validation failed."], 422);
         }
 
-        if ($user->status === 'active') {
+        if ($user->isActive()) {
             if ($user->hasRole('admin') && $this->otherActiveAdmins($user) === 0) {
                 return response()->json(["message" => "Validation failed."], 422);
             }
 
             DB::transaction(function () use ($user): void {
-                $user->forceFill(['status' => 'suspended'])->save();
+                $user->forceFill(['status' => 0])->save();
                 $this->revokeEditorialGrantsIfIneligible($user);
             });
             $this->endSessions($user);
 
-            return response()->json(["message" => "{$user->name} was suspended and logged out."]);
+            return response()->json(["message" => "{$user->name} is now inactive and logged out."]);
         }
 
-        $user->forceFill(['status' => 'active'])->save();
+        $user->forceFill(['status' => 1])->save();
 
         return response()->json(["message" => "{$user->name} is active again."]);
     }
@@ -200,7 +201,8 @@ class UserController extends Controller
     public function csv(Request $request): StreamedResponse
     {
         $rows = $this->filtered($request)
-            ->when(in_array($request->tab, ['active', 'suspended'], true), fn ($q) => $q->where('status', $request->tab))
+            ->when($request->tab === 'active', fn ($q) => $q->where('status', 1))
+            ->when(in_array($request->tab, ['inactive', 'suspended'], true), fn ($q) => $q->where('status', 0))
             ->orderBy('name')->get();
         $labels = config('permissions.role_labels', []);
 
@@ -213,8 +215,8 @@ class UserController extends Controller
             foreach ($rows as $u) {
                 fputcsv($out, [
                     $u->name, $u->email, $u->phone, $u->gender,
-                    $u->userRoles->pluck('role')->map(fn ($r) => $labels[$r] ?? $r)->implode(', '),
-                    $u->status,
+                    $u->userRole?->role ? ($labels[$u->userRole->role] ?? $u->userRole->role) : '',
+                    $u->isActive() ? 'active' : 'inactive',
                     $u->staff->designation ?? '',
                     $u->staff ? ($u->staff->show_on_website ? 'Yes' : 'No') : '',
                     $u->created_at?->format('Y-m-d'),
@@ -228,7 +230,7 @@ class UserController extends Controller
 
     public function editorialAccess(User $user)
     {
-        abort_unless(auth()->user()->status === 'active' && auth()->user()->hasRole('admin'), 403);
+        abort_unless(auth()->user()->isActive() && auth()->user()->hasRole('admin'), 403);
 
         return response()->json([
             'recipient' => $user,
@@ -246,7 +248,7 @@ class UserController extends Controller
 
     public function updateEditorialAccess(Request $request, User $user, PublicEditorialGrants $grants)
     {
-        abort_unless($request->user()->status === 'active' && $request->user()->hasRole('admin'), 403);
+        abort_unless($request->user()->isActive() && $request->user()->hasRole('admin'), 403);
 
         $validated = $request->validate([
             'permissions' => ['nullable', 'array'],
@@ -275,7 +277,7 @@ class UserController extends Controller
                 $user = new User;
                 $user->forceFill([
                     'password' => Hash::make($plain),
-                    'status' => 'active',
+                    'status' => 1,
                     'email_verified_at' => now(), // admin-created accounts are verified, the routes require it
                 ]);
             }
@@ -324,7 +326,7 @@ class UserController extends Controller
 
     private function resolveRoles(Request $request, ?User $user): array
     {
-        $current = $user ? $user->userRoles()->pluck('role')->all() : [];
+        $current = $user ? $user->roleNames() : [];
 
         if (! Gate::allows('users.roles')) {
             return $current;
@@ -353,11 +355,10 @@ class UserController extends Controller
 
     private function syncRoles(User $user, array $roles): void
     {
-        UserRole::where('user_id', $user->id)->whereNotIn('role', $roles)->delete();
+        $roleName = $roles[0] ?? null;
+        $roleId = $roleName ? UserRole::firstOrCreate(['role' => $roleName])->id : null;
 
-        foreach ($roles as $role) {
-            UserRole::firstOrCreate(['user_id' => $user->id, 'role' => $role]);
-        }
+        $user->forceFill(['role_id' => $roleId])->save();
     }
 
     private function linkTeacher(User $user, ?int $teacherId): void
@@ -461,8 +462,8 @@ class UserController extends Controller
     private function otherActiveAdmins(User $except): int
     {
         return User::where('id', '!=', $except->id)
-            ->where('status', 'active')
-            ->whereHas('userRoles', fn ($q) => $q->where('role', 'admin'))
+            ->where('status', 1)
+            ->whereHas('userRole', fn ($q) => $q->where('role', 'admin'))
             ->count();
     }
 

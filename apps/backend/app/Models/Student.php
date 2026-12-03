@@ -7,15 +7,18 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class Student extends Model
 {
     use HasFactory;
 
     protected $fillable = [
+        'user_id',
         'adm_number',
         'first_name',
         'last_name',
+        'email',
         'gender',
         'dob',
         // Bikram Sambat DOB as a plain string (e.g. "2069-01-15").
@@ -74,6 +77,11 @@ class Student extends Model
         });
     }
 
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
     public function schoolClass(): BelongsTo
     {
         return $this->belongsTo(SchoolClass::class);
@@ -92,5 +100,19 @@ class Student extends Model
     public function getFullNameAttribute(): string
     {
         return trim($this->first_name.' '.$this->last_name);
+    }
+
+    public function photoUrl(): string
+    {
+        $path = trim((string) $this->photo);
+        if ($path === '') {
+            return '';
+        }
+
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '/')) {
+            return $path;
+        }
+
+        return Storage::disk('r2')->url($path);
     }
 }

@@ -18,8 +18,22 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): JsonResponse
     {
+        $user = $request->user()->load('userRole');
+
         return response()->json([
-            'user' => $request->user(),
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'phone' => $user->phone ?? '',
+                'gender' => $user->gender ?? '',
+                'status' => $user->isActive() ? 1 : 0,
+                'role' => $user->userRole?->role ?? '',
+                'role_label' => $user->userRole?->role
+                    ? config("permissions.role_labels.{$user->userRole->role}", ucfirst($user->userRole->role))
+                    : 'No Role',
+                'last_login_at' => $user->last_login_at?->toIso8601String(),
+            ],
         ]);
     }
 
@@ -28,15 +42,32 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): JsonResponse
     {
-        $request->user()->fill($request->validated());
+        $user = $request->user();
+        $user->fill($request->validated());
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
         }
 
-        $request->user()->save();
+        $user->save();
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        if ($user->teacher) {
+            $user->teacher->forceFill([
+                'email' => $user->email,
+                'phone' => $user->phone,
+            ])->saveQuietly();
+        }
+
+        if ($user->student) {
+            $user->student->forceFill([
+                'email' => $user->email,
+            ])->saveQuietly();
+        }
+
+        return response()->json([
+            'message' => 'Profile updated.',
+            'user' => $user->fresh('userRole'),
+        ]);
     }
 
     /**

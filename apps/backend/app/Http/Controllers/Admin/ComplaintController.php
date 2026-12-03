@@ -32,19 +32,27 @@ class ComplaintController extends Controller
         return $u ? ($u->name ?? $u->username ?? ('User #'.$u->id)) : '—';
     }
 
-    /** user_id => role, read from the user_roles table. */
+    /** user_id => role, read from users.role_id -> user_roles.role. */
     private function roleMap($ids): array
     {
         $ids = collect($ids)->filter()->unique()->values()->all();
 
-        return $ids ? DB::table('user_roles')->whereIn('user_id', $ids)->pluck('role', 'user_id')->all() : [];
+        return $ids
+            ? DB::table('users')
+                ->leftJoin('user_roles', 'users.role_id', '=', 'user_roles.id')
+                ->whereIn('users.id', $ids)
+                ->pluck('user_roles.role', 'users.id')
+                ->filter()
+                ->all()
+            : [];
     }
 
     /** Users a complaint can be assigned to: everyone except students and parents. */
     private function staff()
     {
         return User::query()
-            ->whereNotIn('id', DB::table('user_roles')->whereIn('role', ['student', 'parent'])->select('user_id'))
+            ->where(fn ($q) => $q->whereNull('role_id')
+                ->orWhereDoesntHave('userRole', fn ($r) => $r->whereIn('role', ['student', 'parent'])))
             ->orderBy('name')
             ->get();
     }

@@ -378,9 +378,15 @@ export class AdminDataService {
   }
 
   // --- Student Mutations ---
-  addStudent(payload: Omit<AdminStudent, 'id' | 'admNumber'>): Observable<{ student: AdminStudent }> {
+  addStudent(
+    payload: Omit<AdminStudent, 'id' | 'admNumber'> & { photoFile?: File | null },
+  ): Observable<{ student: AdminStudent }> {
+    const body = payload.photoFile
+      ? this.toStudentFormData(payload)
+      : this.toSnakeStudent(payload);
+
     return this.http
-      .post<{ student: AdminStudent }>('/api/admin/students', this.toSnakeStudent(payload))
+      .post<{ student: AdminStudent }>('/api/admin/students', body)
       .pipe(
         tap((res) => {
           this.studentsSubject.next([res.student, ...this.studentsSubject.value]);
@@ -389,16 +395,28 @@ export class AdminDataService {
       );
   }
 
-  updateStudent(id: number, payload: Partial<AdminStudent>): Observable<{ student: AdminStudent }> {
-    return this.http
-      .put<{ student: AdminStudent }>(`/api/admin/students/${id}`, this.toSnakeStudent(payload))
-      .pipe(
-        tap((res) => {
-          this.studentsSubject.next(
-            this.studentsSubject.value.map((s) => (s.id === id ? res.student : s)),
-          );
-        }),
-      );
+  updateStudent(
+    id: number,
+    payload: Partial<AdminStudent> & { photoFile?: File | null; removePhoto?: boolean },
+  ): Observable<{ student: AdminStudent }> {
+    const useMultipart = Boolean(payload.photoFile || payload.removePhoto);
+    const request$ = useMultipart
+      ? this.http.post<{ student: AdminStudent }>(
+          `/api/admin/students/${id}`,
+          this.toStudentFormData(payload, true),
+        )
+      : this.http.put<{ student: AdminStudent }>(
+          `/api/admin/students/${id}`,
+          this.toSnakeStudent(payload),
+        );
+
+    return request$.pipe(
+      tap((res) => {
+        this.studentsSubject.next(
+          this.studentsSubject.value.map((s) => (s.id === id ? res.student : s)),
+        );
+      }),
+    );
   }
 
   updateStudentStatus(id: number, status: StudentStatus): Observable<{ student: AdminStudent }> {
@@ -724,6 +742,7 @@ export class AdminDataService {
     return {
       first_name: p.firstName,
       last_name: p.lastName,
+      email: p.email?.trim() || null,
       gender: p.gender,
       dob: p.dob,
       dob_bs: p.dobBs || null,
@@ -742,5 +761,31 @@ export class AdminDataService {
       hobbies: p.hobbies || null,
       has_allergies: Boolean(p.hasAllergies),
     };
+  }
+
+  private toStudentFormData(
+    p: Partial<AdminStudent> & { photoFile?: File | null; removePhoto?: boolean },
+    isUpdate = false,
+  ): FormData {
+    const form = new FormData();
+    if (isUpdate) {
+      form.append('_method', 'PUT');
+    }
+    const snake = this.toSnakeStudent(p);
+    for (const [key, val] of Object.entries(snake)) {
+      if (val === null || val === undefined) continue;
+      if (typeof val === 'boolean') {
+        form.append(key, val ? '1' : '0');
+      } else {
+        form.append(key, String(val));
+      }
+    }
+    if (p.photoFile) {
+      form.append('photo', p.photoFile);
+    }
+    if (p.removePhoto) {
+      form.append('remove_photo', '1');
+    }
+    return form;
   }
 }

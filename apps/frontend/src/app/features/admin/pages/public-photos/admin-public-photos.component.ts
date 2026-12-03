@@ -9,6 +9,7 @@ import {
   LucideTrash2,
   LucideUpload,
 } from '@lucide/angular';
+import { AdminConfirmService } from '../../services/admin-confirm.service';
 import { AdminFlashService } from '../../services/admin-flash.service';
 
 export interface HeroSlideItem {
@@ -40,6 +41,7 @@ export interface HeroSlideItem {
 export class AdminPublicPhotosComponent {
   private readonly http = inject(HttpClient);
   private readonly flash = inject(AdminFlashService);
+  private readonly confirm = inject(AdminConfirmService);
 
   protected readonly slides = signal<HeroSlideItem[]>([]);
   protected readonly loading = signal(true);
@@ -215,8 +217,13 @@ export class AdminPublicPhotosComponent {
       });
   }
 
-  protected deleteSlide(slide: HeroSlideItem): void {
-    if (!confirm('Delete this hero slide? This cannot be undone.')) return;
+  protected async deleteSlide(slide: HeroSlideItem): Promise<void> {
+    const ok = await this.confirm.ask({
+      title: 'Delete Hero Slide',
+      message: 'Delete this hero slide? This cannot be undone.',
+      confirmText: 'Delete Slide',
+    });
+    if (!ok) return;
     this.http.delete(`/api/admin/hero-slides/${slide.id}`).subscribe({
       next: () => {
         this.slides.update((list) => list.filter((s) => s.id !== slide.id));

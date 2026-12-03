@@ -62,6 +62,9 @@ use App\Http\Controllers\PublicNoticeController;
 use App\Http\Controllers\PublicPageController;
 use App\Http\Controllers\PublicTeacherController;
 use App\Http\Controllers\TeamController;
+use App\Http\Controllers\Auth\NewPasswordController;
+use App\Http\Controllers\Auth\PasswordController;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Services\PublicTranslations\PublicTranslationSource;
 use Illuminate\Support\Facades\Route;
 
@@ -69,6 +72,8 @@ use Illuminate\Support\Facades\Route;
 // Authentication (Sanctum Token API)
 // -----------------------------------------------------------------------------
 Route::post('/login', [AuthenticatedSessionController::class, 'store']);
+Route::post('/forgot-password', [PasswordResetLinkController::class, 'store']);
+Route::post('/reset-password', [NewPasswordController::class, 'store']);
 
 // -----------------------------------------------------------------------------
 // Public Read-Only JSON Endpoints
@@ -114,6 +119,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit']);
     Route::patch('/profile', [ProfileController::class, 'update']);
+    Route::put('/profile/password', [PasswordController::class, 'update']);
     Route::delete('/profile', [ProfileController::class, 'destroy']);
 
     // Staff-only modules

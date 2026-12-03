@@ -10,6 +10,7 @@ import {
 } from '@lucide/angular';
 import { HlmSelectImports } from '@spartan-ng/helm/select';
 import type { AdminStudent, StudentHouse, StudentStatus } from '../../models/admin.models';
+import { AdminConfirmService } from '../../services/admin-confirm.service';
 import { AdminDataService } from '../../services/admin-data.service';
 import { AdminFlashService } from '../../services/admin-flash.service';
 
@@ -34,6 +35,7 @@ export class AdminStudentDetailComponent {
   private readonly router = inject(Router);
   private readonly data = inject(AdminDataService);
   private readonly flash = inject(AdminFlashService);
+  private readonly confirm = inject(AdminConfirmService);
 
   private readonly studentId = Number(this.route.snapshot.paramMap.get('id'));
   private readonly fetchedStudent = signal<AdminStudent | null>(null);
@@ -87,11 +89,16 @@ export class AdminStudentDetailComponent {
     });
   }
 
-  protected deleteStudent(): void {
+  protected async deleteStudent(): Promise<void> {
     const s = this.student();
     if (!s) return;
     const fullName = `${s.firstName} ${s.lastName}`;
-    if (!confirm(`Delete ${fullName}? This cannot be undone.`)) return;
+    const ok = await this.confirm.ask({
+      title: 'Delete Student',
+      message: `Delete ${fullName}? This cannot be undone.`,
+      confirmText: 'Delete Student',
+    });
+    if (!ok) return;
 
     this.data.deleteStudent(s.id).subscribe({
       next: () => {

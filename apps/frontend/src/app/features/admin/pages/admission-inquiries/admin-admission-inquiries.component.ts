@@ -8,6 +8,7 @@ import { HlmCardImports } from '@spartan-ng/helm/card';
 import { HlmInput } from '@spartan-ng/helm/input';
 import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { HlmTableImports } from '@spartan-ng/helm/table';
+import { AdminConfirmService } from '../../services/admin-confirm.service';
 import { AdminEmptyStateComponent } from '../../shared/admin-empty-state.component';
 
 export type InquiryStatus = 'pending' | 'contacted' | 'admitted' | 'not_admitted';
@@ -58,6 +59,7 @@ interface InquiriesApiResponse {
 })
 export class AdminAdmissionInquiriesComponent {
   private readonly http = inject(HttpClient);
+  private readonly confirm = inject(AdminConfirmService);
 
   protected readonly inboxIcon = LucideInbox;
   protected readonly inquiries = signal<AdmissionInquiryRecord[]>([]);
@@ -163,11 +165,16 @@ export class AdminAdmissionInquiriesComponent {
       });
   }
 
-  protected remove(inquiry: AdmissionInquiryRecord): void {
+  protected async remove(inquiry: AdmissionInquiryRecord): Promise<void> {
     if (this.busyId() === inquiry.id) {
       return;
     }
-    if (!confirm(`Delete inquiry from ${inquiry.parent_name} for ${inquiry.student_name}?`)) {
+    const ok = await this.confirm.ask({
+      title: 'Delete Inquiry',
+      message: `Delete inquiry from ${inquiry.parent_name} for ${inquiry.student_name}? This cannot be undone.`,
+      confirmText: 'Delete Inquiry',
+    });
+    if (!ok) {
       return;
     }
 

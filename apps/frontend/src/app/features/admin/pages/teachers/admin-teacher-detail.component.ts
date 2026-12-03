@@ -19,6 +19,7 @@ import { HlmCardImports } from '@spartan-ng/helm/card';
 import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { HlmSeparator } from '@spartan-ng/helm/separator';
 import type { AdminTeacher, TeacherStatus } from '../../models/admin.models';
+import { AdminConfirmService } from '../../services/admin-confirm.service';
 import { AdminDataService } from '../../services/admin-data.service';
 import { AdminFlashService } from '../../services/admin-flash.service';
 
@@ -55,6 +56,7 @@ export class AdminTeacherDetailComponent {
   private readonly router = inject(Router);
   private readonly data = inject(AdminDataService);
   private readonly flash = inject(AdminFlashService);
+  private readonly confirm = inject(AdminConfirmService);
 
   private readonly teacherId = computed(() => Number(this.route.snapshot.paramMap.get('id')));
   private readonly fetchedTeacher = signal<AdminTeacher | null>(null);
@@ -115,12 +117,17 @@ export class AdminTeacherDetailComponent {
     });
   }
 
-  protected deleteTeacher(): void {
+  protected async deleteTeacher(): Promise<void> {
     const t = this.teacher();
     if (!t || this.busy()) return;
 
     const fullName = t.fullName || `${t.firstName} ${t.lastName}`;
-    if (!confirm(`Delete ${fullName}? This cannot be undone.`)) return;
+    const ok = await this.confirm.ask({
+      title: 'Delete Teacher',
+      message: `Delete ${fullName}? This cannot be undone.`,
+      confirmText: 'Delete Teacher',
+    });
+    if (!ok) return;
 
     this.busy.set(true);
     this.data.deleteTeacher(t.id).subscribe({

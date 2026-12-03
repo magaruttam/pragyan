@@ -38,6 +38,7 @@ export interface AdminStudent {
   admNumber: string;
   firstName: string;
   lastName: string;
+  email?: string;
   gender: 'Male' | 'Female' | 'Other';
   dob: string;
   dobBs: string;
@@ -55,6 +56,7 @@ export interface AdminStudent {
   emergencyContact: string;
   hobbies: string;
   hasAllergies: boolean;
+  photo?: string;
 }
 
 export interface AdminClassGroup {

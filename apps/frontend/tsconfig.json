@@ -31,7 +31,11 @@
       "@spartan-ng/helm/tabs": ["./src/app/shared/ui/tabs/src/index.ts"],
       "@spartan-ng/helm/breadcrumb": ["./src/app/shared/ui/breadcrumb/src/index.ts"],
       "@spartan-ng/helm/avatar": ["./src/app/shared/ui/avatar/src/index.ts"],
-      "@spartan-ng/helm/select": ["./src/app/shared/ui/select/src/index.ts"]
+      "@spartan-ng/helm/select": ["./src/app/shared/ui/select/src/index.ts"],
+      "@spartan-ng/helm/date-picker": ["./src/app/shared/ui/date-picker/src/index.ts"],
+      "@spartan-ng/helm/calendar": ["./src/app/shared/ui/calendar/src/index.ts"],
+      "@spartan-ng/helm/popover": ["./src/app/shared/ui/popover/src/index.ts"],
+      "@spartan-ng/helm/input-group": ["./src/app/shared/ui/input-group/src/index.ts"]
     }
   },
   "angularCompilerOptions": {

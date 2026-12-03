@@ -15,6 +15,7 @@ import { HlmLabel } from '@spartan-ng/helm/label';
 import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { HlmTableImports } from '@spartan-ng/helm/table';
 import type { AdminClassGroup, AdminSchoolClass } from '../../models/admin.models';
+import { AdminConfirmService } from '../../services/admin-confirm.service';
 import { AdminDataService } from '../../services/admin-data.service';
 import { AdminFlashService } from '../../services/admin-flash.service';
 
@@ -46,6 +47,7 @@ export class AdminClassesComponent {
   private readonly fb = inject(FormBuilder);
   private readonly data = inject(AdminDataService);
   private readonly flash = inject(AdminFlashService);
+  private readonly confirm = inject(AdminConfirmService);
 
   protected readonly classModalOpen = signal(false);
   protected readonly editingClass = signal<AdminClassGroup | null>(null);
@@ -278,12 +280,13 @@ export class AdminClassesComponent {
     });
   }
 
-  protected deleteClassGroup(group: AdminClassGroup): void {
-    if (
-      !confirm(
-        `Delete "${group.className}" and all of its ${group.sectionsCount} section(s)?`,
-      )
-    ) {
+  protected async deleteClassGroup(group: AdminClassGroup): Promise<void> {
+    const ok = await this.confirm.ask({
+      title: 'Delete Class',
+      message: `Delete "${group.className}" and all of its ${group.sectionsCount} section(s)? This cannot be undone.`,
+      confirmText: 'Delete Class',
+    });
+    if (!ok) {
       return;
     }
 
@@ -293,8 +296,13 @@ export class AdminClassesComponent {
     });
   }
 
-  protected deleteSection(item: AdminSchoolClass): void {
-    if (!confirm(`Delete section "${item.name} - ${item.section}"?`)) {
+  protected async deleteSection(item: AdminSchoolClass): Promise<void> {
+    const ok = await this.confirm.ask({
+      title: 'Delete Section',
+      message: `Delete section "${item.name} - ${item.section}"? This cannot be undone.`,
+      confirmText: 'Delete Section',
+    });
+    if (!ok) {
       return;
     }
 

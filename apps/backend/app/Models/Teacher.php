@@ -13,6 +13,7 @@ class Teacher extends Model
     use HasFactory;
 
     protected $fillable = [
+        'user_id',
         'slug',
         'first_name',
         'middle_name',
@@ -35,6 +36,11 @@ class Teacher extends Model
         'joining_date' => 'date:Y-m-d',
         'is_visible' => 'boolean',
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function position(): BelongsTo
     {

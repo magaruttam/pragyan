@@ -125,11 +125,19 @@
             >
               <td hlmTd>
                 <div class="flex items-center space-x-2">
-                  <span
-                    class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-900 text-[10px] font-bold text-white"
-                  >
-                    {{ initials(student) }}
-                  </span>
+                  @if (student.photo) {
+                    <img
+                      [src]="student.photo"
+                      [alt]="student.firstName + ' ' + student.lastName"
+                      class="h-8 w-8 shrink-0 rounded-full object-cover border border-border"
+                    />
+                  } @else {
+                    <span
+                      class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-900 text-[10px] font-bold text-white"
+                    >
+                      {{ initials(student) }}
+                    </span>
+                  }
                   <div class="font-semibold text-gray-900">
                     {{ student.firstName }} {{ student.lastName }}
                     <br />
@@ -276,6 +284,44 @@
               >
                 Personal Information
               </h4>
+              <div class="mb-4 flex flex-wrap items-center gap-4 rounded-xl border border-border bg-muted/20 p-3">
+                @if (photoPreviewUrl()) {
+                  <img
+                    [src]="photoPreviewUrl()"
+                    alt="Student preview"
+                    class="h-14 w-14 rounded-full object-cover border border-border"
+                  />
+                } @else {
+                  <div class="flex h-14 w-14 items-center justify-center rounded-full bg-muted text-xs font-bold text-muted-foreground">
+                    Photo
+                  </div>
+                }
+                <div class="flex-1 min-w-[200px]">
+                  <label hlmLabel class="mb-1 block text-xs font-medium text-foreground">
+                    Student Photo
+                  </label>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      (change)="onPhotoSelected($event)"
+                      class="block w-full max-w-xs text-xs text-muted-foreground file:mr-3 file:rounded-lg file:border-0 file:bg-primary/10 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-primary hover:file:bg-primary/20 cursor-pointer"
+                    />
+                    @if (photoPreviewUrl()) {
+                      <button
+                        hlmBtn
+                        variant="outline"
+                        size="sm"
+                        type="button"
+                        (click)="clearSelectedPhoto()"
+                      >
+                        Remove
+                      </button>
+                    }
+                  </div>
+                  <p class="mt-1 text-[11px] text-muted-foreground">JPG, PNG, or WEBP up to 5 MB.</p>
+                </div>
+              </div>
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
@@ -305,6 +351,18 @@
                 </div>
                 <div>
                   <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
+                    Email (Portal Login)
+                  </label>
+                  <input
+                    hlmInput
+                    type="email"
+                    formControlName="email"
+                    placeholder="e.g. student@gmail.com"
+                    class="w-full"
+                  />
+                </div>
+                <div>
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
                     Gender <span class="text-destructive">*</span>
                   </label>
                   <hlm-select formControlName="gender" placeholder="Select gender">
@@ -322,25 +380,13 @@
                   <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
                     Date of Birth <span class="text-destructive">*</span>
                   </label>
-                  <input
-                    hlmInput
-                    type="date"
-                    formControlName="dob"
-                    required
-                    class="w-full"
-                  />
-                </div>
-                <div>
-                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
-                    Date of Birth (B.S.)
-                  </label>
-                  <input
-                    hlmInput
-                    type="text"
-                    formControlName="dobBs"
-                    placeholder="e.g. 2069-01-15 (B.S.)"
-                    class="w-full"
-                  />
+                  <hlm-date-picker
+                    [date]="parseIsoDate(studentForm.controls.dob.value)"
+                    (dateChange)="onDateControlChange('dob', $event)"
+                    captionLayout="dropdown"
+                  >
+                    <hlm-date-picker-trigger class="w-full" placeholder="Select date of birth" />
+                  </hlm-date-picker>
                 </div>
                 <div>
                   <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
@@ -442,12 +488,13 @@
                   <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
                     Admission Date
                   </label>
-                  <input
-                    hlmInput
-                    type="date"
-                    formControlName="admissionDate"
-                    class="w-full"
-                  />
+                  <hlm-date-picker
+                    [date]="parseIsoDate(studentForm.controls.admissionDate.value)"
+                    (dateChange)="onDateControlChange('admissionDate', $event)"
+                    captionLayout="dropdown"
+                  >
+                    <hlm-date-picker-trigger class="w-full" placeholder="Select admission date" />
+                  </hlm-date-picker>
                 </div>
               </div>
             </section>

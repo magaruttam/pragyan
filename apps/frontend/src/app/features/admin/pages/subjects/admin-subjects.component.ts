@@ -17,6 +17,7 @@ import { HlmInput } from '@spartan-ng/helm/input';
 import { HlmLabel } from '@spartan-ng/helm/label';
 import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { HlmTableImports } from '@spartan-ng/helm/table';
+import { AdminConfirmService } from '../../services/admin-confirm.service';
 import { AdminFlashService } from '../../services/admin-flash.service';
 import { AdminEmptyStateComponent } from '../../shared/admin-empty-state.component';
 
@@ -69,6 +70,7 @@ export class AdminSubjectsComponent {
   private readonly http = inject(HttpClient);
   private readonly fb = inject(FormBuilder);
   private readonly flash = inject(AdminFlashService);
+  private readonly confirm = inject(AdminConfirmService);
 
   protected readonly bookIcon = LucideBook;
   protected readonly subjects = signal<SubjectRecord[]>([]);
@@ -224,8 +226,13 @@ export class AdminSubjectsComponent {
     });
   }
 
-  protected remove(subject: SubjectRecord): void {
-    if (!confirm(`Delete subject "${subject.name}" (${subject.code})?`)) {
+  protected async remove(subject: SubjectRecord): Promise<void> {
+    const ok = await this.confirm.ask({
+      title: 'Delete Subject',
+      message: `Delete subject "${subject.name}" (${subject.code})? This cannot be undone.`,
+      confirmText: 'Delete Subject',
+    });
+    if (!ok) {
       return;
     }
 

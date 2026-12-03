@@ -29,6 +29,7 @@ import { filter } from 'rxjs';
 import { AdminAuthService } from '../services/admin-auth.service';
 import { AdminDataService } from '../services/admin-data.service';
 import { AdminFlashService } from '../services/admin-flash.service';
+import { AdminConfirmDialogComponent } from '../shared/admin-confirm-dialog.component';
 import { AdminFlashComponent } from '../shared/admin-flash.component';
 
 @Component({
@@ -39,6 +40,7 @@ import { AdminFlashComponent } from '../shared/admin-flash.component';
     RouterLink,
     RouterLinkActive,
     NgComponentOutlet,
+    AdminConfirmDialogComponent,
     AdminFlashComponent,
     HlmSidebarImports,
     HlmSeparator,

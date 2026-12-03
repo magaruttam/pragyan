@@ -25,7 +25,7 @@ class AuthenticatedSessionController extends Controller
             ], 422);
         }
 
-        if (($user->status ?? 'active') !== 'active') {
+        if (! $user->isActive()) {
             return response()->json([
                 'message' => 'Your account is not active. Please contact an administrator.',
             ], 403);

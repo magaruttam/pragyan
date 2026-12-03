@@ -90,10 +90,10 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // `role` and `address` exist on the users table but are not mass-assignable.
-        $user->forceFill(['role' => $role])->saveQuietly();
+        $roleRecord = UserRole::firstOrCreate(['role' => $role]);
 
-        UserRole::firstOrCreate(['user_id' => $user->id, 'role' => $role]);
+        // `role_id` and `address` exist on the users table but are not mass-assignable.
+        $user->forceFill(['role_id' => $roleRecord->id])->saveQuietly();
 
         return $user;
     }

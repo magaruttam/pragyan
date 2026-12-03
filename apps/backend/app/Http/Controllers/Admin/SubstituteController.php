@@ -37,7 +37,7 @@ class SubstituteController extends Controller
             'accountant',
         ];
 
-        $teachers = User::whereHas('userRoles', fn ($query) => $query->whereIn('role', $staffRoles))
+        $teachers = User::whereHas('userRole', fn ($query) => $query->whereIn('role', $staffRoles))
             ->orderBy('name')
             ->get();
 
