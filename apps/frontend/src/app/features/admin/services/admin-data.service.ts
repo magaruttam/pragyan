@@ -116,10 +116,6 @@ export class AdminDataService {
         { label: 'Timetable', icon: LucideCalendar, route: '/admin/timetable' },
         { label: 'Attendance', icon: LucideUserCheck, route: '/admin/attendance' },
         { label: 'School Notices', icon: LucideMegaphone, route: '/admin/notices' },
-        { label: 'PTM', icon: LucideUsers, route: '/admin/ptm' },
-        { label: 'Calendar', icon: LucideCalendarDays, route: '/admin/calendar' },
-        { label: 'Lesson Planning', icon: LucidePenSquare, route: '/admin/lesson-plans' },
-        { label: 'Teaching Logbook', icon: LucideNotebookPen, route: '/admin/teaching-logs' },
       ],
     },
     {
@@ -164,15 +160,12 @@ export class AdminDataService {
     {
       section: 'Administration',
       items: [
-        { label: 'Users / Staff', icon: LucideUsers, route: '/admin/users' },
+        { label: 'Users', icon: LucideUsers, route: '/admin/users' },
         { label: 'School Settings', icon: LucideSettings, route: '/admin/settings' },
-        { label: 'Website Content', icon: LucideGlobe, route: '/admin/settings/website' },
         { label: 'Hero Slides', icon: LucideImage, route: '/admin/hero-slides' },
-        { label: 'Admissions', icon: LucideMegaphone, route: '/admin/public-admissions' },
         { label: 'Media Library', icon: LucideImages, route: '/admin/media' },
         { label: 'News', icon: LucideNewspaper, route: '/admin/news' },
         { label: 'Gallery', icon: LucideImages, route: '/admin/gallery' },
-        { label: 'Pages', icon: LucideFileText, route: '/admin/public-pages' },
       ],
     },
     {

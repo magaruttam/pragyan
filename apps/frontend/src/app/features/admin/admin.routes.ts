@@ -158,10 +158,6 @@ export const ADMIN_ROUTES: Routes = [
       { path: 'library/circulation', loadComponent: placeholder, data: { title: 'Issue / Return', section: 'Library', icon: LucideBookOpen } },
       { path: 'timetable', loadComponent: placeholder, data: { title: 'Timetable', section: 'Daily', icon: LucideCalendar } },
       { path: 'attendance', loadComponent: placeholder, data: { title: 'Attendance', section: 'Daily', icon: LucideUserCheck } },
-      { path: 'ptm', loadComponent: placeholder, data: { title: 'Parent-Teacher Meetings (PTM)', section: 'Daily', icon: LucideUsers } },
-      { path: 'calendar', loadComponent: placeholder, data: { title: 'Calendar', section: 'Daily', icon: LucideCalendarDays } },
-      { path: 'lesson-plans', loadComponent: placeholder, data: { title: 'Lesson Planning', section: 'Daily', icon: LucidePenSquare } },
-      { path: 'teaching-logs', loadComponent: placeholder, data: { title: 'Teaching Logbook', section: 'Daily', icon: LucideNotebookPen } },
       { path: 'exams', loadComponent: placeholder, data: { title: 'Exams', section: 'Academic', icon: LucideClipboardCheck } },
       { path: 'results', loadComponent: placeholder, data: { title: 'Results / Marks', section: 'Academic', icon: LucideAward } },
       { path: 'hall-tickets', loadComponent: placeholder, data: { title: 'Hall Tickets', section: 'Academic', icon: LucideTicket } },
@@ -181,7 +177,6 @@ export const ADMIN_ROUTES: Routes = [
           import('./pages/users/admin-users.component').then((m) => m.AdminUsersComponent),
       },
       { path: 'settings/marksheet', loadComponent: placeholder, data: { title: 'Marksheet Layout', section: 'Administration', icon: LucideLayoutTemplate } },
-      { path: 'settings/website', loadComponent: placeholder, data: { title: 'Website Content', section: 'Administration', icon: LucideGlobe } },
       {
         path: 'hero-slides',
         loadComponent: () =>
@@ -190,7 +185,6 @@ export const ADMIN_ROUTES: Routes = [
           ),
       },
       { path: 'public-photos', redirectTo: 'hero-slides', pathMatch: 'full' },
-      { path: 'public-admissions', loadComponent: placeholder, data: { title: 'Public Admissions', section: 'Administration', icon: LucideMegaphone } },
       {
         path: 'admission-inquiries',
         loadComponent: () =>
@@ -219,7 +213,6 @@ export const ADMIN_ROUTES: Routes = [
             (m) => m.AdminGalleryAlbumPhotosComponent,
           ),
       },
-      { path: 'public-pages', loadComponent: placeholder, data: { title: 'Public Pages', section: 'Administration', icon: LucideFileText } },
       { path: 'public-team', loadComponent: placeholder, data: { title: 'Public Team', section: 'Administration', icon: LucideUsers } },
       { path: 'public-identity', loadComponent: placeholder, data: { title: 'Public Identity & Visit', section: 'Administration', icon: LucideMapPin } },
       {

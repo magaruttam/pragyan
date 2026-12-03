@@ -37,6 +37,7 @@ export interface PortalUserRow {
   gender: string | null;
   status: number;
   role_id: number | null;
+  avatar_url?: string | null;
   last_login_at: string | null;
   created_at: string | null;
   user_role: UserRoleItem | null;
@@ -101,7 +102,7 @@ export class AdminUsersComponent implements OnInit {
   protected readonly roleKeys = signal<string[]>(['admin', 'teacher', 'student']);
 
   protected readonly statusTab = signal<'all' | 'active' | 'inactive'>('all');
-  protected readonly roleFilter = signal<string>('all');
+  protected readonly roleFilter = signal<string>('All');
   protected readonly searchQuery = signal<string>('');
 
   protected readonly modalOpen = signal(false);
@@ -137,7 +138,7 @@ export class AdminUsersComponent implements OnInit {
     }
 
     const role = this.roleFilter();
-    if (role !== 'all') {
+    if (role && role !== 'All' && role !== 'all') {
       params = params.set('role', role);
     }
 
@@ -171,7 +172,7 @@ export class AdminUsersComponent implements OnInit {
   }
 
   protected onRoleFilterChange(role: string | null | undefined): void {
-    this.roleFilter.set(role || 'all');
+    this.roleFilter.set(role || 'All');
     this.loadUsers();
   }
 

@@ -22,6 +22,7 @@ interface ProfileResponse {
     status: number;
     role: string;
     role_label: string;
+    avatar_url?: string;
     last_login_at: string | null;
   };
 }
@@ -61,6 +62,7 @@ export class AdminProfileComponent implements OnInit {
 
   protected readonly roleLabel = signal('User');
   protected readonly accountStatus = signal<number>(1);
+  protected readonly avatarUrl = signal<string>('');
   protected readonly lastLoginAt = signal<string | null>(null);
 
   protected readonly showCurrentPw = signal(false);
@@ -97,6 +99,7 @@ export class AdminProfileComponent implements OnInit {
         });
         this.roleLabel.set(u.role_label || 'User');
         this.accountStatus.set(Number(u.status ?? 1));
+        this.avatarUrl.set(u.avatar_url || '');
         this.lastLoginAt.set(u.last_login_at ?? null);
         this.loading.set(false);
       },

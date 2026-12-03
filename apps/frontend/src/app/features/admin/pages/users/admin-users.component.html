@@ -83,14 +83,13 @@
 
         <hlm-select [value]="roleFilter()" (valueChange)="onRoleFilterChange($event)">
           <hlm-select-trigger class="w-44">
-            <hlm-select-value placeholder="All Roles" />
+            <hlm-select-value placeholder="All" />
           </hlm-select-trigger>
           <hlm-select-content *hlmSelectPortal>
-            <hlm-select-item value="all">All Roles</hlm-select-item>
+            <hlm-select-item value="All">All</hlm-select-item>
             <hlm-select-item value="admin">Admin</hlm-select-item>
             <hlm-select-item value="teacher">Teacher</hlm-select-item>
             <hlm-select-item value="student">Student</hlm-select-item>
-            <hlm-select-item value="none">No Role</hlm-select-item>
           </hlm-select-content>
         </hlm-select>
       </div>
@@ -131,6 +130,9 @@
                 <td hlmTd>
                   <div class="flex items-center gap-3">
                     <hlm-avatar class="h-9 w-9">
+                      @if (user.avatar_url) {
+                        <img hlmAvatarImage [src]="user.avatar_url" [alt]="user.name" class="object-cover" />
+                      }
                       <span hlmAvatarFallback class="bg-[#eaf4fb] text-xs font-bold text-[#124c7b]">
                         {{ initials(user.name) }}
                       </span>

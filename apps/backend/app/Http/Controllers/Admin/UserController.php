@@ -27,7 +27,7 @@ class UserController extends Controller
 
     private function filtered(Request $request)
     {
-        return User::with(['userRole', 'staff'])
+        return User::with(['userRole', 'staff', 'teacher', 'student'])
             ->when($request->filled('search'), function ($q) use ($request) {
                 $s = $request->search;
                 $q->where(fn ($q) => $q->where('name', 'like', "%{$s}%")
@@ -52,7 +52,12 @@ class UserController extends Controller
             ->when(in_array($tab, ['inactive', 'suspended'], true), fn ($q) => $q->where('status', 0))
             ->orderBy('name')
             ->paginate($perPage)
-            ->withQueryString();
+            ->withQueryString()
+            ->through(function (User $u) {
+                $u->setAttribute('avatar_url', $u->avatarUrl());
+
+                return $u;
+            });
 
         $raw = $this->filtered($request)->setEagerLoads([])->reorder()
             ->select('status', DB::raw('count(*) as total'))
@@ -185,15 +190,10 @@ class UserController extends Controller
             return response()->json(["message" => "Validation failed."], 422);
         }
 
-        $photos = array_filter([$user->photo]);
         DB::transaction(function () use ($user): void {
             $this->revokeEditorialGrantsIfIneligible($user, force: true);
             $user->delete(); // the staff and teacher records stay, only the login link is removed
         });
-
-        foreach ($photos as $p) {
-            Photo::deleteIfUnused($p);
-        }
 
         return response()->json(["message" => 'User deleted. Their staff record (if any) was kept for payroll history.']);
     }
@@ -380,7 +380,11 @@ class UserController extends Controller
     private function applyPhoto(Request $request, User $user): void
     {
         $staff = StaffMember::where('user_id', $user->id)->first();
-        $old = array_values(array_unique(array_filter([$user->photo, $staff?->photo])));
+        if (! $staff) {
+            return;
+        }
+
+        $old = array_values(array_unique(array_filter([$staff->photo])));
 
         if ($request->hasFile('photo')) {
             $path = Photo::store($request->file('photo'));
@@ -390,8 +394,7 @@ class UserController extends Controller
             return;
         }
 
-        $user->forceFill(['photo' => $path])->save();
-        $staff?->forceFill(['photo' => $path])->save();
+        $staff->forceFill(['photo' => $path])->save();
 
         foreach ($old as $p) {
             Photo::deleteIfUnused($p);
@@ -434,7 +437,7 @@ class UserController extends Controller
             $tid = $teacherId;
         }
 
-        $photo = $user->photo ?: $staff->photo;
+        $photo = $staff->photo;
 
         $staff->forceFill([
             'user_id' => $user->id,
@@ -453,10 +456,6 @@ class UserController extends Controller
             'team_group' => $data['team_group'] ?? 'teaching',
             'display_order' => $data['display_order'] ?? 0,
         ])->save();
-
-        if ($photo && $user->photo !== $photo) {
-            $user->forceFill(['photo' => $photo])->save();
-        }
     }
 
     private function otherActiveAdmins(User $except): int

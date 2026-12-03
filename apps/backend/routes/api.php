@@ -20,7 +20,6 @@ use App\Http\Controllers\Admin\HallTicketController;
 use App\Http\Controllers\Admin\HelpdeskController;
 use App\Http\Controllers\Admin\HeroSlideController;
 use App\Http\Controllers\Admin\InventoryController;
-use App\Http\Controllers\Admin\LessonPlanController;
 use App\Http\Controllers\Admin\LibraryController;
 use App\Http\Controllers\Admin\MarksEntryController;
 use App\Http\Controllers\Admin\MediaFoundationController;
@@ -28,7 +27,6 @@ use App\Http\Controllers\Admin\NewsStoryController;
 use App\Http\Controllers\Admin\NoticeController;
 use App\Http\Controllers\Admin\ParentController;
 use App\Http\Controllers\Admin\PayrollController;
-use App\Http\Controllers\Admin\PtmController;
 use App\Http\Controllers\Admin\PublicAdmissionCycleController;
 use App\Http\Controllers\Admin\PublicIdentityController;
 use App\Http\Controllers\Admin\PublicPageController as AdminPublicPageController;
@@ -37,14 +35,12 @@ use App\Http\Controllers\Admin\PublicTeamProfileController;
 use App\Http\Controllers\Admin\PublicTranslationController;
 use App\Http\Controllers\Admin\ResultController;
 use App\Http\Controllers\Admin\SchoolClassController;
-use App\Http\Controllers\Admin\SchoolEventController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\Admin\SubstituteController;
 use App\Http\Controllers\Admin\TeacherController;
-use App\Http\Controllers\Admin\TeachingLogController;
 use App\Http\Controllers\Admin\TimetableController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WebsiteSettingsController;
@@ -330,53 +326,8 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
             Route::delete('/{notice}', [NoticeController::class, 'destroy'])->middleware('can:notices.manage');
         });
 
-        // PTM
-        Route::prefix('admin/ptm')->group(function (): void {
-            Route::get('/', [PtmController::class, 'index']);
-            Route::post('/', [PtmController::class, 'store']);
-            Route::put('/{ptm}', [PtmController::class, 'update']);
-            Route::delete('/{ptm}', [PtmController::class, 'destroy']);
-        });
-
         // Substitutes
         Route::apiResource('/admin/substitutes', SubstituteController::class)->except(['show', 'update']);
-    });
-
-    // Calendar
-    Route::middleware(['staff', 'can:calendar.view'])->prefix('admin/calendar')->group(function (): void {
-        Route::get('/', [SchoolEventController::class, 'index']);
-        Route::middleware('can:calendar.manage')->group(function (): void {
-            Route::post('/', [SchoolEventController::class, 'store']);
-            Route::put('/{schoolEvent}', [SchoolEventController::class, 'update']);
-            Route::delete('/{schoolEvent}', [SchoolEventController::class, 'destroy']);
-        });
-    });
-
-    // Lesson Plans
-    Route::prefix('admin')->group(function (): void {
-        Route::middleware('can:lessonplans.view')->group(function (): void {
-            Route::get('/lesson-plans', [LessonPlanController::class, 'index']);
-            Route::get('/lesson-plans/csv', [LessonPlanController::class, 'csv']);
-        });
-        Route::middleware('can:lessonplans.manage')->group(function (): void {
-            Route::post('/lesson-plans', [LessonPlanController::class, 'store']);
-            Route::put('/lesson-plans/{lessonPlan}', [LessonPlanController::class, 'update']);
-            Route::patch('/lesson-plans/{lessonPlan}/status', [LessonPlanController::class, 'updateStatus']);
-            Route::delete('/lesson-plans/{lessonPlan}', [LessonPlanController::class, 'destroy']);
-        });
-    });
-
-    // Teaching Logs
-    Route::prefix('admin')->group(function (): void {
-        Route::middleware('can:teachinglogs.view')->group(function (): void {
-            Route::get('/teaching-logs', [TeachingLogController::class, 'index']);
-            Route::get('/teaching-logs/csv', [TeachingLogController::class, 'csv']);
-        });
-        Route::middleware('can:teachinglogs.manage')->group(function (): void {
-            Route::post('/teaching-logs', [TeachingLogController::class, 'store']);
-            Route::put('/teaching-logs/{teachingLog}', [TeachingLogController::class, 'update']);
-            Route::delete('/teaching-logs/{teachingLog}', [TeachingLogController::class, 'destroy']);
-        });
     });
 
     // Exams, Marks, Results & Hall Tickets

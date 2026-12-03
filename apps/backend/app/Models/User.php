@@ -14,7 +14,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'email', 'password', 'role_id', 'phone', 'gender', 'status', 'photo'])]
+#[Fillable(['name', 'email', 'password', 'role_id', 'phone', 'gender', 'status'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -58,7 +58,9 @@ class User extends Authenticatable
 
     public function avatarUrl(): ?string
     {
-        return Photo::url($this->photo ?: $this->staff?->photo);
+        return $this->teacher?->profileImageUrl()
+            ?: $this->student?->photoUrl()
+            ?: Photo::url($this->staff?->photo);
     }
 
     public function initials(): string

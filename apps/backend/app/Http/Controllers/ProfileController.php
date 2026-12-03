@@ -18,7 +18,7 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): JsonResponse
     {
-        $user = $request->user()->load('userRole');
+        $user = $request->user()->load(['userRole', 'teacher', 'student']);
 
         return response()->json([
             'user' => [
@@ -32,6 +32,7 @@ class ProfileController extends Controller
                 'role_label' => $user->userRole?->role
                     ? config("permissions.role_labels.{$user->userRole->role}", ucfirst($user->userRole->role))
                     : 'No Role',
+                'avatar_url' => $user->avatarUrl() ?? '',
                 'last_login_at' => $user->last_login_at?->toIso8601String(),
             ],
         ]);
