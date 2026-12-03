@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AboutController;
 use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\AdmissionController;
+use App\Http\Controllers\Admin\AdmissionInquiryController;
 use App\Http\Controllers\Admin\AssetController;
 use App\Http\Controllers\Admin\AttendanceController;
 use App\Http\Controllers\Admin\ComplaintController;
@@ -50,6 +51,7 @@ use App\Http\Controllers\Admin\WebsiteSettingsController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicAdmissionInquiryController;
 use App\Http\Controllers\PublicAdmissionsController;
 use App\Http\Controllers\PublicCalendarController;
 use App\Http\Controllers\PublicContactController;
@@ -87,6 +89,7 @@ Route::prefix('public')->group(function (): void {
     Route::get('/about', [PublicPageController::class, 'about']);
     Route::get('/academics', [PublicPageController::class, 'academics']);
     Route::get('/admissions', [PublicAdmissionsController::class, 'index']);
+    Route::post('/admission-inquiries', [PublicAdmissionInquiryController::class, 'store'])->middleware('throttle:10,1');
     Route::get('/news', [PublicNewsController::class, 'index']);
     Route::get('/news/archive', [PublicNewsController::class, 'archive']);
     Route::get('/news/{slug}', [PublicNewsController::class, 'show'])->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*');
@@ -145,6 +148,10 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
             Route::post('/admin/admissions', [AdmissionController::class, 'store']);
             Route::patch('/admin/admissions/{admission}/status', [AdmissionController::class, 'updateStatus']);
             Route::delete('/admin/admissions/{admission}', [AdmissionController::class, 'destroy']);
+
+            Route::get('/admin/admission-inquiries', [AdmissionInquiryController::class, 'index']);
+            Route::patch('/admin/admission-inquiries/{admissionInquiry}/status', [AdmissionInquiryController::class, 'updateStatus']);
+            Route::delete('/admin/admission-inquiries/{admissionInquiry}', [AdmissionInquiryController::class, 'destroy']);
         });
 
         // Public Admissions Cycles

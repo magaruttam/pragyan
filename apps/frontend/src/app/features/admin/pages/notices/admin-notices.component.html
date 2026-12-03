@@ -20,21 +20,21 @@
 
   <section class="ui-card overflow-hidden" aria-labelledby="noticeTableTitle">
     <div class="sr-only" id="noticeTableTitle">Public notice editorial records</div>
-    <div class="overflow-x-auto">
-      <table class="ui-table">
-        <thead>
-          <tr>
-            <th>Notice</th>
-            <th>Public state</th>
-            <th>Audience</th>
-            <th>Publication</th>
-            <th class="text-right">Actions</th>
+    <div hlmTableContainer>
+      <table hlmTable>
+        <thead hlmTHead>
+          <tr hlmTr>
+            <th hlmTh>Notice</th>
+            <th hlmTh>Public state</th>
+            <th hlmTh>Audience</th>
+            <th hlmTh>Publication</th>
+            <th hlmTh class="text-right">Actions</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody hlmTBody>
           @for (notice of notices(); track notice.id) {
-            <tr>
-              <td>
+            <tr hlmTr>
+              <td hlmTd>
                 <p class="font-semibold text-slate-900">{{ notice.title }}</p>
                 <p class="mt-0.5 text-xs text-slate-500">
                   @if (notice.slug) {
@@ -47,13 +47,13 @@
                   }
                 </p>
               </td>
-              <td>
+              <td hlmTd>
                 <app-admin-badge [tone]="toneFor(notice.publicationState)">
                   {{ notice.publicationState }}
                 </app-admin-badge>
               </td>
-              <td class="text-sm capitalize text-slate-600">{{ notice.audience }}</td>
-              <td class="text-sm text-slate-600">
+              <td hlmTd class="text-sm capitalize text-slate-600">{{ notice.audience }}</td>
+              <td hlmTd class="text-sm text-slate-600">
                 @if (notice.publishedAt) {
                   Revision {{ notice.revisionNumber }}
                   <span class="block text-xs text-slate-500">
@@ -63,7 +63,7 @@
                   <span class="text-slate-500">&mdash;</span>
                 }
               </td>
-              <td class="text-right">
+              <td hlmTd class="text-right">
                 <div class="inline-flex flex-wrap justify-end gap-2">
                   <a
                     [routerLink]="['/admin/notices', notice.id, 'edit']"
@@ -75,8 +75,8 @@
               </td>
             </tr>
           } @empty {
-            <tr>
-              <td colspan="5" class="px-4 py-10">
+            <tr hlmTr>
+              <td hlmTd colspan="5" class="px-4 py-10">
                 <app-admin-empty-state
                   [icon]="megaphoneIcon"
                   title="No notices yet"

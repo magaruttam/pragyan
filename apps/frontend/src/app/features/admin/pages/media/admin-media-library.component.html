@@ -31,21 +31,21 @@
     />
   } @else {
     <section class="ui-card overflow-hidden">
-      <div class="overflow-x-auto">
-        <table class="ui-table">
-          <thead>
-            <tr>
-              <th>Asset</th>
-              <th>Status</th>
-              <th>Consent</th>
-              <th>Updated</th>
-              <th class="text-right">Workflow &amp; Actions</th>
+      <div hlmTableContainer>
+        <table hlmTable>
+          <thead hlmTHead>
+            <tr hlmTr>
+              <th hlmTh>Asset</th>
+              <th hlmTh>Status</th>
+              <th hlmTh>Consent</th>
+              <th hlmTh>Updated</th>
+              <th hlmTh class="text-right">Workflow &amp; Actions</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody hlmTBody>
             @for (asset of assets(); track asset.id) {
-              <tr>
-                <td>
+              <tr hlmTr>
+                <td hlmTd>
                   <div class="flex items-center gap-3">
                     <div
                       class="flex h-12 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-100"
@@ -77,20 +77,20 @@
                     </div>
                   </div>
                 </td>
-                <td>
+                <td hlmTd>
                   <app-admin-badge [tone]="statusTone(asset)">
                     {{ asset.archived_at ? 'archived' : asset.status }}
                   </app-admin-badge>
                 </td>
-                <td>
+                <td hlmTd>
                   <app-admin-badge [tone]="consentTone(asset.consent_state)">
                     {{ asset.consent_state }}
                   </app-admin-badge>
                 </td>
-                <td class="whitespace-nowrap text-xs text-slate-500">
+                <td hlmTd class="whitespace-nowrap text-xs text-slate-500">
                   {{ asset.updated_at | date: 'd MMM y' }}
                 </td>
-                <td class="text-right">
+                <td hlmTd class="text-right">
                   <div class="inline-flex flex-wrap justify-end gap-1.5">
                     @if (!asset.archived_at && asset.status === 'draft' && canUpload()) {
                       <button

@@ -1,162 +1,128 @@
-<div class="dashboard-shell">
-  <app-admin-page-header
-    title="Dashboard"
-    subtitle="A focused view of the school day, your priorities and the latest published updates."
-  >
-    <ng-container actions>
-      <span class="dashboard-date-pill">
-        <svg lucideCalendar [size]="14" aria-hidden="true"></svg>
-        <span>{{ today | date: 'EEE, MMM d, y' }}</span>
+<div class="flex flex-col gap-6">
+  <!-- Header -->
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-[#123552] dark:text-slate-100">Dashboard</h1>
+      <p class="text-sm text-muted-foreground">
+        A focused view of the school day, your priorities, and the latest published updates.
+      </p>
+    </div>
+    <div class="flex items-center gap-2">
+      <span hlmBadge variant="outline" class="gap-1.5 px-3 py-1">
+        <svg lucideCalendar [size]="13" aria-hidden="true"></svg>
+        {{ today | date: 'EEE, MMM d, y' }}
       </span>
-      <span class="dashboard-year-pill">
-        <span class="sr-only">Academic year</span>
+      <span hlmBadge variant="secondary" class="px-3 py-1">
         AY {{ academicYear() }}
       </span>
-    </ng-container>
-  </app-admin-page-header>
+    </div>
+  </div>
 
-  <!-- Briefing Hero -->
-  <section
-    class="dashboard-briefing dashboard-briefing-staff"
-    aria-labelledby="staff-dashboard-heading"
-  >
-    <div class="dashboard-briefing-content">
-      <div>
-        <span class="dashboard-eyebrow">
-          <svg lucideActivity [size]="14" aria-hidden="true"></svg>
-          Daily overview
-        </span>
-        <h2 id="staff-dashboard-heading" class="dashboard-briefing-title">
-          School day at a glance
-        </h2>
-        <p class="dashboard-briefing-copy">
-          Start with the school records you can act on, then move through the newest published
-          updates.
-        </p>
+  <!-- Stat Cards Grid (Spartan Card Block) -->
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    @for (stat of stats(); track stat.label) {
+      <section hlmCard class="py-5">
+        <div hlmCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+          <p hlmCardTitle class="text-sm font-medium text-muted-foreground">{{ stat.label }}</p>
+          <span class="flex h-8 w-8 items-center justify-center rounded-md bg-[#eaf4fb] text-[#1c629e] dark:bg-[#465fff]/15 dark:text-[#7592ff]">
+            <ng-container *ngComponentOutlet="stat.icon; inputs: { size: 16 }" />
+          </span>
+        </div>
+        <div hlmCardContent>
+          <div class="text-2xl font-bold tracking-tight text-[#123552] dark:text-[#f2f4f7]">{{ stat.value }}</div>
+        </div>
+      </section>
+    }
+  </div>
+
+  <!-- Main Workspace Grid -->
+  <div class="grid gap-6 lg:grid-cols-7">
+    <!-- Latest Notices -->
+    <section hlmCard class="lg:col-span-4">
+      <div hlmCardHeader class="flex flex-row items-center justify-between gap-2">
+        <div>
+          <h2 hlmCardTitle>Latest Notices</h2>
+          <p hlmCardDescription>Published announcements for your school community.</p>
+        </div>
+        <a hlmBtn variant="outline" size="sm" routerLink="/admin/notices">
+          View all
+          <svg lucideArrowUpRight [size]="14" aria-hidden="true"></svg>
+        </a>
       </div>
-      <dl class="dashboard-context" aria-label="Today’s dashboard context">
-        <div>
-          <dt>Today</dt>
-          <dd>{{ today | date: 'EEEE, d MMM' }}</dd>
-        </div>
-        <div>
-          <dt>Academic year</dt>
-          <dd>{{ academicYear() }}</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- School Records Stat Grid -->
-  <section aria-label="School records at a glance">
-    <div class="dashboard-section-heading">
-      <p>School records</p>
-      <span>Only the areas available to your account are shown.</span>
-    </div>
-    <div class="dashboard-stat-grid">
-      @for (stat of stats(); track stat.label) {
-        <app-admin-stat-card
-          [label]="stat.label"
-          [value]="stat.value"
-          [icon]="stat.icon"
-          [tone]="stat.tone"
-        />
-      }
-    </div>
-  </section>
-
-  <!-- Workspace: Latest Notices + Next Actions -->
-  <div class="dashboard-workspace">
-    <section class="ui-card dashboard-notices-panel">
-      <div class="ui-card-header">
-        <div>
-          <h2 class="text-sm font-bold text-slate-900">Latest notices</h2>
-          <p class="dashboard-panel-subtitle">
-            Published announcements for your school community.
-          </p>
-        </div>
-        <a routerLink="/admin/notices" class="ui-link text-xs">View all</a>
-      </div>
-
-      @if (latestNotices().length === 0) {
-        <div class="p-5">
+      <div hlmCardContent>
+        @if (latestNotices().length === 0) {
           <app-admin-empty-state
             [icon]="megaphoneIcon"
             title="No notices yet"
             message="Published notices will appear here as soon as they are added."
           />
-        </div>
-      } @else {
-        <ul class="dashboard-notice-list">
-          @for (notice of latestNotices(); track notice.id) {
-            <li class="dashboard-notice-row">
-              <span class="dashboard-notice-icon">
-                <svg lucideMegaphone [size]="16" aria-hidden="true"></svg>
-              </span>
-              <div class="min-w-0">
-                <p class="dashboard-notice-title">{{ notice.title }}</p>
-                @if (notice.content) {
-                  <p class="dashboard-notice-summary">
-                    {{
-                      notice.content.length > 140
-                        ? (notice.content.slice(0, 140) + '...')
-                        : notice.content
-                    }}
-                  </p>
-                }
-                <p class="dashboard-notice-meta">
-                  <span>
-                    <svg lucideCalendar [size]="12" aria-hidden="true"></svg>
-                    {{ notice.date | date: 'MMM d, y' }}
-                  </span>
-                  <span class="capitalize">{{ notice.audience }}</span>
-                </p>
+        } @else {
+          <div class="divide-y">
+            @for (notice of latestNotices(); track notice.id) {
+              <div class="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
+                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#eaf4fb] text-[#1c629e] dark:bg-[#465fff]/15 dark:text-[#7592ff]">
+                  <svg lucideMegaphone [size]="15" aria-hidden="true"></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-medium leading-none">{{ notice.title }}</p>
+                  @if (notice.content) {
+                    <p class="mt-1 line-clamp-2 text-xs text-muted-foreground">
+                      {{ notice.content }}
+                    </p>
+                  }
+                  <div class="mt-1.5 flex items-center gap-2 text-xs text-muted-foreground">
+                    <span class="inline-flex items-center gap-1">
+                      <svg lucideCalendar [size]="12" aria-hidden="true"></svg>
+                      {{ notice.date | date: 'MMM d, y' }}
+                    </span>
+                    <span hlmBadge variant="outline" class="capitalize">{{ notice.audience }}</span>
+                  </div>
+                </div>
               </div>
-            </li>
-          }
-        </ul>
-      }
+            }
+          </div>
+        }
+      </div>
     </section>
 
-    <section
-      id="dashboard-actions"
-      class="ui-card dashboard-actions-panel"
-      aria-labelledby="dashboard-actions-heading"
-    >
-      <div class="ui-card-header">
-        <div>
-          <h2 id="dashboard-actions-heading" class="text-sm font-bold text-slate-900">
-            Next actions
-          </h2>
-          <p class="dashboard-panel-subtitle">Jump straight to your regular work.</p>
-        </div>
-        <svg lucideZap [size]="18" class="dashboard-panel-icon" aria-hidden="true"></svg>
+    <!-- Quick Actions -->
+    <section hlmCard class="lg:col-span-3">
+      <div hlmCardHeader>
+        <h2 hlmCardTitle>Quick Actions</h2>
+        <p hlmCardDescription>Jump straight to your regular administrative work.</p>
       </div>
-      <div class="dashboard-action-list">
-        <a routerLink="/admin/students" class="dashboard-action">
-          <svg lucideGraduationCap [size]="17" aria-hidden="true"></svg>
-          <span>Manage students</span>
+      <div hlmCardContent class="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+        <a hlmBtn variant="outline" routerLink="/admin/admission-inquiries" class="justify-start gap-2.5">
+          <svg lucideUserPlus [size]="16" aria-hidden="true"></svg>
+          <span>Admission Inquiries</span>
         </a>
-        <a routerLink="/admin/attendance" class="dashboard-action">
-          <svg lucideUserCheck [size]="17" aria-hidden="true"></svg>
-          <span>Mark attendance</span>
+        <a hlmBtn variant="outline" routerLink="/admin/students" class="justify-start gap-2.5">
+          <svg lucideGraduationCap [size]="16" aria-hidden="true"></svg>
+          <span>Manage Students</span>
         </a>
-        <a routerLink="/admin/fees" class="dashboard-action">
-          <svg lucideWallet [size]="17" aria-hidden="true"></svg>
-          <span>Fees collection</span>
+        <a hlmBtn variant="outline" routerLink="/admin/attendance" class="justify-start gap-2.5">
+          <svg lucideUserCheck [size]="16" aria-hidden="true"></svg>
+          <span>Mark Attendance</span>
         </a>
-        <a routerLink="/admin/discipline" class="dashboard-action">
-          <svg lucideShieldCheck [size]="17" aria-hidden="true"></svg>
-          <span>Discipline register</span>
+        <a hlmBtn variant="outline" routerLink="/admin/fees" class="justify-start gap-2.5">
+          <svg lucideWallet [size]="16" aria-hidden="true"></svg>
+          <span>Fees Collection</span>
         </a>
-        <a routerLink="/admin/settings" class="dashboard-action">
-          <svg lucideSettings [size]="17" aria-hidden="true"></svg>
-          <span>School settings</span>
+        <a hlmBtn variant="outline" routerLink="/admin/discipline" class="justify-start gap-2.5">
+          <svg lucideShieldCheck [size]="16" aria-hidden="true"></svg>
+          <span>Discipline Register</span>
         </a>
-        <a routerLink="/admin/profile" class="dashboard-action">
-          <svg lucideUserCircle [size]="17" aria-hidden="true"></svg>
-          <span>My account</span>
-        </a>
+        <hlm-separator class="my-1" />
+        <div class="grid grid-cols-2 gap-2">
+          <a hlmBtn variant="ghost" routerLink="/admin/settings" class="justify-start gap-2">
+            <svg lucideSettings [size]="15" aria-hidden="true"></svg>
+            <span>Settings</span>
+          </a>
+          <a hlmBtn variant="ghost" routerLink="/admin/profile" class="justify-start gap-2">
+            <svg lucideUserCircle [size]="15" aria-hidden="true"></svg>
+            <span>My Account</span>
+          </a>
+        </div>
       </div>
     </section>
   </div>

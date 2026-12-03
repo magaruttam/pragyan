@@ -13,15 +13,18 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import {
-  LucideChevronLeft,
   LucideLogOut,
-  LucideMenu,
   LucideMoon,
   LucideSearch,
   LucideSun,
   LucideUser,
-  LucideX,
 } from '@lucide/angular';
+import { HlmAvatarImports } from '@spartan-ng/helm/avatar';
+import { HlmBreadcrumbImports } from '@spartan-ng/helm/breadcrumb';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmInput } from '@spartan-ng/helm/input';
+import { HlmSeparator } from '@spartan-ng/helm/separator';
+import { HlmSidebarImports } from '@spartan-ng/helm/sidebar';
 import { filter } from 'rxjs';
 import { AdminAuthService } from '../services/admin-auth.service';
 import { AdminDataService } from '../services/admin-data.service';
@@ -37,13 +40,16 @@ import { AdminFlashComponent } from '../shared/admin-flash.component';
     RouterLinkActive,
     NgComponentOutlet,
     AdminFlashComponent,
-    LucideChevronLeft,
-    LucideX,
+    HlmSidebarImports,
+    HlmSeparator,
+    HlmBreadcrumbImports,
+    HlmAvatarImports,
+    HlmButton,
+    HlmInput,
     LucideUser,
     LucideMoon,
     LucideSun,
     LucideLogOut,
-    LucideMenu,
     LucideSearch,
   ],
   templateUrl: './admin-layout.component.html',
@@ -63,9 +69,7 @@ export class AdminLayoutComponent {
   private readonly profileMenuRef = viewChild<ElementRef<HTMLElement>>('profileMenu');
   private readonly searchMenuRef = viewChild<ElementRef<HTMLElement>>('searchMenu');
 
-  protected readonly collapsed = signal(this.readStorage('sidebarCollapsed') === '1');
   protected readonly darkMode = signal(this.readStorage('darkMode') === '1');
-  protected readonly mobileOpen = signal(false);
   protected readonly profileMenuOpen = signal(false);
   protected readonly searchQuery = signal('');
   protected readonly searchOpen = signal(false);
@@ -79,6 +83,15 @@ export class AdminLayoutComponent {
   protected readonly schoolName = computed(() => this.settings().schoolName);
   protected readonly academicYear = computed(() => this.settings().academicYear);
   protected readonly currentRoute = signal(this.router.url.split('?')[0]);
+
+  protected readonly userInitials = computed(() => {
+    const name = this.user()?.name?.trim() || 'SA';
+    return name
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() ?? '')
+      .join('');
+  });
 
   protected readonly currentBreadcrumb = computed(() => {
     const path = this.currentRoute();
@@ -133,7 +146,6 @@ export class AdminLayoutComponent {
         takeUntilDestroyed(),
       )
       .subscribe((event) => {
-        this.mobileOpen.set(false);
         this.profileMenuOpen.set(false);
         this.searchOpen.set(false);
         const path = event.urlAfterRedirects.split('?')[0];
@@ -143,28 +155,12 @@ export class AdminLayoutComponent {
       });
   }
 
-  protected toggleCollapse(): void {
-    this.collapsed.update((prev) => {
-      const next = !prev;
-      this.writeStorage('sidebarCollapsed', next ? '1' : '0');
-      return next;
-    });
-  }
-
   protected toggleDarkMode(): void {
     this.darkMode.update((prev) => {
       const next = !prev;
       this.writeStorage('darkMode', next ? '1' : '0');
       return next;
     });
-  }
-
-  protected openMobile(): void {
-    this.mobileOpen.set(true);
-  }
-
-  protected closeMobile(): void {
-    this.mobileOpen.set(false);
   }
 
   protected toggleProfileMenu(): void {
@@ -222,9 +218,6 @@ export class AdminLayoutComponent {
     }
     if (this.profileMenuOpen()) {
       this.profileMenuOpen.set(false);
-    }
-    if (this.mobileOpen()) {
-      this.closeMobile();
     }
   }
 

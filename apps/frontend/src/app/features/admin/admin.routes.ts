@@ -163,6 +163,13 @@ export const ADMIN_ROUTES: Routes = [
       { path: 'public-photos', redirectTo: 'hero-slides', pathMatch: 'full' },
       { path: 'public-admissions', loadComponent: placeholder, data: { title: 'Public Admissions', section: 'Administration', icon: LucideMegaphone } },
       {
+        path: 'admission-inquiries',
+        loadComponent: () =>
+          import('./pages/admission-inquiries/admin-admission-inquiries.component').then(
+            (m) => m.AdminAdmissionInquiriesComponent,
+          ),
+      },
+      {
         path: 'media',
         loadComponent: () =>
           import('./pages/media/admin-media-library.component').then(

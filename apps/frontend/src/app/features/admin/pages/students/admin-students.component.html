@@ -112,30 +112,29 @@
     </div>
 
     <!-- Students Table -->
-    <div class="overflow-x-auto">
-      <table class="w-full border-collapse text-left text-sm">
-        <thead>
-          <tr
-            class="border-b border-[#e4eaf2] bg-[#f8fafc] text-[11px] font-bold uppercase tracking-wider text-slate-500"
-          >
-            <th class="px-4 py-3">Adm #</th>
-            <th class="px-4 py-3">Student</th>
-            <th class="px-4 py-3">EAL</th>
-            <th class="px-4 py-3">Class</th>
-            <th class="px-4 py-3">Status</th>
-            <th class="px-4 py-3">House</th>
-            <th class="px-4 py-3">Allergies</th>
-            <th class="px-4 py-3 text-right">Actions</th>
+    <div hlmTableContainer>
+      <table hlmTable>
+        <thead hlmTHead>
+          <tr hlmTr>
+            <th hlmTh>Adm #</th>
+            <th hlmTh>Student</th>
+            <th hlmTh>EAL</th>
+            <th hlmTh>Class</th>
+            <th hlmTh>Status</th>
+            <th hlmTh>House</th>
+            <th hlmTh>Allergies</th>
+            <th hlmTh class="text-right">Actions</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-gray-200 text-xs">
+        <tbody hlmTBody class="text-xs">
           @for (student of filteredStudents(); track student.id) {
             <tr
+              hlmTr
               (click)="openDetail(student.id)"
-              class="cursor-pointer transition hover:bg-[#f0f7fc]/70"
+              class="cursor-pointer"
             >
-              <td class="p-4 font-bold text-indigo-600">{{ student.admNumber }}</td>
-              <td class="p-4">
+              <td hlmTd class="font-bold text-indigo-600">{{ student.admNumber }}</td>
+              <td hlmTd>
                 <div class="flex items-center space-x-2">
                   <span
                     class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-900 text-[10px] font-bold text-white"
@@ -151,13 +150,13 @@
                   </div>
                 </div>
               </td>
-              <td class="p-4">
+              <td hlmTd>
                 <span class="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
                   {{ student.eal }}
                 </span>
               </td>
-              <td class="p-4 font-medium text-gray-700">{{ student.classApplied }}</td>
-              <td class="p-4">
+              <td hlmTd class="font-medium text-gray-700">{{ student.classApplied }}</td>
+              <td hlmTd>
                 <span
                   [class]="
                     'rounded-full px-2.5 py-1 text-[10px] font-bold uppercase ' +
@@ -167,7 +166,7 @@
                   {{ student.status.replace('_', ' ') }}
                 </span>
               </td>
-              <td class="p-4">
+              <td hlmTd>
                 <span
                   [class]="
                     'rounded px-2 py-0.5 text-[10px] font-bold text-white ' +
@@ -177,7 +176,7 @@
                   {{ student.house }}
                 </span>
               </td>
-              <td class="p-4">
+              <td hlmTd>
                 @if (student.hasAllergies) {
                   <span class="inline-flex items-center gap-1 font-bold text-rose-600">
                     <svg lucideAlertTriangle [size]="13"></svg> Allergy
@@ -186,7 +185,7 @@
                   <span class="text-gray-400">&mdash;</span>
                 }
               </td>
-              <td class="p-4 text-right" (click)="$event.stopPropagation()">
+              <td hlmTd class="text-right" (click)="$event.stopPropagation()">
                 <div class="inline-flex items-center space-x-1">
                   <button
                     type="button"
@@ -285,8 +284,8 @@
               </td>
             </tr>
           } @empty {
-            <tr>
-              <td colspan="8" class="px-6 py-12 text-center">
+            <tr hlmTr>
+              <td hlmTd colspan="8" class="px-6 py-12 text-center">
                 @if (studentsLoading()) {
                   <p class="text-sm font-semibold text-[#123552]">Loading students...</p>
                   <p class="mt-1 text-xs text-slate-500">Fetching records from server.</p>

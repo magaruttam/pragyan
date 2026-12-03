@@ -93,6 +93,7 @@ export class AdminDataService {
       section: 'Records',
       items: [
         { label: 'Students', icon: LucideGraduationCap, route: '/admin/students' },
+        { label: 'Admission Inquiries', icon: LucideUserPlus, route: '/admin/admission-inquiries' },
         { label: 'Classes & Sections', icon: LucideLayers, route: '/admin/classes' },
         { label: 'Assets', icon: LucideBox, route: '/admin/assets' },
         { label: 'Stock / Inventory', icon: LucideBoxes, route: '/admin/inventory' },

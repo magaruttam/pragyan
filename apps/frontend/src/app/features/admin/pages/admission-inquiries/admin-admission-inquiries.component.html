@@ -1,0 +1,143 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-[#123552] dark:text-slate-100">Admission Inquiries</h1>
+      <p class="text-sm text-muted-foreground">
+        Review prospective student inquiries submitted from the public admissions page and track follow-up status.
+      </p>
+    </div>
+    <button hlmBtn variant="outline" type="button" (click)="load()" [disabled]="loading()">
+      <svg lucideRefreshCw [size]="15" [class.animate-spin]="loading()" aria-hidden="true"></svg>
+      <span>Refresh</span>
+    </button>
+  </div>
+
+  @if (error()) {
+    <div hlmAlert variant="destructive">
+      <svg lucideAlertCircle [size]="16" aria-hidden="true"></svg>
+      <h4 hlmAlertTitle>Error</h4>
+      <p hlmAlertDescription>{{ error() }}</p>
+    </div>
+  }
+
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <hlm-tabs [tab]="statusFilter()" (tabActivated)="onTabChange($event)">
+      <hlm-tabs-list aria-label="Filter inquiries by status">
+        <button hlmTabsTrigger="all">All ({{ counts().all }})</button>
+        @for (opt of statusOptions; track opt.value) {
+          <button [hlmTabsTrigger]="opt.value">
+            {{ opt.label }} ({{ counts()[opt.value] }})
+          </button>
+        }
+      </hlm-tabs-list>
+    </hlm-tabs>
+
+    <div class="relative w-full sm:w-72">
+      <svg
+        lucideSearch
+        [size]="15"
+        class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+        aria-hidden="true"
+      ></svg>
+      <input
+        hlmInput
+        type="search"
+        class="w-full pl-9 text-sm"
+        placeholder="Search student, parent, phone..."
+        [value]="searchQuery()"
+        (input)="searchQuery.set($any($event.target).value)"
+      />
+    </div>
+  </div>
+
+  <section hlmCard class="overflow-hidden py-0">
+    <div hlmTableContainer>
+      <table hlmTable>
+        <thead hlmTHead>
+          <tr hlmTr>
+            <th hlmTh>Student &amp; Grade</th>
+            <th hlmTh>Parent / Guardian</th>
+            <th hlmTh>Contact</th>
+            <th hlmTh>Message</th>
+            <th hlmTh>Submitted</th>
+            <th hlmTh>Status</th>
+            <th hlmTh class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody hlmTBody>
+          @for (item of filteredInquiries(); track item.id) {
+            <tr hlmTr>
+              <td hlmTd>
+                <p class="font-medium">{{ item.student_name }}</p>
+                <p class="text-xs text-muted-foreground">{{ item.class }}</p>
+              </td>
+              <td hlmTd class="font-medium">{{ item.parent_name }}</td>
+              <td hlmTd>
+                <p>{{ item.phone }}</p>
+                @if (item.email) {
+                  <p class="text-xs text-muted-foreground">{{ item.email }}</p>
+                }
+              </td>
+              <td hlmTd class="max-w-xs text-muted-foreground">
+                @if (item.message) {
+                  <p class="line-clamp-2">{{ item.message }}</p>
+                } @else {
+                  <span>&mdash;</span>
+                }
+              </td>
+              <td hlmTd class="whitespace-nowrap text-xs text-muted-foreground">
+                {{ item.created_at | date: 'd MMM y, h:mm a' }}
+              </td>
+              <td hlmTd>
+                <div class="flex flex-col items-start gap-1.5">
+                  <span hlmBadge [variant]="badgeVariantFor(item.status)">
+                    {{ labelFor(item.status) }}
+                  </span>
+                  <select
+                    aria-label="Update inquiry status"
+                    class="h-8 rounded-md border border-input bg-background px-2 text-xs focus:outline-none focus:ring-2 focus:ring-ring"
+                    [value]="item.status"
+                    [disabled]="busyId() === item.id"
+                    (change)="updateStatus(item, $any($event.target).value)"
+                  >
+                    @for (opt of statusOptions; track opt.value) {
+                      <option [value]="opt.value">{{ opt.label }}</option>
+                    }
+                  </select>
+                </div>
+              </td>
+              <td hlmTd class="text-right">
+                <button
+                  hlmBtn
+                  variant="ghost"
+                  size="icon"
+                  type="button"
+                  (click)="remove(item)"
+                  [disabled]="busyId() === item.id"
+                  class="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                  title="Delete inquiry"
+                >
+                  <svg lucideTrash2 [size]="15" aria-hidden="true"></svg>
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr hlmTr>
+              <td hlmTd colspan="7" class="py-10">
+                <app-admin-empty-state
+                  [icon]="inboxIcon"
+                  [title]="loading() ? 'Loading inquiries...' : 'No admission inquiries found'"
+                  [message]="
+                    loading()
+                      ? 'Fetching recent inquiries from the server.'
+                      : 'New inquiries submitted from the public Admissions page will appear here.'
+                  "
+                />
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

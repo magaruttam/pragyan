@@ -160,49 +160,47 @@
     </div>
 
     <!-- Teachers Table -->
-    <div class="overflow-x-auto">
-      <table class="min-w-full border-collapse text-left text-xs">
-        <thead>
-          <tr
-            class="border-b border-[#e4eaf2] bg-[#f8fafc] text-[11px] font-bold uppercase tracking-wider text-slate-500"
-          >
-            <th class="px-4 py-3">Teacher</th>
-            <th class="px-4 py-3">Contact</th>
-            <th class="px-4 py-3">Qualification</th>
-            <th class="px-4 py-3">Specialization</th>
-            <th class="px-4 py-3">Joining Date</th>
-            <th class="px-4 py-3">Visibility</th>
-            <th class="px-4 py-3">Status</th>
-            <th class="px-4 py-3 text-right">Actions</th>
+    <div hlmTableContainer>
+      <table hlmTable>
+        <thead hlmTHead>
+          <tr hlmTr>
+            <th hlmTh>Teacher</th>
+            <th hlmTh>Contact</th>
+            <th hlmTh>Qualification</th>
+            <th hlmTh>Specialization</th>
+            <th hlmTh>Joining Date</th>
+            <th hlmTh>Visibility</th>
+            <th hlmTh>Status</th>
+            <th hlmTh class="text-right">Actions</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-[#e4eaf2] bg-white">
+        <tbody hlmTBody>
           @for (teacher of filteredTeachers(); track teacher.id) {
-            <tr class="transition hover:bg-[#f0f7fc]/60">
-              <td class="px-4 py-3.5">
+            <tr hlmTr>
+              <td hlmTd>
                 <div class="font-semibold text-[#123552]">
                   {{ teacher.fullName || (teacher.firstName + ' ' + teacher.lastName) }}
                 </div>
                 <div class="font-mono text-[11px] text-slate-400">/{{ teacher.slug }}</div>
               </td>
-              <td class="px-4 py-3.5">
+              <td hlmTd>
                 <div class="text-slate-700">{{ teacher.email || 'N/A' }}</div>
                 <div class="text-[11px] text-slate-400">{{ teacher.phone || 'N/A' }}</div>
               </td>
-              <td class="px-4 py-3.5 text-slate-700">
+              <td hlmTd class="text-slate-700">
                 {{ teacher.qualification || '—' }}
               </td>
-              <td class="px-4 py-3.5">
+              <td hlmTd>
                 <span
                   class="rounded-md bg-[#eaf4fb] px-2.5 py-1 text-[10px] font-bold uppercase text-[#1c629e]"
                 >
                   {{ teacher.specialization || 'General' }}
                 </span>
               </td>
-              <td class="px-4 py-3.5 text-slate-600">
+              <td hlmTd class="text-slate-600">
                 {{ teacher.joiningDate || '—' }}
               </td>
-              <td class="px-4 py-3.5">
+              <td hlmTd>
                 @if (teacher.isVisible) {
                   <span
                     class="rounded-full bg-sky-50 px-2.5 py-1 text-[10px] font-bold uppercase text-sky-700"
@@ -217,7 +215,7 @@
                   </span>
                 }
               </td>
-              <td class="px-4 py-3.5">
+              <td hlmTd>
                 @if (teacher.status === 'active') {
                   <span
                     class="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase text-emerald-700"
@@ -232,7 +230,7 @@
                   </span>
                 }
               </td>
-              <td class="px-4 py-3.5 text-right">
+              <td hlmTd class="text-right">
                 <button
                   type="button"
                   (click)="openEditModal(teacher)"
@@ -244,8 +242,8 @@
               </td>
             </tr>
           } @empty {
-            <tr>
-              <td colspan="8" class="px-6 py-12 text-center">
+            <tr hlmTr>
+              <td hlmTd colspan="8" class="px-6 py-12 text-center">
                 <p class="text-sm font-semibold text-[#123552]">No teachers found</p>
                 <p class="mt-1 text-xs text-slate-500">
                   Register a new teacher or adjust your search/status filter.

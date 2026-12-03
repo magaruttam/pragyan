@@ -206,38 +206,38 @@
     </div>
 
     <!-- Table -->
-    <div class="overflow-x-auto">
-      <table class="w-full border-collapse text-left text-sm">
-        <thead>
-          <tr class="bg-[#123552] text-xs uppercase tracking-wider text-white">
-            <th class="p-4">Class</th>
-            <th class="p-4">Academic Year</th>
-            <th class="p-4">Location / Room</th>
-            <th class="p-4">Capacity</th>
-            <th class="p-4">Strength</th>
-            <th class="p-4">Class Teacher</th>
-            <th class="p-4">Status</th>
-            <th class="p-4 text-right">Actions</th>
+    <div hlmTableContainer>
+      <table hlmTable>
+        <thead hlmTHead>
+          <tr hlmTr>
+            <th hlmTh>Class</th>
+            <th hlmTh>Academic Year</th>
+            <th hlmTh>Location / Room</th>
+            <th hlmTh>Capacity</th>
+            <th hlmTh>Strength</th>
+            <th hlmTh>Class Teacher</th>
+            <th hlmTh>Status</th>
+            <th hlmTh class="text-right">Actions</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-gray-200">
+        <tbody hlmTBody>
           @for (item of filteredClasses(); track item.id) {
-            <tr class="transition hover:bg-gray-50">
-              <td class="p-4 font-bold text-gray-800">{{ item.name }} - {{ item.section }}</td>
-              <td class="p-4">
+            <tr hlmTr>
+              <td hlmTd class="font-bold text-gray-800">{{ item.name }} - {{ item.section }}</td>
+              <td hlmTd>
                 <span
                   class="rounded-md border border-sky-100 bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700"
                 >
                   {{ item.academicYear }}
                 </span>
               </td>
-              <td class="p-4 text-gray-600">{{ item.room }}</td>
-              <td class="p-4 text-gray-600">{{ item.capacity }}</td>
-              <td class="p-4 font-medium text-gray-600">
+              <td hlmTd class="text-gray-600">{{ item.room }}</td>
+              <td hlmTd class="text-gray-600">{{ item.capacity }}</td>
+              <td hlmTd class="font-medium text-gray-600">
                 {{ item.strength }} / {{ item.capacity }}
               </td>
-              <td class="p-4 text-gray-600">{{ item.classTeacher }}</td>
-              <td class="p-4">
+              <td hlmTd class="text-gray-600">{{ item.classTeacher }}</td>
+              <td hlmTd>
                 <span
                   [class]="
                     'rounded-full px-2.5 py-1 text-xs font-bold uppercase ' +
@@ -249,7 +249,7 @@
                   {{ item.status }}
                 </span>
               </td>
-              <td class="p-4 text-right">
+              <td hlmTd class="text-right">
                 <div class="inline-flex items-center space-x-2">
                   <button
                     type="button"
@@ -277,8 +277,8 @@
               </td>
             </tr>
           } @empty {
-            <tr>
-              <td colspan="8" class="p-8 text-center text-gray-400">
+            <tr hlmTr>
+              <td hlmTd colspan="8" class="p-8 text-center text-gray-400">
                 No classes found in the system yet.
               </td>
             </tr>

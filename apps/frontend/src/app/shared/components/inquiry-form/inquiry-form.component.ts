@@ -1,3 +1,4 @@
+import { HttpClient } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -39,11 +40,15 @@ export class InquiryFormComponent {
   protected readonly lang = inject(LanguageService);
   private readonly fb = inject(FormBuilder);
   private readonly content = inject(SchoolContentService);
+  private readonly http = inject(HttpClient);
 
   readonly mode = input<'admissions' | 'contact'>('contact');
   protected readonly isAdmissions = computed(() => this.mode() === 'admissions');
   protected readonly gradeOptions = this.content.gradeOptions;
   protected readonly checked = signal(false);
+  protected readonly submitting = signal(false);
+  protected readonly submitted = signal(false);
+  protected readonly submitError = signal<string | null>(null);
   protected readonly noteId = `inquiry-note-${++nextFormId}`;
 
   protected readonly form = this.fb.nonNullable.group({
@@ -76,6 +81,12 @@ export class InquiryFormComponent {
       if (this.checked()) {
         this.checked.set(false);
       }
+      if (this.submitted()) {
+        this.submitted.set(false);
+      }
+      if (this.submitError()) {
+        this.submitError.set(null);
+      }
     });
   }
 
@@ -84,7 +95,54 @@ export class InquiryFormComponent {
       this.form.markAllAsTouched();
       return;
     }
-    this.checked.set(true);
+
+    if (!this.isAdmissions()) {
+      this.checked.set(true);
+      return;
+    }
+
+    if (this.submitting()) {
+      return;
+    }
+
+    const raw = this.form.getRawValue();
+    this.submitting.set(true);
+    this.submitError.set(null);
+    this.submitted.set(false);
+
+    this.http
+      .post('/api/public/admission-inquiries', {
+        student_name: raw.student.trim(),
+        parent_name: raw.guardian.trim(),
+        class: raw.grade,
+        email: raw.email.trim() || null,
+        phone: raw.phone.trim(),
+        message: raw.message.trim() || null,
+      })
+      .subscribe({
+        next: () => {
+          this.submitting.set(false);
+          this.form.reset({
+            student: '',
+            guardian: '',
+            phone: '',
+            email: '',
+            grade: '',
+            message: '',
+          });
+          this.submitted.set(true);
+        },
+        error: (err) => {
+          this.submitting.set(false);
+          const msg =
+            err?.error?.message ??
+            this.lang.pick(
+              'Could not submit your inquiry right now. Please try again.',
+              'अहिले तपाईंको सोधपुछ पठाउन सकिएन। कृपया फेरि प्रयास गर्नुहोस्।',
+            );
+          this.submitError.set(msg);
+        },
+      });
   }
 
   protected isInvalid(name: 'student' | 'guardian' | 'phone' | 'email' | 'grade' | 'message'): boolean {

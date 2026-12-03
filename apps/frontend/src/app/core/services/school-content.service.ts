@@ -676,6 +676,7 @@ export class SchoolContentService {
         );
         const navTitle = this.navigation.find((nav) => nav.to === path)?.title;
         const extraTitles: Record<string, string> = {
+          '/admissions': 'Admissions',
           '/notices': 'Notice Board',
           '/events': 'Upcoming Events',
           '/facilities': 'Facilities',
