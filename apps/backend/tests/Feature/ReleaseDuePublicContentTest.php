@@ -8,7 +8,6 @@ use App\Models\NewsStory;
 use App\Models\NewsStoryRevision;
 use App\Services\Gallery\GalleryPublisher;
 use App\Services\News\NewsPublisher;
-use App\Services\Notices\NoticePublisher;
 use App\Services\PublicPages\PublicPagePublisher;
 use App\Services\PublicTeam\PublicTeamProfilePublisher;
 use App\Support\PublicNavigation;
@@ -136,7 +135,6 @@ class ReleaseDuePublicContentTest extends TestCase
 
         $this->mockPublisher(NewsPublisher::class, $now);
         $this->mockPublisher(GalleryPublisher::class, $now);
-        $this->mockPublisher(NoticePublisher::class, $now);
         $this->mockPublisher(PublicPagePublisher::class, $now);
         $this->mockPublisher(PublicTeamProfilePublisher::class, $now);
 

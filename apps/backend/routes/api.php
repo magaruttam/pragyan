@@ -203,7 +203,6 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
             Route::get('/', [NoticeController::class, 'index']);
             Route::post('/', [NoticeController::class, 'store']);
             Route::put('/{notice}', [NoticeController::class, 'update']);
-            Route::patch('/{notice}/transition', [NoticeController::class, 'transition']);
             Route::delete('/{notice}', [NoticeController::class, 'destroy'])->middleware('can:notices.manage');
         });
     });

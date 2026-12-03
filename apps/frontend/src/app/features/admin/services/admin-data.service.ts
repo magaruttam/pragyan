@@ -541,59 +541,47 @@ export class AdminDataService {
   // --- Notice Mutations ---
   saveNotice(
     id: number | null,
-    payload: Pick<
-      AdminNotice,
-      'title' | 'slug' | 'content' | 'date' | 'audience' | 'priority' | 'isUrgent' | 'scheduledFor'
-    >,
-  ): AdminNotice {
-    const body = {
-      title: payload.title,
-      slug: payload.slug,
-      content: payload.content,
-      date: payload.date,
-      audience: payload.audience,
-      priority: payload.priority,
-      is_urgent: payload.isUrgent,
-    };
-
-    if (id === null) {
-      this.http.post<{ notice: AdminNotice }>('/api/admin/notices', body).subscribe({
-        next: (res) => this.noticesSubject.next([res.notice, ...this.noticesSubject.value]),
-      });
-      return {
-        ...payload,
-        id: 0,
-        publicationState: 'draft',
-        revisionNumber: 1,
-        workflowState: 'draft',
-        publishedAt: null,
-        updatedAt: new Date().toISOString(),
-      };
+    payload: {
+      title: string;
+      content: string;
+      attachments?: File[];
+      removeAttachmentIds?: number[];
+    },
+  ): Observable<{ notice: AdminNotice }> {
+    const form = new FormData();
+    form.append('title', payload.title);
+    form.append('content', payload.content);
+    for (const removeId of payload.removeAttachmentIds ?? []) {
+      form.append('remove_attachment_ids[]', String(removeId));
+    }
+    for (const file of payload.attachments ?? []) {
+      form.append('attachments[]', file);
     }
 
-    this.http.put<{ notice: AdminNotice }>(`/api/admin/notices/${id}`, body).subscribe({
-      next: (res) => {
+    if (id === null) {
+      return this.http.post<{ notice: AdminNotice }>('/api/admin/notices', form).pipe(
+        tap((res) => {
+          this.noticesSubject.next([res.notice, ...this.noticesSubject.value]);
+        }),
+      );
+    }
+
+    form.append('_method', 'PUT');
+    return this.http.post<{ notice: AdminNotice }>(`/api/admin/notices/${id}`, form).pipe(
+      tap((res) => {
         this.noticesSubject.next(
           this.noticesSubject.value.map((n) => (n.id === id ? res.notice : n)),
         );
-      },
-    });
-    return this.noticesSubject.value.find((n) => n.id === id)!;
+      }),
+    );
   }
 
-  transitionNotice(
-    id: number,
-    action: 'submit' | 'approve' | 'publish' | 'withdraw' | 'archive' | 'restore',
-  ): void {
-    this.http
-      .patch<{ notice: AdminNotice }>(`/api/admin/notices/${id}/transition`, { action })
-      .subscribe({
-        next: (res) => {
-          this.noticesSubject.next(
-            this.noticesSubject.value.map((n) => (n.id === id ? res.notice : n)),
-          );
-        },
-      });
+  deleteNotice(id: number): Observable<{ deleted: boolean }> {
+    return this.http.delete<{ deleted: boolean }>(`/api/admin/notices/${id}`).pipe(
+      tap(() => {
+        this.noticesSubject.next(this.noticesSubject.value.filter((n) => n.id !== id));
+      }),
+    );
   }
 
   // --- News Mutations ---

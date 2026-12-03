@@ -3,75 +3,16 @@
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
       <h1 class="text-2xl font-bold tracking-tight text-[#123552] dark:text-[#f4f4f5]">
-        Public notices
+        School Notices
       </h1>
       <p class="text-sm text-muted-foreground">
-        Prepare family-facing notices privately, then review and publish a stable public version.
+        Post announcements and updates about what is happening at the school.
       </p>
     </div>
     <a hlmBtn variant="default" routerLink="/admin/notices/create">
       <svg lucidePlus [size]="16" aria-hidden="true"></svg>
       <span>New notice</span>
     </a>
-  </div>
-
-  <!-- Editorial Workflow Info -->
-  <div
-    hlmAlert
-    class="flex items-start gap-3 border-[#1c629e]/25 bg-[#eaf4fb]/70 px-4 py-3 text-[#123552] dark:border-[#1c629e]/35 dark:bg-[#1c629e]/10 dark:text-sky-100"
-    role="status"
-  >
-    <svg
-      lucideShieldCheck
-      [size]="18"
-      class="mt-0.5 shrink-0 text-[#1c629e] dark:text-sky-400"
-      aria-hidden="true"
-    ></svg>
-    <div class="space-y-0.5">
-      <h4 hlmAlertTitle class="font-semibold">Safe revision workflow</h4>
-      <p hlmAlertDescription class="text-xs leading-relaxed text-[#124c7b] dark:text-sky-200/80">
-        Editing a live notice creates a private revision. Families continue to see the last
-        published version until a replacement is approved.
-      </p>
-    </div>
-  </div>
-
-  <!-- Status Tabs -->
-  <div class="flex flex-wrap items-center justify-between gap-3">
-    <hlm-tabs [tab]="statusTab()" (tabActivated)="setStatusTab($event)">
-      <hlm-tabs-list aria-label="Filter notices by publication state">
-        <button hlmTabsTrigger="all" type="button">
-          All
-          <span hlmBadge variant="secondary" class="ml-1.5 px-1.5 text-[10px]">
-            {{ notices().length }}
-          </span>
-        </button>
-        <button hlmTabsTrigger="published" type="button">
-          Published
-          <span hlmBadge variant="secondary" class="ml-1.5 px-1.5 text-[10px]">
-            {{ publishedCount() }}
-          </span>
-        </button>
-        <button hlmTabsTrigger="draft" type="button">
-          Drafts
-          <span hlmBadge variant="secondary" class="ml-1.5 px-1.5 text-[10px]">
-            {{ draftCount() }}
-          </span>
-        </button>
-        <button hlmTabsTrigger="review" type="button">
-          Review &amp; Scheduled
-          <span hlmBadge variant="secondary" class="ml-1.5 px-1.5 text-[10px]">
-            {{ reviewCount() }}
-          </span>
-        </button>
-        <button hlmTabsTrigger="archived" type="button">
-          Withdrawn
-          <span hlmBadge variant="secondary" class="ml-1.5 px-1.5 text-[10px]">
-            {{ archivedCount() }}
-          </span>
-        </button>
-      </hlm-tabs-list>
-    </hlm-tabs>
   </div>
 
   <!-- Main Content -->
@@ -85,7 +26,7 @@
         </div>
         <h2 class="text-base font-semibold text-foreground">No notices yet</h2>
         <p class="mt-1 max-w-sm text-sm text-muted-foreground">
-          Create a private draft when a school update is ready for editorial preparation.
+          Create a notice with a title, description, and optional files when something is happening at the school.
         </p>
         <a hlmBtn variant="default" routerLink="/admin/notices/create" class="mt-5">
           <svg lucidePlus [size]="16" aria-hidden="true"></svg>
@@ -95,52 +36,27 @@
     </section>
   } @else {
     <section hlmCard class="overflow-hidden py-0" aria-labelledby="noticeTableTitle">
-      <div class="sr-only" id="noticeTableTitle">Public notice editorial records</div>
+      <div class="sr-only" id="noticeTableTitle">School notices</div>
 
       <!-- Toolbar -->
       <div
         class="flex flex-col justify-between gap-3 border-b border-border bg-muted/30 p-4 sm:flex-row sm:items-center"
       >
-        <div class="flex flex-1 flex-wrap items-center gap-2.5">
-          <div class="w-full sm:w-72">
-            <input
-              hlmInput
-              type="search"
-              [value]="searchQuery()"
-              (input)="searchQuery.set($any($event.target).value)"
-              placeholder="Search notice title or slug..."
-              aria-label="Search notices"
-              class="h-8 w-full text-sm"
-            />
-          </div>
-
-          <div class="w-full sm:w-44">
-            <hlm-select
-              [value]="audienceFilter()"
-              (valueChange)="audienceFilter.set($any($event) ?? '')"
-              placeholder="All audiences"
-            >
-              <hlm-select-trigger size="sm" class="w-full" aria-label="Filter by audience">
-                <span class="truncate">
-                  {{ audienceFilter() ? audienceLabel($any(audienceFilter())) : 'All audiences' }}
-                </span>
-              </hlm-select-trigger>
-              <hlm-select-content *hlmSelectPortal>
-                <hlm-select-item value="">All audiences</hlm-select-item>
-                <hlm-select-item value="public">Public</hlm-select-item>
-                <hlm-select-item value="all">Everyone</hlm-select-item>
-                <hlm-select-item value="parents">Parents</hlm-select-item>
-                <hlm-select-item value="students">Students</hlm-select-item>
-                <hlm-select-item value="teachers">Teachers</hlm-select-item>
-                <hlm-select-item value="staff">Staff</hlm-select-item>
-              </hlm-select-content>
-            </hlm-select>
-          </div>
+        <div class="w-full sm:w-72">
+          <input
+            hlmInput
+            type="search"
+            [value]="searchQuery()"
+            (input)="searchQuery.set($any($event.target).value)"
+            placeholder="Search notice title or description..."
+            aria-label="Search notices"
+            class="h-8 w-full text-sm"
+          />
         </div>
 
-        @if (hasActiveFilters()) {
-          <button hlmBtn variant="ghost" size="sm" type="button" (click)="resetFilters()">
-            Reset filters
+        @if (searchQuery().trim().length > 0) {
+          <button hlmBtn variant="ghost" size="sm" type="button" (click)="searchQuery.set('')">
+            Clear search
           </button>
         }
       </div>
@@ -150,99 +66,76 @@
         <table hlmTable>
           <thead hlmTHead>
             <tr hlmTr>
-              <th hlmTh>Notice</th>
-              <th hlmTh>Public state</th>
-              <th hlmTh>Audience</th>
-              <th hlmTh>Publication</th>
+              <th hlmTh>Title &amp; Description</th>
+              <th hlmTh>Notice Files</th>
+              <th hlmTh>Updated</th>
               <th hlmTh class="text-right">Actions</th>
             </tr>
           </thead>
           <tbody hlmTBody>
             @for (notice of filteredNotices(); track notice.id) {
               <tr hlmTr>
-                <td hlmTd>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-semibold text-foreground">{{ notice.title }}</span>
-                    @if (notice.isUrgent) {
-                      <span hlmBadge variant="destructive" class="px-1.5 text-[10px]">Urgent</span>
-                    }
-                  </div>
-                  <p class="mt-0.5 text-xs text-muted-foreground">
-                    @if (notice.slug) {
-                      /notices/{{ notice.slug }}
-                    } @else {
-                      Public address is created when a public version is published.
-                    }
-                  </p>
-                </td>
-                <td hlmTd>
-                  <span hlmBadge variant="outline" [class]="stateBadgeClass(notice.publicationState)">
-                    {{ stateLabel(notice.publicationState) }}
-                  </span>
-                </td>
-                <td hlmTd>
-                  <span hlmBadge variant="secondary">{{ audienceLabel(notice.audience) }}</span>
-                </td>
-                <td hlmTd class="text-sm text-muted-foreground">
-                  @if (notice.publishedAt) {
-                    <span class="font-medium text-foreground">
-                      Revision {{ notice.revisionNumber }}
-                    </span>
-                    <span class="block text-xs text-muted-foreground">
-                      Updated {{ notice.publishedAt | date: 'd MMM y, h:mm a' }}
-                    </span>
-                  } @else if (notice.scheduledFor) {
-                    <span class="font-medium text-foreground">Scheduled</span>
-                    <span class="block text-xs text-muted-foreground">
-                      {{ notice.scheduledFor | date: 'd MMM y, h:mm a' }}
-                    </span>
-                  } @else {
-                    <span>Draft v{{ notice.revisionNumber }}</span>
-                    <span class="block text-xs text-muted-foreground">Not published yet</span>
+                <td hlmTd class="max-w-md">
+                  <p class="font-semibold text-foreground">{{ notice.title }}</p>
+                  @if (notice.content) {
+                    <p class="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
+                      {{ notice.content }}
+                    </p>
                   }
                 </td>
+                <td hlmTd>
+                  @if ((notice.attachments?.length ?? 0) > 0) {
+                    <div class="flex flex-col gap-1">
+                      @for (att of notice.attachments!; track att.id) {
+                        <a
+                          [href]="att.url"
+                          target="_blank"
+                          rel="noopener"
+                          class="inline-flex max-w-[14rem] items-center gap-1.5 text-xs font-medium text-[#1c629e] hover:underline dark:text-[#7592ff]"
+                        >
+                          <svg lucideFileText [size]="14" class="shrink-0" aria-hidden="true"></svg>
+                          <span class="truncate">{{ att.name }}</span>
+                        </a>
+                      }
+                    </div>
+                  } @else {
+                    <span class="text-xs text-muted-foreground">&mdash;</span>
+                  }
+                </td>
+                <td hlmTd class="whitespace-nowrap text-xs text-muted-foreground">
+                  {{ notice.updatedAt | date: 'd MMM y, h:mm a' }}
+                </td>
                 <td hlmTd class="text-right">
-                  <div class="inline-flex items-center justify-end gap-1.5">
-                    @if (notice.publicationState === 'published' && notice.slug) {
-                      <a
-                        hlmBtn
-                        variant="ghost"
-                        size="sm"
-                        [routerLink]="['/notices', notice.slug]"
-                        title="View public notice"
-                      >
-                        <svg lucideExternalLink [size]="14" aria-hidden="true"></svg>
-                        <span>View</span>
-                      </a>
-                    }
+                  <div class="inline-flex items-center justify-end gap-1">
                     <a
                       hlmBtn
-                      variant="outline"
-                      size="sm"
+                      variant="ghost"
+                      size="icon"
                       [routerLink]="['/admin/notices', notice.id, 'edit']"
+                      title="Edit notice"
                     >
-                      <svg lucidePencil [size]="14" aria-hidden="true"></svg>
-                      <span>Open</span>
+                      <svg lucidePencil [size]="15" aria-hidden="true"></svg>
                     </a>
+                    <button
+                      hlmBtn
+                      variant="ghost"
+                      size="icon"
+                      type="button"
+                      (click)="remove(notice)"
+                      [disabled]="busyId() === notice.id"
+                      class="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                      title="Delete notice"
+                    >
+                      <svg lucideTrash2 [size]="15" aria-hidden="true"></svg>
+                    </button>
                   </div>
                 </td>
               </tr>
             } @empty {
               <tr hlmTr>
-                <td hlmTd colspan="5" class="py-12 text-center">
-                  <p class="text-sm font-medium text-foreground">
-                    No notices match the current filters.
-                  </p>
-                  <button
-                    hlmBtn
-                    variant="outline"
-                    size="sm"
-                    type="button"
-                    class="mt-3"
-                    (click)="resetFilters()"
-                  >
-                    Reset filters
-                  </button>
+                <td hlmTd colspan="4" class="py-12 text-center">
+                  <p class="text-sm font-medium text-foreground">No notices match your search</p>
+                  <p class="mt-1 text-xs text-muted-foreground">Try clearing the search input.</p>
                 </td>
               </tr>
             }

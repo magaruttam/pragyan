@@ -1,208 +1,167 @@
-<div class="ui-page">
-  <app-admin-page-header
-    [title]="isEditing() ? 'Edit public notice' : 'New public notice'"
-    subtitle="Use simple Markdown. Raw HTML and unsafe links are removed before public display."
-  >
-    <ng-container actions>
-      <a routerLink="/admin/notices" class="ui-btn ui-btn-secondary">Back to notices</a>
-    </ng-container>
-  </app-admin-page-header>
+<div class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <a hlmBtn variant="outline" size="sm" routerLink="/admin/notices">
+        <svg lucideArrowLeft [size]="15" aria-hidden="true"></svg>
+        <span>Back</span>
+      </a>
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight text-[#123552] dark:text-slate-100">
+          {{ isEditing() ? 'Edit Notice' : 'New Notice' }}
+        </h1>
+        <p class="text-sm text-muted-foreground">
+          Share a school notice with a title, description, and optional notice file.
+        </p>
+      </div>
+    </div>
 
-  @if (notice(); as current) {
-    <div class="ui-alert ui-alert-info" role="status">
-      <svg lucideInfo [size]="18" class="mt-0.5 shrink-0" aria-hidden="true"></svg>
-      <span>
-        Notice: <strong class="capitalize">{{ current.publicationState }}</strong>. Revision
-        {{ current.revisionNumber }}:
-        <strong class="capitalize">{{ current.workflowState }}</strong>.
-      </span>
+    @if (isEditing() && notice()) {
+      <button
+        hlmBtn
+        variant="destructive"
+        size="sm"
+        type="button"
+        (click)="remove()"
+        [disabled]="saving()"
+      >
+        <svg lucideTrash2 [size]="15" aria-hidden="true"></svg>
+        <span>Delete</span>
+      </button>
+    }
+  </div>
+
+  @if (error()) {
+    <div hlmAlert variant="destructive">
+      <svg lucideAlertCircle [size]="16" aria-hidden="true"></svg>
+      <h4 hlmAlertTitle>Error</h4>
+      <p hlmAlertDescription>{{ error() }}</p>
     </div>
   }
 
-  <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
-    <form [formGroup]="form" (ngSubmit)="saveRevision()" class="space-y-6">
-      <section class="ui-card">
-        <div class="ui-card-header">
-          <div>
-            <h2 class="text-sm font-bold text-slate-900">Notice details</h2>
-            <p class="mt-0.5 text-xs text-slate-500">
-              Public-facing details are only made live after review and publication.
-            </p>
-          </div>
-        </div>
-        <div class="grid gap-4 p-5 md:grid-cols-2">
-          <div class="md:col-span-2">
-            <label for="title" class="ui-label">Title <span class="text-rose-600">*</span></label>
-            <input id="title" formControlName="title" required maxlength="180" class="ui-input" />
-          </div>
-          <div>
-            <label for="slug" class="ui-label">Stable web address</label>
-            <input
-              id="slug"
-              formControlName="slug"
-              maxlength="180"
-              class="ui-input"
-              placeholder="Generated from the title if left blank"
-            />
-            <p class="mt-1 text-xs text-slate-500">Lowercase words and hyphens only.</p>
-          </div>
-          <div>
-            <label for="date" class="ui-label">
-              Notice date <span class="text-rose-600">*</span>
-            </label>
-            <input id="date" formControlName="date" type="date" required class="ui-input" />
-          </div>
-          <div>
-            <label for="audience" class="ui-label">
-              Audience <span class="text-rose-600">*</span>
-            </label>
-            <hlm-select id="audience" formControlName="audience" placeholder="Select audience">
-              <hlm-select-trigger class="w-full">
-                <hlm-select-value />
-              </hlm-select-trigger>
-              <hlm-select-content *hlmSelectPortal>
-                <hlm-select-item value="all">All (legacy public visibility)</hlm-select-item>
-                <hlm-select-item value="public">Public website</hlm-select-item>
-                <hlm-select-item value="teachers">Teachers</hlm-select-item>
-                <hlm-select-item value="parents">Parents</hlm-select-item>
-                <hlm-select-item value="students">Students</hlm-select-item>
-                <hlm-select-item value="staff">Staff</hlm-select-item>
-              </hlm-select-content>
-            </hlm-select>
-          </div>
-          <div>
-            <label for="priority" class="ui-label">Priority</label>
-            <input
-              id="priority"
-              formControlName="priority"
-              type="number"
-              min="0"
-              max="999"
-              class="ui-input"
-              placeholder="Optional"
-            />
-          </div>
-          <div class="md:col-span-2">
-            <label for="content" class="ui-label">
-              Notice body <span class="text-rose-600">*</span>
-            </label>
-            <textarea
-              id="content"
-              formControlName="content"
-              rows="12"
-              required
-              class="ui-input font-mono text-sm"
-            ></textarea>
-          </div>
-          <div class="md:col-span-2">
-            <label
-              class="inline-flex items-start gap-3 text-sm font-semibold text-slate-700"
-              for="is_urgent"
-            >
-              <input
-                id="is_urgent"
-                type="checkbox"
-                formControlName="isUrgent"
-                class="mt-0.5 rounded border-slate-300 text-rose-600 focus:ring-rose-500"
-              />
-              <span>
-                Mark as urgent
-                <span class="mt-0.5 block text-xs font-normal text-slate-500">
-                  Only one active public urgent notice can be published at a time.
-                </span>
-              </span>
-            </label>
-          </div>
-        </div>
-      </section>
+  <form [formGroup]="form" (ngSubmit)="save()" class="max-w-3xl">
+    <section hlmCard>
+      <div hlmCardHeader>
+        <h2 hlmCardTitle class="text-base text-[#123552] dark:text-slate-100">Notice Details</h2>
+        <p hlmCardDescription>
+          Enter what is happening at the school and attach a PDF or image if needed.
+        </p>
+      </div>
 
-      <div class="flex flex-wrap gap-3">
-        <button type="submit" class="ui-btn ui-btn-primary">
-          <svg lucideSave [size]="16" aria-hidden="true"></svg> Save private revision
+      <hlm-separator />
+
+      <div hlmCardContent class="flex flex-col gap-5 pt-6">
+        <!-- Title -->
+        <div class="flex flex-col gap-2">
+          <label hlmLabel for="notice-title">
+            Title <span class="text-destructive">*</span>
+          </label>
+          <input
+            hlmInput
+            id="notice-title"
+            formControlName="title"
+            required
+            maxlength="180"
+            placeholder="e.g., Winter Vacation Notice"
+          />
+          @if (form.controls.title.touched && form.controls.title.invalid) {
+            <p class="text-xs text-destructive">Title is required.</p>
+          }
+        </div>
+
+        <!-- Description -->
+        <div class="flex flex-col gap-2">
+          <label hlmLabel for="notice-description">Description</label>
+          <textarea
+            hlmTextarea
+            id="notice-description"
+            formControlName="content"
+            rows="6"
+            placeholder="Write the notice details or announcement..."
+          ></textarea>
+        </div>
+
+        <!-- Notice Files -->
+        <div class="flex flex-col gap-2">
+          <label hlmLabel for="notice-file">Notice Files (PDF, Images, or Word)</label>
+
+          @if (visibleExistingAttachments().length > 0) {
+            <div class="flex flex-col gap-2">
+              @for (att of visibleExistingAttachments(); track att.id) {
+                <div class="flex items-center justify-between gap-3 rounded-lg border bg-muted/40 px-3.5 py-2.5">
+                  <a
+                    [href]="att.url"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex min-w-0 items-center gap-2.5 text-sm font-medium text-[#1c629e] hover:underline dark:text-[#7592ff]"
+                  >
+                    <svg lucideFileText [size]="16" class="shrink-0" aria-hidden="true"></svg>
+                    <span class="truncate">{{ att.name }}</span>
+                  </a>
+                  <button
+                    hlmBtn
+                    variant="ghost"
+                    size="icon"
+                    type="button"
+                    (click)="markExistingRemoved(att.id)"
+                    title="Remove attachment"
+                  >
+                    <svg lucideX [size]="15" aria-hidden="true"></svg>
+                  </button>
+                </div>
+              }
+            </div>
+          }
+
+          @if (selectedFiles().length > 0) {
+            <div class="flex flex-col gap-2">
+              @for (file of selectedFiles(); track file.name + $index; let idx = $index) {
+                <div class="flex items-center justify-between gap-3 rounded-lg border bg-muted/40 px-3.5 py-2.5">
+                  <div class="flex min-w-0 items-center gap-2.5">
+                    <svg lucidePaperclip [size]="16" class="shrink-0 text-[#1c629e]" aria-hidden="true"></svg>
+                    <span class="truncate text-sm font-medium">{{ file.name }}</span>
+                  </div>
+                  <button
+                    hlmBtn
+                    variant="ghost"
+                    size="icon"
+                    type="button"
+                    (click)="removeSelectedFile(idx)"
+                    title="Remove selected file"
+                  >
+                    <svg lucideX [size]="15" aria-hidden="true"></svg>
+                  </button>
+                </div>
+              }
+            </div>
+          }
+
+          <label
+            for="notice-file"
+            class="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-muted/20 px-4 py-4 text-sm text-muted-foreground transition-colors hover:bg-muted/40"
+          >
+            <svg lucideUpload [size]="16" aria-hidden="true"></svg>
+            <span>Add notice files (PDF, JPG, PNG, WebP, DOC/DOCX — max 10 MB each)</span>
+            <input
+              id="notice-file"
+              type="file"
+              multiple
+              accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"
+              class="sr-only"
+              (change)="onFileSelected($event)"
+            />
+          </label>
+        </div>
+      </div>
+
+      <hlm-separator />
+
+      <div hlmCardFooter class="flex items-center justify-end gap-3 pt-5">
+        <a hlmBtn variant="outline" routerLink="/admin/notices">Cancel</a>
+        <button hlmBtn variant="default" type="submit" [disabled]="saving()">
+          <svg lucideSave [size]="15" aria-hidden="true"></svg>
+          <span>{{ saving() ? 'Saving...' : isEditing() ? 'Update Notice' : 'Publish Notice' }}</span>
         </button>
       </div>
-    </form>
-
-    @if (notice(); as current) {
-      <aside class="space-y-4">
-        <section class="ui-card p-5">
-          <h2 class="text-sm font-bold text-slate-900">Editorial workflow</h2>
-          <p class="mt-1 text-sm text-slate-600">
-            Each transition records who made it and when.
-          </p>
-          <div class="mt-4 space-y-3">
-            @if (current.workflowState === 'draft') {
-              <button
-                type="button"
-                (click)="transition('submit')"
-                class="ui-btn ui-btn-secondary w-full"
-              >
-                Submit for review
-              </button>
-            }
-            @if (current.workflowState === 'review') {
-              <button
-                type="button"
-                (click)="transition('approve')"
-                class="ui-btn ui-btn-secondary w-full"
-              >
-                Approve revision
-              </button>
-            }
-            @if (current.workflowState === 'approved') {
-              <button
-                type="button"
-                (click)="transition('publish')"
-                class="ui-btn ui-btn-primary w-full"
-              >
-                Publish now
-              </button>
-            }
-            @if (current.publicationState === 'published') {
-              <button
-                type="button"
-                (click)="transition('withdraw')"
-                class="ui-btn ui-btn-secondary w-full"
-              >
-                Withdraw notice
-              </button>
-            }
-            @if (current.publicationState !== 'archived') {
-              <button
-                type="button"
-                (click)="transition('archive')"
-                class="ui-btn ui-btn-secondary w-full"
-              >
-                Archive notice
-              </button>
-            } @else {
-              <button
-                type="button"
-                (click)="transition('restore')"
-                class="ui-btn ui-btn-secondary w-full"
-              >
-                Restore as draft
-              </button>
-            }
-          </div>
-        </section>
-
-        <section class="ui-card p-5">
-          <h2 class="text-sm font-bold text-slate-900">Audit information</h2>
-          <dl class="mt-3 space-y-3 text-sm">
-            <div>
-              <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Last saved</dt>
-              <dd class="text-slate-700">{{ current.updatedAt | date: 'd MMM y, h:mm a' }}</dd>
-            </div>
-            @if (current.publishedAt) {
-              <div>
-                <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Published</dt>
-                <dd class="text-slate-700">{{ current.publishedAt | date: 'd MMM y, h:mm a' }}</dd>
-              </div>
-            }
-          </dl>
-        </section>
-      </aside>
-    }
-  </div>
+    </section>
+  </form>
 </div>

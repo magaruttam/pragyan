@@ -107,20 +107,22 @@ export interface AdminTeacher {
 
 export type PublicationState = 'draft' | 'review' | 'approved' | 'scheduled' | 'published' | 'withdrawn' | 'archived';
 
+export interface AdminNoticeAttachment {
+  id: number;
+  url: string;
+  name: string;
+  mimeType?: string | null;
+  size?: number | null;
+}
+
 export interface AdminNotice {
   id: number;
   title: string;
-  slug: string | null;
   content: string;
-  date: string;
-  audience: 'all' | 'public' | 'teachers' | 'parents' | 'students' | 'staff';
-  priority: number | null;
-  publicationState: PublicationState;
-  revisionNumber: number;
-  workflowState: 'draft' | 'review' | 'approved' | 'published';
-  isUrgent: boolean;
-  publishedAt: string | null;
-  scheduledFor: string | null;
+  attachments?: AdminNoticeAttachment[];
+  attachmentUrl: string | null;
+  attachmentName: string | null;
+  createdAt?: string;
   updatedAt: string;
 }
 

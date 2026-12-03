@@ -53,7 +53,5 @@ export class AdminDashboardComponent {
   protected readonly megaphoneIcon = LucideMegaphone;
   protected readonly academicYear = computed(() => this.data.settings().academicYear);
   protected readonly stats = this.data.dashboardStats;
-  protected readonly latestNotices = computed(() =>
-    this.data.notices().filter((n) => n.publicationState !== 'archived').slice(0, 4),
-  );
+  protected readonly latestNotices = computed(() => this.data.notices().slice(0, 4));
 }
