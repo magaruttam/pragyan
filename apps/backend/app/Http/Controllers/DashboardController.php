@@ -3,10 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Admission;
-use App\Models\Complaint;
 use App\Models\DisciplineIncident;
-use App\Models\FeeReceipt;
-use App\Models\HelpdeskTicket;
 use App\Models\Notice;
 use App\Models\SchoolClass;
 use App\Models\Student;
@@ -43,15 +40,6 @@ class DashboardController extends Controller
                     'value' => DisciplineIncident::whereIn('status', ['open', 'in_review'])->count(),
                     'icon' => 'shield-alert',
                     'tone' => 'rose',
-                ];
-            }
-
-            if ($user->hasPermission('fees.view')) {
-                $stats[] = [
-                    'label' => 'Open fee receipts',
-                    'value' => FeeReceipt::whereIn('status', ['unpaid', 'partial'])->count(),
-                    'icon' => 'wallet',
-                    'tone' => 'amber',
                 ];
             }
 
@@ -121,8 +109,8 @@ class DashboardController extends Controller
             'stats' => $stats,
             'latestNotices' => $notices,
             'badges' => [
-                'helpdesk' => HelpdeskTicket::whereIn('status', ['open', 'in_progress'])->count(),
-                'complaints' => Complaint::whereIn('status', ['open', 'under_review'])->count(),
+                'helpdesk' => 0,
+                'complaints' => 0,
             ],
         ]);
     }

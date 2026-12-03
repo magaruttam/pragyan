@@ -67,10 +67,7 @@ class DatabaseSeeder extends Seeder
         );
 
         // 5. Reference data for fees and payroll (idempotent).
-        $this->call([
-            FeeHeadSeeder::class,
-            SalaryComponentSeeder::class,
-        ]);
+        // Additional seeders can be registered here when needed.
     }
 
     /**

@@ -10,12 +10,14 @@
     <hlm-sidebar-header>
       <ul hlmSidebarMenu>
         <li hlmSidebarMenuItem>
-          <a hlmSidebarMenuButton size="lg" routerLink="/admin/dashboard" class="gap-2.5">
-            <img
-              src="/assets/images/logo-pragaya.png"
-              alt="Pragyan Paathshala"
-              class="h-8 w-8 shrink-0 rounded-md object-contain"
-            />
+          <a hlmSidebarMenuButton size="lg" routerLink="/admin/dashboard" class="gap-3">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-border/40">
+              <img
+                src="/assets/images/logo-pragaya.png"
+                alt="Pragyan Paathshala"
+                class="h-full w-full object-contain"
+              />
+            </div>
             <div class="grid flex-1 text-left text-sm leading-tight">
               <span class="truncate font-semibold">{{ schoolName() }}</span>
               <span class="truncate text-xs text-muted-foreground">AY {{ academicYear() }}</span>

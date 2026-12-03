@@ -1,32 +1,24 @@
 <?php
 
 use App\Http\Controllers\Admin\AboutController;
-use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\AdmissionController;
 use App\Http\Controllers\Admin\AdmissionInquiryController;
 use App\Http\Controllers\Admin\AssetController;
 use App\Http\Controllers\Admin\AttendanceController;
-use App\Http\Controllers\Admin\ComplaintController;
 use App\Http\Controllers\Admin\ConductController;
 use App\Http\Controllers\Admin\DisciplineController;
-use App\Http\Controllers\Admin\DocumentController;
 use App\Http\Controllers\Admin\ExamController;
 use App\Http\Controllers\Admin\ExamSetupController;
-use App\Http\Controllers\Admin\FeeController;
-use App\Http\Controllers\Admin\FeeStructureController;
 use App\Http\Controllers\Admin\GalleryAlbumController;
 use App\Http\Controllers\Admin\HallTicketController;
-use App\Http\Controllers\Admin\HelpdeskController;
 use App\Http\Controllers\Admin\HeroSlideController;
 use App\Http\Controllers\Admin\InventoryController;
-use App\Http\Controllers\Admin\LibraryController;
 use App\Http\Controllers\Admin\MarksEntryController;
 use App\Http\Controllers\Admin\MediaFoundationController;
 use App\Http\Controllers\Admin\NewsStoryController;
 use App\Http\Controllers\Admin\NoticeController;
 use App\Http\Controllers\Admin\ParentController;
-use App\Http\Controllers\Admin\PayrollController;
 use App\Http\Controllers\Admin\PublicAdmissionCycleController;
 use App\Http\Controllers\Admin\PublicIdentityController;
 use App\Http\Controllers\Admin\PublicPageController as AdminPublicPageController;
@@ -36,7 +28,6 @@ use App\Http\Controllers\Admin\PublicTranslationController;
 use App\Http\Controllers\Admin\ResultController;
 use App\Http\Controllers\Admin\SchoolClassController;
 use App\Http\Controllers\Admin\SettingController;
-use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\Admin\SubstituteController;
@@ -291,17 +282,6 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
         Route::post('/admin/inventory/{inventoryItem}/dispense', [InventoryController::class, 'dispense']);
         Route::apiResource('/admin/inventory', InventoryController::class)->parameters(['inventory' => 'inventoryItem']);
 
-        // Library
-        Route::prefix('admin/library')->middleware('can:library.manage')->group(function (): void {
-            Route::get('/books', [LibraryController::class, 'index']);
-            Route::post('/books', [LibraryController::class, 'storeBook']);
-            Route::put('/books/{book}', [LibraryController::class, 'updateBook']);
-            Route::delete('/books/{book}', [LibraryController::class, 'destroyBook']);
-            Route::get('/circulation', [LibraryController::class, 'circulation']);
-            Route::post('/circulation/issue', [LibraryController::class, 'issueBook']);
-            Route::post('/circulation/return/{issue}', [LibraryController::class, 'returnBook']);
-        });
-
         // Timetable
         Route::prefix('admin/timetable')->group(function (): void {
             Route::get('/', [TimetableController::class, 'index']);
@@ -390,60 +370,6 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
         Route::apiResource('/activities', ActivityController::class)->only(['store', 'update', 'destroy'])->middleware('can:activities.manage');
     });
 
-    // Fees & Fee Structure
-    Route::prefix('admin/fees')->group(function (): void {
-        Route::middleware('can:fees.view')->group(function (): void {
-            Route::get('/', [FeeController::class, 'index']);
-            Route::get('/csv', [FeeController::class, 'csv']);
-            Route::get('/{receipt}/print', [FeeController::class, 'receipt']);
-        });
-        Route::post('/', [FeeController::class, 'store'])->middleware('can:fees.collect');
-        Route::post('/{receipt}/pay', [FeeController::class, 'pay'])->middleware('can:fees.collect');
-        Route::post('/{receipt}/refund', [FeeController::class, 'refund'])->middleware('can:fees.refund');
-        Route::delete('/{receipt}', [FeeController::class, 'destroy'])->middleware('can:fees.delete');
-    });
-
-    Route::prefix('admin/fee-structure')->group(function (): void {
-        Route::get('/', [FeeStructureController::class, 'index'])->middleware('can:fees.view');
-        Route::middleware('can:fees.structure')->group(function (): void {
-            Route::put('/', [FeeStructureController::class, 'save']);
-            Route::post('/copy', [FeeStructureController::class, 'copy']);
-            Route::post('/heads', [FeeStructureController::class, 'storeHead']);
-            Route::put('/heads/{head}', [FeeStructureController::class, 'updateHead']);
-            Route::delete('/heads/{head}', [FeeStructureController::class, 'destroyHead']);
-        });
-        Route::post('/generate', [FeeStructureController::class, 'generate'])->middleware('can:fees.generate');
-    });
-
-    // Payroll & Staff
-    Route::prefix('admin/payroll')->group(function (): void {
-        Route::middleware('can:payroll.view')->group(function (): void {
-            Route::get('/', [PayrollController::class, 'index']);
-            Route::get('/csv', [PayrollController::class, 'csv']);
-            Route::get('/print', [PayrollController::class, 'printMonth']);
-            Route::get('/staff', [StaffController::class, 'index']);
-            Route::get('/{slip}/print', [PayrollController::class, 'slip']);
-        });
-        Route::middleware('can:payroll.manage')->group(function (): void {
-            Route::post('/', [PayrollController::class, 'store']);
-            Route::post('/run', [PayrollController::class, 'run']);
-            Route::post('/staff', [StaffController::class, 'store']);
-            Route::post('/staff/import-teachers', [StaffController::class, 'importTeachers']);
-            Route::put('/staff/{staff}', [StaffController::class, 'update']);
-            Route::delete('/staff/{staff}', [StaffController::class, 'destroy']);
-            Route::post('/components', [StaffController::class, 'storeComponent']);
-            Route::put('/components/{component}', [StaffController::class, 'updateComponent']);
-            Route::delete('/components/{component}', [StaffController::class, 'destroyComponent']);
-            Route::put('/{slip}', [PayrollController::class, 'update']);
-            Route::delete('/{slip}', [PayrollController::class, 'destroy']);
-        });
-        Route::middleware('can:payroll.pay')->group(function (): void {
-            Route::post('/pay-all', [PayrollController::class, 'payAll']);
-            Route::post('/{slip}/pay', [PayrollController::class, 'pay']);
-            Route::post('/{slip}/unpay', [PayrollController::class, 'unpay']);
-        });
-    });
-
     // Users
     Route::prefix('admin/users')->group(function (): void {
         Route::middleware('can:users.view')->group(function (): void {
@@ -460,64 +386,6 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
             Route::put('/{user}/editorial-access', [UserController::class, 'updateEditorialAccess']);
         });
         Route::delete('/{user}', [UserController::class, 'destroy'])->middleware('can:users.delete');
-    });
-
-    // Daily Accounts
-    Route::prefix('admin/accounts')->group(function (): void {
-        Route::middleware('can:accounts.view')->group(function (): void {
-            Route::get('/', [AccountController::class, 'index']);
-            Route::get('/csv', [AccountController::class, 'csv']);
-            Route::get('/book', [AccountController::class, 'book']);
-        });
-        Route::middleware('can:accounts.manage')->group(function (): void {
-            Route::post('/', [AccountController::class, 'store']);
-            Route::put('/{entry}', [AccountController::class, 'update']);
-            Route::delete('/{entry}', [AccountController::class, 'destroy']);
-        });
-    });
-
-    // Helpdesk
-    Route::prefix('admin/helpdesk')->group(function (): void {
-        Route::middleware('can:helpdesk.view')->group(function (): void {
-            Route::get('/', [HelpdeskController::class, 'index']);
-            Route::get('/csv', [HelpdeskController::class, 'csv']);
-            Route::get('/{ticket}', [HelpdeskController::class, 'show']);
-            Route::post('/{ticket}/reply', [HelpdeskController::class, 'reply']);
-        });
-        Route::post('/', [HelpdeskController::class, 'store'])->middleware('can:helpdesk.create');
-        Route::patch('/{ticket}', [HelpdeskController::class, 'update'])->middleware('can:helpdesk.manage');
-        Route::delete('/{ticket}', [HelpdeskController::class, 'destroy'])->middleware('can:helpdesk.delete');
-    });
-
-    // Complaints
-    Route::prefix('admin/complaints')->group(function (): void {
-        Route::middleware('can:complaints.view')->group(function (): void {
-            Route::get('/', [ComplaintController::class, 'index']);
-            Route::get('/csv', [ComplaintController::class, 'csv']);
-            Route::get('/{complaint}', [ComplaintController::class, 'show']);
-            Route::post('/{complaint}/reply', [ComplaintController::class, 'reply']);
-        });
-        Route::post('/', [ComplaintController::class, 'store'])->middleware('can:complaints.create');
-        Route::middleware('can:complaints.manage')->group(function (): void {
-            Route::patch('/{complaint}', [ComplaintController::class, 'update']);
-            Route::post('/{complaint}/escalate', [ComplaintController::class, 'escalate']);
-        });
-        Route::delete('/{complaint}', [ComplaintController::class, 'destroy'])->middleware('can:complaints.delete');
-    });
-
-    // Documents
-    Route::prefix('admin/documents')->group(function (): void {
-        Route::middleware('can:documents.view')->group(function (): void {
-            Route::get('/', [DocumentController::class, 'index']);
-            Route::get('/csv', [DocumentController::class, 'csv']);
-            Route::get('/{document}/download', [DocumentController::class, 'download']);
-        });
-        Route::middleware('can:documents.manage')->group(function (): void {
-            Route::post('/', [DocumentController::class, 'store']);
-            Route::put('/{document}', [DocumentController::class, 'update']);
-            Route::patch('/{document}/publish', [DocumentController::class, 'publish']);
-        });
-        Route::delete('/{document}', [DocumentController::class, 'destroy'])->middleware('can:documents.delete');
     });
 
     // Settings & About

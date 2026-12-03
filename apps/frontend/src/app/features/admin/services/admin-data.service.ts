@@ -104,13 +104,6 @@ export class AdminDataService {
       ],
     },
     {
-      section: 'Library',
-      items: [
-        { label: 'Books Catalog', icon: LucideBookCopy, route: '/admin/library/books' },
-        { label: 'Issue / Return', icon: LucideBookOpen, route: '/admin/library/circulation' },
-      ],
-    },
-    {
       section: 'Daily',
       items: [
         { label: 'Timetable', icon: LucideCalendar, route: '/admin/timetable' },
@@ -130,34 +123,6 @@ export class AdminDataService {
       ],
     },
     {
-      section: 'Finance',
-      items: [
-        { label: 'Fees Collection', icon: LucideWallet, route: '/admin/fees' },
-        { label: 'Fee Structure', icon: LucideSlidersHorizontal, route: '/admin/fee-structure' },
-        { label: 'Payroll / Salary', icon: LucideBanknote, route: '/admin/payroll' },
-        { label: 'Daily Accounts', icon: LucideLandmark, route: '/admin/accounts' },
-      ],
-    },
-    {
-      section: 'Support',
-      items: [
-        {
-          label: 'Helpdesk',
-          icon: LucideHeadset,
-          route: '/admin/helpdesk',
-          badgeKey: 'helpdesk',
-        },
-        {
-          label: 'Complaints',
-          icon: LucideMessageSquare,
-          route: '/admin/complaints',
-          badgeKey: 'complaints',
-        },
-        { label: 'Documents', icon: LucideFolderOpen, route: '/admin/documents' },
-        { label: 'Notice Board', icon: LucideNewspaper, route: '/notices' },
-      ],
-    },
-    {
       section: 'Administration',
       items: [
         { label: 'Users', icon: LucideUsers, route: '/admin/users' },
@@ -166,13 +131,6 @@ export class AdminDataService {
         { label: 'Media Library', icon: LucideImages, route: '/admin/media' },
         { label: 'News', icon: LucideNewspaper, route: '/admin/news' },
         { label: 'Gallery', icon: LucideImages, route: '/admin/gallery' },
-      ],
-    },
-    {
-      section: 'Account',
-      items: [
-        { label: 'My Account', icon: LucideUserCircle, route: '/admin/profile' },
-        { label: 'About App', icon: LucideInfo, route: '/admin/about' },
       ],
     },
   ];

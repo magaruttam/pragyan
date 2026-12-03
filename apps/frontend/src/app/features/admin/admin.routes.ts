@@ -154,8 +154,6 @@ export const ADMIN_ROUTES: Routes = [
           import('./pages/subjects/admin-subjects.component').then((m) => m.AdminSubjectsComponent),
       },
       { path: 'substitutes', loadComponent: placeholder, data: { title: 'Substitutes', section: 'Records', icon: LucideRepeat } },
-      { path: 'library/books', loadComponent: placeholder, data: { title: 'Books Catalog', section: 'Library', icon: LucideBookCopy } },
-      { path: 'library/circulation', loadComponent: placeholder, data: { title: 'Issue / Return', section: 'Library', icon: LucideBookOpen } },
       { path: 'timetable', loadComponent: placeholder, data: { title: 'Timetable', section: 'Daily', icon: LucideCalendar } },
       { path: 'attendance', loadComponent: placeholder, data: { title: 'Attendance', section: 'Daily', icon: LucideUserCheck } },
       { path: 'exams', loadComponent: placeholder, data: { title: 'Exams', section: 'Academic', icon: LucideClipboardCheck } },
@@ -164,13 +162,6 @@ export const ADMIN_ROUTES: Routes = [
       { path: 'discipline', loadComponent: placeholder, data: { title: 'Discipline', section: 'Academic', icon: LucideShieldCheck } },
       { path: 'conduct', loadComponent: placeholder, data: { title: 'Conduct', section: 'Academic', icon: LucideBadgeCheck } },
       { path: 'activities', loadComponent: placeholder, data: { title: 'Activities', section: 'Academic', icon: LucideTrophy } },
-      { path: 'fees', loadComponent: placeholder, data: { title: 'Fees Collection', section: 'Finance', icon: LucideWallet } },
-      { path: 'fee-structure', loadComponent: placeholder, data: { title: 'Fee Structure', section: 'Finance', icon: LucideSlidersHorizontal } },
-      { path: 'payroll', loadComponent: placeholder, data: { title: 'Payroll / Salary', section: 'Finance', icon: LucideBanknote } },
-      { path: 'accounts', loadComponent: placeholder, data: { title: 'Daily Accounts', section: 'Finance', icon: LucideLandmark } },
-      { path: 'helpdesk', loadComponent: placeholder, data: { title: 'Helpdesk', section: 'Support', icon: LucideHeadset } },
-      { path: 'complaints', loadComponent: placeholder, data: { title: 'Complaints', section: 'Support', icon: LucideMessageSquare } },
-      { path: 'documents', loadComponent: placeholder, data: { title: 'Documents', section: 'Support', icon: LucideFolderOpen } },
       {
         path: 'users',
         loadComponent: () =>

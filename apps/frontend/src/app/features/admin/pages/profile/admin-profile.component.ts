@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LucideEye, LucideEyeOff, LucideKeyRound, LucideSave, LucideUser } from '@lucide/angular';
+import { LucideEye, LucideEyeOff, LucideKeyRound, LucideSave, LucideUser, LucideX } from '@lucide/angular';
 import { HlmAvatarImports } from '@spartan-ng/helm/avatar';
 import { HlmBadge } from '@spartan-ng/helm/badge';
 import { HlmButton } from '@spartan-ng/helm/button';
@@ -44,9 +44,13 @@ interface ProfileResponse {
     LucideSave,
     LucideEye,
     LucideEyeOff,
+    LucideX,
   ],
   templateUrl: './admin-profile.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(document:keydown.escape)': 'imagePreviewOpen.set(false)',
+  },
 })
 export class AdminProfileComponent implements OnInit {
   private readonly http = inject(HttpClient);
@@ -63,6 +67,7 @@ export class AdminProfileComponent implements OnInit {
   protected readonly roleLabel = signal('User');
   protected readonly accountStatus = signal<number>(1);
   protected readonly avatarUrl = signal<string>('');
+  protected readonly imagePreviewOpen = signal(false);
   protected readonly lastLoginAt = signal<string | null>(null);
 
   protected readonly showCurrentPw = signal(false);
