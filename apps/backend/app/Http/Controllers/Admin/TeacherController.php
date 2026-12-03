@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Teacher;
+use App\Models\TeacherPosition;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -16,7 +17,7 @@ class TeacherController extends Controller
     public function index(Request $request): JsonResponse
     {
         $statusTab = $request->get('tab', 'all');
-        $query = Teacher::query();
+        $query = Teacher::query()->with('position');
 
         if (in_array($statusTab, ['active', 'inactive'], true)) {
             $query->where('status', $statusTab);
@@ -42,6 +43,9 @@ class TeacherController extends Controller
 
         return response()->json([
             'teachers' => $teachers,
+            'positions' => TeacherPosition::where('is_active', true)
+                ->orderBy('name')
+                ->get(['id', 'name']),
             'counts' => [
                 'all' => $all->count(),
                 'active' => $all->where('status', 'active')->count(),
@@ -53,6 +57,8 @@ class TeacherController extends Controller
 
     public function show(Teacher $teacher): JsonResponse
     {
+        $teacher->load('position');
+
         return response()->json(['teacher' => $this->formatTeacher($teacher)]);
     }
 
@@ -79,6 +85,7 @@ class TeacherController extends Controller
         }
 
         $teacher = Teacher::create($validated);
+        $teacher->load('position');
 
         return response()->json(['teacher' => $this->formatTeacher($teacher)], 201);
     }
@@ -121,7 +128,7 @@ class TeacherController extends Controller
 
         $teacher->update($validated);
 
-        return response()->json(['teacher' => $this->formatTeacher($teacher->fresh())]);
+        return response()->json(['teacher' => $this->formatTeacher($teacher->fresh('position'))]);
     }
 
     public function destroy(Teacher $teacher): JsonResponse
@@ -157,6 +164,7 @@ class TeacherController extends Controller
             'address' => 'nullable|string',
             'qualification' => 'nullable|string|max:150',
             'specialization' => 'nullable|string|max:150',
+            'teacher_position_id' => 'nullable|integer|exists:teacher_positions,id',
             'joining_date' => 'nullable|date',
             'profile_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'remove_profile_image' => 'sometimes|boolean',
@@ -268,6 +276,8 @@ class TeacherController extends Controller
             'address' => $t->address ?? '',
             'qualification' => $t->qualification ?? '',
             'specialization' => $t->specialization ?? '',
+            'teacherPositionId' => $t->teacher_position_id,
+            'positionName' => $t->position?->name ?? '',
             'joiningDate' => $t->joining_date?->format('Y-m-d') ?? '',
             'profileImage' => $t->profileImageUrl(),
             'bio' => $t->bio ?? '',

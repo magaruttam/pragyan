@@ -134,7 +134,11 @@ export const ADMIN_ROUTES: Routes = [
       // Placeholder routes for all remaining Laravel admin modules
       { path: 'assets', loadComponent: placeholder, data: { title: 'Assets', section: 'Records', icon: LucideBox } },
       { path: 'inventory', loadComponent: placeholder, data: { title: 'Stock / Inventory', section: 'Records', icon: LucideBoxes } },
-      { path: 'subjects', loadComponent: placeholder, data: { title: 'Subjects', section: 'Records', icon: LucideBook } },
+      {
+        path: 'subjects',
+        loadComponent: () =>
+          import('./pages/subjects/admin-subjects.component').then((m) => m.AdminSubjectsComponent),
+      },
       { path: 'substitutes', loadComponent: placeholder, data: { title: 'Substitutes', section: 'Records', icon: LucideRepeat } },
       { path: 'library/books', loadComponent: placeholder, data: { title: 'Books Catalog', section: 'Library', icon: LucideBookCopy } },
       { path: 'library/circulation', loadComponent: placeholder, data: { title: 'Issue / Return', section: 'Library', icon: LucideBookOpen } },

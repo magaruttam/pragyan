@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
 
 class Teacher extends Model
@@ -22,6 +23,7 @@ class Teacher extends Model
         'address',
         'qualification',
         'specialization',
+        'teacher_position_id',
         'joining_date',
         'profile_image',
         'bio',
@@ -33,6 +35,11 @@ class Teacher extends Model
         'joining_date' => 'date:Y-m-d',
         'is_visible' => 'boolean',
     ];
+
+    public function position(): BelongsTo
+    {
+        return $this->belongsTo(TeacherPosition::class, 'teacher_position_id');
+    }
 
     public function scopeVisible(Builder $query): Builder
     {

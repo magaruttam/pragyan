@@ -99,6 +99,7 @@ export class AdminTeachersComponent {
   private readonly statusDropdownRef = viewChild<ElementRef<HTMLElement>>('statusDropdown');
 
   protected readonly statusTab = signal<'all' | TeacherStatus>('all');
+  protected readonly positions = this.data.teacherPositions;
   protected readonly statusMenuOpen = signal(false);
   protected readonly searchQuery = signal('');
   protected readonly addModalOpen = signal(false);
@@ -213,6 +214,7 @@ export class AdminTeachersComponent {
     address: [''],
     qualification: [''],
     specialization: [''],
+    teacherPositionId: [''],
     joiningDate: [''],
     profileImage: [''],
     bio: [''],
@@ -237,6 +239,7 @@ export class AdminTeachersComponent {
       address: '',
       qualification: '',
       specialization: '',
+      teacherPositionId: '',
       joiningDate: '',
       profileImage: '',
       bio: '',
@@ -264,6 +267,7 @@ export class AdminTeachersComponent {
       address: teacher.address,
       qualification: teacher.qualification,
       specialization: teacher.specialization,
+      teacherPositionId: teacher.teacherPositionId ? String(teacher.teacherPositionId) : '',
       joiningDate: teacher.joiningDate,
       profileImage: teacher.profileImage,
       bio: teacher.bio,
@@ -340,6 +344,7 @@ export class AdminTeachersComponent {
     this.data
       .addTeacher({
         ...raw,
+        teacherPositionId: raw.teacherPositionId ? Number(raw.teacherPositionId) : null,
         profileImageFile: this.selectedImageFile(),
       })
       .subscribe({
@@ -369,6 +374,7 @@ export class AdminTeachersComponent {
     this.data
       .updateTeacher(id, {
         ...raw,
+        teacherPositionId: raw.teacherPositionId ? Number(raw.teacherPositionId) : null,
         profileImageFile: this.selectedImageFile(),
         removeProfileImage: this.removeExistingImage(),
       })

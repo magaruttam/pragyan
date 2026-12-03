@@ -94,6 +94,8 @@ export interface AdminTeacher {
   address: string;
   qualification: string;
   specialization: string;
+  teacherPositionId?: number | null;
+  positionName?: string;
   joiningDate: string;
   profileImage: string;
   bio: string;

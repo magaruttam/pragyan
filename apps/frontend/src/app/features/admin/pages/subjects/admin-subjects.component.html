@@ -1,0 +1,296 @@
+<div class="space-y-6">
+  <!-- Header -->
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-[#123552] dark:text-[#f4f4f5]">Subjects</h1>
+      <p class="text-sm text-muted-foreground">
+        Manage school subjects, subject codes, marks criteria, and assigned classes.
+      </p>
+    </div>
+    <button hlmBtn variant="default" type="button" (click)="openAddModal()">
+      <svg lucidePlus [size]="15" aria-hidden="true"></svg>
+      <span>Add Subject</span>
+    </button>
+  </div>
+
+  @if (error()) {
+    <div hlmAlert variant="destructive">
+      <h4 hlmAlertTitle>Error</h4>
+      <p hlmAlertDescription>{{ error() }}</p>
+    </div>
+  }
+
+  <!-- Subjects Table Card -->
+  <section hlmCard class="overflow-hidden py-0">
+    <!-- Toolbar -->
+    <div
+      class="flex flex-col justify-between gap-3 border-b border-border bg-muted/30 p-4 sm:flex-row sm:items-center"
+    >
+      <div class="flex flex-1 flex-wrap items-center gap-2.5">
+        <div class="w-full sm:w-72">
+          <input
+            hlmInput
+            type="search"
+            [value]="searchQuery()"
+            (input)="searchQuery.set($any($event.target).value)"
+            placeholder="Search subject name or code..."
+            aria-label="Search subjects"
+            class="h-8 w-full text-sm"
+          />
+        </div>
+
+        <div class="w-full sm:w-44">
+          <hlm-select
+            [value]="classFilter()"
+            (valueChange)="classFilter.set($any($event) ?? '')"
+            placeholder="All Classes"
+          >
+            <hlm-select-trigger size="sm" class="w-full" aria-label="Filter by class">
+              <span class="truncate">{{ classFilter() || 'All Classes' }}</span>
+            </hlm-select-trigger>
+            <hlm-select-content *hlmSelectPortal>
+              <hlm-select-item value="">All Classes</hlm-select-item>
+              @for (cls of classOptions(); track cls.id) {
+                <hlm-select-item [value]="cls.className">{{ cls.className }}</hlm-select-item>
+              }
+            </hlm-select-content>
+          </hlm-select>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button hlmBtn variant="outline" size="sm" type="button" (click)="exportCsv()">
+          <svg lucideFolderOpen [size]="14" aria-hidden="true"></svg>
+          <span>CSV</span>
+        </button>
+        <button hlmBtn variant="outline" size="sm" type="button" (click)="printPage()">
+          <svg lucidePrinter [size]="14" aria-hidden="true"></svg>
+          <span>Print</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div hlmTableContainer>
+      <table hlmTable>
+        <thead hlmTHead>
+          <tr hlmTr>
+            <th hlmTh>Subject</th>
+            <th hlmTh>Code</th>
+            <th hlmTh>Max Marks</th>
+            <th hlmTh>Passing Marks</th>
+            <th hlmTh>Assigned Classes</th>
+            <th hlmTh class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody hlmTBody>
+          @for (subject of filteredSubjects(); track subject.id) {
+            <tr hlmTr>
+              <td hlmTd class="font-semibold text-foreground">{{ subject.name }}</td>
+              <td hlmTd>
+                <span
+                  class="inline-flex items-center rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs font-medium text-foreground"
+                >
+                  {{ subject.code }}
+                </span>
+              </td>
+              <td hlmTd class="tabular-nums text-muted-foreground">{{ subject.max_marks }}</td>
+              <td hlmTd class="tabular-nums text-muted-foreground">{{ subject.passing_marks }}</td>
+              <td hlmTd>
+                @if (subject.assigned_classes?.length) {
+                  <div class="flex flex-wrap gap-1.5">
+                    @for (cls of subject.assigned_classes; track cls) {
+                      <span hlmBadge variant="outline" class="text-[11px]">{{ cls }}</span>
+                    }
+                  </div>
+                } @else {
+                  <span class="text-xs text-muted-foreground">All / Unassigned</span>
+                }
+              </td>
+              <td hlmTd class="text-right">
+                <div class="inline-flex items-center gap-1">
+                  <button
+                    hlmBtn
+                    variant="ghost"
+                    size="icon"
+                    type="button"
+                    (click)="openEditModal(subject)"
+                    class="h-8 w-8 text-muted-foreground hover:text-foreground"
+                    title="Edit Subject"
+                    aria-label="Edit Subject"
+                  >
+                    <svg lucidePencil [size]="15"></svg>
+                  </button>
+                  <button
+                    hlmBtn
+                    variant="ghost"
+                    size="icon"
+                    type="button"
+                    (click)="remove(subject)"
+                    class="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                    title="Delete Subject"
+                    aria-label="Delete Subject"
+                  >
+                    <svg lucideTrash2 [size]="15"></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr hlmTr>
+              <td hlmTd colspan="6" class="py-10">
+                <app-admin-empty-state
+                  [icon]="bookIcon"
+                  [title]="loading() ? 'Loading subjects...' : 'No subjects found'"
+                  [message]="
+                    loading()
+                      ? 'Fetching subjects from the server.'
+                      : 'Add your first subject to configure codes, passing marks, and assigned classes.'
+                  "
+                />
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Add / Edit Subject Modal -->
+  @if (modalOpen()) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+      (click)="closeModal()"
+    >
+      <div
+        class="w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-2xl"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="flex items-center justify-between border-b border-border bg-card px-6 py-4">
+          <div>
+            <h3 class="text-lg font-bold tracking-tight text-foreground">
+              {{ editingSubject() ? 'Edit Subject' : 'Add Subject' }}
+            </h3>
+            <p class="mt-0.5 text-xs text-muted-foreground">
+              Configure subject details, marks criteria, and class assignments.
+            </p>
+          </div>
+          <button
+            hlmBtn
+            variant="ghost"
+            size="icon"
+            type="button"
+            (click)="closeModal()"
+            class="h-8 w-8 text-base"
+          >
+            &times;
+          </button>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="save()" class="space-y-4 bg-card p-6">
+          @if (formError()) {
+            <div
+              role="alert"
+              class="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs font-medium text-destructive"
+            >
+              {{ formError() }}
+            </div>
+          }
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
+                Subject Name <span class="text-destructive">*</span>
+              </label>
+              <input
+                hlmInput
+                type="text"
+                formControlName="name"
+                required
+                placeholder="e.g. Mathematics"
+                class="w-full"
+              />
+            </div>
+
+            <div>
+              <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
+                Subject Code <span class="text-destructive">*</span>
+              </label>
+              <input
+                hlmInput
+                type="text"
+                formControlName="code"
+                required
+                placeholder="e.g. MATH-101"
+                class="w-full uppercase"
+              />
+            </div>
+
+            <div>
+              <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
+                Max Marks <span class="text-destructive">*</span>
+              </label>
+              <input
+                hlmInput
+                type="number"
+                formControlName="max_marks"
+                min="1"
+                required
+                class="w-full"
+              />
+            </div>
+
+            <div>
+              <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
+                Passing Marks <span class="text-destructive">*</span>
+              </label>
+              <input
+                hlmInput
+                type="number"
+                formControlName="passing_marks"
+                min="0"
+                required
+                class="w-full"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label hlmLabel class="mb-2 block text-xs font-medium text-foreground">
+              Assigned Classes
+            </label>
+            @if (classOptions().length > 0) {
+              <div class="flex flex-wrap gap-2">
+                @for (cls of classOptions(); track cls.id) {
+                  <button
+                    type="button"
+                    (click)="toggleClass(cls.className)"
+                    [class]="
+                      'rounded-lg border px-3 py-1.5 text-xs font-medium transition ' +
+                      (selectedClasses().includes(cls.className)
+                        ? 'border-transparent bg-primary text-primary-foreground'
+                        : 'border-border bg-muted/40 text-foreground hover:bg-muted')
+                    "
+                  >
+                    {{ cls.className }}
+                  </button>
+                }
+              </div>
+            } @else {
+              <p class="text-xs text-muted-foreground">
+                No classes created yet. You can still save the subject and assign classes later.
+              </p>
+            }
+          </div>
+
+          <div class="flex justify-end gap-2.5 border-t border-border pt-4">
+            <button hlmBtn variant="outline" type="button" (click)="closeModal()">Cancel</button>
+            <button hlmBtn variant="default" type="submit" [disabled]="saving()">
+              {{ saving() ? 'Saving...' : editingSubject() ? 'Update Subject' : 'Save Subject' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

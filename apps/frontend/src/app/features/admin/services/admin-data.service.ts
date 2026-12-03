@@ -216,6 +216,7 @@ export class AdminDataService {
 
   private readonly teachersSubject = new BehaviorSubject<AdminTeacher[]>([]);
   readonly teachers = toSignal(this.teachersSubject.asObservable(), { initialValue: [] });
+  readonly teacherPositions = signal<{ id: number; name: string }[]>([]);
 
   private readonly noticesSubject = new BehaviorSubject<AdminNotice[]>([]);
   readonly notices = toSignal(this.noticesSubject.asObservable(), { initialValue: [] });
@@ -327,9 +328,18 @@ export class AdminDataService {
   }
 
   loadTeachers(): void {
-    this.http.get<{ teachers: AdminTeacher[] }>('/api/admin/teachers').subscribe({
-      next: (res) => this.teachersSubject.next(res.teachers),
-    });
+    this.http
+      .get<{ teachers: AdminTeacher[]; positions?: { id: number; name: string }[] }>(
+        '/api/admin/teachers',
+      )
+      .subscribe({
+        next: (res) => {
+          this.teachersSubject.next(res.teachers);
+          if (res.positions) {
+            this.teacherPositions.set(res.positions);
+          }
+        },
+      });
   }
 
   getTeacher(id: number): Observable<{ teacher: AdminTeacher }> {
@@ -519,6 +529,12 @@ export class AdminDataService {
     if (payload.address) form.append('address', payload.address);
     if (payload.qualification) form.append('qualification', payload.qualification);
     if (payload.specialization) form.append('specialization', payload.specialization);
+    if (payload.teacherPositionId !== undefined) {
+      form.append(
+        'teacher_position_id',
+        payload.teacherPositionId ? String(payload.teacherPositionId) : '',
+      );
+    }
     if (payload.joiningDate) form.append('joining_date', payload.joiningDate);
     if (payload.bio) form.append('bio', payload.bio);
     form.append('is_visible', payload.isVisible === false ? '0' : '1');

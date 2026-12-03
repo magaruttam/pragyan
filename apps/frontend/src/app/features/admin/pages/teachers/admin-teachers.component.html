@@ -538,6 +538,20 @@
                 </datalist>
               </div>
               <div>
+                <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">Position</label>
+                <hlm-select formControlName="teacherPositionId" placeholder="Select position">
+                  <hlm-select-trigger class="w-full">
+                    <hlm-select-value />
+                  </hlm-select-trigger>
+                  <hlm-select-content *hlmSelectPortal>
+                    <hlm-select-item value="">None</hlm-select-item>
+                    @for (pos of positions(); track pos.id) {
+                      <hlm-select-item [value]="'' + pos.id">{{ pos.name }}</hlm-select-item>
+                    }
+                  </hlm-select-content>
+                </hlm-select>
+              </div>
+              <div>
                 <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">Joining Date</label>
                 <input
                   hlmInput
