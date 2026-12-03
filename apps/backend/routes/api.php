@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AboutController;
+use App\Http\Controllers\Admin\AchievementController;
 use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\AdmissionController;
 use App\Http\Controllers\Admin\AdmissionInquiryController;
@@ -38,6 +39,7 @@ use App\Http\Controllers\Admin\WebsiteSettingsController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicAchievementController;
 use App\Http\Controllers\PublicAdmissionInquiryController;
 use App\Http\Controllers\PublicAdmissionsController;
 use App\Http\Controllers\PublicCalendarController;
@@ -69,6 +71,7 @@ Route::get('/media/{id}', [MediaFoundationController::class, 'published'])
     ->whereNumber('id')
     ->name('media.published');
 Route::get('/hero-slides/{heroSlide}/image', [HeroSlideController::class, 'image'])->whereNumber('heroSlide');
+Route::get('/achievements', [PublicAchievementController::class, 'index']);
 
 Route::prefix('public')->group(function (): void {
     Route::get('/homepage', [PublicHomepageController::class, 'index']);
@@ -270,6 +273,10 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
         // Teachers
         Route::get('/admin/teachers/export-csv', [TeacherController::class, 'exportCsv']);
         Route::apiResource('/admin/teachers', TeacherController::class);
+
+        // Achievements
+        Route::post('/admin/achievements/categories', [AchievementController::class, 'storeCategory']);
+        Route::apiResource('/admin/achievements', AchievementController::class)->except(['show']);
 
         // Assets
         Route::post('/admin/assets/{asset}/issue', [AssetController::class, 'issueItem']);

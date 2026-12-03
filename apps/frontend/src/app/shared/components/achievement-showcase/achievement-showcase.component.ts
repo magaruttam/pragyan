@@ -1,4 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -51,6 +52,7 @@ import { EyebrowComponent } from '../eyebrow/eyebrow.component';
 })
 export class AchievementShowcaseComponent {
   protected readonly lang = inject(LanguageService);
+  private readonly http = inject(HttpClient);
   private readonly hostRef = inject(ElementRef<HTMLElement>);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
@@ -62,8 +64,13 @@ export class AchievementShowcaseComponent {
   readonly compactIntro = input<boolean>(false);
 
   protected readonly selectedAchievement = signal<StudentAchievement | null>(null);
+  private readonly apiAchievements = signal<StudentAchievement[]>([]);
 
   protected readonly achievements = computed<StudentAchievement[]>(() => {
+    const live = this.apiAchievements();
+    if (live.length > 0) {
+      return live;
+    }
     const galleryCats = this.content.homeGalleryCategories();
     const achievementCat = galleryCats.find((c) =>
       `${c.slug} ${c.name}`.toLowerCase().includes('achiev'),
@@ -114,6 +121,39 @@ export class AchievementShowcaseComponent {
 
   constructor() {
     this.content.loadHomepage();
+
+    if (isPlatformBrowser(this.platformId)) {
+      this.http
+        .get<{
+          achievements: {
+            id: number;
+            title: string;
+            category: string;
+            description: string;
+            competitionName: string;
+            achievementDate: string;
+            images: { id: number; url: string; alt: string }[];
+          }[];
+        }>('/api/achievements')
+        .subscribe({
+          next: (res) => {
+            const rows = (res.achievements ?? []).map((item) => ({
+              id: String(item.id),
+              title: item.title,
+              category: (item.category || 'Academic Excellence') as StudentAchievement['category'],
+              description: item.description || '',
+              details: item.description || '',
+              image: item.images[0]?.url || '/assets/images/learning-together.webp',
+              alt: item.images[0]?.alt || item.title,
+              date: item.achievementDate || item.competitionName || undefined,
+              studentName: item.competitionName || undefined,
+              isDemo: false,
+            }));
+            this.apiAchievements.set(rows);
+          },
+          error: () => undefined,
+        });
+    }
 
     afterNextRender(() => {
       this.initEntranceAnimation();

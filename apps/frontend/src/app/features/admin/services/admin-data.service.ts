@@ -128,6 +128,7 @@ export class AdminDataService {
         { label: 'Users', icon: LucideUsers, route: '/admin/users' },
         { label: 'School Settings', icon: LucideSettings, route: '/admin/settings' },
         { label: 'Hero Slides', icon: LucideImage, route: '/admin/hero-slides' },
+        { label: 'Achievements', icon: LucideTrophy, route: '/admin/achievements' },
         { label: 'Media Library', icon: LucideImages, route: '/admin/media' },
         { label: 'News', icon: LucideNewspaper, route: '/admin/news' },
         { label: 'Gallery', icon: LucideImages, route: '/admin/gallery' },

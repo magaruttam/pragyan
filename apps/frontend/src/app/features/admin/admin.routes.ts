@@ -175,6 +175,13 @@ export const ADMIN_ROUTES: Routes = [
             (m) => m.AdminPublicPhotosComponent,
           ),
       },
+      {
+        path: 'achievements',
+        loadComponent: () =>
+          import('./pages/achievements/admin-achievements.component').then(
+            (m) => m.AdminAchievementsComponent,
+          ),
+      },
       { path: 'public-photos', redirectTo: 'hero-slides', pathMatch: 'full' },
       {
         path: 'admission-inquiries',
