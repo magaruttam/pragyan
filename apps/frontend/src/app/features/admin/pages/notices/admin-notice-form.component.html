@@ -56,14 +56,19 @@
             <label for="audience" class="ui-label">
               Audience <span class="text-rose-600">*</span>
             </label>
-            <select id="audience" formControlName="audience" required class="ui-input">
-              <option value="all">All (legacy public visibility)</option>
-              <option value="public">Public website</option>
-              <option value="teachers">Teachers</option>
-              <option value="parents">Parents</option>
-              <option value="students">Students</option>
-              <option value="staff">Staff</option>
-            </select>
+            <hlm-select id="audience" formControlName="audience" placeholder="Select audience">
+              <hlm-select-trigger class="w-full">
+                <hlm-select-value />
+              </hlm-select-trigger>
+              <hlm-select-content *hlmSelectPortal>
+                <hlm-select-item value="all">All (legacy public visibility)</hlm-select-item>
+                <hlm-select-item value="public">Public website</hlm-select-item>
+                <hlm-select-item value="teachers">Teachers</hlm-select-item>
+                <hlm-select-item value="parents">Parents</hlm-select-item>
+                <hlm-select-item value="students">Students</hlm-select-item>
+                <hlm-select-item value="staff">Staff</hlm-select-item>
+              </hlm-select-content>
+            </hlm-select>
           </div>
           <div>
             <label for="priority" class="ui-label">Priority</label>

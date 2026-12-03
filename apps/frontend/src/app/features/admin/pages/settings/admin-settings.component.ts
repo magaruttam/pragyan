@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { LucideBuilding2, LucideCheckCircle2, LucideLayoutTemplate, LucidePalette } from '@lucide/angular';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { AdminDataService } from '../../services/admin-data.service';
 import { AdminFlashService } from '../../services/admin-flash.service';
 import { AdminPageHeaderComponent } from '../../shared/admin-page-header.component';
@@ -13,6 +14,7 @@ import { AdminPageHeaderComponent } from '../../shared/admin-page-header.compone
     ReactiveFormsModule,
     RouterLink,
     AdminPageHeaderComponent,
+    HlmSelectImports,
     LucideLayoutTemplate,
     LucideCheckCircle2,
     LucideBuilding2,

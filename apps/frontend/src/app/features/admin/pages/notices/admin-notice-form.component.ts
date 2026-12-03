@@ -4,6 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { LucideInfo, LucideSave } from '@lucide/angular';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { map } from 'rxjs';
 import type { AdminNotice } from '../../models/admin.models';
 import { AdminDataService } from '../../services/admin-data.service';
@@ -18,6 +19,7 @@ import { AdminPageHeaderComponent } from '../../shared/admin-page-header.compone
     RouterLink,
     DatePipe,
     AdminPageHeaderComponent,
+    HlmSelectImports,
     LucideInfo,
     LucideSave,
   ],

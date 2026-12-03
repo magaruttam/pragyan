@@ -2,15 +2,14 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
-  LucideAlertTriangle,
-  LucideBarChart3,
-  LucideCalendar,
-  LucideCoins,
-  LucideContact,
   LucidePencil,
   LucideTrash2,
-  LucideUsers,
 } from '@lucide/angular';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmCardImports } from '@spartan-ng/helm/card';
+import { HlmInput } from '@spartan-ng/helm/input';
+import { HlmLabel } from '@spartan-ng/helm/label';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { HlmTableImports } from '@spartan-ng/helm/table';
 import type { AdminStudent, StudentHouse, StudentStatus } from '../../models/admin.models';
 import { AdminDataService } from '../../services/admin-data.service';
@@ -22,12 +21,11 @@ import { AdminFlashService } from '../../services/admin-flash.service';
   imports: [
     ReactiveFormsModule,
     HlmTableImports,
-    LucideAlertTriangle,
-    LucideCoins,
-    LucideCalendar,
-    LucideBarChart3,
-    LucideUsers,
-    LucideContact,
+    HlmButton,
+    HlmCardImports,
+    HlmInput,
+    HlmLabel,
+    HlmSelectImports,
     LucidePencil,
     LucideTrash2,
   ],

@@ -24,12 +24,12 @@
       <section hlmCard class="py-5">
         <div hlmCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
           <p hlmCardTitle class="text-sm font-medium text-muted-foreground">{{ stat.label }}</p>
-          <span class="flex h-8 w-8 items-center justify-center rounded-md bg-[#eaf4fb] text-[#1c629e] dark:bg-[#465fff]/15 dark:text-[#7592ff]">
+          <span class="flex h-8 w-8 items-center justify-center rounded-md bg-[#eaf4fb] text-[#1c629e] dark:bg-white/[0.06] dark:text-[#a1a1aa]">
             <ng-container *ngComponentOutlet="stat.icon; inputs: { size: 16 }" />
           </span>
         </div>
         <div hlmCardContent>
-          <div class="text-2xl font-bold tracking-tight text-[#123552] dark:text-[#f2f4f7]">{{ stat.value }}</div>
+          <div class="text-2xl font-bold tracking-tight text-[#123552] dark:text-[#f4f4f5]">{{ stat.value }}</div>
         </div>
       </section>
     }
@@ -60,7 +60,7 @@
           <div class="divide-y">
             @for (notice of latestNotices(); track notice.id) {
               <div class="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
-                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#eaf4fb] text-[#1c629e] dark:bg-[#465fff]/15 dark:text-[#7592ff]">
+                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#eaf4fb] text-[#1c629e] dark:bg-white/[0.06] dark:text-[#a1a1aa]">
                   <svg lucideMegaphone [size]="15" aria-hidden="true"></svg>
                 </span>
                 <div class="min-w-0 flex-1">

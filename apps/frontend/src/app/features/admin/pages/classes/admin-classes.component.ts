@@ -2,6 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LucideBuilding2, LucideCalendar, LucideTrash2, LucideUsers } from '@lucide/angular';
 import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmCardImports } from '@spartan-ng/helm/card';
+import { HlmInput } from '@spartan-ng/helm/input';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { HlmTableImports } from '@spartan-ng/helm/table';
 import { AdminDataService } from '../../services/admin-data.service';
 import { AdminFlashService } from '../../services/admin-flash.service';
@@ -12,6 +15,9 @@ import { AdminFlashService } from '../../services/admin-flash.service';
   imports: [
     ReactiveFormsModule,
     HlmButton,
+    HlmCardImports,
+    HlmInput,
+    HlmSelectImports,
     HlmTableImports,
     LucideBuilding2,
     LucideCalendar,

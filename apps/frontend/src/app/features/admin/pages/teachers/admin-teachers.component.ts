@@ -19,6 +19,7 @@ import {
   LucidePrinter,
   LucideXCircle,
 } from '@lucide/angular';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { HlmTableImports } from '@spartan-ng/helm/table';
 import type { AdminTeacher, TeacherStatus } from '../../models/admin.models';
 import { AdminDataService } from '../../services/admin-data.service';
@@ -29,6 +30,7 @@ import { AdminFlashService } from '../../services/admin-flash.service';
   standalone: true,
   imports: [
     ReactiveFormsModule,
+    HlmSelectImports,
     HlmTableImports,
     LucideBriefcase,
     LucideCheckCircle2,

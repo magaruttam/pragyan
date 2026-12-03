@@ -8,6 +8,7 @@ import {
   LucideTrash2,
   LucideUser,
 } from '@lucide/angular';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
 import type { AdminStudent, StudentHouse, StudentStatus } from '../../models/admin.models';
 import { AdminDataService } from '../../services/admin-data.service';
 import { AdminFlashService } from '../../services/admin-flash.service';
@@ -17,6 +18,7 @@ import { AdminFlashService } from '../../services/admin-flash.service';
   standalone: true,
   imports: [
     RouterLink,
+    HlmSelectImports,
     LucideArrowLeft,
     LucideUser,
     LucideBookOpen,
@@ -71,10 +73,11 @@ export class AdminStudentDetailComponent {
     });
   }
 
-  protected changeStatus(event: Event): void {
+  protected changeStatus(nextValue: string | string[] | null | undefined): void {
     const s = this.student();
-    if (!s) return;
-    const status = (event.target as HTMLSelectElement).value as StudentStatus;
+    const raw = Array.isArray(nextValue) ? nextValue[0] : nextValue;
+    if (!s || !raw) return;
+    const status = raw as StudentStatus;
     this.data.updateStudentStatus(s.id, status).subscribe({
       next: (res) => {
         this.fetchedStudent.set(res.student);

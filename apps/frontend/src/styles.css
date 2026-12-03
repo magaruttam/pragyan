@@ -71,37 +71,37 @@
 
 .dark {
   color-scheme: dark;
-  --background: #101828;
-  --foreground: #f2f4f7;
-  --card: #171f2f;
-  --card-foreground: #f2f4f7;
-  --popover: #171f2f;
-  --popover-foreground: #f2f4f7;
-  --primary: #465fff;
+  --background: #111113;
+  --foreground: #f4f4f5;
+  --card: #18181b;
+  --card-foreground: #f4f4f5;
+  --popover: #18181b;
+  --popover-foreground: #f4f4f5;
+  --primary: #1c629e;
   --primary-foreground: #ffffff;
-  --secondary: #1d2939;
-  --secondary-foreground: #e4e7ec;
-  --muted: #1d2939;
-  --muted-foreground: #98a2b3;
-  --accent: #1d2939;
-  --accent-foreground: #f2f4f7;
-  --destructive: #f04438;
-  --border: #1d2939;
-  --input: #344054;
-  --ring: #465fff;
-  --sidebar: #101828;
-  --sidebar-foreground: #d0d5dd;
-  --sidebar-primary: #465fff;
+  --secondary: #202024;
+  --secondary-foreground: #e4e4e7;
+  --muted: #1e1e22;
+  --muted-foreground: #8a8f98;
+  --accent: #26262b;
+  --accent-foreground: #f4f4f5;
+  --destructive: #e5484d;
+  --border: rgb(255 255 255 / 8%);
+  --input: rgb(255 255 255 / 12%);
+  --ring: #3c85bc;
+  --sidebar: #0a0a0c;
+  --sidebar-foreground: #a1a1aa;
+  --sidebar-primary: #1c629e;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: rgb(70 95 255 / 14%);
-  --sidebar-accent-foreground: #7592ff;
-  --sidebar-border: #1d2939;
-  --sidebar-ring: #465fff;
-  --ui-dark-canvas: #101828;
-  --ui-dark-surface: #171f2f;
-  --ui-dark-border: #1d2939;
-  --ui-dark-text: #f2f4f7;
-  --ui-dark-muted: #98a2b3;
+  --sidebar-accent: rgb(255 255 255 / 7%);
+  --sidebar-accent-foreground: #f4f4f5;
+  --sidebar-border: rgb(255 255 255 / 8%);
+  --sidebar-ring: #3c85bc;
+  --ui-dark-canvas: #111113;
+  --ui-dark-surface: #18181b;
+  --ui-dark-border: rgb(255 255 255 / 8%);
+  --ui-dark-text: #f4f4f5;
+  --ui-dark-muted: #8a8f98;
 }
 
 @layer base {
@@ -181,11 +181,11 @@ app-photo {
   --dashboard-edge: rgb(253 212 25 / 28%);
   --dashboard-shadow: 0 1.25rem 3rem rgb(18 53 82 / 22%);
   --dashboard-hover-shadow: 0 0.75rem 1.5rem rgb(18 53 82 / 16%);
-  --ui-dark-canvas: #101828;
-  --ui-dark-surface: #171f2f;
-  --ui-dark-border: #1d2939;
-  --ui-dark-text: #f2f4f7;
-  --ui-dark-muted: #98a2b3;
+  --ui-dark-canvas: #111113;
+  --ui-dark-surface: #18181b;
+  --ui-dark-border: rgb(255 255 255 / 8%);
+  --ui-dark-text: #f4f4f5;
+  --ui-dark-muted: #8a8f98;
 }
 
 #sidebarNav::-webkit-scrollbar {
@@ -583,135 +583,170 @@ html.dark #mainContent .ui-stat {
   color: var(--ui-dark-text);
 }
 html.dark #mainContent .dashboard-notice-icon {
-  background: rgb(70 95 255 / 14%);
-  border-color: rgb(117 146 255 / 28%);
-  color: #7592ff;
+  background: rgb(255 255 255 / 6%);
+  border-color: rgb(255 255 255 / 10%);
+  color: #d4d4d8;
 }
-html.dark #mainContent .ui-table thead {
+html.dark #mainContent .ui-table thead,
+html.dark #mainContent [data-slot='table-header'] {
   background: rgb(255 255 255 / 3%);
 }
-html.dark #mainContent .ui-table th {
-  color: #98a2b3;
+html.dark #mainContent .ui-table th,
+html.dark #mainContent [data-slot='table-head'] {
+  color: #a1a1aa;
 }
-html.dark #mainContent .ui-table td {
-  color: #e4e7ec;
+html.dark #mainContent .ui-table td,
+html.dark #mainContent [data-slot='table-cell'] {
+  color: #f4f4f5;
 }
-html.dark #mainContent .ui-table tbody tr:hover {
-  background: rgb(255 255 255 / 2%);
+html.dark #mainContent .ui-table tbody tr:hover,
+html.dark #mainContent [data-slot='table-row']:hover {
+  background: rgb(255 255 255 / 3%);
+}
+html.dark #mainContent .bg-amber-50,
+html.dark #mainContent .bg-amber-100 {
+  background-color: rgb(245 158 11 / 15%);
+  color: #fbbf24;
+}
+html.dark #mainContent .bg-emerald-50 {
+  background-color: rgb(16 185 129 / 15%);
+  color: #34d399;
+}
+html.dark #mainContent .bg-blue-50,
+html.dark #mainContent .bg-sky-50 {
+  background-color: rgb(59 130 246 / 15%);
+  color: #60a5fa;
+}
+html.dark #mainContent .bg-indigo-50 {
+  background-color: rgb(94 106 210 / 18%);
+  color: #8b95eb;
+}
+html.dark #mainContent .bg-purple-50 {
+  background-color: rgb(168 85 247 / 15%);
+  color: #c084fc;
+}
+html.dark #mainContent .bg-rose-50,
+html.dark #mainContent .bg-red-50 {
+  background-color: rgb(244 63 94 / 15%);
+  color: #fb7185;
 }
 html.dark #mainContent .ui-input,
 html.dark #mainContent input:not([type='checkbox']):not([type='radio']),
 html.dark #mainContent select,
 html.dark #mainContent textarea {
-  background-color: #101828;
-  border-color: #344054;
-  color: #f2f4f7;
+  background-color: #141417;
+  border-color: rgb(255 255 255 / 12%);
+  color: #f4f4f5;
 }
 html.dark #mainContent input::placeholder,
 html.dark #mainContent textarea::placeholder {
-  color: #667085;
+  color: #6b7280;
 }
 html.dark #mainContent .bg-white {
-  background-color: #171f2f;
+  background-color: #18181b;
 }
 html.dark #mainContent .bg-slate-50,
+html.dark #mainContent .bg-slate-50\/50,
 html.dark #mainContent .bg-gray-50,
-html.dark #mainContent .bg-\[\#f8fafc\] {
-  background-color: #1d2939;
+html.dark #mainContent .bg-gray-50\/50,
+html.dark #mainContent .bg-\[\#f8fafc\],
+html.dark #mainContent .bg-\[\#f8fafc\]\/50,
+html.dark #mainContent .bg-\[\#f8fafc\]\/80 {
+  background-color: #1e1e22;
 }
 html.dark #mainContent .bg-slate-100,
 html.dark #mainContent .bg-gray-100 {
-  background-color: #1d2939;
+  background-color: #222227;
 }
 html.dark #mainContent .text-\[\#123552\],
 html.dark #mainContent .text-gray-900,
 html.dark #mainContent .text-gray-800 {
-  color: #f2f4f7;
+  color: #f4f4f5;
 }
 html.dark #mainContent .text-gray-700,
 html.dark #mainContent .text-slate-700,
 html.dark #mainContent .text-gray-600,
 html.dark #mainContent .text-slate-600 {
-  color: #d0d5dd;
+  color: #d4d4d8;
 }
 html.dark #mainContent .text-gray-500,
 html.dark #mainContent .text-gray-400,
 html.dark #mainContent .text-slate-400 {
-  color: #98a2b3;
+  color: #8a8f98;
 }
 html.dark #mainContent .border-gray-200,
 html.dark #mainContent .border-slate-200,
 html.dark #mainContent .border-\[\#e4eaf2\],
 html.dark #mainContent .divide-gray-200 > :not(:last-child),
 html.dark #mainContent .divide-\[\#e4eaf2\] > :not(:last-child) {
-  border-color: #1d2939;
+  border-color: rgb(255 255 255 / 8%);
 }
 html.dark #mainContent .ui-btn-secondary {
-  background-color: #1d2939;
-  border-color: #344054;
-  color: #e4e7ec;
+  background-color: #202024;
+  border-color: rgb(255 255 255 / 12%);
+  color: #e4e4e7;
 }
 html.dark #mainContent .ui-btn-secondary:hover {
-  background-color: #273449;
+  background-color: #27272c;
 }
 html.dark #mainContent .ui-badge-neutral {
-  background-color: rgb(148 163 184 / 15%);
-  color: #cbd5e1;
+  background-color: rgb(255 255 255 / 8%);
+  color: #d4d4d8;
 }
 html.dark #mainContent .ui-badge-success {
-  background-color: rgb(16 185 129 / 15%);
-  color: #34d399;
+  background-color: rgb(16 185 129 / 14%);
+  color: #4ade80;
 }
 html.dark #mainContent .ui-badge-warning {
-  background-color: rgb(245 158 11 / 15%);
+  background-color: rgb(245 158 11 / 14%);
   color: #fbbf24;
 }
 html.dark #mainContent .ui-badge-danger {
-  background-color: rgb(244 63 94 / 15%);
-  color: #fb7185;
+  background-color: rgb(229 72 77 / 15%);
+  color: #f87171;
 }
 html.dark #mainContent .ui-badge-info,
 html.dark #mainContent .ui-badge-brand {
-  background-color: rgb(70 95 255 / 15%);
-  color: #7592ff;
+  background-color: rgb(94 106 210 / 16%);
+  color: #8b95eb;
 }
 html.dark #mainContent .ui-empty {
-  background-color: #101828;
-  border-color: #273449;
+  background-color: #141417;
+  border-color: rgb(255 255 255 / 10%);
 }
 html.dark #mainContent .ui-empty-icon {
-  background-color: rgb(70 95 255 / 14%);
-  color: #7592ff;
+  background-color: rgb(255 255 255 / 6%);
+  color: #a1a1aa;
 }
 html.dark #mainContent .ui-empty-title {
-  color: #f2f4f7;
+  color: #f4f4f5;
 }
 html.dark #mainContent .ui-empty-text {
-  color: #98a2b3;
+  color: #8a8f98;
 }
 html.dark #mainContent .ui-tab {
-  background-color: #171f2f;
-  border-color: #1d2939;
-  color: #d0d5dd;
+  background-color: #18181b;
+  border-color: rgb(255 255 255 / 8%);
+  color: #a1a1aa;
 }
 html.dark #mainContent .ui-tab:hover {
-  border-color: #344054;
-  color: #f2f4f7;
+  border-color: rgb(255 255 255 / 16%);
+  color: #f4f4f5;
 }
 html.dark #mainContent .ui-tab-active {
-  background-color: #465fff;
+  background-color: #5e6ad2;
   border-color: transparent;
   color: #ffffff;
 }
 html.dark #mainContent .ui-btn-ghost {
-  color: #d0d5dd;
+  color: #a1a1aa;
 }
 html.dark #mainContent .ui-btn-ghost:hover {
   background-color: rgb(255 255 255 / 6%);
-  color: #f2f4f7;
+  color: #f4f4f5;
 }
 html.dark #mainContent .ui-alert-info {
-  background-color: rgb(70 95 255 / 12%);
-  border-color: rgb(117 146 255 / 25%);
+  background-color: rgb(94 106 210 / 12%);
+  border-color: rgb(94 106 210 / 28%);
   color: #c7d2fe;
 }

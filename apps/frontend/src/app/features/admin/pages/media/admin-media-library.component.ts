@@ -14,6 +14,7 @@ import {
   LucideUpload,
   LucideX,
 } from '@lucide/angular';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { HlmTableImports } from '@spartan-ng/helm/table';
 import type { BadgeTone } from '../../models/admin.models';
 import { AdminMediaAsset } from '../../models/gallery-admin.models';
@@ -32,6 +33,7 @@ import { AdminPageHeaderComponent } from '../../shared/admin-page-header.compone
     AdminPageHeaderComponent,
     AdminBadgeComponent,
     AdminEmptyStateComponent,
+    HlmSelectImports,
     HlmTableImports,
     LucidePlus,
     LucideUpload,

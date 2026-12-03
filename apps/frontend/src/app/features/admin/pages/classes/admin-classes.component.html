@@ -1,15 +1,15 @@
 <div class="space-y-6">
   <!-- Page Header & Add Button -->
-  <div class="flex items-center justify-between">
-    <div class="flex items-center space-x-2">
-      <svg lucideBuilding2 [size]="20" class="text-slate-700"></svg>
-      <h3 class="text-xl font-bold text-gray-800">Classes &amp; Sections</h3>
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-[#123552] dark:text-[#f4f4f5]">Classes &amp; Sections</h1>
+      <p class="text-sm text-muted-foreground">Manage class sections, academic years, room assignments, and capacity.</p>
     </div>
     <button
       hlmBtn
+      variant="default"
       type="button"
       (click)="openModal.set(true)"
-      class="flex items-center space-x-1 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
     >
       <span>+ Add Class</span>
     </button>
@@ -18,22 +18,25 @@
   <!-- Add Class Modal -->
   @if (openModal()) {
     <div
-      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
       (click)="openModal.set(false)"
     >
       <div
-        class="w-full max-w-2xl overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl"
+        class="w-full max-w-2xl overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-2xl"
         (click)="$event.stopPropagation()"
       >
-        <div class="flex items-center justify-between bg-slate-900 px-6 py-4 text-white">
+        <div class="flex items-center justify-between border-b border-border bg-card px-6 py-4">
           <div class="flex items-center space-x-2">
-            <svg lucideBuilding2 [size]="18"></svg>
-            <h3 class="text-base font-bold">Add Class</h3>
+            <svg lucideBuilding2 [size]="18" class="text-muted-foreground"></svg>
+            <h3 class="text-base font-bold text-foreground">Add Class</h3>
           </div>
           <button
+            hlmBtn
+            variant="ghost"
+            size="icon"
             type="button"
             (click)="openModal.set(false)"
-            class="text-lg font-bold text-slate-400 hover:text-white"
+            class="h-8 w-8 text-base"
           >
             &times;
           </button>
@@ -57,16 +60,17 @@
 
             <div>
               <label class="mb-1 block text-xs font-bold uppercase text-gray-700">Section *</label>
-              <select
-                formControlName="section"
-                required
-                class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-              >
-                <option value="A">A</option>
-                <option value="B">B</option>
-                <option value="C">C</option>
-                <option value="D">D</option>
-              </select>
+              <hlm-select formControlName="section" placeholder="Select section">
+                <hlm-select-trigger class="w-full">
+                  <hlm-select-value />
+                </hlm-select-trigger>
+                <hlm-select-content *hlmSelectPortal>
+                  <hlm-select-item value="A">A</hlm-select-item>
+                  <hlm-select-item value="B">B</hlm-select-item>
+                  <hlm-select-item value="C">C</hlm-select-item>
+                  <hlm-select-item value="D">D</hlm-select-item>
+                </hlm-select-content>
+              </hlm-select>
             </div>
 
             <div>
@@ -107,28 +111,32 @@
               <label class="mb-1 block text-xs font-bold uppercase text-gray-700">
                 Class Teacher
               </label>
-              <select
-                formControlName="classTeacher"
-                class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-              >
-                <option value="">Select teacher...</option>
-                @for (t of teachers(); track t.id) {
-                  <option [value]="t.firstName + ' ' + t.lastName">
-                    {{ t.firstName }} {{ t.lastName }}
-                  </option>
-                }
-              </select>
+              <hlm-select formControlName="classTeacher" placeholder="Select teacher...">
+                <hlm-select-trigger class="w-full">
+                  <hlm-select-value />
+                </hlm-select-trigger>
+                <hlm-select-content *hlmSelectPortal>
+                  <hlm-select-item value="">Select teacher...</hlm-select-item>
+                  @for (t of teachers(); track t.id) {
+                    <hlm-select-item [value]="t.firstName + ' ' + t.lastName">
+                      {{ t.firstName }} {{ t.lastName }}
+                    </hlm-select-item>
+                  }
+                </hlm-select-content>
+              </hlm-select>
             </div>
 
             <div class="md:col-span-2">
               <label class="mb-1 block text-xs font-bold uppercase text-gray-700">Status</label>
-              <select
-                formControlName="status"
-                class="w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-              >
-                <option value="active">Active</option>
-                <option value="inactive">Inactive</option>
-              </select>
+              <hlm-select formControlName="status" placeholder="Select status">
+                <hlm-select-trigger class="w-full">
+                  <hlm-select-value />
+                </hlm-select-trigger>
+                <hlm-select-content *hlmSelectPortal>
+                  <hlm-select-item value="active">Active</hlm-select-item>
+                  <hlm-select-item value="inactive">Inactive</hlm-select-item>
+                </hlm-select-content>
+              </hlm-select>
             </div>
           </div>
 
@@ -153,54 +161,64 @@
   }
 
   <!-- Data Table Card -->
-  <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+  <section hlmCard class="overflow-hidden py-0">
     <!-- Table Toolbar -->
     <div
-      class="flex flex-col items-center justify-between gap-4 border-b border-gray-200 bg-gray-50/50 p-4 sm:flex-row"
+      class="flex flex-col items-center justify-between gap-4 border-b border-border bg-muted/30 p-4 sm:flex-row"
     >
-      <div class="flex items-center space-x-2 text-sm">
+      <div class="flex flex-wrap items-center gap-2 text-sm">
         <button
+          hlmBtn
+          variant="outline"
+          size="sm"
           type="button"
           (click)="exportCsv()"
-          class="rounded bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-emerald-700"
         >
           CSV
         </button>
         <button
+          hlmBtn
+          variant="outline"
+          size="sm"
           type="button"
           (click)="printPage()"
-          class="rounded bg-rose-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-rose-700"
         >
           PDF
         </button>
         <button
+          hlmBtn
+          variant="outline"
+          size="sm"
           type="button"
           (click)="printPage()"
-          class="rounded bg-blue-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-blue-700"
         >
           PRINT
         </button>
-        <div class="flex items-center space-x-1 pl-4 text-xs text-gray-500">
+        <div class="flex items-center space-x-1.5 pl-2 text-xs text-muted-foreground">
           <span>Show</span>
-          <select
-            [value]="pageSize()"
-            (change)="pageSize.set(+$any($event.target).value)"
-            class="rounded border border-gray-300 px-2 py-1 text-xs"
-          >
-            <option value="10">10</option>
-            <option value="25">25</option>
-            <option value="50">50</option>
-          </select>
+          <div class="w-20">
+            <hlm-select [value]="'' + pageSize()" (valueChange)="pageSize.set(+($any($event) || 10))">
+              <hlm-select-trigger size="sm" class="w-full">
+                <hlm-select-value />
+              </hlm-select-trigger>
+              <hlm-select-content *hlmSelectPortal>
+                <hlm-select-item value="10">10</hlm-select-item>
+                <hlm-select-item value="25">25</hlm-select-item>
+                <hlm-select-item value="50">50</hlm-select-item>
+              </hlm-select-content>
+            </hlm-select>
+          </div>
           <span>entries</span>
         </div>
       </div>
-      <div>
+      <div class="w-full sm:w-64">
         <input
-          type="text"
+          hlmInput
+          type="search"
           [value]="searchQuery()"
           (input)="searchQuery.set($any($event.target).value)"
           placeholder="Search..."
-          class="rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="h-8 w-full text-sm"
         />
       </div>
     </div>
@@ -250,28 +268,40 @@
                 </span>
               </td>
               <td hlmTd class="text-right">
-                <div class="inline-flex items-center space-x-2">
+                <div class="inline-flex items-center gap-1">
                   <button
+                    hlmBtn
+                    variant="ghost"
+                    size="icon"
                     type="button"
-                    class="rounded bg-sky-50 p-1.5 text-xs text-sky-600 hover:bg-sky-100"
+                    class="h-8 w-8 text-muted-foreground hover:text-foreground"
                     title="View Timetable"
+                    aria-label="View Timetable"
                   >
-                    <svg lucideCalendar [size]="14"></svg>
+                    <svg lucideCalendar [size]="15"></svg>
                   </button>
                   <button
+                    hlmBtn
+                    variant="ghost"
+                    size="icon"
                     type="button"
-                    class="rounded bg-emerald-50 p-1.5 text-xs text-emerald-600 hover:bg-emerald-100"
+                    class="h-8 w-8 text-muted-foreground hover:text-foreground"
                     title="Manage Students"
+                    aria-label="Manage Students"
                   >
-                    <svg lucideUsers [size]="14"></svg>
+                    <svg lucideUsers [size]="15"></svg>
                   </button>
                   <button
+                    hlmBtn
+                    variant="ghost"
+                    size="icon"
                     type="button"
                     (click)="deleteClass(item.id, item.name + ' - ' + item.section)"
-                    class="rounded bg-rose-50 p-1.5 text-xs text-rose-600 hover:bg-rose-100"
+                    class="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
                     title="Delete"
+                    aria-label="Delete Class"
                   >
-                    <svg lucideTrash2 [size]="14"></svg>
+                    <svg lucideTrash2 [size]="15"></svg>
                   </button>
                 </div>
               </td>
@@ -289,30 +319,34 @@
 
     <!-- Table Footer Pagination -->
     <div
-      class="flex items-center justify-between border-t border-gray-200 bg-gray-50/50 p-4 text-xs text-gray-500"
+      class="flex items-center justify-between border-t border-border bg-muted/30 p-4 text-xs text-muted-foreground"
     >
       <span>
         Showing 1 to {{ filteredClasses().length }} of {{ filteredClasses().length }} entries
       </span>
-      <div class="flex space-x-1">
+      <div class="flex items-center gap-1.5">
         <button
+          hlmBtn
+          variant="outline"
+          size="sm"
           type="button"
           disabled
-          class="rounded border border-gray-300 bg-white px-3 py-1 text-gray-600 hover:bg-gray-100 disabled:opacity-50"
         >
           Previous
         </button>
-        <button type="button" class="rounded bg-indigo-600 px-3 py-1 font-bold text-white">
+        <button hlmBtn variant="default" size="sm" type="button">
           1
         </button>
         <button
+          hlmBtn
+          variant="outline"
+          size="sm"
           type="button"
           disabled
-          class="rounded border border-gray-300 bg-white px-3 py-1 text-gray-600 hover:bg-gray-100 disabled:opacity-50"
         >
           Next
         </button>
       </div>
     </div>
-  </div>
+  </section>
 </div>

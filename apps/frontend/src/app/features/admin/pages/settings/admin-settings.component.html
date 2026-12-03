@@ -82,10 +82,15 @@
           <div class="grid gap-4 sm:grid-cols-3">
             <div>
               <label for="time_zone" class="ui-label">Time zone</label>
-              <select id="time_zone" formControlName="timeZone" class="ui-input">
-                <option value="Asia/Kathmandu">Asia/Kathmandu</option>
-                <option value="Asia/Kolkata">Asia/Kolkata</option>
-              </select>
+              <hlm-select id="time_zone" formControlName="timeZone" placeholder="Select time zone">
+                <hlm-select-trigger class="w-full">
+                  <hlm-select-value />
+                </hlm-select-trigger>
+                <hlm-select-content *hlmSelectPortal>
+                  <hlm-select-item value="Asia/Kathmandu">Asia/Kathmandu</hlm-select-item>
+                  <hlm-select-item value="Asia/Kolkata">Asia/Kolkata</hlm-select-item>
+                </hlm-select-content>
+              </hlm-select>
             </div>
             <div>
               <label for="currency_symbol" class="ui-label">Currency symbol</label>

@@ -30,7 +30,8 @@
       "@spartan-ng/helm/table": ["./src/app/shared/ui/table/src/index.ts"],
       "@spartan-ng/helm/tabs": ["./src/app/shared/ui/tabs/src/index.ts"],
       "@spartan-ng/helm/breadcrumb": ["./src/app/shared/ui/breadcrumb/src/index.ts"],
-      "@spartan-ng/helm/avatar": ["./src/app/shared/ui/avatar/src/index.ts"]
+      "@spartan-ng/helm/avatar": ["./src/app/shared/ui/avatar/src/index.ts"],
+      "@spartan-ng/helm/select": ["./src/app/shared/ui/select/src/index.ts"]
     }
   },
   "angularCompilerOptions": {

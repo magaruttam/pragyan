@@ -1,4 +1,4 @@
-<div hlmSidebarWrapper class="font-sans antialiased bg-slate-100 text-foreground dark:bg-[#101828]">
+<div hlmSidebarWrapper class="font-sans antialiased bg-slate-100 text-foreground dark:bg-[#0a0a0c]">
   <a
     href="#mainContent"
     class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-foreground focus:shadow-lg"
@@ -41,7 +41,7 @@
                     [isActive]="rla.isActive"
                     [tooltip]="item.label"
                     [attr.aria-current]="rla.isActive ? 'page' : null"
-                    class="data-active:!bg-[#1c629e] data-active:!text-white data-active:font-semibold data-active:shadow-sm dark:data-active:!bg-[#465fff]/15 dark:data-active:!text-[#7592ff]"
+                    class="data-active:!bg-[#1c629e] data-active:!text-white data-active:font-semibold data-active:shadow-sm"
                   >
                     <span class="flex size-4 shrink-0 items-center justify-center">
                       <ng-container *ngComponentOutlet="item.icon; inputs: { size: 16 }" />
@@ -142,11 +142,11 @@
                     type="button"
                     role="option"
                     (click)="selectSearchItem(item.route)"
-                    class="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm transition hover:bg-[#f0f7fc] hover:text-[#123552] dark:hover:bg-white/[0.04] dark:hover:text-[#f2f4f7]"
+                    class="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm transition hover:bg-[#f0f7fc] hover:text-[#123552] dark:hover:bg-white/[0.06] dark:hover:text-[#f4f4f5]"
                   >
-                    <span class="flex min-w-0 items-center gap-2 text-[#1c629e] dark:text-[#7592ff]">
+                    <span class="flex min-w-0 items-center gap-2 text-[#1c629e] dark:text-[#a1a1aa]">
                       <ng-container *ngComponentOutlet="item.icon; inputs: { size: 15 }" />
-                      <span class="truncate font-medium text-[#123552] dark:text-[#f2f4f7]">{{ item.label }}</span>
+                      <span class="truncate font-medium text-[#123552] dark:text-[#f4f4f5]">{{ item.label }}</span>
                     </span>
                     <span class="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                       {{ item.section }}
@@ -208,9 +208,9 @@
                   routerLink="/admin/profile"
                   role="menuitem"
                   (click)="closeProfileMenu()"
-                  class="flex items-center gap-2.5 px-3.5 py-2 text-sm text-slate-700 transition hover:bg-[#f0f7fc] hover:text-[#123552] dark:text-[#d0d5dd] dark:hover:bg-white/[0.04] dark:hover:text-[#f2f4f7]"
+                  class="flex items-center gap-2.5 px-3.5 py-2 text-sm text-slate-700 transition hover:bg-[#f0f7fc] hover:text-[#123552] dark:text-[#d4d4d8] dark:hover:bg-white/[0.06] dark:hover:text-[#f4f4f5]"
                 >
-                  <svg lucideUser [size]="15" class="text-[#1c629e] dark:text-[#7592ff]"></svg>
+                  <svg lucideUser [size]="15" class="text-[#1c629e] dark:text-[#a1a1aa]"></svg>
                   <span>My Profile</span>
                 </a>
               </div>

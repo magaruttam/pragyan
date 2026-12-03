@@ -3,12 +3,11 @@ import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { LucideAlertCircle, LucideInbox, LucideRefreshCw, LucideSearch, LucideTrash2 } from '@lucide/angular';
 import { HlmAlertImports } from '@spartan-ng/helm/alert';
-import { HlmBadge } from '@spartan-ng/helm/badge';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmCardImports } from '@spartan-ng/helm/card';
 import { HlmInput } from '@spartan-ng/helm/input';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { HlmTableImports } from '@spartan-ng/helm/table';
-import { HlmTabsImports } from '@spartan-ng/helm/tabs';
 import { AdminEmptyStateComponent } from '../../shared/admin-empty-state.component';
 
 export type InquiryStatus = 'pending' | 'contacted' | 'admitted' | 'not_admitted';
@@ -44,10 +43,9 @@ interface InquiriesApiResponse {
     DatePipe,
     HlmCardImports,
     HlmTableImports,
-    HlmTabsImports,
+    HlmSelectImports,
     HlmButton,
     HlmInput,
-    HlmBadge,
     HlmAlertImports,
     AdminEmptyStateComponent,
     LucideAlertCircle,
@@ -128,12 +126,20 @@ export class AdminAdmissionInquiriesComponent {
     });
   }
 
-  protected onTabChange(tab: string): void {
-    this.statusFilter.set((tab || 'all') as 'all' | InquiryStatus);
+  protected onStatusFilterChange(value: string | string[] | null | undefined): void {
+    const next = Array.isArray(value) ? value[0] : value;
+    this.statusFilter.set((next || 'all') as 'all' | InquiryStatus);
   }
 
-  protected updateStatus(inquiry: AdmissionInquiryRecord, nextStatus: string): void {
-    const status = nextStatus as InquiryStatus;
+  protected updateStatus(
+    inquiry: AdmissionInquiryRecord,
+    nextValue: string | string[] | null | undefined,
+  ): void {
+    const raw = Array.isArray(nextValue) ? nextValue[0] : nextValue;
+    if (!raw) {
+      return;
+    }
+    const status = raw as InquiryStatus;
     if (status === inquiry.status || this.busyId() === inquiry.id) {
       return;
     }
@@ -177,29 +183,29 @@ export class AdminAdmissionInquiriesComponent {
     });
   }
 
-  protected badgeVariantFor(status: InquiryStatus): 'default' | 'secondary' | 'destructive' | 'outline' {
+  protected dotClassFor(status: InquiryStatus): string {
     switch (status) {
       case 'admitted':
-        return 'default';
+        return 'bg-emerald-500';
       case 'contacted':
-        return 'secondary';
+        return 'bg-[#1c629e] dark:bg-[#7592ff]';
       case 'not_admitted':
-        return 'destructive';
+        return 'bg-rose-500';
       default:
-        return 'outline';
+        return 'bg-amber-500';
     }
   }
 
-  protected labelFor(status: InquiryStatus): string {
+  protected triggerToneFor(status: InquiryStatus): string {
     switch (status) {
-      case 'pending':
-        return 'Pending';
-      case 'contacted':
-        return 'Contacted';
       case 'admitted':
-        return 'Admitted';
+        return 'border-emerald-200 bg-emerald-50/70 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300';
+      case 'contacted':
+        return 'border-[#1c629e]/25 bg-[#eaf4fb]/70 text-[#124c7b] dark:border-[#465fff]/30 dark:bg-[#465fff]/15 dark:text-[#7592ff]';
       case 'not_admitted':
-        return 'Not Admitted';
+        return 'border-rose-200 bg-rose-50/70 text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300';
+      default:
+        return 'border-amber-200 bg-amber-50/70 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300';
     }
   }
 }

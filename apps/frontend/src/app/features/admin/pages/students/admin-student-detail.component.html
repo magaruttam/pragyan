@@ -11,18 +11,24 @@
 
     @if (student(); as s) {
       <div class="flex flex-wrap items-center gap-2">
-        <select
-          [value]="s.status"
-          (change)="changeStatus($event)"
-          aria-label="Change student status"
-          class="h-9 rounded-xl border border-[#cbd5e1] bg-white px-3 text-xs font-semibold text-[#123552] focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
-        >
-          <option value="active">Active</option>
-          <option value="inactive">Inactive</option>
-          <option value="transferred">Transferred</option>
-          <option value="passed_out">Passed Out</option>
-          <option value="suspended">Suspended</option>
-        </select>
+        <div class="w-40">
+          <hlm-select
+            [value]="s.status"
+            (valueChange)="changeStatus($event)"
+            placeholder="Status"
+          >
+            <hlm-select-trigger size="sm" class="w-full" aria-label="Change student status">
+              <hlm-select-value />
+            </hlm-select-trigger>
+            <hlm-select-content *hlmSelectPortal>
+              <hlm-select-item value="active">Active</hlm-select-item>
+              <hlm-select-item value="inactive">Inactive</hlm-select-item>
+              <hlm-select-item value="transferred">Transferred</hlm-select-item>
+              <hlm-select-item value="passed_out">Passed Out</hlm-select-item>
+              <hlm-select-item value="suspended">Suspended</hlm-select-item>
+            </hlm-select-content>
+          </hlm-select>
+        </div>
 
         <button
           type="button"
