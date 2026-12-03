@@ -1,0 +1,257 @@
+<div class="space-y-6">
+  <!-- Top Bar -->
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <a hlmBtn variant="outline" size="sm" routerLink="/admin/teachers">
+      <svg lucideArrowLeft [size]="15" aria-hidden="true"></svg>
+      <span>Back to Teachers</span>
+    </a>
+
+    @if (teacher(); as t) {
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="w-40">
+          <hlm-select
+            [value]="t.status"
+            [disabled]="busy()"
+            (valueChange)="changeStatus($event)"
+            placeholder="Status"
+          >
+            <hlm-select-trigger size="sm" class="w-full" aria-label="Change teacher status">
+              <hlm-select-value />
+            </hlm-select-trigger>
+            <hlm-select-content *hlmSelectPortal>
+              <hlm-select-item value="active">Active</hlm-select-item>
+              <hlm-select-item value="inactive">Inactive</hlm-select-item>
+            </hlm-select-content>
+          </hlm-select>
+        </div>
+
+        <button
+          hlmBtn
+          variant="outline"
+          size="sm"
+          type="button"
+          [disabled]="busy()"
+          (click)="deleteTeacher()"
+          class="text-destructive hover:bg-destructive/10 hover:text-destructive"
+        >
+          <svg lucideTrash2 [size]="14" aria-hidden="true"></svg>
+          <span>Delete</span>
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (teacher(); as t) {
+    <!-- Profile Hero Card -->
+    <section hlmCard class="p-6">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-4">
+          <button
+            type="button"
+            (click)="t.profileImage && imageModalOpen.set(true)"
+            [disabled]="!t.profileImage"
+            [title]="t.profileImage ? 'View full image' : ''"
+            [class]="
+              'rounded-2xl transition focus:outline-none focus:ring-2 focus:ring-ring ' +
+              (t.profileImage ? 'cursor-pointer hover:opacity-90' : 'cursor-default')
+            "
+          >
+            <hlm-avatar class="h-16 w-16 rounded-2xl border border-border">
+              @if (t.profileImage) {
+                <img
+                  hlmAvatarImage
+                  [src]="t.profileImage"
+                  [alt]="t.fullName || (t.firstName + ' ' + t.lastName)"
+                  class="object-cover object-top"
+                />
+              }
+              <span
+                hlmAvatarFallback
+                class="rounded-2xl bg-[#eaf4fb] text-lg font-bold text-[#1c629e] dark:bg-white/[0.08] dark:text-foreground"
+              >
+                {{ initials() }}
+              </span>
+            </hlm-avatar>
+          </button>
+
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                {{ t.fullName || (t.firstName + ' ' + t.lastName) }}
+              </h1>
+              <span
+                hlmBadge
+                [variant]="t.status === 'active' ? 'default' : 'outline'"
+                class="uppercase text-[10px]"
+              >
+                {{ t.status }}
+              </span>
+              <span
+                hlmBadge
+                [variant]="t.isVisible ? 'secondary' : 'outline'"
+                class="uppercase text-[10px]"
+              >
+                {{ t.isVisible ? 'Publicly Visible' : 'Hidden' }}
+              </span>
+            </div>
+            <p class="mt-1 text-sm text-muted-foreground">
+              {{ t.qualification || 'Faculty Member' }}
+              @if (t.specialization) {
+                <span> &middot; {{ t.specialization }}</span>
+              }
+            </p>
+            <p class="mt-0.5 font-mono text-xs text-muted-foreground">/teachers/{{ t.slug }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Details Grid -->
+    <div class="grid gap-6 md:grid-cols-2">
+      <!-- Academic & Role -->
+      <section hlmCard>
+        <div hlmCardHeader>
+          <div class="flex items-center gap-2">
+            <svg lucideBriefcase [size]="16" class="text-muted-foreground" aria-hidden="true"></svg>
+            <h2 hlmCardTitle>Academic &amp; Role</h2>
+          </div>
+        </div>
+        <div hlmCardContent class="space-y-3 text-sm">
+          <div class="flex items-center justify-between gap-4">
+            <span class="text-muted-foreground">Qualification</span>
+            <span class="font-medium text-foreground">{{ t.qualification || '—' }}</span>
+          </div>
+          <hlm-separator />
+          <div class="flex items-center justify-between gap-4">
+            <span class="text-muted-foreground">Specialization</span>
+            <span class="font-medium text-foreground">{{ t.specialization || 'General' }}</span>
+          </div>
+          <hlm-separator />
+          <div class="flex items-center justify-between gap-4">
+            <span class="inline-flex items-center gap-1.5 text-muted-foreground">
+              <svg lucideCalendar [size]="14" aria-hidden="true"></svg>
+              Joining Date
+            </span>
+            <span class="font-medium text-foreground">{{ t.joiningDate || '—' }}</span>
+          </div>
+          <hlm-separator />
+          <div class="flex items-center justify-between gap-4">
+            <span class="inline-flex items-center gap-1.5 text-muted-foreground">
+              <svg lucideGlobe [size]="14" aria-hidden="true"></svg>
+              Public Visibility
+            </span>
+            <span class="font-medium text-foreground">
+              {{ t.isVisible ? 'Visible on website' : 'Hidden from website' }}
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact & Personal -->
+      <section hlmCard>
+        <div hlmCardHeader>
+          <div class="flex items-center gap-2">
+            <svg lucideUser [size]="16" class="text-muted-foreground" aria-hidden="true"></svg>
+            <h2 hlmCardTitle>Contact &amp; Personal</h2>
+          </div>
+        </div>
+        <div hlmCardContent class="space-y-3 text-sm">
+          <div class="flex items-center justify-between gap-4">
+            <span class="inline-flex items-center gap-1.5 text-muted-foreground">
+              <svg lucideMail [size]="14" aria-hidden="true"></svg>
+              Email
+            </span>
+            <span class="font-medium text-foreground">{{ t.email || '—' }}</span>
+          </div>
+          <hlm-separator />
+          <div class="flex items-center justify-between gap-4">
+            <span class="inline-flex items-center gap-1.5 text-muted-foreground">
+              <svg lucidePhone [size]="14" aria-hidden="true"></svg>
+              Phone
+            </span>
+            <span class="font-medium text-foreground">{{ t.phone || '—' }}</span>
+          </div>
+          <hlm-separator />
+          <div class="flex items-center justify-between gap-4">
+            <span class="inline-flex items-center gap-1.5 text-muted-foreground">
+              <svg lucideMapPin [size]="14" aria-hidden="true"></svg>
+              Address
+            </span>
+            <span class="font-medium text-foreground">{{ t.address || '—' }}</span>
+          </div>
+          <hlm-separator />
+          <div class="flex items-center justify-between gap-4">
+            <span class="text-muted-foreground">Gender</span>
+            <span class="font-medium capitalize text-foreground">{{ t.gender || '—' }}</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Biography -->
+    <section hlmCard>
+      <div hlmCardHeader>
+        <div class="flex items-center gap-2">
+          <svg lucideBookOpen [size]="16" class="text-muted-foreground" aria-hidden="true"></svg>
+          <h2 hlmCardTitle>Biography</h2>
+        </div>
+      </div>
+      <div hlmCardContent>
+        @if (t.bio) {
+          <p class="whitespace-pre-line text-sm leading-relaxed text-foreground">{{ t.bio }}</p>
+        } @else {
+          <p class="text-sm text-muted-foreground">No biography added yet.</p>
+        }
+      </div>
+    </section>
+  } @else if (loading()) {
+    <section hlmCard class="p-10 text-center">
+      <p class="text-sm font-medium text-foreground">Loading teacher profile...</p>
+    </section>
+  } @else {
+    <section hlmCard class="p-10 text-center">
+      <p class="text-base font-semibold text-foreground">Teacher not found</p>
+      <p class="mt-1 text-xs text-muted-foreground">
+        The teacher profile may have been deleted or does not exist.
+      </p>
+      <div class="mt-4">
+        <a hlmBtn variant="default" size="sm" routerLink="/admin/teachers">Back to Teachers</a>
+      </div>
+    </section>
+  }
+
+  <!-- Full Image Lightbox Modal -->
+  @if (imageModalOpen() && teacher()?.profileImage; as fullImg) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      (click)="imageModalOpen.set(false)"
+    >
+      <div
+        class="relative max-w-3xl overflow-hidden rounded-2xl border border-border bg-card p-3 shadow-2xl"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="mb-2 flex items-center justify-between gap-4 px-1">
+          <p class="truncate text-sm font-semibold text-foreground">
+            {{ teacher()?.fullName || (teacher()?.firstName + ' ' + teacher()?.lastName) }}
+          </p>
+          <button
+            hlmBtn
+            variant="ghost"
+            size="icon"
+            type="button"
+            aria-label="Close image preview"
+            (click)="imageModalOpen.set(false)"
+            class="h-8 w-8 text-base"
+          >
+            &times;
+          </button>
+        </div>
+        <img
+          [src]="fullImg"
+          [alt]="teacher()?.fullName || 'Teacher photo'"
+          class="max-h-[80vh] w-auto rounded-xl object-contain"
+        />
+      </div>
+    </div>
+  }
+</div>

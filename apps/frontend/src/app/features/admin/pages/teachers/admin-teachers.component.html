@@ -1,159 +1,131 @@
-<div class="space-y-5">
+<div class="space-y-6">
   <!-- Header & Register Button -->
-  <div class="flex flex-wrap items-center justify-between gap-3">
-    <h2 class="text-xl font-bold tracking-tight text-[#123552] sm:text-2xl">Teachers</h2>
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-[#123552] dark:text-[#f4f4f5]">Teachers</h1>
+      <p class="text-sm text-muted-foreground">
+        Manage faculty profiles, academic qualifications, contact details, and public visibility.
+      </p>
+    </div>
     <button
+      hlmBtn
+      variant="default"
       type="button"
       (click)="openAddModal()"
-      class="inline-flex items-center gap-1.5 rounded-xl bg-[#1c629e] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#124c7b]"
     >
       <span>+ Register Teacher</span>
     </button>
   </div>
 
   <!-- Metric Summary Cards -->
-  <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-    <div
-      class="flex items-center justify-between rounded-2xl border border-[#e4eaf2] bg-white p-4 shadow-xs"
-    >
-      <div>
-        <p class="text-xs font-semibold text-slate-500">Total Teachers</p>
-        <p class="mt-1 text-2xl font-bold text-[#123552]">{{ counts().all }}</p>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section hlmCard class="py-5">
+      <div hlmCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+        <p hlmCardTitle class="text-sm font-medium text-muted-foreground">Total Teachers</p>
+        <span class="flex h-8 w-8 items-center justify-center rounded-md bg-[#eaf4fb] text-[#1c629e] dark:bg-white/[0.06] dark:text-[#a1a1aa]">
+          <svg lucideBriefcase [size]="16"></svg>
+        </span>
       </div>
-      <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#eaf4fb] text-[#1c629e]">
-        <svg lucideBriefcase [size]="18"></svg>
+      <div hlmCardContent>
+        <div class="text-2xl font-bold tracking-tight text-foreground">{{ counts().all }}</div>
       </div>
-    </div>
+    </section>
 
-    <div
-      class="flex items-center justify-between rounded-2xl border border-[#e4eaf2] bg-white p-4 shadow-xs"
-    >
-      <div>
-        <p class="text-xs font-semibold text-slate-500">Active</p>
-        <p class="mt-1 text-2xl font-bold text-emerald-600">{{ counts().active }}</p>
+    <section hlmCard class="py-5">
+      <div hlmCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+        <p hlmCardTitle class="text-sm font-medium text-muted-foreground">Active</p>
+        <span class="flex h-8 w-8 items-center justify-center rounded-md bg-[#eaf4fb] text-[#1c629e] dark:bg-white/[0.06] dark:text-[#a1a1aa]">
+          <svg lucideCheckCircle2 [size]="16"></svg>
+        </span>
       </div>
-      <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-        <svg lucideCheckCircle2 [size]="18"></svg>
+      <div hlmCardContent>
+        <div class="text-2xl font-bold tracking-tight text-foreground">{{ counts().active }}</div>
       </div>
-    </div>
+    </section>
 
-    <div
-      class="flex items-center justify-between rounded-2xl border border-[#e4eaf2] bg-white p-4 shadow-xs"
-    >
-      <div>
-        <p class="text-xs font-semibold text-slate-500">Publicly Visible</p>
-        <p class="mt-1 text-2xl font-bold text-[#1c629e]">{{ counts().visible }}</p>
+    <section hlmCard class="py-5">
+      <div hlmCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+        <p hlmCardTitle class="text-sm font-medium text-muted-foreground">Publicly Visible</p>
+        <span class="flex h-8 w-8 items-center justify-center rounded-md bg-[#eaf4fb] text-[#1c629e] dark:bg-white/[0.06] dark:text-[#a1a1aa]">
+          <svg lucideBook [size]="16"></svg>
+        </span>
       </div>
-      <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
-        <svg lucideBook [size]="18"></svg>
+      <div hlmCardContent>
+        <div class="text-2xl font-bold tracking-tight text-foreground">{{ counts().visible }}</div>
       </div>
-    </div>
+    </section>
 
-    <div
-      class="flex items-center justify-between rounded-2xl border border-[#e4eaf2] bg-white p-4 shadow-xs"
-    >
-      <div>
-        <p class="text-xs font-semibold text-slate-500">Inactive</p>
-        <p class="mt-1 text-2xl font-bold text-amber-600">{{ counts().inactive }}</p>
+    <section hlmCard class="py-5">
+      <div hlmCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+        <p hlmCardTitle class="text-sm font-medium text-muted-foreground">Inactive</p>
+        <span class="flex h-8 w-8 items-center justify-center rounded-md bg-[#eaf4fb] text-[#1c629e] dark:bg-white/[0.06] dark:text-[#a1a1aa]">
+          <svg lucideXCircle [size]="16"></svg>
+        </span>
       </div>
-      <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-        <svg lucideXCircle [size]="18"></svg>
+      <div hlmCardContent>
+        <div class="text-2xl font-bold tracking-tight text-foreground">{{ counts().inactive }}</div>
       </div>
-    </div>
+    </section>
   </div>
 
   <!-- Unified Directory Card -->
-  <div class="overflow-hidden rounded-2xl border border-[#e4eaf2] bg-white shadow-sm">
+  <section hlmCard class="overflow-hidden py-0">
     <!-- Integrated Filter & Export Toolbar -->
     <div
-      class="flex flex-wrap items-center justify-between gap-3 border-b border-[#e4eaf2] bg-[#f8fafc] px-4 py-3"
+      class="flex flex-col justify-between gap-3 border-b border-border bg-muted/30 p-4 sm:flex-row sm:items-center"
     >
       <div class="flex flex-1 flex-wrap items-center gap-2.5">
-        <input
-          type="search"
-          [value]="searchQuery()"
-          (input)="searchQuery.set($any($event.target).value)"
-          placeholder="Search name, email, qualification, specialization..."
-          aria-label="Search teachers"
-          class="h-9 w-full rounded-lg border border-[#cbd5e1] bg-white px-3 text-xs text-[#123552] placeholder:text-slate-400 focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15 sm:w-64"
-        />
+        <div class="w-full sm:w-72">
+          <input
+            hlmInput
+            type="search"
+            [value]="searchQuery()"
+            (input)="searchQuery.set($any($event.target).value)"
+            placeholder="Search name, email, qualification..."
+            aria-label="Search teachers"
+            class="h-8 w-full text-sm"
+          />
+        </div>
 
-        <div #statusDropdown class="relative">
-          <button
-            type="button"
-            (click)="toggleStatusMenu()"
-            [attr.aria-expanded]="statusMenuOpen()"
-            aria-haspopup="listbox"
-            aria-label="Filter by teacher status"
-            class="inline-flex h-9 min-w-[170px] items-center justify-between gap-2 rounded-lg border border-[#cbd5e1] bg-white px-3 text-xs font-semibold text-[#123552] transition hover:border-[#94a3b8] focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+        <div class="w-full sm:w-48">
+          <hlm-select
+            [value]="statusTab()"
+            (valueChange)="selectStatus($any($event) || 'all')"
+            placeholder="All"
           >
-            <span class="flex items-center gap-2">
-              <span [class]="'h-2 w-2 rounded-full ' + selectedStatusOption().dot"></span>
-              <span>{{ selectedStatusOption().label }}</span>
-              <span class="rounded-full bg-[#eaf4fb] px-1.5 py-0.5 text-[10px] font-bold text-[#1c629e]">
-                {{ selectedStatusOption().count }}
-              </span>
-            </span>
-            <svg
-              lucideChevronDown
-              [size]="14"
-              [class]="'text-slate-400 transition ' + (statusMenuOpen() ? 'rotate-180' : '')"
-            ></svg>
-          </button>
-
-          @if (statusMenuOpen()) {
-            <div
-              role="listbox"
-              aria-label="Teacher status options"
-              class="absolute left-0 top-full z-30 mt-1.5 w-52 overflow-hidden rounded-xl border border-[#e4eaf2] bg-white py-1 shadow-lg"
-            >
+            <hlm-select-trigger size="sm" class="w-full" aria-label="Filter by teacher status">
+              <span class="truncate">{{ selectedStatusOption().label }} ({{ selectedStatusOption().count }})</span>
+            </hlm-select-trigger>
+            <hlm-select-content *hlmSelectPortal>
               @for (opt of statusOptions(); track opt.value) {
-                <button
-                  type="button"
-                  role="option"
-                  [attr.aria-selected]="statusTab() === opt.value"
-                  (click)="selectStatus(opt.value)"
-                  [class]="
-                    'flex w-full items-center justify-between px-3 py-2 text-left text-xs transition ' +
-                    (statusTab() === opt.value
-                      ? 'bg-[#eaf4fb] font-semibold text-[#123552]'
-                      : 'font-medium text-slate-600 hover:bg-slate-50 hover:text-[#123552]')
-                  "
-                >
-                  <span class="flex items-center gap-2">
-                    <span [class]="'h-2 w-2 rounded-full ' + opt.dot"></span>
-                    <span>{{ opt.label }}</span>
-                  </span>
-                  <span class="flex items-center gap-1.5">
-                    <span class="rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">
-                      {{ opt.count }}
-                    </span>
-                    @if (statusTab() === opt.value) {
-                      <svg lucideCheck [size]="13" class="text-[#1c629e]"></svg>
-                    }
-                  </span>
-                </button>
+                <hlm-select-item [value]="opt.value">
+                  {{ opt.label }} ({{ opt.count }})
+                </hlm-select-item>
               }
-            </div>
-          }
+            </hlm-select-content>
+          </hlm-select>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
         <button
+          hlmBtn
+          variant="outline"
+          size="sm"
           type="button"
           (click)="exportCsv()"
-          class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#cbd5e1] bg-white px-3 text-xs font-semibold text-[#123552] transition hover:bg-slate-50"
         >
-          <svg lucideFolderOpen [size]="14" class="text-[#1c629e]"></svg>
+          <svg lucideFolderOpen [size]="14" aria-hidden="true"></svg>
           <span>CSV</span>
         </button>
         <button
+          hlmBtn
+          variant="outline"
+          size="sm"
           type="button"
           (click)="printPage()"
-          class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#cbd5e1] bg-white px-3 text-xs font-semibold text-[#123552] transition hover:bg-slate-50"
         >
-          <svg lucidePrinter [size]="14" class="text-[#1c629e]"></svg>
+          <svg lucidePrinter [size]="14" aria-hidden="true"></svg>
           <span>Print</span>
         </button>
       </div>
@@ -164,6 +136,7 @@
       <table hlmTable>
         <thead hlmTHead>
           <tr hlmTr>
+            <th hlmTh class="w-16">Photo</th>
             <th hlmTh>Teacher</th>
             <th hlmTh>Contact</th>
             <th hlmTh>Qualification</th>
@@ -176,7 +149,31 @@
         </thead>
         <tbody hlmTBody>
           @for (teacher of filteredTeachers(); track teacher.id) {
-            <tr hlmTr>
+            <tr hlmTr (click)="openDetail(teacher.id)" class="cursor-pointer">
+              <td hlmTd (click)="$event.stopPropagation()">
+                <div
+                  class="inline-flex"
+                  (mouseenter)="showPhotoPopover($event, teacher)"
+                  (mouseleave)="hidePhotoPopover()"
+                >
+                  <hlm-avatar class="h-9 w-9 rounded-lg border border-border">
+                    @if (teacher.profileImage) {
+                      <img
+                        hlmAvatarImage
+                        [src]="teacher.profileImage"
+                        [alt]="teacher.fullName || (teacher.firstName + ' ' + teacher.lastName)"
+                        class="object-cover object-top"
+                      />
+                    }
+                    <span
+                      hlmAvatarFallback
+                      class="rounded-lg bg-[#eaf4fb] text-xs font-bold text-[#1c629e] dark:bg-white/[0.08] dark:text-foreground"
+                    >
+                      {{ initials(teacher) }}
+                    </span>
+                  </hlm-avatar>
+                </div>
+              </td>
               <td hlmTd>
                 <div class="font-semibold text-[#123552]">
                   {{ teacher.fullName || (teacher.firstName + ' ' + teacher.lastName) }}
@@ -192,7 +189,7 @@
               </td>
               <td hlmTd>
                 <span
-                  class="rounded-md bg-[#eaf4fb] px-2.5 py-1 text-[10px] font-bold uppercase text-[#1c629e]"
+                  class="rounded-md bg-[#eaf4fb] px-2.5 py-1 text-[10px] font-bold uppercase text-[#1c629e] dark:bg-[#1c629e]/15 dark:text-[#60a5fa]"
                 >
                   {{ teacher.specialization || 'General' }}
                 </span>
@@ -230,38 +227,46 @@
                   </span>
                 }
               </td>
-              <td hlmTd class="text-right">
+              <td hlmTd class="text-right" (click)="$event.stopPropagation()">
                 <button
+                  hlmBtn
+                  variant="ghost"
+                  size="icon"
                   type="button"
                   (click)="openEditModal(teacher)"
-                  class="inline-flex items-center gap-1 rounded-lg bg-[#eaf4fb] px-2.5 py-1.5 text-[11px] font-semibold text-[#1c629e] transition hover:bg-[#d8ecfa]"
+                  class="h-8 w-8 text-muted-foreground hover:text-foreground"
+                  title="Edit Teacher"
+                  aria-label="Edit Teacher"
                 >
-                  <svg lucidePencil [size]="12"></svg>
-                  <span>Edit</span>
+                  <svg lucidePencil [size]="15"></svg>
                 </button>
               </td>
             </tr>
           } @empty {
             <tr hlmTr>
-              <td hlmTd colspan="8" class="px-6 py-12 text-center">
-                <p class="text-sm font-semibold text-[#123552]">No teachers found</p>
-                <p class="mt-1 text-xs text-slate-500">
+              <td hlmTd colspan="9" class="px-6 py-12 text-center">
+                <p class="text-sm font-semibold text-foreground">No teachers found</p>
+                <p class="mt-1 text-xs text-muted-foreground">
                   Register a new teacher or adjust your search/status filter.
                 </p>
                 <div class="mt-4 flex items-center justify-center gap-2">
                   @if (searchQuery() || statusTab() !== 'all') {
                     <button
+                      hlmBtn
+                      variant="outline"
+                      size="sm"
                       type="button"
                       (click)="searchQuery.set(''); statusTab.set('all')"
-                      class="rounded-lg border border-[#e4eaf2] bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
                     >
                       Reset Filters
                     </button>
                   }
                   <button
+                    hlmBtn
+                    variant="default"
+                    size="sm"
                     type="button"
                     (click)="openAddModal()"
-                    class="rounded-lg bg-[#1c629e] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#124c7b]"
                   >
                     + Register Teacher
                   </button>
@@ -272,7 +277,27 @@
         </tbody>
       </table>
     </div>
-  </div>
+  </section>
+
+  <!-- Hover Image Popover -->
+  @if (hoveredPhoto(); as preview) {
+    <div
+      class="pointer-events-none fixed z-50 w-44 overflow-hidden rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-2xl"
+      [style.left.px]="preview.x"
+      [style.top.px]="preview.y"
+    >
+      <div class="aspect-[4/5] w-full overflow-hidden rounded-lg bg-muted">
+        <img
+          [src]="preview.url"
+          [alt]="preview.name"
+          class="h-full w-full object-cover object-top"
+        />
+      </div>
+      <p class="mt-1.5 truncate px-1 text-center text-xs font-medium text-foreground">
+        {{ preview.name }}
+      </p>
+    </div>
+  }
 
   <!-- Register / Edit Teacher Modal -->
   @if (addModalOpen() || editModalOpen()) {

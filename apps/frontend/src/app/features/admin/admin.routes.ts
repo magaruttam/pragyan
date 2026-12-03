@@ -86,6 +86,13 @@ export const ADMIN_ROUTES: Routes = [
           import('./pages/teachers/admin-teachers.component').then((m) => m.AdminTeachersComponent),
       },
       {
+        path: 'teachers/:id',
+        loadComponent: () =>
+          import('./pages/teachers/admin-teacher-detail.component').then(
+            (m) => m.AdminTeacherDetailComponent,
+          ),
+      },
+      {
         path: 'notices',
         loadComponent: () =>
           import('./pages/notices/admin-notices.component').then((m) => m.AdminNoticesComponent),

@@ -8,18 +8,19 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import {
   LucideBook,
   LucideBriefcase,
-  LucideCheck,
   LucideCheckCircle2,
-  LucideChevronDown,
   LucideFolderOpen,
   LucidePencil,
   LucidePrinter,
   LucideXCircle,
 } from '@lucide/angular';
+import { HlmAvatarImports } from '@spartan-ng/helm/avatar';
 import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmCardImports } from '@spartan-ng/helm/card';
 import { HlmInput } from '@spartan-ng/helm/input';
 import { HlmLabel } from '@spartan-ng/helm/label';
 import { HlmSelectImports } from '@spartan-ng/helm/select';
@@ -34,7 +35,9 @@ import { AdminFlashService } from '../../services/admin-flash.service';
   standalone: true,
   imports: [
     ReactiveFormsModule,
+    HlmAvatarImports,
     HlmButton,
+    HlmCardImports,
     HlmInput,
     HlmLabel,
     HlmTextarea,
@@ -47,8 +50,6 @@ import { AdminFlashService } from '../../services/admin-flash.service';
     LucideFolderOpen,
     LucidePrinter,
     LucidePencil,
-    LucideChevronDown,
-    LucideCheck,
   ],
   templateUrl: './admin-teachers.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -59,8 +60,41 @@ import { AdminFlashService } from '../../services/admin-flash.service';
 })
 export class AdminTeachersComponent {
   private readonly fb = inject(FormBuilder);
+  private readonly router = inject(Router);
   private readonly data = inject(AdminDataService);
   private readonly flash = inject(AdminFlashService);
+
+  protected readonly hoveredPhoto = signal<{
+    url: string;
+    name: string;
+    x: number;
+    y: number;
+  } | null>(null);
+
+  protected openDetail(id: number): void {
+    void this.router.navigate(['/admin/teachers', id]);
+  }
+
+  protected showPhotoPopover(event: MouseEvent, teacher: AdminTeacher): void {
+    if (!teacher.profileImage) return;
+    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    this.hoveredPhoto.set({
+      url: teacher.profileImage,
+      name: teacher.fullName || `${teacher.firstName} ${teacher.lastName}`,
+      x: rect.right + 12,
+      y: Math.max(16, Math.min(rect.top - 40, window.innerHeight - 230)),
+    });
+  }
+
+  protected hidePhotoPopover(): void {
+    this.hoveredPhoto.set(null);
+  }
+
+  protected initials(teacher: AdminTeacher): string {
+    const f = teacher.firstName?.[0] ?? '';
+    const l = teacher.lastName?.[0] ?? '';
+    return `${f}${l}`.toUpperCase() || 'T';
+  }
 
   private readonly statusDropdownRef = viewChild<ElementRef<HTMLElement>>('statusDropdown');
 
@@ -120,7 +154,7 @@ export class AdminTeachersComponent {
   protected readonly statusOptions = computed(() => {
     const c = this.counts();
     return [
-      { value: 'all' as const, label: 'All Statuses', count: c.all, dot: 'bg-[#123552]' },
+      { value: 'all' as const, label: 'All', count: c.all, dot: 'bg-[#123552]' },
       { value: 'active' as const, label: 'Active', count: c.active, dot: 'bg-emerald-500' },
       { value: 'inactive' as const, label: 'Inactive', count: c.inactive, dot: 'bg-slate-400' },
     ];

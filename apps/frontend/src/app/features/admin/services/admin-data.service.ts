@@ -332,6 +332,19 @@ export class AdminDataService {
     });
   }
 
+  getTeacher(id: number): Observable<{ teacher: AdminTeacher }> {
+    return this.http.get<{ teacher: AdminTeacher }>(`/api/admin/teachers/${id}`);
+  }
+
+  deleteTeacher(id: number): Observable<{ deleted: boolean }> {
+    return this.http.delete<{ deleted: boolean }>(`/api/admin/teachers/${id}`).pipe(
+      tap(() => {
+        this.teachersSubject.next(this.teachersSubject.value.filter((t) => t.id !== id));
+        this.loadDashboard();
+      }),
+    );
+  }
+
   loadNotices(): void {
     this.http.get<{ notices: AdminNotice[] }>('/api/admin/notices').subscribe({
       next: (res) => this.noticesSubject.next(res.notices),
