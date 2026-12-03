@@ -75,13 +75,17 @@
         </thead>
         <tbody hlmTBody>
           @for (item of filteredInquiries(); track item.id) {
-            <tr hlmTr>
-              <td hlmTd>
+            <tr
+              hlmTr
+              (click)="openDetail(item)"
+              class="cursor-pointer transition-colors hover:bg-muted/50"
+            >
+              <td hlmTd (click)="$event.stopPropagation()">
                 <p class="font-medium">{{ item.student_name }}</p>
                 <p class="text-xs text-muted-foreground">{{ item.class }}</p>
               </td>
               <td hlmTd class="font-medium">{{ item.parent_name }}</td>
-              <td hlmTd>
+              <td hlmTd (click)="$event.stopPropagation()">
                 <p>{{ item.phone }}</p>
                 @if (item.email) {
                   <p class="text-xs text-muted-foreground">{{ item.email }}</p>
@@ -97,7 +101,7 @@
               <td hlmTd class="whitespace-nowrap text-xs text-muted-foreground">
                 {{ item.created_at | date: 'd MMM y, h:mm a' }}
               </td>
-              <td hlmTd>
+              <td hlmTd (click)="$event.stopPropagation()">
                 <div class="w-40">
                   <hlm-select
                     [value]="item.status"
@@ -133,7 +137,7 @@
                   variant="ghost"
                   size="icon"
                   type="button"
-                  (click)="remove(item)"
+                  (click)="$event.stopPropagation(); remove(item)"
                   [disabled]="busyId() === item.id"
                   class="text-destructive hover:bg-destructive/10 hover:text-destructive"
                   title="Delete inquiry"

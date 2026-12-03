@@ -674,16 +674,27 @@ export class SchoolContentService {
         const article = items.find(
           (item) => path === this.updatePath(item) || path === `/news/${item.slug}`,
         );
-        const navTitle = this.navigation.find((nav) => nav.to === path)?.title;
+        const navTitle =
+          this.navigation.find((nav) => nav.to === path)?.title ??
+          this.navigation
+            .flatMap((nav) => nav.children ?? [])
+            .find((sub) => sub.to === path)?.title;
         const extraTitles: Record<string, string> = {
           '/admissions': 'Admissions',
+          '/achievements': 'Student Achievements',
           '/notices': 'Notice Board',
           '/events': 'Upcoming Events',
+          '/news': 'News & Stories',
           '/facilities': 'Facilities',
           '/teachers': 'Teachers',
           '/staff': 'Teachers',
         };
-        const page = article?.title ?? navTitle ?? extraTitles[path] ?? 'Page not found';
+        const prefixTitle = path.startsWith('/gallery/')
+          ? 'Gallery Album'
+          : path.startsWith('/teachers/')
+            ? 'Teacher Profile'
+            : undefined;
+        const page = article?.title ?? navTitle ?? extraTitles[path] ?? prefixTitle ?? 'Page not found';
         return path === '/'
           ? `${this.school().name} · Surkhet, Nepal`
           : `${page} · ${this.school().name}`;

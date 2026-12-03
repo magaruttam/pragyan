@@ -1,0 +1,177 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <a hlmBtn variant="outline" size="sm" routerLink="/admin/contact-messages">
+        <svg lucideArrowLeft [size]="15" aria-hidden="true"></svg>
+        <span>Back</span>
+      </a>
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight text-[#123552] dark:text-slate-100">
+          Contact Message Details
+        </h1>
+        <p class="text-sm text-muted-foreground">
+          Full inquiry details and office follow-up status.
+        </p>
+      </div>
+    </div>
+
+    @if (message(); as record) {
+      <button
+        hlmBtn
+        variant="destructive"
+        size="sm"
+        type="button"
+        (click)="remove()"
+        [disabled]="busy()"
+      >
+        <svg lucideTrash2 [size]="15" aria-hidden="true"></svg>
+        <span>Delete Message</span>
+      </button>
+    }
+  </div>
+
+  @if (error()) {
+    <div hlmAlert variant="destructive">
+      <svg lucideAlertCircle [size]="16" aria-hidden="true"></svg>
+      <h4 hlmAlertTitle>Error</h4>
+      <p hlmAlertDescription>{{ error() }}</p>
+    </div>
+  }
+
+  @if (loading()) {
+    <section hlmCard class="p-6">
+      <div class="flex flex-col gap-4">
+        <hlm-skeleton class="h-6 w-1/3" />
+        <hlm-skeleton class="h-4 w-1/2" />
+        <hlm-skeleton class="h-28 w-full" />
+      </div>
+    </section>
+  } @else if (message(); as record) {
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <!-- Message Body -->
+      <section hlmCard class="lg:col-span-2">
+        <div hlmCardHeader class="flex flex-row items-start justify-between gap-4">
+          <div>
+            <h2 hlmCardTitle class="flex items-center gap-2 text-lg text-[#123552] dark:text-slate-100">
+              <svg lucideMessageSquare [size]="18" class="text-[#1c629e]" aria-hidden="true"></svg>
+              <span>Message from {{ record.parent_name }}</span>
+            </h2>
+            <p hlmCardDescription class="mt-1">
+              Submitted on {{ record.created_at | date: 'd MMM y, h:mm a' }}
+            </p>
+          </div>
+        </div>
+
+        <hlm-separator />
+
+        <div hlmCardContent class="pt-6">
+          <div class="rounded-lg border bg-muted/30 p-4 sm:p-5">
+            <p class="whitespace-pre-wrap text-sm leading-relaxed text-foreground">
+              {{ record.message }}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sender & Status Sidebar -->
+      <section hlmCard>
+        <div hlmCardHeader>
+          <h2 hlmCardTitle class="text-base text-[#123552] dark:text-slate-100">
+            Sender & Follow-up
+          </h2>
+          <p hlmCardDescription>Contact details and current status.</p>
+        </div>
+
+        <hlm-separator />
+
+        <div hlmCardContent class="flex flex-col gap-5 pt-6">
+          <div class="flex flex-col gap-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Follow-up Status
+            </span>
+            <hlm-select
+              [value]="record.status"
+              [disabled]="busy()"
+              (valueChange)="updateStatus($event)"
+            >
+              <hlm-select-trigger
+                size="sm"
+                aria-label="Update message status"
+                [class]="'w-full rounded-full font-medium ' + triggerToneFor(record.status)"
+              >
+                <span class="flex items-center gap-2">
+                  <span [class]="'h-2 w-2 shrink-0 rounded-full ' + dotClassFor(record.status)"></span>
+                  <hlm-select-value />
+                </span>
+              </hlm-select-trigger>
+              <hlm-select-content *hlmSelectPortal>
+                @for (opt of statusOptions; track opt.value) {
+                  <hlm-select-item [value]="opt.value">
+                    <span class="flex items-center gap-2">
+                      <span [class]="'h-2 w-2 shrink-0 rounded-full ' + dotClassFor(opt.value)"></span>
+                      <span>{{ opt.label }}</span>
+                    </span>
+                  </hlm-select-item>
+                }
+              </hlm-select-content>
+            </hlm-select>
+          </div>
+
+          <hlm-separator />
+
+          <div class="flex flex-col gap-3.5 text-sm">
+            <div class="flex items-start gap-3">
+              <svg lucideUser [size]="16" class="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true"></svg>
+              <div>
+                <p class="text-xs text-muted-foreground">Parent / Guardian</p>
+                <p class="font-medium">{{ record.parent_name }}</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <svg lucideGraduationCap [size]="16" class="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true"></svg>
+              <div>
+                <p class="text-xs text-muted-foreground">Grade / Level</p>
+                <p class="font-medium">{{ record.grade }}</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <svg lucidePhone [size]="16" class="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true"></svg>
+              <div>
+                <p class="text-xs text-muted-foreground">Phone</p>
+                <a
+                  [href]="'tel:' + record.phone"
+                  class="font-medium text-[#1c629e] hover:underline dark:text-[#7592ff]"
+                >
+                  {{ record.phone }}
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <svg lucideMail [size]="16" class="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true"></svg>
+              <div class="min-w-0">
+                <p class="text-xs text-muted-foreground">Email</p>
+                <a
+                  [href]="'mailto:' + record.email"
+                  class="block truncate font-medium text-[#1c629e] hover:underline dark:text-[#7592ff]"
+                >
+                  {{ record.email }}
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <svg lucideCalendar [size]="16" class="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true"></svg>
+              <div>
+                <p class="text-xs text-muted-foreground">Last Updated</p>
+                <p class="font-medium">{{ record.updated_at | date: 'd MMM y, h:mm a' }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  }
+</div>

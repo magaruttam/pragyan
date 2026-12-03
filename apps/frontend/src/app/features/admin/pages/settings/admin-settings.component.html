@@ -1,87 +1,169 @@
-<div class="ui-page">
-  <app-admin-page-header
-    title="School Settings"
-    subtitle="Update your school profile, academic defaults and branding colors."
-  >
-    <ng-container actions>
-      <a routerLink="/admin/settings/marksheet" class="ui-btn ui-btn-secondary">
-        <svg lucideLayoutTemplate [size]="16"></svg> Marksheet layout
-      </a>
-      <button type="submit" form="settingsForm" class="ui-btn ui-btn-primary">
-        <svg lucideCheckCircle2 [size]="16"></svg> Save settings
-      </button>
-    </ng-container>
-  </app-admin-page-header>
+<div class="flex flex-col gap-6">
+  <!-- Header -->
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-2.5">
+        <h1 class="text-2xl font-bold tracking-tight text-[#123552] dark:text-[#f4f4f5]">
+          School Settings
+        </h1>
+        @if (form.dirty) {
+          <span
+            hlmBadge
+            variant="outline"
+            class="border-amber-500/40 bg-amber-500/15 text-amber-700 dark:text-amber-300"
+          >
+            Unsaved changes
+          </span>
+        }
+      </div>
+      <p class="text-sm text-muted-foreground">
+        Update your school profile, academic defaults, and branding colors.
+      </p>
+    </div>
 
+    <div class="flex flex-wrap items-center gap-2">
+      <a hlmBtn variant="outline" routerLink="/admin/settings/marksheet">
+        <svg lucideLayoutTemplate [size]="16" aria-hidden="true"></svg>
+        <span>Marksheet layout</span>
+      </a>
+      @if (form.dirty) {
+        <button hlmBtn variant="ghost" type="button" (click)="resetForm()">
+          <svg lucideRotateCcw [size]="15" aria-hidden="true"></svg>
+          <span>Discard</span>
+        </button>
+      }
+      <button
+        hlmBtn
+        variant="default"
+        type="submit"
+        form="settingsForm"
+        [disabled]="form.invalid"
+      >
+        <svg lucideCheckCircle2 [size]="16" aria-hidden="true"></svg>
+        <span>Save settings</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Settings Form -->
   <form id="settingsForm" [formGroup]="form" (ngSubmit)="saveSettings()">
-    <div class="grid gap-5 lg:grid-cols-3">
+    <div class="grid gap-6 lg:grid-cols-3">
       <!-- School Information -->
-      <section class="ui-card lg:col-span-2">
-        <div class="ui-card-header">
-          <div>
-            <h2 class="text-sm font-bold text-slate-900">School information</h2>
-            <p class="mt-0.5 text-xs text-slate-500">
-              Shown across the application, notices and reports.
+      <section hlmCard class="lg:col-span-2">
+        <div hlmCardHeader class="flex flex-row items-start justify-between gap-4">
+          <div class="space-y-1">
+            <h2 hlmCardTitle>School information</h2>
+            <p hlmCardDescription>
+              Used in the admin sidebar, login screens, notices, and academic reports.
             </p>
           </div>
-          <svg lucideBuilding2 [size]="18" class="text-slate-400"></svg>
+          <div
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/50 text-muted-foreground"
+          >
+            <svg lucideBuilding2 [size]="18" aria-hidden="true"></svg>
+          </div>
         </div>
 
-        <div class="space-y-4 p-5">
-          <div>
-            <label for="school_name" class="ui-label">
-              School name <span class="text-rose-600">*</span>
+        <hlm-separator />
+
+        <div hlmCardContent class="space-y-5 pt-5">
+          <div class="space-y-1.5">
+            <label hlmLabel for="school_name">
+              School name <span class="text-destructive">*</span>
             </label>
             <input
+              hlmInput
               id="school_name"
               type="text"
               formControlName="schoolName"
               required
-              class="ui-input"
+              placeholder="e.g. Pragyan Pathashala"
+            />
+            @if (form.controls.schoolName.touched && form.controls.schoolName.invalid) {
+              <p class="text-xs text-destructive">School name is required.</p>
+            }
+          </div>
+
+          <div class="space-y-1.5">
+            <label hlmLabel for="tagline">Tagline</label>
+            <input
+              hlmInput
+              id="tagline"
+              type="text"
+              formControlName="tagline"
+              placeholder="e.g. Learn. Grow. Succeed."
             />
           </div>
 
-          <div>
-            <label for="tagline" class="ui-label">Tagline</label>
-            <input id="tagline" type="text" formControlName="tagline" class="ui-input" />
-          </div>
-
-          <div>
-            <label for="address" class="ui-label">Address</label>
-            <textarea id="address" formControlName="address" rows="2" class="ui-input"></textarea>
-          </div>
-
-          <div class="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label for="phone" class="ui-label">Phone</label>
-              <input id="phone" type="text" formControlName="phone" class="ui-input" />
-            </div>
-            <div>
-              <label for="email" class="ui-label">Email</label>
-              <input id="email" type="email" formControlName="email" class="ui-input" />
-            </div>
+          <div class="space-y-1.5">
+            <label hlmLabel for="address">Address</label>
+            <textarea
+              hlmTextarea
+              id="address"
+              formControlName="address"
+              rows="2"
+              placeholder="Street, ward, municipality, province..."
+            ></textarea>
           </div>
 
           <div class="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label for="website" class="ui-label">Website</label>
-              <input id="website" type="text" formControlName="website" class="ui-input" />
+            <div class="space-y-1.5">
+              <label hlmLabel for="phone">Phone</label>
+              <input hlmInput id="phone" type="text" formControlName="phone" />
             </div>
-            <div>
-              <label for="logo_url" class="ui-label">Logo URL</label>
+            <div class="space-y-1.5">
+              <label hlmLabel for="email">Email</label>
+              <input hlmInput id="email" type="email" formControlName="email" />
+              @if (form.controls.email.touched && form.controls.email.invalid) {
+                <p class="text-xs text-destructive">Enter a valid email address.</p>
+              }
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="space-y-1.5">
+              <label hlmLabel for="website">Website</label>
               <input
-                id="logo_url"
+                hlmInput
+                id="website"
                 type="text"
-                formControlName="logoUrl"
+                formControlName="website"
                 placeholder="https://..."
-                class="ui-input"
               />
             </div>
+            <div class="space-y-1.5">
+              <label hlmLabel for="logo_url">Logo URL</label>
+              <div class="flex items-center gap-2.5">
+                @if (form.controls.logoUrl.value) {
+                  <img
+                    [src]="form.controls.logoUrl.value"
+                    [alt]="form.controls.schoolName.value || 'School logo'"
+                    class="h-9 w-9 shrink-0 rounded-md border border-border bg-muted object-contain p-0.5"
+                  />
+                } @else {
+                  <div
+                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-dashed border-border bg-muted/50 text-xs font-semibold text-muted-foreground"
+                  >
+                    {{ schoolInitials() || 'SC' }}
+                  </div>
+                }
+                <input
+                  hlmInput
+                  id="logo_url"
+                  type="text"
+                  formControlName="logoUrl"
+                  placeholder="https://..."
+                  class="flex-1"
+                />
+              </div>
+            </div>
           </div>
 
+          <hlm-separator />
+
           <div class="grid gap-4 sm:grid-cols-3">
-            <div>
-              <label for="time_zone" class="ui-label">Time zone</label>
+            <div class="space-y-1.5">
+              <label hlmLabel for="time_zone">Time zone</label>
               <hlm-select id="time_zone" formControlName="timeZone" placeholder="Select time zone">
                 <hlm-select-trigger class="w-full">
                   <hlm-select-value />
@@ -92,22 +174,23 @@
                 </hlm-select-content>
               </hlm-select>
             </div>
-            <div>
-              <label for="currency_symbol" class="ui-label">Currency symbol</label>
+            <div class="space-y-1.5">
+              <label hlmLabel for="currency_symbol">Currency symbol</label>
               <input
+                hlmInput
                 id="currency_symbol"
                 type="text"
                 formControlName="currencySymbol"
-                class="ui-input"
               />
             </div>
-            <div>
-              <label for="academic_year" class="ui-label">Academic year</label>
+            <div class="space-y-1.5">
+              <label hlmLabel for="academic_year">Active academic year</label>
               <input
+                hlmInput
                 id="academic_year"
                 type="text"
                 formControlName="academicYear"
-                class="ui-input"
+                placeholder="e.g. 2082-2083"
               />
             </div>
           </div>
@@ -115,88 +198,125 @@
       </section>
 
       <!-- Theme & Colors -->
-      <section class="ui-card">
-        <div class="ui-card-header">
-          <div>
-            <h2 class="text-sm font-bold text-slate-900">Theme &amp; colors</h2>
-            <p class="mt-0.5 text-xs text-slate-500">
-              Match the application to your school branding.
-            </p>
+      <section hlmCard class="h-fit">
+        <div hlmCardHeader class="flex flex-row items-start justify-between gap-4">
+          <div class="space-y-1">
+            <h2 hlmCardTitle>Theme &amp; colors</h2>
+            <p hlmCardDescription>Match the application to your school branding.</p>
           </div>
-          <svg lucidePalette [size]="18" class="text-slate-400"></svg>
+          <div
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/50 text-muted-foreground"
+          >
+            <svg lucidePalette [size]="18" aria-hidden="true"></svg>
+          </div>
         </div>
 
-        <div class="space-y-5 p-5">
+        <hlm-separator />
+
+        <div hlmCardContent class="space-y-5 pt-5">
           <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label for="primary_input" class="ui-label">Primary</label>
-              <div class="flex items-center gap-2 rounded-lg border border-slate-300 bg-white p-1.5">
+            <div class="space-y-1.5">
+              <label hlmLabel for="primary_input">Primary</label>
+              <div
+                class="flex h-9 items-center gap-2 rounded-md border border-input bg-background px-2"
+              >
                 <input
                   type="color"
+                  aria-label="Pick primary color"
                   [value]="form.controls.primaryColor.value"
-                  (input)="form.patchValue({ primaryColor: $any($event.target).value })"
-                  class="h-7 w-8 cursor-pointer rounded border-0 bg-transparent p-0"
+                  (input)="
+                    form.patchValue({ primaryColor: $any($event.target).value });
+                    form.markAsDirty()
+                  "
+                  class="h-6 w-6 shrink-0 cursor-pointer rounded border-0 bg-transparent p-0"
                 />
                 <input
                   id="primary_input"
                   type="text"
                   formControlName="primaryColor"
-                  class="w-full border-0 bg-transparent p-0 font-mono text-xs text-slate-700 focus:ring-0"
+                  class="w-full border-0 bg-transparent p-0 font-mono text-xs text-foreground focus:outline-none"
                 />
               </div>
             </div>
-            <div>
-              <label for="accent_input" class="ui-label">Accent</label>
-              <div class="flex items-center gap-2 rounded-lg border border-slate-300 bg-white p-1.5">
+
+            <div class="space-y-1.5">
+              <label hlmLabel for="accent_input">Accent</label>
+              <div
+                class="flex h-9 items-center gap-2 rounded-md border border-input bg-background px-2"
+              >
                 <input
                   type="color"
+                  aria-label="Pick accent color"
                   [value]="form.controls.accentColor.value"
-                  (input)="form.patchValue({ accentColor: $any($event.target).value })"
-                  class="h-7 w-8 cursor-pointer rounded border-0 bg-transparent p-0"
+                  (input)="
+                    form.patchValue({ accentColor: $any($event.target).value });
+                    form.markAsDirty()
+                  "
+                  class="h-6 w-6 shrink-0 cursor-pointer rounded border-0 bg-transparent p-0"
                 />
                 <input
                   id="accent_input"
                   type="text"
                   formControlName="accentColor"
-                  class="w-full border-0 bg-transparent p-0 font-mono text-xs text-slate-700 focus:ring-0"
+                  class="w-full border-0 bg-transparent p-0 font-mono text-xs text-foreground focus:outline-none"
                 />
               </div>
             </div>
           </div>
 
-          <div>
-            <p class="ui-label">Presets</p>
+          <div class="space-y-2">
+            <span hlmLabel>Presets</span>
             <div class="flex flex-wrap gap-2">
               @for (preset of presets; track preset.label) {
                 <button
+                  hlmBtn
+                  [variant]="isPresetActive(preset.primary, preset.accent) ? 'secondary' : 'outline'"
+                  size="sm"
                   type="button"
                   (click)="applyPreset(preset.primary, preset.accent)"
-                  class="ui-btn ui-btn-secondary ui-btn-sm"
                 >
-                  {{ preset.label }}
+                  <span class="flex items-center gap-1" aria-hidden="true">
+                    <span
+                      class="h-2.5 w-2.5 rounded-full border border-white/30"
+                      [style.backgroundColor]="preset.primary"
+                    ></span>
+                    <span
+                      class="h-2.5 w-2.5 rounded-full border border-white/30"
+                      [style.backgroundColor]="preset.accent"
+                    ></span>
+                  </span>
+                  <span>{{ preset.label }}</span>
                 </button>
               }
             </div>
           </div>
 
           <div
-            class="rounded-xl p-4 text-white shadow-sm"
+            class="rounded-xl border border-white/10 p-4 text-white shadow-sm"
             [style.backgroundColor]="form.controls.primaryColor.value"
           >
-            <p class="text-[11px] font-semibold text-white/80">Preview</p>
-            <p class="mt-2 text-sm font-bold">Sidebar and headers</p>
+            <div class="flex items-center justify-between">
+              <p class="text-[11px] font-medium uppercase tracking-wider text-white/75">
+                Live preview
+              </p>
+              <span class="text-[11px] text-white/75">
+                AY {{ form.controls.academicYear.value || '—' }}
+              </span>
+            </div>
+            <p class="mt-2 truncate text-sm font-bold">
+              {{ form.controls.schoolName.value || 'School Name' }}
+            </p>
+            <p class="truncate text-xs text-white/80">
+              {{ form.controls.tagline.value || 'Sidebar and headers' }}
+            </p>
             <button
               type="button"
-              class="mt-3 rounded-lg px-3 py-1.5 text-xs font-bold text-white shadow"
+              class="mt-3 rounded-md px-3 py-1.5 text-xs font-semibold text-white shadow-sm"
               [style.backgroundColor]="form.controls.accentColor.value"
             >
-              Accent button
+              Accent action
             </button>
           </div>
-
-          <button type="submit" class="ui-btn ui-btn-primary w-full">
-            <svg lucideCheckCircle2 [size]="16"></svg> Save settings
-          </button>
         </div>
       </section>
     </div>

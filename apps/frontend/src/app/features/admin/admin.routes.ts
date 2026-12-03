@@ -179,6 +179,27 @@ export const ADMIN_ROUTES: Routes = [
           ),
       },
       {
+        path: 'admission-inquiries/:id',
+        loadComponent: () =>
+          import('./pages/admission-inquiries/admin-admission-inquiry-detail.component').then(
+            (m) => m.AdminAdmissionInquiryDetailComponent,
+          ),
+      },
+      {
+        path: 'contact-messages',
+        loadComponent: () =>
+          import('./pages/contact-messages/admin-contact-messages.component').then(
+            (m) => m.AdminContactMessagesComponent,
+          ),
+      },
+      {
+        path: 'contact-messages/:id',
+        loadComponent: () =>
+          import('./pages/contact-messages/admin-contact-message-detail.component').then(
+            (m) => m.AdminContactMessageDetailComponent,
+          ),
+      },
+      {
         path: 'media',
         loadComponent: () =>
           import('./pages/media/admin-media-library.component').then(

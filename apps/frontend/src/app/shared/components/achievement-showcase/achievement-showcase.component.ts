@@ -32,6 +32,7 @@ import {
 } from '../../data/achievements.data';
 import { ActionLinkComponent } from '../action-link/action-link.component';
 import { EyebrowComponent } from '../eyebrow/eyebrow.component';
+import { FiltersComponent } from '../filters/filters.component';
 
 @Component({
   selector: 'app-achievement-showcase',
@@ -39,6 +40,7 @@ import { EyebrowComponent } from '../eyebrow/eyebrow.component';
   imports: [
     EyebrowComponent,
     ActionLinkComponent,
+    FiltersComponent,
     LucideAward,
     LucideCalendar,
     LucideChevronLeft,
@@ -64,7 +66,10 @@ export class AchievementShowcaseComponent {
   readonly compactIntro = input<boolean>(false);
 
   protected readonly selectedAchievement = signal<StudentAchievement | null>(null);
+  protected readonly activeImageIndex = signal<number>(0);
+  protected readonly activeCategory = signal<string>('All');
   private readonly apiAchievements = signal<StudentAchievement[]>([]);
+  private imagePointerStartX: number | null = null;
 
   protected readonly achievements = computed<StudentAchievement[]>(() => {
     const live = this.apiAchievements();
@@ -107,8 +112,21 @@ export class AchievementShowcaseComponent {
     });
   });
 
+  protected readonly categories = computed<string[]>(() => {
+    const seen = new Set<string>();
+    for (const item of this.achievements()) {
+      const cat = item.category?.trim();
+      if (cat) seen.add(cat);
+    }
+    return Array.from(seen);
+  });
+
   protected readonly filteredAchievements = computed(() => {
-    const list = this.achievements();
+    const selected = this.activeCategory();
+    const list =
+      selected === 'All'
+        ? this.achievements()
+        : this.achievements().filter((item) => item.category === selected);
     const max = this.limit();
     return max !== null ? list.slice(0, max) : list;
   });
@@ -117,6 +135,15 @@ export class AchievementShowcaseComponent {
     const current = this.selectedAchievement();
     if (!current) return -1;
     return this.filteredAchievements().findIndex((item) => item.id === current.id);
+  });
+
+  protected readonly activeImages = computed(() => {
+    const current = this.selectedAchievement();
+    if (!current) return [];
+    if (current.images && current.images.length > 0) {
+      return current.images;
+    }
+    return [{ url: current.image, alt: current.alt }];
   });
 
   constructor() {
@@ -137,18 +164,25 @@ export class AchievementShowcaseComponent {
         }>('/api/achievements')
         .subscribe({
           next: (res) => {
-            const rows = (res.achievements ?? []).map((item) => ({
-              id: String(item.id),
-              title: item.title,
-              category: (item.category || 'Academic Excellence') as StudentAchievement['category'],
-              description: item.description || '',
-              details: item.description || '',
-              image: item.images[0]?.url || '/assets/images/learning-together.webp',
-              alt: item.images[0]?.alt || item.title,
-              date: item.achievementDate || item.competitionName || undefined,
-              studentName: item.competitionName || undefined,
-              isDemo: false,
-            }));
+            const rows = (res.achievements ?? []).map((item) => {
+              const mappedImages = (item.images ?? []).map((img) => ({
+                url: img.url,
+                alt: img.alt || item.title,
+              }));
+              return {
+                id: String(item.id),
+                title: item.title,
+                category: (item.category || 'Academic Excellence') as StudentAchievement['category'],
+                description: item.description || '',
+                details: item.description || '',
+                image: mappedImages[0]?.url || '/assets/images/learning-together.webp',
+                alt: mappedImages[0]?.alt || item.title,
+                images: mappedImages,
+                date: item.achievementDate || item.competitionName || undefined,
+                studentName: item.competitionName || undefined,
+                isDemo: false,
+              };
+            });
             this.apiAchievements.set(rows);
           },
           error: () => undefined,
@@ -164,12 +198,18 @@ export class AchievementShowcaseComponent {
     });
   }
 
+  protected onCategoryChange(category: string): void {
+    this.activeCategory.set(category);
+  }
+
   protected openModal(item: StudentAchievement): void {
+    this.activeImageIndex.set(0);
     this.selectedAchievement.set(item);
   }
 
   protected closeModal(): void {
     this.selectedAchievement.set(null);
+    this.activeImageIndex.set(0);
   }
 
   protected stepModal(delta: number): void {
@@ -177,7 +217,39 @@ export class AchievementShowcaseComponent {
     const idx = this.selectedIndex();
     if (list.length <= 1 || idx === -1) return;
     const nextIdx = (idx + delta + list.length) % list.length;
+    this.activeImageIndex.set(0);
     this.selectedAchievement.set(list[nextIdx]);
+  }
+
+  protected stepImage(delta: number): void {
+    const total = this.activeImages().length;
+    if (total <= 1) return;
+    this.activeImageIndex.update((idx) => (idx + delta + total) % total);
+  }
+
+  protected selectImage(index: number): void {
+    const total = this.activeImages().length;
+    if (index < 0 || index >= total) return;
+    this.activeImageIndex.set(index);
+  }
+
+  protected onImagePointerDown(event: PointerEvent): void {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('button')) return;
+    this.imagePointerStartX = event.clientX;
+  }
+
+  protected onImagePointerUp(event: PointerEvent): void {
+    if (this.imagePointerStartX === null) return;
+    const dx = event.clientX - this.imagePointerStartX;
+    this.imagePointerStartX = null;
+    if (Math.abs(dx) > 40) {
+      this.stepImage(dx < 0 ? 1 : -1);
+    }
+  }
+
+  protected onImagePointerCancel(): void {
+    this.imagePointerStartX = null;
   }
 
   @HostListener('document:keydown.escape')

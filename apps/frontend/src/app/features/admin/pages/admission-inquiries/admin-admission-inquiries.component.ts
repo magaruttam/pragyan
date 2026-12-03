@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { LucideAlertCircle, LucideInbox, LucideRefreshCw, LucideSearch, LucideTrash2 } from '@lucide/angular';
 import { HlmAlertImports } from '@spartan-ng/helm/alert';
 import { HlmButton } from '@spartan-ng/helm/button';
@@ -59,6 +60,7 @@ interface InquiriesApiResponse {
 })
 export class AdminAdmissionInquiriesComponent {
   private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
   private readonly confirm = inject(AdminConfirmService);
 
   protected readonly inboxIcon = LucideInbox;
@@ -126,6 +128,10 @@ export class AdminAdmissionInquiriesComponent {
         this.error.set(err?.error?.message ?? 'Failed to load admission inquiries.');
       },
     });
+  }
+
+  protected openDetail(record: AdmissionInquiryRecord): void {
+    void this.router.navigate(['/admin/admission-inquiries', record.id]);
   }
 
   protected onStatusFilterChange(value: string | string[] | null | undefined): void {

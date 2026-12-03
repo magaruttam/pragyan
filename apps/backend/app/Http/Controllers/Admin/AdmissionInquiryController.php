@@ -47,6 +47,13 @@ class AdmissionInquiryController extends Controller
         ]);
     }
 
+    public function show(AdmissionInquiry $admissionInquiry): JsonResponse
+    {
+        return response()->json([
+            'inquiry' => $admissionInquiry,
+        ]);
+    }
+
     public function updateStatus(Request $request, AdmissionInquiry $admissionInquiry): JsonResponse
     {
         $validated = $request->validate([

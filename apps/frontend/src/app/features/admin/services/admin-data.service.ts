@@ -95,6 +95,7 @@ export class AdminDataService {
       items: [
         { label: 'Students', icon: LucideGraduationCap, route: '/admin/students' },
         { label: 'Admission Inquiries', icon: LucideUserPlus, route: '/admin/admission-inquiries' },
+        { label: 'Contact Messages', icon: LucideMessageSquare, route: '/admin/contact-messages' },
         { label: 'Classes & Sections', icon: LucideLayers, route: '/admin/classes' },
         { label: 'Subjects', icon: LucideBook, route: '/admin/subjects' },
         { label: 'Teachers', icon: LucideBriefcase, route: '/admin/teachers' },

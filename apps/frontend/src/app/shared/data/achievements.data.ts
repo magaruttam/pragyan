@@ -21,6 +21,7 @@ export interface StudentAchievement {
   description: string;
   image: string;
   alt: string;
+  images?: { url: string; alt: string }[];
   date?: string;
   studentName?: string;
   grade?: string;

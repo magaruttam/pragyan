@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AboutController;
 use App\Http\Controllers\Admin\AchievementController;
 use App\Http\Controllers\Admin\AdmissionInquiryController;
+use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\GalleryAlbumController;
 use App\Http\Controllers\Admin\HeroSlideController;
 use App\Http\Controllers\Admin\MediaFoundationController;
@@ -25,6 +26,7 @@ use App\Http\Controllers\PublicAdmissionInquiryController;
 use App\Http\Controllers\PublicAdmissionsController;
 use App\Http\Controllers\PublicCalendarController;
 use App\Http\Controllers\PublicContactController;
+use App\Http\Controllers\PublicContactMessageController;
 use App\Http\Controllers\PublicGalleryController;
 use App\Http\Controllers\PublicHomepageController;
 use App\Http\Controllers\PublicNewsController;
@@ -73,6 +75,7 @@ Route::prefix('public')->group(function (): void {
     Route::get('/gallery/archive', [PublicGalleryController::class, 'archive']);
     Route::get('/gallery/{slug}', [PublicGalleryController::class, 'show'])->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*');
     Route::get('/contact', [PublicContactController::class, 'index']);
+    Route::post('/contact-messages', [PublicContactMessageController::class, 'store'])->middleware('throttle:10,1');
     Route::get('/calendar', [PublicCalendarController::class, 'index']);
 });
 
@@ -126,9 +129,16 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
         // Admissions
         Route::middleware('can:admissions.manage')->group(function (): void {
             Route::get('/admin/admission-inquiries', [AdmissionInquiryController::class, 'index']);
+            Route::get('/admin/admission-inquiries/{admissionInquiry}', [AdmissionInquiryController::class, 'show']);
             Route::patch('/admin/admission-inquiries/{admissionInquiry}/status', [AdmissionInquiryController::class, 'updateStatus']);
             Route::delete('/admin/admission-inquiries/{admissionInquiry}', [AdmissionInquiryController::class, 'destroy']);
         });
+
+        // Contact Messages
+        Route::get('/admin/contact-messages', [ContactMessageController::class, 'index']);
+        Route::get('/admin/contact-messages/{contactMessage}', [ContactMessageController::class, 'show']);
+        Route::patch('/admin/contact-messages/{contactMessage}/status', [ContactMessageController::class, 'updateStatus']);
+        Route::delete('/admin/contact-messages/{contactMessage}', [ContactMessageController::class, 'destroy']);
 
         // Public News
         Route::prefix('admin/news')->group(function (): void {
