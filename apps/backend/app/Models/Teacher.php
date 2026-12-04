@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 
 class Teacher extends Model
@@ -45,6 +46,16 @@ class Teacher extends Model
     public function position(): BelongsTo
     {
         return $this->belongsTo(TeacherPosition::class, 'teacher_position_id');
+    }
+
+    public function timetableEntries(): HasMany
+    {
+        return $this->hasMany(TimetableEntry::class);
+    }
+
+    public function subjectAllocations(): HasMany
+    {
+        return $this->hasMany(SubjectAllocation::class);
     }
 
     public function scopeVisible(Builder $query): Builder

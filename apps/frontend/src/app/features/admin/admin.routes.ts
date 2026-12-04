@@ -36,8 +36,13 @@ import {
   LucideUsers,
   LucideWallet,
 } from '@lucide/angular';
+import type { AdminRole } from './models/admin.models';
 import { adminAuthGuard } from './guards/admin-auth.guard';
+import { adminRoleGuard } from './guards/admin-role.guard';
 import { AdminLayoutComponent } from './layout/admin-layout.component';
+
+/** Pages teachers and students may open as well as admins. */
+const ALL_ROLES: AdminRole[] = ['admin', 'teacher', 'student'];
 
 const placeholder = () =>
   import('./pages/placeholder/admin-module-placeholder.component').then(
@@ -68,6 +73,7 @@ export const ADMIN_ROUTES: Routes = [
     path: '',
     component: AdminLayoutComponent,
     canActivate: [adminAuthGuard],
+    canActivateChild: [adminRoleGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       {
@@ -151,6 +157,36 @@ export const ADMIN_ROUTES: Routes = [
           import('./pages/subjects/admin-subjects.component').then((m) => m.AdminSubjectsComponent),
       },
       {
+        path: 'timetable',
+        data: { roles: ALL_ROLES },
+        loadComponent: () =>
+          import('./pages/timetable/admin-timetable.component').then(
+            (m) => m.AdminTimetableComponent,
+          ),
+      },
+      {
+        path: 'timetable-today',
+        data: { roles: ALL_ROLES },
+        loadComponent: () =>
+          import('./pages/timetable/admin-timetable-today.component').then(
+            (m) => m.AdminTimetableTodayComponent,
+          ),
+      },
+      {
+        path: 'timetable-editor',
+        loadComponent: () =>
+          import('./pages/timetable/admin-timetable-editor.component').then(
+            (m) => m.AdminTimetableEditorComponent,
+          ),
+      },
+      {
+        path: 'timetable-setup',
+        loadComponent: () =>
+          import('./pages/timetable/admin-timetable-setup.component').then(
+            (m) => m.AdminTimetableSetupComponent,
+          ),
+      },
+      {
         path: 'users',
         loadComponent: () =>
           import('./pages/users/admin-users.component').then((m) => m.AdminUsersComponent),
@@ -224,10 +260,11 @@ export const ADMIN_ROUTES: Routes = [
       { path: 'public-identity', loadComponent: placeholder, data: { title: 'Public Identity & Visit', section: 'Administration', icon: LucideMapPin } },
       {
         path: 'profile',
+        data: { roles: ALL_ROLES },
         loadComponent: () =>
           import('./pages/profile/admin-profile.component').then((m) => m.AdminProfileComponent),
       },
-      { path: 'about', loadComponent: placeholder, data: { title: 'About App', section: 'Account', icon: LucideInfo } },
+      { path: 'about', loadComponent: placeholder, data: { title: 'About App', section: 'Account', icon: LucideInfo, roles: ALL_ROLES } },
     ],
   },
 ];

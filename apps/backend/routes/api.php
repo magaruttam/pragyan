@@ -9,16 +9,24 @@ use App\Http\Controllers\Admin\HeroSlideController;
 use App\Http\Controllers\Admin\MediaFoundationController;
 use App\Http\Controllers\Admin\NewsStoryController;
 use App\Http\Controllers\Admin\NoticeController;
+use App\Http\Controllers\Admin\PeriodController;
 use App\Http\Controllers\Admin\PublicIdentityController;
 use App\Http\Controllers\Admin\PublicPhotoSlotController;
+use App\Http\Controllers\Admin\RoomController;
 use App\Http\Controllers\Admin\SchoolClassController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\Admin\SubjectAllocationController;
 use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\Admin\TeacherController;
+use App\Http\Controllers\Admin\TimetableController;
+use App\Http\Controllers\Admin\TimetableEntryController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WebsiteSettingsController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\NewPasswordController;
+use App\Http\Controllers\Auth\PasswordController;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicAchievementController;
@@ -34,10 +42,7 @@ use App\Http\Controllers\PublicNoticeController;
 use App\Http\Controllers\PublicPageController;
 use App\Http\Controllers\PublicTeacherController;
 use App\Http\Controllers\TeamController;
-use App\Http\Controllers\Auth\NewPasswordController;
-use App\Http\Controllers\Auth\PasswordController;
-use App\Http\Controllers\Auth\PasswordResetLinkController;
-use App\Services\PublicTranslations\PublicTranslationSource;
+use App\Http\Controllers\TimetableViewController;
 use Illuminate\Support\Facades\Route;
 
 // -----------------------------------------------------------------------------
@@ -95,6 +100,27 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
     Route::patch('/profile', [ProfileController::class, 'update']);
     Route::put('/profile/password', [PasswordController::class, 'update']);
     Route::delete('/profile', [ProfileController::class, 'destroy']);
+
+    // Timetable (read-only views; role rules enforced in the controller)
+    Route::middleware('can:timetable.view')->group(function (): void {
+        Route::get('/timetable', [TimetableViewController::class, 'show']);
+        Route::get('/timetable/today', [TimetableViewController::class, 'today']);
+        Route::get('/timetable/options', [TimetableViewController::class, 'options']);
+    });
+
+    // Timetable administration (admin only)
+    Route::prefix('admin')->middleware('can:timetable.manage')->group(function (): void {
+        Route::apiResource('periods', PeriodController::class)->except(['show']);
+        Route::apiResource('rooms', RoomController::class)->except(['show']);
+        Route::apiResource('subject-allocations', SubjectAllocationController::class)->except(['show']);
+        Route::apiResource('timetables', TimetableController::class)->except(['show']);
+        Route::post('/timetables/{timetable}/publish', [TimetableController::class, 'publish']);
+        Route::post('/timetables/{timetable}/archive', [TimetableController::class, 'archive']);
+        Route::post('/timetables/{timetable}/restore', [TimetableController::class, 'restore']);
+        Route::get('/timetables/{timetable}/available', [TimetableController::class, 'available']);
+        Route::get('/timetables/{timetable}/load', [TimetableController::class, 'load']);
+        Route::apiResource('timetable-entries', TimetableEntryController::class)->only(['store', 'update', 'destroy']);
+    });
 
     // Staff-only modules
     Route::middleware('staff')->group(function (): void {

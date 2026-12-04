@@ -70,6 +70,9 @@ class AuthenticatedSessionController extends Controller
             'name' => $user->name,
             'email' => $user->email,
             'roleLabel' => $roleLabel,
+            'role' => $roles[0] ?? null,
+            'teacherId' => $user->teacher()->value('id'),
+            'sectionId' => $user->student()->value('section_id'),
             'avatarUrl' => method_exists($user, 'avatarUrl') ? $user->avatarUrl() : null,
         ];
     }

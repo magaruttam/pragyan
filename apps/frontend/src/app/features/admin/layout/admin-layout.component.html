@@ -28,7 +28,7 @@
     </hlm-sidebar-header>
 
     <hlm-sidebar-content>
-      @for (group of menuSections; track group.section) {
+      @for (group of menuSections(); track group.section) {
         <hlm-sidebar-group>
           <div hlmSidebarGroupLabel class="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{{ group.section }}</div>
           <div hlmSidebarGroupContent>

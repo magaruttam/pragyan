@@ -1,11 +1,17 @@
 import type { Type } from '@angular/core';
 
+export type AdminRole = 'admin' | 'teacher' | 'student';
+
 export interface AdminUser {
   id: number;
   name: string;
   email: string;
   roleLabel: string;
   avatarUrl: string | null;
+  /** Machine-readable role; may be missing in sessions stored before it existed. */
+  role?: AdminRole | null;
+  teacherId?: number | null;
+  sectionId?: number | null;
 }
 
 export interface AdminMenuItem {
@@ -13,6 +19,8 @@ export interface AdminMenuItem {
   icon: Type<unknown>;
   route: string;
   badgeKey?: 'helpdesk' | 'complaints';
+  /** Roles that see this item. Omitted = admin only. */
+  roles?: AdminRole[];
 }
 
 export interface AdminMenuSection {

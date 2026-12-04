@@ -102,6 +102,9 @@ return [
         'notices.review' => 'Review public notices before publication',
         'notices.publish' => 'Publish, schedule, withdraw and archive public notices',
 
+        'timetable.view' => 'View published class and own teaching timetables',
+        'timetable.manage' => 'Manage bell schedule, timetable versions, entries and subject allocations',
+
         'settings.view' => 'View school settings',
         'settings.manage' => 'Update school details, branding and academic defaults',
     ],
@@ -119,12 +122,14 @@ return [
             'helpdesk.view', 'helpdesk.create',
             'complaints.view', 'complaints.create',
             'documents.view',
+            'timetable.view',
         ],
 
         'student' => [
             'helpdesk.view', 'helpdesk.create',
             'complaints.view', 'complaints.create',
             'documents.view',
+            'timetable.view',
         ],
 
     ],

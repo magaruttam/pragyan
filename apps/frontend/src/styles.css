@@ -750,3 +750,75 @@ html.dark #mainContent .ui-alert-info {
   border-color: rgb(94 106 210 / 28%);
   color: #c7d2fe;
 }
+
+/* ---------------------------------------------------------------------------
+ * Timetable: subject colours (one stable slot per subject) and print layout
+ * ------------------------------------------------------------------------- */
+.tt-subject {
+  --tt-color: var(--primary);
+  border-inline-start: 4px solid var(--tt-color);
+  background-color: color-mix(in oklab, var(--tt-color) 14%, var(--card));
+}
+.tt-subject-0 { --tt-color: var(--chart-1); }
+.tt-subject-1 { --tt-color: var(--chart-2); }
+.tt-subject-2 { --tt-color: var(--chart-3); }
+.tt-subject-3 { --tt-color: var(--chart-4); }
+.tt-subject-4 { --tt-color: var(--primary); }
+.tt-subject-5 { --tt-color: var(--green); }
+.tt-subject-6 { --tt-color: var(--destructive); }
+.tt-subject-7 { --tt-color: var(--pp-ink-blue); }
+
+.tt-dot {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-inline-start-width: 0;
+  border-radius: 9999px;
+  background-color: var(--tt-color);
+}
+
+.tt-today {
+  background-color: color-mix(in oklab, var(--primary) 6%, transparent);
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  .tt-page {
+    font-size: 11px;
+  }
+
+  .tt-grid-wrap {
+    overflow: visible !important;
+    border-color: var(--foreground) !important;
+  }
+
+  .tt-grid {
+    min-width: 0 !important;
+    table-layout: fixed;
+  }
+
+  .tt-grid th,
+  .tt-grid td {
+    border: 1px solid var(--foreground) !important;
+    position: static !important;
+    break-inside: avoid;
+  }
+
+  .tt-grid tr {
+    break-inside: avoid;
+  }
+
+  .tt-today {
+    background-color: transparent !important;
+  }
+
+  .tt-subject,
+  .tt-grid .bg-muted {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

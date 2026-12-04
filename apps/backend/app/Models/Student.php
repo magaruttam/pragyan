@@ -30,6 +30,7 @@ class Student extends Model
         'eal',
         'class_applied',
         'school_class_id',   // link to the school_classes table
+        'section_id',
         'academic_year',
         'roll_no',
         'status',
@@ -83,6 +84,11 @@ class Student extends Model
     public function schoolClass(): BelongsTo
     {
         return $this->belongsTo(SchoolClass::class);
+    }
+
+    public function section(): BelongsTo
+    {
+        return $this->belongsTo(Section::class);
     }
 
     public function getFullNameAttribute(): string

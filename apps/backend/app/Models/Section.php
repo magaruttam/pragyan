@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Section extends Model
 {
@@ -30,5 +31,30 @@ class Section extends Model
     public function classTeacher(): BelongsTo
     {
         return $this->belongsTo(Teacher::class, 'class_teacher_id');
+    }
+
+    public function students(): HasMany
+    {
+        return $this->hasMany(Student::class);
+    }
+
+    public function timetableEntries(): HasMany
+    {
+        return $this->hasMany(TimetableEntry::class);
+    }
+
+    public function subjectAllocations(): HasMany
+    {
+        return $this->hasMany(SubjectAllocation::class);
+    }
+
+    /**
+     * Short label such as "Class 9-B".
+     */
+    public function label(): string
+    {
+        $className = (string) $this->schoolClass?->class_name;
+
+        return trim($className.'-'.$this->section_name, '-');
     }
 }

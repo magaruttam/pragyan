@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
-import type { AdminUser } from '../models/admin.models';
+import type { AdminRole, AdminUser } from '../models/admin.models';
 
 const USER_STORAGE_KEY = 'pragyan_admin_session';
 const TOKEN_STORAGE_KEY = 'pragyan_admin_token';
@@ -23,6 +23,12 @@ export class AdminAuthService {
   readonly isAuthenticated = computed(
     () => this.userSignal() !== null && this.tokenSignal() !== null,
   );
+  /** Older stored sessions have no role key; treat them as admin until /api/me refreshes them. */
+  readonly role = computed<AdminRole>(() => this.userSignal()?.role ?? 'admin');
+  /** Where a user lands after sign-in or when a page is not open to their role. */
+  readonly homeRoute = computed(() =>
+    this.role() === 'admin' ? '/admin/dashboard' : '/admin/timetable-today',
+  );
 
   login$(email: string, password: string, remember: boolean): Observable<AdminUser> {
     return this.http.post<LoginResponse>('/api/login', { email: email.trim(), password }).pipe(
@@ -37,7 +43,10 @@ export class AdminAuthService {
 
   refreshMe$(): Observable<AdminUser> {
     return this.http.get<{ user: AdminUser }>('/api/me').pipe(
-      tap((res) => this.userSignal.set(res.user)),
+      tap((res) => {
+        this.userSignal.set(res.user);
+        this.updateStoredUser(res.user);
+      }),
       map((res) => res.user),
     );
   }
@@ -98,6 +107,17 @@ export class AdminAuthService {
 
     primary?.setItem(USER_STORAGE_KEY, JSON.stringify(user));
     primary?.setItem(TOKEN_STORAGE_KEY, token);
+  }
+
+  private updateStoredUser(user: AdminUser): void {
+    for (const storage of [
+      typeof localStorage !== 'undefined' ? localStorage : null,
+      typeof sessionStorage !== 'undefined' ? sessionStorage : null,
+    ]) {
+      if (storage?.getItem(USER_STORAGE_KEY)) {
+        storage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+      }
+    }
   }
 
   private readStoredUser(): AdminUser | null {

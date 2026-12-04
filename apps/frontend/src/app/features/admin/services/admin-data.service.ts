@@ -12,7 +12,9 @@ import {
   LucideBoxes,
   LucideBriefcase,
   LucideCalendar,
+  LucideCalendarClock,
   LucideCalendarDays,
+  LucideCalendarRange,
   LucideClipboardCheck,
   LucideFileText,
   LucideFolderOpen,
@@ -33,6 +35,7 @@ import {
   LucidePenSquare,
   LucideRepeat,
   LucideSettings,
+  LucideSettings2,
   LucideShieldAlert,
   LucideShieldCheck,
   LucideSlidersHorizontal,
@@ -104,6 +107,20 @@ export class AdminDataService {
     {
       section: 'Daily',
       items: [
+        {
+          label: 'Today',
+          icon: LucideCalendarClock,
+          route: '/admin/timetable-today',
+          roles: ['admin', 'teacher', 'student'],
+        },
+        {
+          label: 'Timetable',
+          icon: LucideCalendarDays,
+          route: '/admin/timetable',
+          roles: ['admin', 'teacher', 'student'],
+        },
+        { label: 'Timetable Editor', icon: LucideCalendarRange, route: '/admin/timetable-editor' },
+        { label: 'Timetable Setup', icon: LucideSettings2, route: '/admin/timetable-setup' },
         { label: 'School Notices', icon: LucideMegaphone, route: '/admin/notices' },
       ],
     },

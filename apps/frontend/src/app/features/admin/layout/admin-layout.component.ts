@@ -79,7 +79,15 @@ export class AdminLayoutComponent {
   protected readonly settings = this.data.settings;
   protected readonly user = this.auth.currentUser;
   protected readonly badges = this.data.sidebarBadges;
-  protected readonly menuSections = this.data.menuSections;
+  protected readonly menuSections = computed(() => {
+    const role = this.auth.role();
+    return this.data.menuSections
+      .map((group) => ({
+        ...group,
+        items: group.items.filter((item) => role === 'admin' || item.roles?.includes(role)),
+      }))
+      .filter((group) => group.items.length > 0);
+  });
   protected readonly currentYear = new Date().getFullYear();
 
   protected readonly schoolName = computed(() => this.settings().schoolName);
@@ -97,7 +105,7 @@ export class AdminLayoutComponent {
 
   protected readonly currentBreadcrumb = computed(() => {
     const path = this.currentRoute();
-    for (const group of this.menuSections) {
+    for (const group of this.menuSections()) {
       const matched = group.items.find(
         (item) => path === item.route || path.startsWith(item.route + '/'),
       );
@@ -116,7 +124,7 @@ export class AdminLayoutComponent {
 
   protected readonly searchResults = computed(() => {
     const q = this.searchQuery().trim().toLowerCase();
-    const items = this.menuSections.flatMap((group) =>
+    const items = this.menuSections().flatMap((group) =>
       group.items.map((item) => ({
         section: group.section,
         label: item.label,
@@ -134,7 +142,12 @@ export class AdminLayoutComponent {
   });
 
   constructor() {
-    this.data.loadAll();
+    // Admin-wide lists come from staff-only endpoints; teachers and students don't need them.
+    if (this.auth.role() === 'admin') {
+      this.data.loadAll();
+    }
+    // Refresh the stored user so role-based menus follow the server (older sessions lack a role).
+    this.auth.refreshMe$().subscribe({ error: () => undefined });
 
     effect(() => {
       if (typeof document !== 'undefined') {

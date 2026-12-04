@@ -1,0 +1,81 @@
+@if (!data().isSchoolDay) {
+  <p class="rounded-xl border border-border bg-card p-6 text-center text-sm text-muted-foreground">
+    No classes today ({{ data().day.label }}). Enjoy the day off.
+  </p>
+} @else {
+  <div class="grid gap-3 sm:grid-cols-2">
+    <div class="rounded-xl border border-primary/40 bg-card p-4" aria-live="polite">
+      <p class="text-xs font-semibold uppercase tracking-wide text-primary">Now</p>
+      @if (current(); as slot) {
+        <p class="mt-1 text-lg font-bold text-foreground">{{ title(slot) }}</p>
+        <p class="text-sm text-muted-foreground">
+          {{ slot.period.name }} · {{ slot.period.start }}–{{ slot.period.end }}
+        </p>
+        @if (detail(slot)) {
+          <p class="text-sm text-muted-foreground">{{ detail(slot) }}</p>
+        }
+      } @else {
+        <p class="mt-1 text-sm text-muted-foreground">
+          {{ next() ? 'School has not started yet.' : 'School is over for today.' }}
+        </p>
+      }
+    </div>
+    <div class="rounded-xl border border-border bg-card p-4">
+      <p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Next</p>
+      @if (next(); as slot) {
+        <p class="mt-1 text-lg font-bold text-foreground">{{ title(slot) }}</p>
+        <p class="text-sm text-muted-foreground">
+          {{ slot.period.name }} · {{ slot.period.start }}–{{ slot.period.end }}
+        </p>
+        @if (detail(slot)) {
+          <p class="text-sm text-muted-foreground">{{ detail(slot) }}</p>
+        }
+      } @else {
+        <p class="mt-1 text-sm text-muted-foreground">Nothing else today.</p>
+      }
+    </div>
+  </div>
+
+  <ol class="mt-4 space-y-2" aria-label="Today's periods">
+    @for (slot of data().slots; track slot.period.id) {
+      @if (slot.period.type === 'lesson') {
+        <li
+          class="flex items-stretch gap-3 rounded-xl border bg-card p-3"
+          [class.border-primary]="isCurrent(slot)"
+          [class.border-border]="!isCurrent(slot)"
+          [class.opacity-60]="isPast(slot) && !isCurrent(slot)"
+          [attr.aria-current]="isCurrent(slot) ? 'time' : null"
+        >
+          <div class="w-20 shrink-0 text-sm">
+            <p class="font-semibold text-foreground">{{ slot.period.name }}</p>
+            <p class="text-xs text-muted-foreground">
+              {{ slot.period.start }}–{{ slot.period.end }}
+            </p>
+          </div>
+          <div class="min-w-0 flex-1 rounded-md px-3 py-1.5" [class]="subjectClass(slot)">
+            <p
+              class="truncate font-semibold"
+              [class.text-foreground]="slot.entry"
+              [class.text-muted-foreground]="!slot.entry"
+            >
+              {{ title(slot) }}
+            </p>
+            @if (detail(slot)) {
+              <p class="truncate text-xs text-muted-foreground">{{ detail(slot) }}</p>
+            }
+          </div>
+          @if (isCurrent(slot)) {
+            <span class="self-center text-xs font-semibold uppercase text-primary">Now</span>
+          }
+        </li>
+      } @else {
+        <li
+          class="rounded-lg bg-muted px-3 py-1.5 text-center text-xs font-medium uppercase tracking-widest text-muted-foreground"
+          [class.text-primary]="isCurrent(slot)"
+        >
+          {{ slot.period.name }} · {{ slot.period.start }}–{{ slot.period.end }}
+        </li>
+      }
+    }
+  </ol>
+}

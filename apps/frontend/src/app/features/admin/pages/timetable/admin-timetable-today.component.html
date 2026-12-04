@@ -1,0 +1,59 @@
+<div class="mx-auto max-w-2xl space-y-5">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-foreground">Today</h1>
+      @if (data(); as today) {
+        <p class="text-sm text-muted-foreground">
+          {{ heading() }} · {{ today.day.label }}, {{ today.date }} · {{ today.now }}
+        </p>
+      }
+    </div>
+    <a hlmBtn variant="outline" size="sm" routerLink="/admin/timetable" class="print:hidden">
+      <svg lucideCalendarDays [size]="14" aria-hidden="true"></svg>
+      <span>Full week</span>
+    </a>
+  </div>
+
+  @if (isAdmin()) {
+    <div class="w-full sm:w-72 print:hidden">
+      <hlm-select
+        [value]="target()"
+        (valueChange)="setTarget($event)"
+        placeholder="Class or teacher"
+      >
+        <hlm-select-trigger size="sm" class="w-full" aria-label="Class or teacher">
+          <span class="truncate">{{ targetText() }}</span>
+        </hlm-select-trigger>
+        <hlm-select-content *hlmSelectPortal>
+          @for (section of options()?.sections ?? []; track section.id) {
+            <hlm-select-item [value]="'section:' + section.id">{{ section.label }}</hlm-select-item>
+          }
+          @for (teacher of options()?.teachers ?? []; track teacher.id) {
+            <hlm-select-item [value]="'teacher:' + teacher.id">{{ teacher.name }}</hlm-select-item>
+          }
+        </hlm-select-content>
+      </hlm-select>
+    </div>
+  }
+
+  @if (error()) {
+    <div hlmAlert variant="destructive">
+      <h4 hlmAlertTitle>Timetable unavailable</h4>
+      <p hlmAlertDescription>{{ error() }}</p>
+    </div>
+  }
+
+  @if (data(); as today) {
+    @if (!today.timetable) {
+      <p
+        class="rounded-xl border border-border bg-card p-6 text-center text-sm text-muted-foreground"
+      >
+        No timetable has been published yet.
+      </p>
+    } @else {
+      <app-timetable-today [data]="today" />
+    }
+  } @else if (!error()) {
+    <p class="text-sm text-muted-foreground">Loading…</p>
+  }
+</div>
