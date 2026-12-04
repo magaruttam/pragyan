@@ -70,7 +70,7 @@ export class ActivitiesComponent {
     this.pickStudentLifePhoto(
       ['student-life', 'student life', 'life', 'activities', 'sports'],
       0,
-      '/assets/images/sports.webp',
+      '/assets/images/image6.jpeg',
       this.lang.pick(
         'Students enjoying active games and school life at Pragyan Paathshala',
         'प्रज्ञान पाठशालामा सक्रिय खेल र विद्यालय जीवनको आनन्द लिँदै विद्यार्थीहरू',
@@ -82,7 +82,7 @@ export class ActivitiesComponent {
     this.pickStudentLifePhoto(
       ['student-life', 'student life', 'life', 'classroom'],
       1,
-      '/assets/images/learning-together.webp',
+      '/assets/images/image3.jpeg',
       this.lang.pick(
         'Students working together happily in a classroom',
         'कक्षाकोठामा खुशीसाथ सँगै काम गरिरहेका विद्यार्थीहरू',
@@ -94,7 +94,7 @@ export class ActivitiesComponent {
     this.pickStudentLifePhoto(
       ['sports', 'games', 'student-life', 'student life'],
       0,
-      '/assets/images/sports.webp',
+      '/assets/images/image6.jpeg',
       this.lang.pick(
         'Students running together with a ball outdoors',
         'बाहिर बल लिएर सँगै दौडिरहेका विद्यार्थीहरू',
@@ -106,7 +106,7 @@ export class ActivitiesComponent {
     this.pickStudentLifePhoto(
       ['sports', 'outdoor', 'student-life', 'student life'],
       1,
-      '/assets/images/outdoor.webp',
+      '/assets/images/image4.jpeg',
       this.lang.pick(
         'Students enjoying outdoor physical activity',
         'बाहिरी शारीरिक गतिविधिमा रमाइरहेका विद्यार्थीहरू',
@@ -118,7 +118,7 @@ export class ActivitiesComponent {
     this.pickStudentLifePhoto(
       ['art', 'arts', 'creativity', 'student-life', 'student life'],
       0,
-      '/assets/images/art.webp',
+      '/assets/images/image5.jpeg',
       this.lang.pick('Child painting with bright colors', 'चम्किला रङहरूले चित्र बनाउँदै बालबालिका'),
     ),
   );
@@ -127,7 +127,7 @@ export class ActivitiesComponent {
     this.pickStudentLifePhoto(
       ['art', 'arts', 'early', 'student-life', 'student life'],
       1,
-      '/assets/images/early-learning.webp',
+      '/assets/images/image1.jpeg',
       this.lang.pick(
         'Children creating and exploring together',
         'सँगै सिर्जना र अन्वेषण गरिरहेका बालबालिकाहरू',
@@ -139,7 +139,7 @@ export class ActivitiesComponent {
     this.pickStudentLifePhoto(
       ['outdoor', 'activities', 'student-life', 'student life'],
       2,
-      '/assets/images/outdoor.webp',
+      '/assets/images/image4.jpeg',
       this.lang.pick(
         'Students observing plants and learning outdoors',
         'बाहिर बोटबिरुवा अवलोकन गर्दै र सिक्दै गरेका विद्यार्थीहरू',
@@ -151,7 +151,7 @@ export class ActivitiesComponent {
     this.pickStudentLifePhoto(
       ['events', 'celebration', 'student-life', 'student life'],
       0,
-      '/assets/images/classroom.webp',
+      '/assets/images/image2.jpeg',
       this.lang.pick(
         'Students participating together in school programs',
         'विद्यालय कार्यक्रममा सँगै सहभागी विद्यार्थीहरू',
@@ -163,7 +163,7 @@ export class ActivitiesComponent {
     this.pickStudentLifePhoto(
       ['events', 'celebration', 'art', 'student-life', 'student life'],
       1,
-      '/assets/images/art.webp',
+      '/assets/images/image5.jpeg',
       this.lang.pick('Creative cultural expression', 'सिर्जनात्मक सांस्कृतिक अभिव्यक्ति'),
     ),
   );
@@ -172,7 +172,7 @@ export class ActivitiesComponent {
     this.pickStudentLifePhoto(
       ['events', 'celebration', 'student-life', 'student life'],
       2,
-      '/assets/images/learning-together.webp',
+      '/assets/images/image3.jpeg',
       this.lang.pick('Students sharing happy school memories', 'खुसीका विद्यालय सम्झनाहरू साट्दै विद्यार्थीहरू'),
     ),
   );
@@ -181,7 +181,7 @@ export class ActivitiesComponent {
     this.pickStudentLifePhoto(
       ['student-life', 'student life', 'early', 'learning'],
       3,
-      '/assets/images/early-learning.webp',
+      '/assets/images/image1.jpeg',
       this.lang.pick(
         'Warm interaction between teacher and students',
         'शिक्षक र विद्यार्थीहरूबीचको न्यानो अन्तरक्रिया',
@@ -194,7 +194,7 @@ export class ActivitiesComponent {
       ...this.pickStudentLifePhoto(
         ['student-life', 'student life', 'sports', 'events'],
         0,
-        '/assets/images/sports.webp',
+        '/assets/images/image6.jpeg',
         this.lang.pick(
           'Children playing and running together outdoors',
           'बाहिर सँगै खेल्दै र दौडँदै गरेका बालबालिकाहरू',
@@ -207,7 +207,7 @@ export class ActivitiesComponent {
       ...this.pickStudentLifePhoto(
         ['student-life', 'student life', 'art', 'events'],
         1,
-        '/assets/images/art.webp',
+        '/assets/images/image5.jpeg',
         this.lang.pick('Student painting with bright colors', 'चम्किला रङहरूले चित्र बनाउँदै विद्यार्थी'),
       ),
       caption: this.lang.pick('Creative Arts & Expression', 'सिर्जनात्मक कला र अभिव्यक्ति'),
@@ -217,7 +217,7 @@ export class ActivitiesComponent {
       ...this.pickStudentLifePhoto(
         ['student-life', 'student life', 'activities', 'events'],
         2,
-        '/assets/images/learning-together.webp',
+        '/assets/images/image3.jpeg',
         this.lang.pick(
           'Students collaborating on a hands-on project',
           'व्यावहारिक परियोजनामा सहकार्य गरिरहेका विद्यार्थीहरू',
@@ -230,7 +230,7 @@ export class ActivitiesComponent {
       ...this.pickStudentLifePhoto(
         ['student-life', 'student life', 'early', 'events'],
         3,
-        '/assets/images/early-learning.webp',
+        '/assets/images/image1.jpeg',
         this.lang.pick(
           'Teacher guiding young learners with wooden blocks',
           'काठका ब्लकहरू प्रयोग गरी साना सिकारुहरूलाई मार्गदर्शन गर्दै शिक्षक',
@@ -243,7 +243,7 @@ export class ActivitiesComponent {
       ...this.pickStudentLifePhoto(
         ['student-life', 'student life', 'outdoor', 'events'],
         4,
-        '/assets/images/outdoor.webp',
+        '/assets/images/image4.jpeg',
         this.lang.pick('Students exploring nature outdoors', 'बाहिर प्रकृति अन्वेषण गरिरहेका विद्यार्थीहरू'),
       ),
       caption: this.lang.pick('Outdoor Discovery', 'बाहिरी खोज'),

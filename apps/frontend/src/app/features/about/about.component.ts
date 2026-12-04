@@ -165,7 +165,7 @@ export class AboutComponent {
 
   protected readonly environmentPhotos = computed<EnvironmentPhoto[]>(() => [
     {
-      src: '/assets/images/classroom.webp',
+      src: '/assets/images/image2.jpeg',
       alt: this.lang.pick(
         'Students learning together at a classroom desk',
         'कक्षाकोठाको डेस्कमा सँगै सिकिरहेका विद्यार्थीहरू',
@@ -174,7 +174,7 @@ export class AboutComponent {
       spanClass: 'md:col-span-2 md:row-span-2 min-h-[260px] md:min-h-[400px]',
     },
     {
-      src: '/assets/images/art.webp',
+      src: '/assets/images/image5.jpeg',
       alt: this.lang.pick(
         'Student painting with bright colors during creative arts',
         'सिर्जनात्मक कला कक्षामा चम्किला रङहरूले चित्र बनाउँदै विद्यार्थी',
@@ -183,7 +183,7 @@ export class AboutComponent {
       spanClass: 'min-h-[200px]',
     },
     {
-      src: '/assets/images/early-learning.webp',
+      src: '/assets/images/image1.jpeg',
       alt: this.lang.pick(
         'Teacher interacting with young students during hands-on activities',
         'व्यावहारिक गतिविधिमा साना विद्यार्थीहरूसँग शिक्षकको अन्तरक्रिया',
@@ -192,7 +192,7 @@ export class AboutComponent {
       spanClass: 'min-h-[200px]',
     },
     {
-      src: '/assets/images/sports.webp',
+      src: '/assets/images/image6.jpeg',
       alt: this.lang.pick(
         'Students participating in outdoor sports activities',
         'बाहिरी खेलकुद गतिविधिमा सहभागी विद्यार्थीहरू',
@@ -201,7 +201,7 @@ export class AboutComponent {
       spanClass: 'min-h-[200px]',
     },
     {
-      src: '/assets/images/outdoor.webp',
+      src: '/assets/images/image4.jpeg',
       alt: this.lang.pick(
         'Students exploring nature together outdoors',
         'बाहिर प्रकृति सँगै अवलोकन गरिरहेका विद्यार्थीहरू',

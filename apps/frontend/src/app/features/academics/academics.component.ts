@@ -201,7 +201,7 @@ export class AcademicsComponent {
     this.pickAcademicPhoto(
       ['academic', 'academics', 'learning', 'classroom', 'school'],
       0,
-      '/assets/images/classroom.webp',
+      '/assets/images/image2.jpeg',
       this.lang.pick(
         'Students learning together in a Pragyan Paathshala classroom',
         'प्रज्ञान पाठशालाको कक्षाकोठामा सँगै सिकिरहेका विद्यार्थीहरू',
@@ -213,7 +213,7 @@ export class AcademicsComponent {
     this.pickAcademicPhoto(
       ['academic', 'academics', 'learning', 'early', 'teaching'],
       1,
-      '/assets/images/early-learning.webp',
+      '/assets/images/image1.jpeg',
       this.lang.pick(
         'Students exploring hands-on materials with a teacher',
         'शिक्षकसँग व्यावहारिक सामग्रीहरू अन्वेषण गर्दै विद्यार्थीहरू',
@@ -225,7 +225,7 @@ export class AcademicsComponent {
     this.pickAcademicPhoto(
       ['academic', 'academics', 'secondary', 'science', 'classroom'],
       2,
-      '/assets/images/classroom.webp',
+      '/assets/images/image2.jpeg',
       this.lang.pick(
         'Students focused on learning in a Pragyan Paathshala classroom',
         'प्रज्ञान पाठशालाको कक्षाकोठामा सिकाइमा केन्द्रित विद्यार्थीहरू',

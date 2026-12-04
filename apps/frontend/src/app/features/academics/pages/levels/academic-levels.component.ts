@@ -54,7 +54,7 @@ export class AcademicLevelsComponent {
       step: '01',
       title: this.lang.pick('Early Childhood Education', 'प्रारम्भिक बाल्यकाल शिक्षा'),
       grades: 'EL1 – EL2',
-      image: '/assets/images/early-learning.webp',
+      image: '/assets/images/image1.jpeg',
       alt: this.lang.pick(
         'Teacher guiding young learners in early childhood classroom',
         'प्रारम्भिक बाल्यकाल कक्षाकोठामा साना सिकारुहरूलाई मार्गदर्शन गर्दै शिक्षक',
@@ -111,7 +111,7 @@ export class AcademicLevelsComponent {
       step: '02',
       title: this.lang.pick('Basic Level', 'आधारभूत तह'),
       grades: this.lang.pick('Class 1–8', 'कक्षा १–८'),
-      image: '/assets/images/classroom.webp',
+      image: '/assets/images/image2.jpeg',
       alt: this.lang.pick(
         'Basic Level students learning together in classroom',
         'कक्षाकोठामा सँगै सिकिरहेका आधारभूत तहका विद्यार्थीहरू',
@@ -172,7 +172,7 @@ export class AcademicLevelsComponent {
       step: '03',
       title: this.lang.pick('Secondary Level', 'माध्यमिक तह'),
       grades: this.lang.pick('Grades 9–10', 'कक्षा ९–१०'),
-      image: '/assets/images/outdoor.webp',
+      image: '/assets/images/image4.jpeg',
       alt: this.lang.pick(
         'Secondary students engaged in practical learning',
         'व्यावहारिक सिकाइमा संलग्न माध्यमिक तहका विद्यार्थीहरू',

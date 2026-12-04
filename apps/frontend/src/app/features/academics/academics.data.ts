@@ -70,7 +70,7 @@ export const ACADEMIC_LEVELS: AcademicLevelItem[] = [
       'Communication',
       'Foundational learning',
     ],
-    image: '/assets/images/early-learning.webp',
+    image: '/assets/images/image1.jpeg',
     alt: 'Young children exploring wooden learning materials with a teacher',
   },
   {
@@ -89,7 +89,7 @@ export const ACADEMIC_LEVELS: AcademicLevelItem[] = [
       'Critical thinking',
       'Independent learning',
     ],
-    image: '/assets/images/learning-together.webp',
+    image: '/assets/images/image3.jpeg',
     alt: 'Children working together on a classroom learning activity',
   },
   {
@@ -108,7 +108,7 @@ export const ACADEMIC_LEVELS: AcademicLevelItem[] = [
       'Critical thinking',
       'SEE preparation',
     ],
-    image: '/assets/images/classroom.webp',
+    image: '/assets/images/image2.jpeg',
     alt: 'Students collaborating at a desk in a Pragyan Paathshala classroom',
     highlight: true,
   },
@@ -196,7 +196,7 @@ export const STUDENT_ACTIVITIES: AcademicActivityItem[] = [
     description:
       'Encourage students to explore ideas, work on projects, develop creativity, and apply knowledge.',
     icon: LucideLightbulb,
-    image: '/assets/images/learning-together.webp',
+    image: '/assets/images/image3.jpeg',
     alt: 'Students collaborating on a handmade learning project',
   },
   {
@@ -209,7 +209,7 @@ export const STUDENT_ACTIVITIES: AcademicActivityItem[] = [
     title: 'Creative Learning',
     description: 'Encourage imagination, creativity, exploration, and expression.',
     icon: LucidePalette,
-    image: '/assets/images/art.webp',
+    image: '/assets/images/image5.jpeg',
     alt: 'Child painting with bright colors during a creative session',
   },
   {
@@ -223,7 +223,7 @@ export const STUDENT_ACTIVITIES: AcademicActivityItem[] = [
     description:
       'Encourage teamwork, cooperation, communication, and shared learning experiences.',
     icon: LucideUsers,
-    image: '/assets/images/sports.webp',
+    image: '/assets/images/image6.jpeg',
     alt: 'Children participating in group activities outdoors',
   },
   {
@@ -236,31 +236,31 @@ export const STUDENT_ACTIVITIES: AcademicActivityItem[] = [
 
 export const ENVIRONMENT_GALLERY: AcademicGalleryPhoto[] = [
   {
-    src: '/assets/images/learning-together.webp',
+    src: '/assets/images/image3.jpeg',
     alt: 'Students working together on a classroom project',
     caption: 'Classroom Learning & Collaboration',
     spanClass: 'md:col-span-2 md:row-span-2 min-h-[260px] md:min-h-[410px]',
   },
   {
-    src: '/assets/images/early-learning.webp',
+    src: '/assets/images/image1.jpeg',
     alt: 'Teacher interacting closely with young learners',
     caption: 'Teacher–Student Interaction',
     spanClass: 'min-h-[195px]',
   },
   {
-    src: '/assets/images/classroom.webp',
+    src: '/assets/images/image2.jpeg',
     alt: 'Students reading and discussing together at a desk',
     caption: 'Reading & Guided Study',
     spanClass: 'min-h-[195px]',
   },
   {
-    src: '/assets/images/art.webp',
+    src: '/assets/images/image5.jpeg',
     alt: 'Student engaged in practical creative work',
     caption: 'Practical & Creative Activities',
     spanClass: 'min-h-[195px]',
   },
   {
-    src: '/assets/images/sports.webp',
+    src: '/assets/images/image6.jpeg',
     alt: 'Students enjoying outdoor activities together',
     caption: 'Active School Life',
     spanClass: 'min-h-[195px]',

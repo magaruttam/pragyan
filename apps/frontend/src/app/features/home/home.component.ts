@@ -282,15 +282,15 @@ export class HomeComponent {
 
   private readonly defaultHeroSlides = [
     {
-      src: '/assets/images/learning-together.webp',
+      src: '/assets/images/image3.jpeg',
       alt: 'Pragyan Paathshala students collaborating and learning together in a supportive classroom',
     },
     {
-      src: '/assets/images/classroom.webp',
+      src: '/assets/images/image2.jpeg',
       alt: 'Students engaged in interactive classroom learning at Pragyan Paathshala',
     },
     {
-      src: '/assets/images/outdoor.webp',
+      src: '/assets/images/image4.jpeg',
       alt: 'Children exploring and discovering outdoors at Pragyan Paathshala',
     },
   ];
@@ -480,7 +480,7 @@ export class HomeComponent {
     this.pickSectionPhoto(
       ['campus', 'welcome', 'school', 'classroom', 'academic'],
       0,
-      '/assets/images/learning-together.webp',
+      '/assets/images/image3.jpeg',
       'Students learning and working together at Pragyan Paathshala',
     ),
   );
@@ -489,7 +489,7 @@ export class HomeComponent {
     this.pickSectionPhoto(
       ['learning', 'early', 'teaching', 'classroom', 'academic'],
       1,
-      '/assets/images/early-learning.webp',
+      '/assets/images/image1.jpeg',
       'Teacher guiding young learners at Pragyan Paathshala',
     ),
   );
@@ -504,7 +504,7 @@ export class HomeComponent {
       ...this.pickSectionPhoto(
         ['sports', 'games', 'athletics', 'physical'],
         0,
-        '/assets/images/sports.webp',
+        '/assets/images/image6.jpeg',
         this.lang.pick('Students playing outdoor sports together', 'विद्यार्थीहरू सँगै बाहिरी खेल खेल्दै'),
       ),
     },
@@ -517,7 +517,7 @@ export class HomeComponent {
       ...this.pickSectionPhoto(
         ['art', 'arts', 'creativity', 'cultural', 'music'],
         1,
-        '/assets/images/art.webp',
+        '/assets/images/image5.jpeg',
         this.lang.pick('Student painting with bright colors', 'चम्किला रङहरूले चित्र बनाउँदै विद्यार्थी'),
       ),
     },
@@ -530,7 +530,7 @@ export class HomeComponent {
       ...this.pickSectionPhoto(
         ['science', 'lab', 'academic', 'learning', 'practical'],
         2,
-        '/assets/images/outdoor.webp',
+        '/assets/images/image4.jpeg',
         this.lang.pick('Students observing nature outdoors', 'बाहिर प्रकृतिको अवलोकन गर्दै विद्यार्थीहरू'),
       ),
     },
@@ -543,7 +543,7 @@ export class HomeComponent {
       ...this.pickSectionPhoto(
         ['events', 'celebration', 'activities', 'extracurricular', 'clubs'],
         3,
-        '/assets/images/learning-together.webp',
+        '/assets/images/image3.jpeg',
         this.lang.pick('Students collaborating on a group activity', 'सामूहिक क्रियाकलापमा सहकार्य गर्दै विद्यार्थीहरू'),
       ),
     },
@@ -563,7 +563,7 @@ export class HomeComponent {
       ...this.pickSectionPhoto(
         ['classroom', 'campus', 'academic'],
         0,
-        '/assets/images/classroom.webp',
+        '/assets/images/image2.jpeg',
         this.lang.pick('Students learning together in a classroom', 'कक्षाकोठामा सँगै सिक्दै विद्यार्थीहरू'),
       ),
       caption: this.lang.pick('Classroom Collaboration', 'कक्षाकोठा सहकार्य'),
@@ -573,7 +573,7 @@ export class HomeComponent {
       ...this.pickSectionPhoto(
         ['art', 'arts', 'creativity', 'cultural'],
         1,
-        '/assets/images/art.webp',
+        '/assets/images/image5.jpeg',
         this.lang.pick('Creative arts activity', 'सिर्जनशील कला गतिविधि'),
       ),
       caption: this.lang.pick('Creative Expression', 'सिर्जनशील अभिव्यक्ति'),
@@ -583,7 +583,7 @@ export class HomeComponent {
       ...this.pickSectionPhoto(
         ['sports', 'games', 'athletics'],
         2,
-        '/assets/images/sports.webp',
+        '/assets/images/image6.jpeg',
         this.lang.pick('Students playing outdoors', 'बाहिर खेल्दै विद्यार्थीहरू'),
       ),
       caption: this.lang.pick('Sports & Play', 'खेलकुद र मनोरञ्जन'),
@@ -593,7 +593,7 @@ export class HomeComponent {
       ...this.pickSectionPhoto(
         ['early', 'learning', 'teaching'],
         3,
-        '/assets/images/early-learning.webp',
+        '/assets/images/image1.jpeg',
         this.lang.pick('Teacher guiding young learners', 'साना विद्यार्थीहरूलाई मार्गदर्शन गर्दै शिक्षक'),
       ),
       caption: this.lang.pick('Caring Guidance', 'स्नेहपूर्ण मार्गदर्शन'),
@@ -603,7 +603,7 @@ export class HomeComponent {
       ...this.pickSectionPhoto(
         ['events', 'celebration', 'outdoor', 'activities'],
         4,
-        '/assets/images/outdoor.webp',
+        '/assets/images/image4.jpeg',
         this.lang.pick('Outdoor discovery', 'बाहिरी अन्वेषण'),
       ),
       caption: this.lang.pick('Outdoor Discovery', 'बाहिरी अन्वेषण'),

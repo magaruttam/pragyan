@@ -175,7 +175,7 @@ export class AchievementShowcaseComponent {
                 category: (item.category || 'Academic Excellence') as StudentAchievement['category'],
                 description: item.description || '',
                 details: item.description || '',
-                image: mappedImages[0]?.url || '/assets/images/learning-together.webp',
+                image: mappedImages[0]?.url || '/assets/images/image3.jpeg',
                 alt: mappedImages[0]?.alt || item.title,
                 images: mappedImages,
                 date: item.achievementDate || item.competitionName || undefined,
