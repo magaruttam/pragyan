@@ -781,6 +781,14 @@ html.dark #mainContent .ui-alert-info {
   background-color: color-mix(in oklab, var(--primary) 6%, transparent);
 }
 
+/* Wide grids scroll inside their own box: their width must not stretch the page. */
+.tt-grid-wrap,
+.tt-scroll {
+  contain: inline-size;
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+}
+
 @media print {
   @page {
     size: A4 landscape;
