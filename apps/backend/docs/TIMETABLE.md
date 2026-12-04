@@ -28,6 +28,18 @@ In short: **Setup is the plan. The Editor turns the plan into a week. Timetable 
 
 The five timetable tables are `periods`, `rooms`, `timetables`, `timetable_entries` and `subject_allocations`. The rest already existed and are only linked to.
 
+![Timetable ER diagram](./timetable-er.svg)
+
+**How to read it**
+- **Pink tables** are new for the timetable; **blue tables** already existed.
+- **Lines** run from a foreign key (the crow's foot, "many") to the table it points at (the double bar, "one").
+- **The dashed line** is optional: a lesson's room may be empty.
+- **Left side, "the week":** `timetable_entries`, one row per lesson.
+- **Right side, "the plan":** `subject_allocations`, one row per class and subject.
+
+<details>
+<summary>Same diagram as Mermaid source</summary>
+
 ```mermaid
 erDiagram
     classes ||--o{ sections : "has"
@@ -124,7 +136,8 @@ erDiagram
     }
 ```
 
-> The diagram is in Mermaid. It renders on GitHub, and in VS Code with a Mermaid preview extension. If it doesn't render for you, the simple version below shows the same links.
+</details>
+
 
 ```
                        classes
