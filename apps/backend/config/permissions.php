@@ -105,6 +105,10 @@ return [
         'timetable.view' => 'View published class and own teaching timetables',
         'timetable.manage' => 'Manage bell schedule, timetable versions, entries and subject allocations',
 
+        'assignments.view' => 'View assignments: own as a teacher, own section as a student',
+        'assignments.manage' => 'Set, edit, publish and close assignments, and grade submissions',
+        'assignments.submit' => 'Hand in work for own assignments',
+
         'settings.view' => 'View school settings',
         'settings.manage' => 'Update school details, branding and academic defaults',
     ],
@@ -123,6 +127,7 @@ return [
             'complaints.view', 'complaints.create',
             'documents.view',
             'timetable.view',
+            'assignments.view', 'assignments.manage',
         ],
 
         'student' => [
@@ -130,6 +135,7 @@ return [
             'complaints.view', 'complaints.create',
             'documents.view',
             'timetable.view',
+            'assignments.view', 'assignments.submit',
         ],
 
     ],

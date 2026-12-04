@@ -23,6 +23,8 @@ use App\Http\Controllers\Admin\TimetableController;
 use App\Http\Controllers\Admin\TimetableEntryController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WebsiteSettingsController;
+use App\Http\Controllers\AssignmentController;
+use App\Http\Controllers\AssignmentSubmissionController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordController;
@@ -107,6 +109,28 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
         Route::get('/timetable/today', [TimetableViewController::class, 'today']);
         Route::get('/timetable/options', [TimetableViewController::class, 'options']);
     });
+
+    // Assignments (role rules enforced in the controllers)
+    Route::middleware('can:assignments.view')->group(function (): void {
+        Route::get('/assignments', [AssignmentController::class, 'index']);
+        Route::get('/assignments/{assignment}', [AssignmentController::class, 'show'])->whereNumber('assignment');
+    });
+
+    Route::middleware('can:assignments.manage')->group(function (): void {
+        Route::get('/assignments/options', [AssignmentController::class, 'options']);
+        Route::post('/assignments', [AssignmentController::class, 'store']);
+        Route::put('/assignments/{assignment}', [AssignmentController::class, 'update'])->whereNumber('assignment');
+        Route::delete('/assignments/{assignment}', [AssignmentController::class, 'destroy'])->whereNumber('assignment');
+        Route::post('/assignments/{assignment}/publish', [AssignmentController::class, 'publish'])->whereNumber('assignment');
+        Route::post('/assignments/{assignment}/close', [AssignmentController::class, 'close'])->whereNumber('assignment');
+        Route::post('/assignments/{assignment}/reopen', [AssignmentController::class, 'reopen'])->whereNumber('assignment');
+        Route::get('/assignments/{assignment}/submissions', [AssignmentSubmissionController::class, 'index'])->whereNumber('assignment');
+        Route::put('/assignments/{assignment}/submissions/{submission}', [AssignmentSubmissionController::class, 'grade'])->whereNumber(['assignment', 'submission']);
+    });
+
+    Route::post('/assignments/{assignment}/submission', [AssignmentSubmissionController::class, 'submit'])
+        ->whereNumber('assignment')
+        ->middleware('can:assignments.submit');
 
     // Timetable administration (admin only)
     Route::prefix('admin')->middleware('can:timetable.manage')->group(function (): void {

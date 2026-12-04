@@ -35,6 +35,7 @@ These documents describe the application **as it exists on disk**. They are impl
 | 17 | [`PUBLIC_WEBSITE_CONTENT_SPEC.md`](./PUBLIC_WEBSITE_CONTENT_SPEC.md) *(created in Stage D1)* | 19-page public-website content specification: common capabilities, permissions concepts, page matrix, verified route inventory and the `/academics` split/redirect requirements, D1-O1…O10 decision context |
 | 18 | [`PUBLIC_WEBSITE_LAUNCH_READINESS.md`](./PUBLIC_WEBSITE_LAUNCH_READINESS.md) *(Phase 5A operating guide)* | Proposed editorial responsibility matrix, content workflow, scheduling, privacy, deployment, and backup/restore readiness checklist; it does not configure or claim a production launch |
 | 19 | [`TIMETABLE.md`](./TIMETABLE.md) *(timetable module, 2026-12-04)* | How the timetable works: screens, ER diagram of `periods` / `rooms` / `timetables` / `timetable_entries` / `subject_allocations`, clash rules, role access, API and code locations |
+| 20 | [`ASSIGNMENTS.md`](./ASSIGNMENTS.md) *(assignments module, 2026-12-04)* | How homework works: one assignment per section, per-student rows in `assignment_students`, hand-ins with files, grading, role access, API and code locations |
 
 ---
 

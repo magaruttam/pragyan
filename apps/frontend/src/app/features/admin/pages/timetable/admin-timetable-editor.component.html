@@ -247,7 +247,7 @@
             <hlm-select
               formControlName="subjectId"
               placeholder="Choose a subject"
-              (valueChange)="onSubjectChange()"
+              (valueChange)="onSubjectChange($event)"
             >
               <hlm-select-trigger class="w-full" aria-label="Subject">
                 <span class="truncate">{{ cellSubjectText() }}</span>

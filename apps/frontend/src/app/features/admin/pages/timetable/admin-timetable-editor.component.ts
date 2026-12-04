@@ -220,17 +220,20 @@ export class AdminTimetableEditorComponent {
     this.loadAvailability();
   }
 
-  protected onSubjectChange(): void {
+  /**
+   * The select emits valueChange before it updates the form control, so use the emitted value
+   * instead of reading the control (which would still hold the previous subject).
+   */
+  protected onSubjectChange(value: unknown): void {
     this.form.controls.teacherId.setValue('');
-    this.loadAvailability();
+    this.loadAvailability(typeof value === 'string' ? value : String(value ?? ''));
   }
 
-  private loadAvailability(): void {
+  private loadAvailability(subjectId = this.form.controls.subjectId.value): void {
     const cell = this.cell();
     if (!cell) {
       return;
     }
-    const subjectId = this.form.controls.subjectId.value;
     this.api
       .available(+this.timetableId(), {
         sectionId: +this.sectionId(),

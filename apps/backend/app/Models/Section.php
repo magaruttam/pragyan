@@ -48,6 +48,11 @@ class Section extends Model
         return $this->hasMany(SubjectAllocation::class);
     }
 
+    public function assignments(): HasMany
+    {
+        return $this->hasMany(Assignment::class);
+    }
+
     /**
      * Short label such as "Class 9-B".
      */

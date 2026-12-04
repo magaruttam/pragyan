@@ -96,6 +96,27 @@ const ttView = {
   entries: ttEntries,
 };
 
+const assignment = {
+  id: 1,
+  title: 'Fractions practice',
+  description: 'Solve exercise 4.2, questions 1 to 10.',
+  status: 'published',
+  dueAt: '2026-01-02T11:15:00Z',
+  overdue: false,
+  totalMarks: 20,
+  publishedAt: '2025-12-28T08:00:00Z',
+  classId: 1,
+  sectionId: 1,
+  section: ttSection.label,
+  subjectId: 1,
+  subject: 'Mathematics',
+  teacherId: 1,
+  teacher: 'Ram Sharma',
+  attachments: [],
+  createdAt: '2025-12-28T08:00:00Z',
+  counts: { students: 2, submitted: 1, graded: 1 },
+};
+
 const responses: Record<string, unknown> = {
   '/api/timetable/options': {
     role: 'admin',
@@ -150,6 +171,52 @@ const responses: Record<string, unknown> = {
       teacher: ttTeachers[i].name,
       periodsPerWeek: 6,
     })),
+  },
+  '/api/assignments': { assignments: [assignment] },
+  '/api/assignments/options': {
+    options: [
+      {
+        sectionId: 1,
+        section: ttSection.label,
+        subjectId: 1,
+        subject: 'Mathematics',
+        teacherId: 1,
+        teacher: 'Ram Sharma',
+      },
+    ],
+  },
+  '/api/assignments/1': { assignment },
+  '/api/assignments/1/submissions': {
+    submissions: [
+      {
+        id: 1,
+        studentId: 1,
+        student: 'Aarav Shrestha',
+        rollNo: '1',
+        status: 'graded',
+        late: false,
+        answerText: '1. 3/4',
+        submittedAt: '2025-12-30T10:00:00Z',
+        marksObtained: 17,
+        feedback: 'Well done.',
+        gradedAt: '2025-12-31T09:00:00Z',
+        files: [],
+      },
+      {
+        id: 2,
+        studentId: 2,
+        student: 'Sita Gurung',
+        rollNo: '2',
+        status: 'pending',
+        late: false,
+        answerText: '',
+        submittedAt: null,
+        marksObtained: null,
+        feedback: '',
+        gradedAt: null,
+        files: [],
+      },
+    ],
   },
   '/api/me': { user },
   '/api/public/homepage': { heroSlides: [] },

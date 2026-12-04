@@ -173,6 +173,38 @@ export const ADMIN_ROUTES: Routes = [
           ),
       },
       {
+        path: 'assignments',
+        data: { roles: ALL_ROLES },
+        loadComponent: () =>
+          import('./pages/assignments/admin-assignments.component').then(
+            (m) => m.AdminAssignmentsComponent,
+          ),
+      },
+      {
+        path: 'assignments/new',
+        data: { roles: ['teacher'] },
+        loadComponent: () =>
+          import('./pages/assignments/admin-assignment-form.component').then(
+            (m) => m.AdminAssignmentFormComponent,
+          ),
+      },
+      {
+        path: 'assignments/:id',
+        data: { roles: ALL_ROLES },
+        loadComponent: () =>
+          import('./pages/assignments/admin-assignment-detail.component').then(
+            (m) => m.AdminAssignmentDetailComponent,
+          ),
+      },
+      {
+        path: 'assignments/:id/edit',
+        data: { roles: ['teacher'] },
+        loadComponent: () =>
+          import('./pages/assignments/admin-assignment-form.component').then(
+            (m) => m.AdminAssignmentFormComponent,
+          ),
+      },
+      {
         path: 'timetable-editor',
         loadComponent: () =>
           import('./pages/timetable/admin-timetable-editor.component').then(
