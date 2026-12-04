@@ -66,9 +66,8 @@ export class AdminClassesComponent {
   protected readonly teachers = this.data.teachers;
 
   protected readonly levelOptions = [
-    'Pre-Primary',
-    'Primary',
-    'Lower Secondary',
+    'Early Childhood',
+    'Basic',
     'Secondary',
   ];
 

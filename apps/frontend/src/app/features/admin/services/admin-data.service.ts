@@ -127,9 +127,8 @@ export class AdminDataService {
   });
 
   readonly classOptions = signal<string[]>([
-    'Nursery',
-    'LKG',
-    'UKG',
+    'EL1',
+    'EL2',
     'Class 1',
     'Class 2',
     'Class 3',

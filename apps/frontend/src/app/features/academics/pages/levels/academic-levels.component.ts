@@ -53,7 +53,7 @@ export class AcademicLevelsComponent {
       id: 'early-childhood',
       step: '01',
       title: this.lang.pick('Early Childhood Education', 'प्रारम्भिक बाल्यकाल शिक्षा'),
-      grades: this.lang.pick('Nursery, LKG and UKG', 'नर्सरी, एलकेजी र युकेजी'),
+      grades: 'EL1 – EL2',
       image: '/assets/images/early-learning.webp',
       alt: this.lang.pick(
         'Teacher guiding young learners in early childhood classroom',
@@ -102,33 +102,33 @@ export class AcademicLevelsComponent {
         'कथा सत्र, चित्रकला, बिल्डिङ ब्लक, सामूहिक खेल र निर्देशित बाहिरी खेल।',
       ),
       learningOutcomes: this.lang.pick(
-        'Children develop confidence, friendly social skills, curiosity, and readiness for primary school learning.',
-        'बालबालिकाले आत्मविश्वास, मैत्रीपूर्ण सामाजिक सीप, जिज्ञासा र प्राथमिक विद्यालय सिकाइको तयारी विकास गर्दछन्।',
+        'Children develop confidence, friendly social skills, curiosity, and readiness for Basic Level learning.',
+        'बालबालिकाले आत्मविश्वास, मैत्रीपूर्ण सामाजिक सीप, जिज्ञासा र आधारभूत तहको सिकाइको तयारी विकास गर्दछन्।',
       ),
     },
     {
-      id: 'primary',
+      id: 'basic-level',
       step: '02',
-      title: this.lang.pick('Primary Level', 'प्राथमिक तह'),
-      grades: this.lang.pick('Grades 1–5', 'कक्षा १–५'),
+      title: this.lang.pick('Basic Level', 'आधारभूत तह'),
+      grades: this.lang.pick('Class 1–8', 'कक्षा १–८'),
       image: '/assets/images/classroom.webp',
       alt: this.lang.pick(
-        'Primary students learning together in classroom',
-        'कक्षाकोठामा सँगै सिकिरहेका प्राथमिक तहका विद्यार्थीहरू',
+        'Basic Level students learning together in classroom',
+        'कक्षाकोठामा सँगै सिकिरहेका आधारभूत तहका विद्यार्थीहरू',
       ),
       shortDescription: this.lang.pick(
-        'Our primary education program focuses on developing essential academic skills and a genuine interest in learning. Students strengthen their understanding of core subjects while engaging in creative activities, classroom discussions, practical learning and collaborative experiences.',
-        'हाम्रो प्राथमिक शिक्षा कार्यक्रमले आवश्यक शैक्षिक सीप र सिकाइप्रति वास्तविक रुचि विकास गर्नमा ध्यान केन्द्रित गर्दछ। विद्यार्थीहरूले सिर्जनात्मक गतिविधि, कक्षाकोठा छलफल, व्यावहारिक सिकाइ र सहकार्यात्मक अनुभवहरूमा संलग्न हुँदै मुख्य विषयहरूको बुझाइ सुदृढ गर्दछन्।',
+        'Our Basic Level program runs from Class 1 to 8. In the early grades, students build essential literacy, numeracy and a genuine interest in learning through creative activities, classroom discussions and practical work. In the upper grades, they explore subjects in greater depth and learn to think independently, analyze information and solve problems.',
+        'हाम्रो आधारभूत तह कार्यक्रम कक्षा १ देखि ८ सम्म सञ्चालन हुन्छ। सुरुका कक्षाहरूमा विद्यार्थीहरूले सिर्जनात्मक गतिविधि, कक्षाकोठा छलफल र व्यावहारिक कार्यमार्फत आवश्यक साक्षरता, गणनात्मक सीप र सिकाइप्रति वास्तविक रुचि विकास गर्दछन्। माथिल्ला कक्षाहरूमा उनीहरूले विषयहरूलाई अझ गहिराइमा अन्वेषण गर्दै स्वतन्त्र रूपमा सोच्ने, जानकारी विश्लेषण गर्ने र समस्या समाधान गर्ने क्षमता विकास गर्दछन्।',
       ),
       highlights: [
         this.lang.pick('Literacy and numeracy development', 'साक्षरता र गणनात्मक विकास'),
-        this.lang.pick('Core subject learning', 'मुख्य विषयको सिकाइ'),
-        this.lang.pick('Creative and practical activities', 'सिर्जनात्मक र व्यावहारिक गतिविधि'),
-        this.lang.pick('Confidence and learning habits', 'आत्मविश्वास र सिकाइ बानी'),
+        this.lang.pick('Deeper subject understanding', 'गहिरो विषयगत बुझाइ'),
+        this.lang.pick('Critical and analytical thinking', 'समालोचनात्मक र विश्लेषणात्मक सोच'),
+        this.lang.pick('Project-based and collaborative learning', 'परियोजना-आधारित र सहकार्यात्मक सिकाइ'),
       ],
       introduction: this.lang.pick(
-        'The Primary Level builds strong academic foundations while keeping learning interactive and enjoyable so students develop steady study habits and curiosity.',
-        'प्राथमिक तहले सिकाइलाई अन्तरक्रियात्मक र रमाइलो राख्दै बलियो शैक्षिक आधार निर्माण गर्दछ, जसले विद्यार्थीहरूमा नियमित अध्ययन बानी र जिज्ञासा विकास गर्दछ।',
+        'The Basic Level builds strong academic foundations in the early grades and, as learners move toward Class 8, guides them to deeper conceptual understanding, independent thinking, and teamwork.',
+        'आधारभूत तहले सुरुका कक्षाहरूमा बलियो शैक्षिक आधार निर्माण गर्दछ र सिकारुहरू कक्षा ८ तर्फ अघि बढ्दै जाँदा उनीहरूलाई गहिरो अवधारणात्मक बुझाइ, स्वतन्त्र सोच र सामूहिक कार्यतर्फ मार्गदर्शन गर्दछ।',
       ),
       objectives: [
         this.lang.pick(
@@ -140,59 +140,6 @@ export class AcademicLevelsComponent {
           'कक्षामा जिज्ञासा, प्रश्न सोध्ने बानी र स्पष्ट अभिव्यक्तिलाई प्रोत्साहन गर्ने',
         ),
         this.lang.pick(
-          'Foster teamwork, discipline, and positive everyday learning habits',
-          'सामूहिक कार्य, अनुशासन र दैनिक सकारात्मक सिकाइ बानीको विकास गर्ने',
-        ),
-      ],
-      teachingApproach: this.lang.pick(
-        'Structured classroom instruction combined with interactive discussions, visual aids, and hands-on activities.',
-        'अन्तरक्रियात्मक छलफल, दृश्य सामग्री र व्यावहारिक गतिविधिहरूसहितको व्यवस्थित कक्षाकोठा शिक्षण।',
-      ),
-      learningAreas: [
-        this.lang.pick('English & Nepali languages', 'अंग्रेजी र नेपाली भाषा'),
-        this.lang.pick('Mathematics & logical thinking', 'गणित र तार्किक सोच'),
-        this.lang.pick('Science & our surroundings', 'विज्ञान र हाम्रो सेरोफेरो'),
-        this.lang.pick('Social studies, arts & physical education', 'सामाजिक अध्ययन, कला र शारीरिक शिक्षा'),
-      ],
-      studentActivities: this.lang.pick(
-        'Classroom presentations, creative writing, group projects, drawing, and outdoor games.',
-        'कक्षाकोठा प्रस्तुतीकरण, सिर्जनात्मक लेखन, सामूहिक परियोजना, चित्रकला र बाहिरी खेलहरू।',
-      ),
-      learningOutcomes: this.lang.pick(
-        'Students gain solid literacy and numeracy foundations, active classroom confidence, and a love for learning.',
-        'विद्यार्थीहरूले बलियो साक्षरता र गणनात्मक आधार, सक्रिय कक्षाकोठा आत्मविश्वास र सिकाइप्रतिको प्रेम प्राप्त गर्दछन्।',
-      ),
-    },
-    {
-      id: 'lower-secondary',
-      step: '03',
-      title: this.lang.pick('Lower Secondary Level', 'निम्न माध्यमिक तह'),
-      grades: this.lang.pick('Grades 6–8', 'कक्षा ६–८'),
-      image: '/assets/images/learning-together.webp',
-      alt: this.lang.pick(
-        'Students collaborating on a practical classroom project',
-        'व्यावहारिक कक्षाकोठा परियोजनामा सहकार्य गरिरहेका विद्यार्थीहरू',
-      ),
-      shortDescription: this.lang.pick(
-        'At the lower secondary level, students explore subjects in greater depth and develop the ability to think independently, analyze information and solve problems. We encourage active participation, teamwork, practical understanding and responsible learning habits to support their academic and personal growth.',
-        'निम्न माध्यमिक तहमा विद्यार्थीहरूले विषयहरूलाई अझ गहिराइमा अन्वेषण गर्दछन् र स्वतन्त्र रूपमा सोच्ने, जानकारी विश्लेषण गर्ने तथा समस्या समाधान गर्ने क्षमता विकास गर्दछन्। हामी शैक्षिक र व्यक्तिगत विकासका लागि सक्रिय सहभागिता, सामूहिक कार्य, व्यावहारिक बुझाइ र जिम्मेवार सिकाइ बानीलाई प्रोत्साहन गर्दछौं।',
-      ),
-      highlights: [
-        this.lang.pick('Deeper subject understanding', 'गहिरो विषयगत बुझाइ'),
-        this.lang.pick('Critical and analytical thinking', 'समालोचनात्मक र विश्लेषणात्मक सोच'),
-        this.lang.pick('Project-based and collaborative learning', 'परियोजना-आधारित र सहकार्यात्मक सिकाइ'),
-        this.lang.pick('Personal responsibility and leadership', 'व्यक्तिगत जिम्मेवारी र नेतृत्व'),
-      ],
-      introduction: this.lang.pick(
-        'As learners transition into upper basic grades, our Lower Secondary program guides them toward deeper conceptual understanding, independent thinking, and teamwork.',
-        'सिकारुहरू माथिल्लो आधारभूत कक्षामा प्रवेश गर्दा, हाम्रो निम्न माध्यमिक कार्यक्रमले उनीहरूलाई गहिरो अवधारणात्मक बुझाइ, स्वतन्त्र सोच र सामूहिक कार्यतर्फ मार्गदर्शन गर्दछ।',
-      ),
-      objectives: [
-        this.lang.pick(
-          'Deepen understanding across core academic subjects',
-          'मुख्य शैक्षिक विषयहरूमा बुझाइ अझ गहिरो बनाउने',
-        ),
-        this.lang.pick(
           'Develop analytical reasoning, problem-solving, and research habits',
           'विश्लेषणात्मक तर्क, समस्या समाधान र अध्ययन-अनुसन्धान बानी विकास गर्ने',
         ),
@@ -202,27 +149,27 @@ export class AcademicLevelsComponent {
         ),
       ],
       teachingApproach: this.lang.pick(
-        'Concept-focused lessons paired with project-based tasks, practical demonstrations, and collaborative group work.',
-        'परियोजना-आधारित कार्य, व्यावहारिक प्रदर्शन र सहकार्यात्मक समूह कार्यसहितको अवधारणा-केन्द्रित पाठ।',
+        'Structured classroom instruction with interactive discussions, visual aids, and hands-on activities, moving toward concept-focused lessons and project-based group work in the upper grades.',
+        'अन्तरक्रियात्मक छलफल, दृश्य सामग्री र व्यावहारिक गतिविधिसहितको व्यवस्थित कक्षाकोठा शिक्षण, जुन माथिल्ला कक्षाहरूमा अवधारणा-केन्द्रित पाठ र परियोजना-आधारित समूह कार्यतर्फ अघि बढ्छ।',
       ),
       learningAreas: [
-        this.lang.pick('Languages & communication', 'भाषा र सञ्चार'),
+        this.lang.pick('English & Nepali languages', 'अंग्रेजी र नेपाली भाषा'),
         this.lang.pick('Mathematics & problem solving', 'गणित र समस्या समाधान'),
         this.lang.pick('Science & practical inquiry', 'विज्ञान र व्यावहारिक खोज'),
-        this.lang.pick('Social studies, computer & co-curricular learning', 'सामाजिक अध्ययन, कम्प्युटर र सह-पाठ्यक्रम सिकाइ'),
+        this.lang.pick('Social studies, computer, arts & physical education', 'सामाजिक अध्ययन, कम्प्युटर, कला र शारीरिक शिक्षा'),
       ],
       studentActivities: this.lang.pick(
-        'Model making, group projects, classroom discussions, sports, and club activities.',
-        'मोडेल निर्माण, सामूहिक परियोजना, कक्षाकोठा छलफल, खेलकुद र क्लब गतिविधिहरू।',
+        'Classroom presentations, creative writing, drawing, model making, group projects, sports, and club activities.',
+        'कक्षाकोठा प्रस्तुतीकरण, सिर्जनात्मक लेखन, चित्रकला, मोडेल निर्माण, सामूहिक परियोजना, खेलकुद र क्लब गतिविधिहरू।',
       ),
       learningOutcomes: this.lang.pick(
-        'Students become more independent, analytical learners prepared for the academic rigor of secondary school.',
-        'विद्यार्थीहरू माध्यमिक विद्यालयको शैक्षिक गहिराइका लागि तयार, अझ आत्मनिर्भर र विश्लेषणात्मक सिकारु बन्दछन्।',
+        'Students gain solid literacy and numeracy foundations and grow into independent, analytical learners ready for secondary school.',
+        'विद्यार्थीहरूले बलियो साक्षरता र गणनात्मक आधार प्राप्त गर्दै माध्यमिक विद्यालयका लागि तयार, आत्मनिर्भर र विश्लेषणात्मक सिकारु बन्दछन्।',
       ),
     },
     {
       id: 'secondary',
-      step: '04',
+      step: '03',
       title: this.lang.pick('Secondary Level', 'माध्यमिक तह'),
       grades: this.lang.pick('Grades 9–10', 'कक्षा ९–१०'),
       image: '/assets/images/outdoor.webp',

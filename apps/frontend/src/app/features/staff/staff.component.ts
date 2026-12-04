@@ -30,7 +30,7 @@ export class StaffComponent {
       name: this.lang.pick('Sita Sharma', 'सीता शर्मा'),
       role: this.lang.pick('Principal & Academic Lead', 'प्रधानाध्यापक तथा शैक्षिक प्रमुख'),
       department: this.lang.pick('Leadership', 'नेतृत्व'),
-      grades: this.lang.pick('Nursery – Grade 8', 'नर्सरी – कक्षा ८'),
+      grades: this.lang.pick('EL1 – Class 8', 'EL1 – कक्षा ८'),
       bio: this.lang.pick(
         'Guides curriculum planning, teacher mentoring, and a supportive, child-friendly school culture.',
         'पाठ्यक्रम योजना, शिक्षक मार्गदर्शन र सहयोगी तथा बालमैत्री विद्यालय संस्कृतिको नेतृत्व गर्नुहुन्छ।',
@@ -44,8 +44,8 @@ export class StaffComponent {
     {
       name: this.lang.pick('Ramesh Adhikari', 'रमेश अधिकारी'),
       role: this.lang.pick('Mathematics & Science Teacher', 'गणित तथा विज्ञान शिक्षक'),
-      department: this.lang.pick('Primary & Middle', 'प्राथमिक तथा आधारभूत'),
-      grades: this.lang.pick('Grades 4 – 8', 'कक्षा ४ – ८'),
+      department: this.lang.pick('Basic Level', 'आधारभूत तह'),
+      grades: this.lang.pick('Class 4 – 8', 'कक्षा ४ – ८'),
       bio: this.lang.pick(
         'Encourages practical inquiry, problem-solving, and hands-on experiments in everyday learning.',
         'दैनिक सिकाइमा प्रयोगात्मक खोजी, समस्या समाधान र व्यावहारिक अभ्यासलाई प्रोत्साहन गर्नुहुन्छ।',
@@ -60,7 +60,7 @@ export class StaffComponent {
       name: this.lang.pick('Anita Gurung', 'अनिता गुरुङ'),
       role: this.lang.pick('Early Childhood Educator', 'प्रारम्भिक बालशिक्षा शिक्षिका'),
       department: this.lang.pick('Early Childhood', 'प्रारम्भिक बालविकास'),
-      grades: this.lang.pick('Nursery – UKG', 'नर्सरी – यूकेजी'),
+      grades: 'EL1 – EL2',
       bio: this.lang.pick(
         'Creates warm, play-based routines where young learners explore, ask questions, and build confidence.',
         'साना विद्यार्थीहरूले खेल्दै सिक्ने, प्रश्न सोध्ने र आत्मविश्वास बढाउने न्यानो वातावरण सिर्जना गर्नुहुन्छ।',

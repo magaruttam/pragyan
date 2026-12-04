@@ -58,6 +58,7 @@ export const ACADEMIC_LEVELS: AcademicLevelItem[] = [
     id: 'early-childhood',
     step: '01',
     title: 'Early Childhood Education',
+    badge: 'EL1 – EL2',
     shortDescription:
       'Building curiosity, creativity, communication, social interaction, and foundational learning skills through age-appropriate experiences.',
     detailDescription:
@@ -73,44 +74,27 @@ export const ACADEMIC_LEVELS: AcademicLevelItem[] = [
     alt: 'Young children exploring wooden learning materials with a teacher',
   },
   {
-    id: 'primary-level',
+    id: 'basic-level',
     step: '02',
-    title: 'Primary Level',
+    title: 'Basic Level',
+    badge: 'Class 1–8',
     shortDescription:
-      'Developing strong foundations in literacy, numeracy, communication, creativity, problem-solving, and essential academic knowledge.',
+      'Building strong foundations in literacy and numeracy, then deepening understanding, independent thinking, and collaboration through Class 8.',
     detailDescription:
-      'The primary years play an important role in building a strong academic foundation. Learning experiences aim to develop literacy, numeracy, communication, creativity, problem-solving, and essential knowledge.',
+      'The Basic Level covers Class 1 to 8. In the early grades, learning builds literacy, numeracy, communication, creativity, and essential knowledge. In the upper grades, students deepen their understanding, explore ideas, think independently, and strengthen their academic and personal skills.',
     highlights: [
-      'Foundational knowledge',
       'Literacy and numeracy',
-      'Communication',
-      'Creativity',
-      'Positive learning habits',
+      'Communication and creativity',
+      'Deeper understanding',
+      'Critical thinking',
+      'Independent learning',
     ],
     image: '/assets/images/learning-together.webp',
     alt: 'Children working together on a classroom learning activity',
   },
   {
-    id: 'lower-secondary',
-    step: '03',
-    title: 'Lower Secondary Level',
-    shortDescription:
-      'Encouraging deeper understanding, independent thinking, exploration, collaboration, and academic and personal skill growth.',
-    detailDescription:
-      'Lower secondary education encourages students to deepen their understanding, explore ideas, develop independent thinking, and strengthen their academic and personal skills.',
-    highlights: [
-      'Deeper understanding',
-      'Critical thinking',
-      'Collaboration',
-      'Independent learning',
-      'Skill development',
-    ],
-    image: '/assets/images/outdoor.webp',
-    alt: 'Students exploring and learning together outdoors',
-  },
-  {
     id: 'secondary-level',
-    step: '04',
+    step: '03',
     title: 'Secondary Level',
     badge: 'Grades 9–10',
     shortDescription:

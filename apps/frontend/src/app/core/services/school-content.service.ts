@@ -333,7 +333,7 @@ export class SchoolContentService {
         {
           id: 'early-learning',
           title: 'Early Childhood Development',
-          grades: 'Nursery & early learning',
+          grades: 'EL1 – EL2',
           description:
             'Play and hands-on exploration give young children space to ask questions, try new things and build confidence at their own pace.',
           image: '/assets/images/early-learning.webp',
@@ -341,8 +341,8 @@ export class SchoolContentService {
         },
         {
           id: 'grades-1-8',
-          title: 'School Years',
-          grades: 'Grades 1–8',
+          title: 'Basic Level',
+          grades: 'Class 1–8',
           description:
             'As children grow, practical work and collaboration help them think creatively, take more responsibility and connect what they learn to daily life.',
           image: '/assets/images/classroom.webp',
@@ -353,7 +353,7 @@ export class SchoolContentService {
         {
           id: 'early-learning',
           title: 'पूर्व-बाल्यकाल विकास',
-          grades: 'नर्सरी र प्रारम्भिक सिकाइ',
+          grades: 'EL1 – EL2',
           description:
             'खेल र प्रयोगात्मक अन्वेषणले साना बालबालिकालाई प्रश्न सोध्न, नयाँ कुरा प्रयास गर्न र आफ्नै गतिमा आत्मविश्वास निर्माण गर्न सघाउँछ।',
           image: '/assets/images/early-learning.webp',
@@ -361,7 +361,7 @@ export class SchoolContentService {
         },
         {
           id: 'grades-1-8',
-          title: 'विद्यालय तह',
+          title: 'आधारभूत तह',
           grades: 'कक्षा १–८',
           description:
             'बालबालिका हुर्कंदै जाँदा प्रयोगात्मक कार्य र सहकार्यले उनीहरूलाई सिर्जनशील सोच्न, जिम्मेवारी लिन र सिकाइलाई दैनिक जीवनसँग जोड्न मद्दत गर्छ।',
@@ -374,21 +374,21 @@ export class SchoolContentService {
 
   readonly gradeOptions = computed<string[]>(() =>
     this.language.pick(
-      ['Nursery', 'Other early learning level (to confirm)', ...Array.from({ length: 8 }, (_, i) => `Grade ${i + 1}`)],
-      ['नर्सरी', 'अन्य प्रारम्भिक तह', ...Array.from({ length: 8 }, (_, i) => `कक्षा ${i + 1}`)],
+      ['EL1', 'EL2', ...Array.from({ length: 8 }, (_, i) => `Class ${i + 1}`)],
+      ['EL1', 'EL2', ...Array.from({ length: 8 }, (_, i) => `कक्षा ${i + 1}`)],
     ),
   );
 
   readonly quickLinks = computed<QuickLinkItem[]>(() =>
     this.language.pick(
       [
-        { title: 'Nursery to Grade 8', detail: 'Explore academics', to: '/academics', icon: LucideGraduationCap },
+        { title: 'EL1 to Class 8', detail: 'Explore academics', to: '/academics', icon: LucideGraduationCap },
         { title: 'Notice Board', detail: 'Information for families', to: '/notices', icon: LucideBell },
         { title: 'Admissions', detail: 'Start your inquiry', to: '/admissions', icon: LucideBookOpen },
         { title: 'Visit the school', detail: 'Find us in Surkhet', to: '/contact', icon: LucideMapPin },
       ],
       [
-        { title: 'नर्सरीदेखि कक्षा ८', detail: 'शैक्षिक कार्यक्रम हेर्नुहोस्', to: '/academics', icon: LucideGraduationCap },
+        { title: 'EL1 देखि कक्षा ८', detail: 'शैक्षिक कार्यक्रम हेर्नुहोस्', to: '/academics', icon: LucideGraduationCap },
         { title: 'सूचना पाटी', detail: 'अभिभावकका लागि जानकारी', to: '/notices', icon: LucideBell },
         { title: 'भर्ना', detail: 'भर्ना सोधपुछ सुरु गर्नुहोस्', to: '/admissions', icon: LucideBookOpen },
         { title: 'विद्यालय भ्रमण', detail: 'सुर्खेतमा हामीलाई भेट्नुहोस्', to: '/contact', icon: LucideMapPin },
