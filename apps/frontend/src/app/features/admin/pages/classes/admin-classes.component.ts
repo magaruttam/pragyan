@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { type Observable, of, switchMap } from 'rxjs';
 import {
   LucideBuilding2,
   LucideLayers,
@@ -65,6 +66,22 @@ export class AdminClassesComponent {
   protected readonly classGroups = this.data.classGroups;
   protected readonly teachers = this.data.teachers;
 
+  // Selects store ids; these turn the selected id back into its label for the trigger.
+  protected readonly classLabel = (value: unknown): string => {
+    const id = String(value ?? '');
+    if (!id) return 'All Classes';
+    return this.classGroups().find((g) => String(g.id) === id)?.className ?? '';
+  };
+
+  protected readonly teacherLabel = (value: unknown): string => {
+    const id = String(value ?? '');
+    const t = id ? this.teachers().find((x) => String(x.id) === id) : undefined;
+    return t ? `${t.firstName} ${t.lastName}` : 'Unassigned';
+  };
+
+  protected readonly statusLabel = (value: unknown): string =>
+    String(value) === 'false' ? 'Inactive' : 'Active';
+
   protected readonly levelOptions = [
     'Early Childhood',
     'Basic',
@@ -110,6 +127,8 @@ export class AdminClassesComponent {
 
   protected readonly sectionForm = this.fb.nonNullable.group({
     classId: ['', Validators.required],
+    // Only used when editing: the section's own class is renamed in place.
+    className: ['', Validators.maxLength(100)],
     sectionName: ['', [Validators.required, Validators.maxLength(50)]],
     roomNumber: [''],
     classTeacherId: [''],
@@ -149,8 +168,10 @@ export class AdminClassesComponent {
     this.editingSection.set(null);
     const defaultClassId =
       preselectedClassId ?? this.classGroups()[0]?.id ?? '';
+    this.setClassNameRequired(false);
     this.sectionForm.reset({
       classId: defaultClassId ? String(defaultClassId) : '',
+      className: '',
       sectionName: '',
       roomNumber: '',
       classTeacherId: '',
@@ -162,14 +183,25 @@ export class AdminClassesComponent {
   protected openEditSectionModal(item: AdminSchoolClass): void {
     this.formError.set(null);
     this.editingSection.set(item);
+    this.setClassNameRequired(true);
+    const group = this.classGroups().find((g) => g.id === item.classId);
     this.sectionForm.reset({
       classId: String(item.classId),
+      className: group?.className ?? item.name,
       sectionName: item.section,
       roomNumber: item.roomNumber ?? '',
       classTeacherId: item.classTeacherId ? String(item.classTeacherId) : '',
       isActive: item.isActive ? 'true' : 'false',
     });
     this.sectionModalOpen.set(true);
+  }
+
+  private setClassNameRequired(required: boolean): void {
+    const control = this.sectionForm.controls.className;
+    control.setValidators(
+      required ? [Validators.required, Validators.maxLength(100)] : Validators.maxLength(100),
+    );
+    control.updateValueAndValidity();
   }
 
   protected closeModals(): void {
@@ -252,7 +284,18 @@ export class AdminClassesComponent {
     };
 
     if (editing) {
-      this.data.updateSection(editing.id, payload).subscribe({
+      const group = this.classGroups().find((g) => g.id === editing.classId);
+      const newName = raw.className.trim();
+      const rename$: Observable<unknown> =
+        group && newName && newName !== group.className
+          ? this.data.updateClass(group.id, {
+              className: newName,
+              level: group.level,
+              isActive: group.isActive,
+            })
+          : of(null);
+
+      rename$.pipe(switchMap(() => this.data.updateSection(editing.id, payload))).subscribe({
         next: () => {
           this.saving.set(false);
           this.closeModals();

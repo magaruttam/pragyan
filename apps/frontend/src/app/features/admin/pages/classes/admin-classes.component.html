@@ -100,6 +100,7 @@
             [value]="classFilter()"
             (valueChange)="classFilter.set($any($event) ?? '')"
             placeholder="All Classes"
+            [itemToString]="classLabel"
           >
             <hlm-select-trigger size="sm" class="w-full">
               <hlm-select-value />
@@ -332,7 +333,7 @@
 
             <div>
               <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">Status</label>
-              <hlm-select formControlName="isActive" placeholder="Select status">
+              <hlm-select formControlName="isActive" placeholder="Select status" [itemToString]="statusLabel">
                 <hlm-select-trigger class="w-full">
                   <hlm-select-value />
                 </hlm-select-trigger>
@@ -378,7 +379,7 @@
                   <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
                     Class Teacher
                   </label>
-                  <hlm-select formControlName="classTeacherId" placeholder="Unassigned">
+                  <hlm-select formControlName="classTeacherId" placeholder="Unassigned" [itemToString]="teacherLabel">
                     <hlm-select-trigger class="w-full">
                       <hlm-select-value />
                     </hlm-select-trigger>
@@ -451,16 +452,27 @@
               <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
                 Class <span class="text-destructive">*</span>
               </label>
-              <hlm-select formControlName="classId" placeholder="Select class">
-                <hlm-select-trigger class="w-full">
-                  <hlm-select-value />
-                </hlm-select-trigger>
-                <hlm-select-content *hlmSelectPortal>
-                  @for (group of classGroups(); track group.id) {
-                    <hlm-select-item [value]="'' + group.id">{{ group.className }}</hlm-select-item>
-                  }
-                </hlm-select-content>
-              </hlm-select>
+              @if (editingSection()) {
+                <input
+                  hlmInput
+                  type="text"
+                  formControlName="className"
+                  required
+                  placeholder="e.g. Class 10"
+                  class="w-full"
+                />
+              } @else {
+                <hlm-select formControlName="classId" placeholder="Select class" [itemToString]="classLabel">
+                  <hlm-select-trigger class="w-full">
+                    <hlm-select-value />
+                  </hlm-select-trigger>
+                  <hlm-select-content *hlmSelectPortal>
+                    @for (group of classGroups(); track group.id) {
+                      <hlm-select-item [value]="'' + group.id">{{ group.className }}</hlm-select-item>
+                    }
+                  </hlm-select-content>
+                </hlm-select>
+              }
             </div>
 
             <div>
@@ -494,7 +506,7 @@
               <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
                 Class Teacher
               </label>
-              <hlm-select formControlName="classTeacherId" placeholder="Unassigned">
+              <hlm-select formControlName="classTeacherId" placeholder="Unassigned" [itemToString]="teacherLabel">
                 <hlm-select-trigger class="w-full">
                   <hlm-select-value />
                 </hlm-select-trigger>
@@ -511,7 +523,7 @@
 
             <div class="sm:col-span-2">
               <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">Status</label>
-              <hlm-select formControlName="isActive" placeholder="Select status">
+              <hlm-select formControlName="isActive" placeholder="Select status" [itemToString]="statusLabel">
                 <hlm-select-trigger class="w-full">
                   <hlm-select-value />
                 </hlm-select-trigger>
