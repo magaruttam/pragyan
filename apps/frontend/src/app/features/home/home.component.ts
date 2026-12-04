@@ -24,7 +24,9 @@ import {
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { animate } from 'motion';
+import type { SchoolUpdate } from '../../core/models/school.models';
 import { LanguageService } from '../../core/services/language.service';
+import { NoticeService } from '../../core/services/notice.service';
 import { SchoolContentService } from '../../core/services/school-content.service';
 import { AchievementShowcaseComponent } from '../../shared/components/achievement-showcase/achievement-showcase.component';
 import { ActionLinkComponent } from '../../shared/components/action-link/action-link.component';
@@ -58,6 +60,7 @@ export class HomeComponent {
   protected readonly content = inject(SchoolContentService);
   protected readonly lang = inject(LanguageService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly notices = inject(NoticeService);
   private readonly hostRef = inject(ElementRef<HTMLElement>);
   private readonly platformId = inject(PLATFORM_ID);
   private gsapCtx: gsap.Context | null = null;
@@ -306,6 +309,13 @@ export class HomeComponent {
 
   constructor() {
     this.content.loadHomepage();
+    this.notices.getNotices(1).subscribe({
+      next: (result) => {
+        this.topNotices.set(result.items.slice(0, 4));
+        this.noticesLoaded.set(true);
+      },
+      error: () => this.noticesLoaded.set(true),
+    });
     effect(() => {
       const cards = this.testimonialCards();
       this.activeTestimonial();
@@ -468,7 +478,9 @@ export class HomeComponent {
     document.getElementById('home-about')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  protected readonly topNotices = computed(() => this.content.noticeUpdates().slice(0, 4));
+  /** Latest official notices from the backend. */
+  protected readonly topNotices = signal<SchoolUpdate[]>([]);
+  protected readonly noticesLoaded = signal(false);
   protected readonly upcomingEvents = computed(() =>
     this.content.eventUpdates().filter((item) => !item.sample).slice(0, 3),
   );

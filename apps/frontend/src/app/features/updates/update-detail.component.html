@@ -3,7 +3,7 @@
     [label]="sectionLabel()"
     [title]="item.title"
     [description]="item.summary"
-    [image]="{ src: item.image, alt: '' }"
+    [image]="item.image ? { src: item.image, alt: '' } : undefined"
   />
 
   <article
@@ -28,9 +28,31 @@
       </div>
     }
 
-    <p class="text-[#53627a]">{{ item.body }}</p>
+    <p class="text-[#53627a] whitespace-pre-line [overflow-wrap:anywhere]">{{ item.body }}</p>
+
+    @if (item.attachments?.length) {
+      <h2 class="mt-2 text-base font-bold">{{ lang.pick('Attached files', 'संलग्न फाइलहरू') }}</h2>
+      <ul class="border border-[var(--line)] rounded-[13px] bg-white divide-y divide-[var(--line)]">
+        @for (file of item.attachments; track file.url) {
+          <li>
+            <a
+              class="flex items-center gap-3 px-4 py-[13px] text-sm text-[var(--blue-deep)] font-semibold transition-colors duration-180 hover:bg-[var(--blue-light)]"
+              [href]="file.url"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg class="shrink-0" lucideFileText [size]="18" aria-hidden="true"></svg>
+              <span class="min-w-0 flex-1 [overflow-wrap:anywhere]">{{ file.name }}</span>
+              @if (fileSize(file.size)) {
+                <small class="shrink-0 text-[11px] text-[var(--muted-ink)] font-normal">{{ fileSize(file.size) }}</small>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    }
   </article>
-} @else {
+} @else if (article() === null) {
   <app-not-found />
 }
   

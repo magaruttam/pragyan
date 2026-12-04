@@ -607,36 +607,6 @@ export class SchoolContentService {
       sample: true,
     },
     {
-      kind: 'notices',
-      slug: 'school-notice',
-      category: 'School schedule',
-      title: 'Term schedules and holidays',
-      image: '/assets/images/image2.jpeg',
-      summary: 'A space for school-approved notices and important reminders.',
-      body: 'This example shows where families will be able to find school notices. No dates, schedule changes or instructions have been published here.',
-      sample: true,
-    },
-    {
-      kind: 'notices',
-      slug: 'admission-updates',
-      category: 'Admissions',
-      title: 'Admission updates',
-      image: '/assets/images/image1.jpeg',
-      summary: 'A space for confirmed admission information and announcements.',
-      body: 'Admissions information, including timelines and any requirements, must be confirmed by the school. This example is not an announcement that admissions are open.',
-      sample: true,
-    },
-    {
-      kind: 'notices',
-      slug: 'examination-notices',
-      category: 'Academics',
-      title: 'Examination information',
-      image: '/assets/images/image2.jpeg',
-      summary: 'A placeholder for examination schedules and guidance for families.',
-      body: 'No examination dates or instructions have been published. This is a sample notice only.',
-      sample: true,
-    },
-    {
       kind: 'events',
       slug: 'school-activities',
       category: 'Events',
@@ -653,7 +623,6 @@ export class SchoolContentService {
 
   readonly newsUpdates = computed(() => this.updates().filter((u) => u.kind === 'news'));
   readonly eventUpdates = computed(() => this.updates().filter((u) => u.kind === 'events'));
-  readonly noticeUpdates = computed(() => this.updates().filter((u) => u.kind === 'notices'));
 
   getUpdateByKindAndSlug$(kind: string, slug: string) {
     return this.updates$.pipe(
@@ -691,6 +660,8 @@ export class SchoolContentService {
         };
         const prefixTitle = path.startsWith('/gallery/')
           ? 'Gallery Album'
+          : path.startsWith('/notices/')
+            ? 'Notice'
           : path.startsWith('/teachers/')
             ? 'Teacher Profile'
             : undefined;

@@ -642,7 +642,13 @@
         </div>
 
         <div class="mt-4 flex-1">
-          <app-notice-list [items]="topNotices()" />
+          @if (topNotices().length > 0) {
+            <app-notice-list [items]="topNotices()" />
+          } @else if (noticesLoaded()) {
+            <p class="text-sm text-[var(--muted-ink)]">
+              {{ lang.pick('No notices have been published yet.', 'हालसम्म कुनै सूचना प्रकाशित गरिएको छैन।') }}
+            </p>
+          }
         </div>
       </div>
     </div>

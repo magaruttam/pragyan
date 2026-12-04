@@ -117,6 +117,22 @@ const assignment = {
   counts: { students: 2, submitted: 1, graded: 1 },
 };
 
+const publicNotice = {
+  id: 1,
+  title: 'Sample notice for visual tests',
+  content: 'This text only exists in the visual test fixtures.\nIt is not a real school notice.',
+  created_at: '2025-12-30T08:00:00Z',
+  attachments: [
+    {
+      id: 1,
+      file_name: 'sample-notice.pdf',
+      mime_type: 'application/pdf',
+      file_size: 245000,
+      url: '#',
+    },
+  ],
+};
+
 const responses: Record<string, unknown> = {
   '/api/timetable/options': {
     role: 'admin',
@@ -220,6 +236,10 @@ const responses: Record<string, unknown> = {
   },
   '/api/me': { user },
   '/api/public/homepage': { heroSlides: [] },
+  '/api/public/notices': {
+    notices: { current_page: 1, last_page: 1, data: [publicNotice] },
+  },
+  '/api/public/notices/1': { notice: publicNotice },
   '/api/admin/dashboard': { badges: { helpdesk: 0, complaints: 0 }, stats: [] },
   '/api/admin/students': { students: [student], classes: [], academicYears: [] },
   '/api/admin/students/1': { student },

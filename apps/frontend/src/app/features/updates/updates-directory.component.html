@@ -20,13 +20,13 @@
     }
   </nav>
 
-  @if (!hasOfficialItems()) {
+  @if (!isNotices() && !hasOfficialItems()) {
     <p class="mb-4 text-[13px] text-[var(--muted-ink)]">
       {{ lang.pick('No official ' + kind() + ' have been published here. The entries below are sample content.', 'यहाँ हालसम्म कुनै आधिकारिक ' + kindLabel() + ' प्रकाशित गरिएका छैनन्। तलका विवरणहरू नमुना सामग्री हुन्।') }}
     </p>
   }
 
-  @if (items().length > 1) {
+  @if (!isNotices() && items().length > 1) {
     <app-filters
       [categories]="categories()"
       [label]="lang.pick('Filter ' + kind() + ' by category', 'वर्ग अनुसार ' + kindLabel() + ' छान्नुहोस्')"
@@ -35,8 +35,39 @@
     />
   }
 
-  @if (kind() === 'notices') {
-    <app-notice-list [items]="visibleItems()" />
+  @if (isNotices()) {
+    @if (noticeItems().length > 0) {
+      <app-notice-list [items]="noticeItems()" />
+    }
+
+    @if (noticesLoading()) {
+      <p class="mt-4 text-[13px] text-[var(--muted-ink)]" role="status">
+        {{ lang.pick('Loading notices…', 'सूचनाहरू लोड हुँदैछन्…') }}
+      </p>
+    } @else if (noticesError()) {
+      <p class="mt-4 text-[13px] text-[var(--muted-ink)]" role="alert">
+        {{ lang.pick('Notices could not be loaded right now.', 'अहिले सूचनाहरू लोड गर्न सकिएन।') }}
+        <button
+          type="button"
+          class="ml-1 font-bold text-[var(--blue-deep)] underline underline-offset-4"
+          (click)="loadNotices(noticePage() > 0 ? noticePage() + 1 : 1)"
+        >
+          {{ lang.pick('Try again', 'फेरि प्रयास गर्नुहोस्') }}
+        </button>
+      </p>
+    } @else if (noticeItems().length === 0) {
+      <p class="text-[13px] text-[var(--muted-ink)]">
+        {{ lang.pick('No notices have been published yet.', 'हालसम्म कुनै सूचना प्रकाशित गरिएको छैन।') }}
+      </p>
+    } @else if (noticesHasMore()) {
+      <button
+        type="button"
+        class="mt-4 px-4 py-2 border border-[var(--line)] rounded-full text-[13px] font-semibold text-[var(--blue-deep)] bg-white transition-colors duration-150 hover:border-[var(--blue)]"
+        (click)="loadNotices(noticePage() + 1)"
+      >
+        {{ lang.pick('Show older notices', 'पुराना सूचनाहरू हेर्नुहोस्') }}
+      </button>
+    }
   } @else {
     <div class="grid grid-cols-1 min-[461px]:grid-cols-2 min-[961px]:grid-cols-3 gap-4">
       @for (item of visibleItems(); track item.slug) {
