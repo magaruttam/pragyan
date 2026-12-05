@@ -2,38 +2,40 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
     public function up(): void
     {
-        $fkNames = collect(DB::select(
-            "SELECT CONSTRAINT_NAME FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'notices' AND CONSTRAINT_TYPE = 'FOREIGN KEY'"
-        ))->pluck('CONSTRAINT_NAME')->all();
+        $foreignKeys = collect(Schema::getForeignKeys('notices'));
 
-        Schema::table('notices', function (Blueprint $table) use ($fkNames): void {
-            if (in_array('notices_published_revision_id_foreign', $fkNames, true)) {
+        $hasForeignKey = function (string $column, string $name) use ($foreignKeys): bool {
+            return $foreignKeys->contains(function (array $foreignKey) use ($column, $name): bool {
+                return $foreignKey['name'] === $name
+                    || ($foreignKey['name'] === null && in_array($column, $foreignKey['columns'], true));
+            });
+        };
+
+        Schema::table('notices', function (Blueprint $table) use ($hasForeignKey): void {
+            if ($hasForeignKey('published_revision_id', 'notices_published_revision_id_foreign')) {
                 $table->dropForeign(['published_revision_id']);
             }
-            if (in_array('notices_scheduled_revision_id_foreign', $fkNames, true)) {
+            if ($hasForeignKey('scheduled_revision_id', 'notices_scheduled_revision_id_foreign')) {
                 $table->dropForeign(['scheduled_revision_id']);
             }
-            if (in_array('notices_created_by_foreign', $fkNames, true)) {
+            if ($hasForeignKey('created_by', 'notices_created_by_foreign')) {
                 $table->dropForeign(['created_by']);
             }
-            if (in_array('notices_updated_by_foreign', $fkNames, true)) {
+            if ($hasForeignKey('updated_by', 'notices_updated_by_foreign')) {
                 $table->dropForeign(['updated_by']);
             }
-            if (in_array('notices_published_by_foreign', $fkNames, true)) {
+            if ($hasForeignKey('published_by', 'notices_published_by_foreign')) {
                 $table->dropForeign(['published_by']);
             }
         });
 
-        $indexNames = collect(DB::select(
-            "SELECT DISTINCT INDEX_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'notices'"
-        ))->pluck('INDEX_NAME')->all();
+        $indexNames = collect(Schema::getIndexes('notices'))->pluck('name')->all();
 
         Schema::table('notices', function (Blueprint $table) use ($indexNames): void {
             if (in_array('notices_slug_unique', $indexNames, true)) {
