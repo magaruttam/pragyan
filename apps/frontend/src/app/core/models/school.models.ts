@@ -68,6 +68,8 @@ export interface SchoolUpdate {
   body: string;
   date?: { gregorian: string; bikramSambat?: string };
   sample: boolean;
+  /** Files attached to an official notice. */
+  attachments?: { name: string; url: string; size: number | null }[];
 }
 
 export interface QuickLinkItem {

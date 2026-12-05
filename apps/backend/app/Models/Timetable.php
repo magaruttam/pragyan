@@ -2,34 +2,45 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * A timetable version for one academic year (draft, published or archived).
+ */
 class Timetable extends Model
 {
     use HasFactory;
 
+    public const STATUS_DRAFT = 'draft';
+
+    public const STATUS_PUBLISHED = 'published';
+
+    public const STATUS_ARCHIVED = 'archived';
+
+    /** @var array<int, string> */
+    public const STATUSES = [self::STATUS_DRAFT, self::STATUS_PUBLISHED, self::STATUS_ARCHIVED];
+
     protected $fillable = [
-        'school_class_id',
-        'day',
-        'period',
-        'time_slot',
-        'subject_id',
-        'teacher_id',
+        'academic_year',
+        'name',
+        'status',
     ];
 
-    public function schoolClass()
+    public function entries(): HasMany
     {
-        return $this->belongsTo(SchoolClass::class, 'school_class_id');
+        return $this->hasMany(TimetableEntry::class);
     }
 
-    public function subject()
+    public function scopePublished(Builder $query): Builder
     {
-        return $this->belongsTo(Subject::class);
+        return $query->where('status', self::STATUS_PUBLISHED);
     }
 
-    public function teacher()
+    public function isPublished(): bool
     {
-        return $this->belongsTo(Teacher::class);
+        return $this->status === self::STATUS_PUBLISHED;
     }
 }

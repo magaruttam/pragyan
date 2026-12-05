@@ -1,20 +1,20 @@
 <app-page-intro
-  label="Gallery"
-  title="Campus life in pictures"
-  description="Explore moments from classrooms, celebrations, field visits and student life at Pragyan Paathshala."
+  [label]="lang.pick('Gallery', 'ग्यालरी')"
+  [title]="lang.pick('Campus life in pictures', 'तस्बिरमा विद्यालय जीवन')"
+  [description]="lang.pick('Explore moments from classrooms, celebrations, field visits and student life at Pragyan Paathshala.', 'प्रज्ञान पाठशालाका कक्षाकोठा, उत्सव, शैक्षिक भ्रमण र विद्यार्थी जीवनका पलहरू अवलोकन गर्नुहोस्।')"
 />
 
 <section
   class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] pt-6 pb-10"
-  aria-label="Browse photo gallery albums"
+  [attr.aria-label]="lang.pick('Browse photo gallery albums', 'फोटो ग्यालरी एल्बमहरू हेर्नुहोस्')"
 >
   <header class="mb-7 flex flex-col gap-3 border-b border-[var(--line)] pb-5 sm:flex-row sm:items-end sm:justify-between">
     <div class="max-w-2xl">
       <h1 class="text-2xl sm:text-[1.75rem] font-bold leading-tight tracking-[-0.02em] text-[var(--navy)]">
-        Photo Albums
+        {{ lang.pick('Photo Albums', 'फोटो एल्बमहरू') }}
       </h1>
       <p class="mt-1.5 text-sm sm:text-[15px] leading-relaxed text-[var(--muted-ink)]">
-        Moments from our classrooms, celebrations, and student life at Pragyan Paathshala.
+        {{ lang.pick('Moments from our classrooms, celebrations, and student life at Pragyan Paathshala.', 'प्रज्ञान पाठशालाका कक्षाकोठा, उत्सव र विद्यार्थी जीवनका पलहरू।') }}
       </p>
     </div>
     @if (!loading() && !error() && totalAlbums() > 0) {
@@ -23,9 +23,9 @@
       >
         <svg lucideImages [size]="15" aria-hidden="true"></svg>
         <span>
-          {{ totalAlbums() }} {{ totalAlbums() === 1 ? 'Album' : 'Albums' }}
+          {{ totalAlbums() }} {{ totalAlbums() === 1 ? lang.pick('Album', 'एल्बम') : lang.pick('Albums', 'एल्बमहरू') }}
           @if (lastPage() > 1) {
-            &middot; Page {{ currentPage() }} of {{ lastPage() }}
+            &middot; {{ lang.pick('Page', 'पृष्ठ') }} {{ currentPage() }} {{ lang.pick('of', '/') }} {{ lastPage() }}
           }
         </span>
       </div>
@@ -35,7 +35,7 @@
   @if (categories().length > 0) {
     <app-filters
       [categories]="categories()"
-      label="Filter albums by category"
+      [label]="lang.pick('Filter albums by category', 'वर्ग अनुसार एल्बम छान्नुहोस्')"
       [active]="activeCategory()"
       (categoryChange)="onCategoryChange($event)"
     />
@@ -45,7 +45,7 @@
     <div
       class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
       aria-busy="true"
-      aria-label="Loading gallery albums"
+      [attr.aria-label]="lang.pick('Loading gallery albums', 'ग्यालरी एल्बमहरू लोड हुँदैछन्')"
     >
       @for (item of skeletonItems; track item) {
         <div class="overflow-hidden rounded-2xl border border-[var(--line)] bg-white">
@@ -70,7 +70,7 @@
         class="mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--blue)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--blue-deep)]"
       >
         <svg lucideRefreshCw [size]="16"></svg>
-        Try again
+        {{ lang.pick('Try again', 'पुनः प्रयास गर्नुहोस्') }}
       </button>
     </div>
   } @else if (albums().length === 0) {
@@ -80,12 +80,12 @@
       >
         <svg lucideImages [size]="22"></svg>
       </div>
-      <h2 class="text-lg font-bold text-[var(--navy)]">No albums found</h2>
+      <h2 class="text-lg font-bold text-[var(--navy)]">{{ lang.pick('No albums found', 'कुनै एल्बम फेला परेन') }}</h2>
       <p class="mt-2 text-sm text-[var(--muted-ink)]">
         @if (activeCategory() !== 'All') {
-          No published albums match the "{{ activeCategory() }}" category right now.
+          {{ lang.pick('No published albums match the "' + activeCategory() + '" category right now.', 'हाल "' + activeCategory() + '" वर्गमा कुनै प्रकाशित एल्बम छैनन्।') }}
         } @else {
-          No published photo albums are available yet. Please check back soon.
+          {{ lang.pick('No published photo albums are available yet. Please check back soon.', 'अहिलेसम्म कुनै प्रकाशित फोटो एल्बम उपलब्ध छैनन्। कृपया छिट्टै पुनः हेर्नुहोला।') }}
         }
       </p>
       @if (activeCategory() !== 'All') {
@@ -94,7 +94,7 @@
           (click)="onCategoryChange('All')"
           class="mt-5 inline-flex items-center rounded-full border border-[var(--line)] bg-white px-5 py-2 text-sm font-semibold text-[var(--blue-deep)] transition hover:border-[var(--blue)]"
         >
-          View all albums
+          {{ lang.pick('View all albums', 'सबै एल्बम हेर्नुहोस्') }}
         </button>
       }
     </div>
@@ -109,7 +109,7 @@
             @if (album.cover?.url; as coverUrl) {
               <img
                 [src]="coverUrl"
-                [alt]="album.cover?.alt || album.title || 'Gallery album cover'"
+                [alt]="album.cover?.alt || album.title || lang.pick('Gallery album cover', 'ग्यालरी एल्बम कभर')"
                 loading="lazy"
                 class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
@@ -123,7 +123,7 @@
               class="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-slate-950/75 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm"
             >
               <svg lucideImages [size]="13"></svg>
-              {{ album.photos_count }} {{ album.photos_count === 1 ? 'photo' : 'photos' }}
+              {{ album.photos_count }} {{ album.photos_count === 1 ? lang.pick('photo', 'फोटो') : lang.pick('photos', 'फोटोहरू') }}
             </span>
           </div>
 
@@ -155,7 +155,7 @@
             }
 
             <div class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--blue)]">
-              <span>View album</span>
+              <span>{{ lang.pick('View album', 'एल्बम हेर्नुहोस्') }}</span>
               <svg
                 lucideArrowUpRight
                 [size]="16"
@@ -170,7 +170,7 @@
     @if (lastPage() > 1) {
       <nav
         class="mt-10 flex items-center justify-center gap-2"
-        aria-label="Gallery pagination"
+        [attr.aria-label]="lang.pick('Gallery pagination', 'ग्यालरी पृष्ठ विभाजन')"
       >
         <button
           type="button"
@@ -179,7 +179,7 @@
           class="inline-flex h-10 items-center gap-1 rounded-full border border-[var(--line)] bg-white px-4 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--blue)] hover:text-[var(--blue)] disabled:cursor-not-allowed disabled:opacity-45"
         >
           <svg lucideChevronLeft [size]="16"></svg>
-          Previous
+          {{ lang.pick('Previous', 'अघिल्लो') }}
         </button>
 
         @for (page of pages(); track page) {
@@ -204,7 +204,7 @@
           (click)="goToPage(currentPage() + 1)"
           class="inline-flex h-10 items-center gap-1 rounded-full border border-[var(--line)] bg-white px-4 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--blue)] hover:text-[var(--blue)] disabled:cursor-not-allowed disabled:opacity-45"
         >
-          Next
+          {{ lang.pick('Next', 'अर्को') }}
           <svg lucideChevronRight [size]="16"></svg>
         </button>
       </nav>

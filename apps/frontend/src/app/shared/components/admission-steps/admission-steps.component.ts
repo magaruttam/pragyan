@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { LanguageService } from '../../../core/services/language.service';
 
 @Component({
   selector: 'app-admission-steps',
@@ -6,4 +7,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './admission-steps.component.html',
 })
-export class AdmissionStepsComponent {}
+export class AdmissionStepsComponent {
+  protected readonly lang = inject(LanguageService);
+}

@@ -1,0 +1,366 @@
+<div class="flex flex-col gap-6">
+  <!-- Header -->
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-[#123552]">Achievements</h1>
+      <p class="text-sm text-muted-foreground">
+        Manage school &amp; student achievements, categories, and showcase photos.
+      </p>
+    </div>
+    <button hlmBtn variant="default" type="button" (click)="openCreateModal()">
+      <svg lucidePlus [size]="16" aria-hidden="true"></svg>
+      Add Achievement
+    </button>
+  </div>
+
+  <!-- Filter Bar -->
+  <section hlmCard>
+    <div hlmCardContent class="flex flex-wrap items-center justify-between gap-3 pt-6">
+      <input
+        hlmInput
+        type="search"
+        [value]="searchQuery()"
+        (input)="onSearch($any($event.target).value)"
+        placeholder="Search title, competition, description..."
+        class="w-full sm:w-72"
+      />
+
+      <hlm-select [value]="categoryFilter()" (valueChange)="onCategoryFilterChange($event)">
+        <hlm-select-trigger class="w-full sm:w-56">
+          <hlm-select-value placeholder="All" />
+        </hlm-select-trigger>
+        <hlm-select-content *hlmSelectPortal>
+          <hlm-select-item value="All">All</hlm-select-item>
+          @for (cat of categories(); track cat.id) {
+            <hlm-select-item [value]="'' + cat.id">{{ cat.name }}</hlm-select-item>
+          }
+        </hlm-select-content>
+      </hlm-select>
+    </div>
+  </section>
+
+  <!-- Table -->
+  <section hlmCard class="overflow-hidden py-0">
+    <div hlmTableContainer>
+      <table hlmTable>
+        <thead hlmTHead>
+          <tr hlmTr>
+            <th hlmTh>Photo</th>
+            <th hlmTh>Title</th>
+            <th hlmTh>Category</th>
+            <th hlmTh>Competition</th>
+            <th hlmTh>Date</th>
+            <th hlmTh class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody hlmTBody>
+          @if (loading()) {
+            <tr hlmTr>
+              <td hlmTd colspan="6" class="py-10 text-center text-sm text-muted-foreground">
+                Loading achievements...
+              </td>
+            </tr>
+          } @else if (achievements().length === 0) {
+            <tr hlmTr>
+              <td hlmTd colspan="6" class="py-10 text-center text-sm text-muted-foreground">
+                No achievements found. Click "Add Achievement" to create one.
+              </td>
+            </tr>
+          } @else {
+            @for (item of achievements(); track item.id) {
+              <tr hlmTr>
+                <td hlmTd>
+                  @if (item.images.length > 0) {
+                    <div class="relative inline-block">
+                      <img
+                        [src]="item.images[0].url"
+                        [alt]="item.images[0].alt || item.title"
+                        class="h-11 w-16 rounded-lg border border-border object-cover"
+                      />
+                      @if (item.images.length > 1) {
+                        <span class="absolute -bottom-1 -right-1 rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-bold text-white">
+                          +{{ item.images.length - 1 }}
+                        </span>
+                      }
+                    </div>
+                  } @else {
+                    <div class="flex h-11 w-16 items-center justify-center rounded-lg border border-dashed border-border text-muted-foreground">
+                      <svg lucideTrophy [size]="16" aria-hidden="true"></svg>
+                    </div>
+                  }
+                </td>
+                <td hlmTd>
+                  <div class="font-semibold text-foreground">{{ item.title }}</div>
+                  @if (item.description) {
+                    <div class="mt-0.5 max-w-md truncate text-xs text-muted-foreground">
+                      {{ item.description }}
+                    </div>
+                  }
+                </td>
+                <td hlmTd>
+                  <span hlmBadge variant="secondary">{{ item.category || '—' }}</span>
+                </td>
+                <td hlmTd class="text-sm text-muted-foreground">
+                  {{ item.competitionName || '—' }}
+                </td>
+                <td hlmTd class="text-sm text-muted-foreground">
+                  {{ item.achievementDate || '—' }}
+                </td>
+                <td hlmTd class="text-right">
+                  <div class="inline-flex items-center justify-end gap-1">
+                    <button
+                      hlmBtn
+                      variant="ghost"
+                      size="icon"
+                      type="button"
+                      title="Edit Achievement"
+                      (click)="openEditModal(item)"
+                    >
+                      <svg lucidePencil [size]="15" aria-hidden="true"></svg>
+                    </button>
+                    <button
+                      hlmBtn
+                      variant="ghost"
+                      size="icon"
+                      type="button"
+                      title="Delete Achievement"
+                      (click)="deleteAchievement(item)"
+                    >
+                      <svg lucideTrash2 [size]="15" class="text-rose-600" aria-hidden="true"></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Create / Edit Modal -->
+  @if (modalOpen()) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]"
+      role="dialog"
+      aria-modal="true"
+      (click)="closeModal()"
+    >
+      <section
+        hlmCard
+        class="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-border bg-card p-0 shadow-2xl"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="flex items-center justify-between border-b border-border px-6 py-4">
+          <div>
+            <h2 class="text-base font-bold text-foreground">
+              {{ editingItem() ? 'Edit Achievement' : 'Add Achievement' }}
+            </h2>
+            <p class="text-xs text-muted-foreground">
+              Enter achievement details and upload one or more photos.
+            </p>
+          </div>
+          <button
+            hlmBtn
+            variant="ghost"
+            size="icon"
+            type="button"
+            (click)="closeModal()"
+            aria-label="Close"
+          >
+            <svg lucideX [size]="16" aria-hidden="true"></svg>
+          </button>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="saveAchievement()" class="flex min-h-0 flex-1 flex-col">
+          <div class="flex-1 space-y-4 overflow-y-auto p-6">
+            @if (formError()) {
+              <div class="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs font-semibold text-destructive">
+                {{ formError() }}
+              </div>
+            }
+
+            <div>
+              <label hlmLabel for="ach_title">Title <span class="text-destructive">*</span></label>
+              <input
+                hlmInput
+                id="ach_title"
+                type="text"
+                formControlName="title"
+                placeholder="e.g. Inter-School Science Exhibition Winner"
+                class="mt-1.5 w-full"
+              />
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <div class="flex items-center justify-between">
+                  <label hlmLabel>Category <span class="text-destructive">*</span></label>
+                  <button
+                    type="button"
+                    (click)="newCategoryOpen.set(!newCategoryOpen())"
+                    class="text-xs font-semibold text-primary hover:underline cursor-pointer"
+                  >
+                    {{ newCategoryOpen() ? 'Cancel' : '+ New Category' }}
+                  </button>
+                </div>
+
+                @if (newCategoryOpen()) {
+                  <div class="mt-1.5 flex items-center gap-2">
+                    <input
+                      hlmInput
+                      type="text"
+                      [value]="newCategoryName()"
+                      (input)="newCategoryName.set($any($event.target).value)"
+                      placeholder="Category name"
+                      class="flex-1"
+                    />
+                    <button
+                      hlmBtn
+                      variant="default"
+                      size="sm"
+                      type="button"
+                      [disabled]="addingCategory()"
+                      (click)="addCategory()"
+                    >
+                      Add
+                    </button>
+                  </div>
+                } @else {
+                  <hlm-select
+                    [value]="form.controls.categoryId.value"
+                    (valueChange)="form.controls.categoryId.setValue($event || '')"
+                  >
+                    <hlm-select-trigger class="mt-1.5 w-full">
+                      <hlm-select-value placeholder="Select category" />
+                    </hlm-select-trigger>
+                    <hlm-select-content *hlmSelectPortal>
+                      @for (cat of categories(); track cat.id) {
+                        <hlm-select-item [value]="'' + cat.id">{{ cat.name }}</hlm-select-item>
+                      }
+                    </hlm-select-content>
+                  </hlm-select>
+                }
+              </div>
+
+              <div>
+                <label hlmLabel>Achievement Date</label>
+                <div class="mt-1.5">
+                  <hlm-date-picker
+                    [date]="parseIsoDate(form.controls.achievementDate.value)"
+                    (dateChange)="onDateChange($event)"
+                    captionLayout="dropdown"
+                  >
+                    <hlm-date-picker-trigger class="w-full" placeholder="Select date" />
+                  </hlm-date-picker>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label hlmLabel for="ach_competition">Competition / Event Name</label>
+              <input
+                hlmInput
+                id="ach_competition"
+                type="text"
+                formControlName="competitionName"
+                placeholder="e.g. Annual Sports Week / District Quiz"
+                class="mt-1.5 w-full"
+              />
+            </div>
+
+            <div>
+              <label hlmLabel for="ach_desc">Description</label>
+              <textarea
+                hlmTextarea
+                id="ach_desc"
+                rows="3"
+                formControlName="description"
+                placeholder="Write details about this achievement..."
+                class="mt-1.5 w-full"
+              ></textarea>
+            </div>
+
+            <!-- Images -->
+            <div class="rounded-xl border border-border bg-muted/20 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-semibold text-foreground">Achievement Photos</div>
+                  <div class="text-[11px] text-muted-foreground">Upload one or more JPG, PNG, or WEBP images (max 5 MB each).</div>
+                </div>
+                <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/20">
+                  <svg lucideImagePlus [size]="14" aria-hidden="true"></svg>
+                  Choose Images
+                  <input
+                    type="file"
+                    multiple
+                    accept="image/png,image/jpeg,image/webp"
+                    (change)="onFilesSelected($event)"
+                    class="hidden"
+                  />
+                </label>
+              </div>
+
+              @if (existingImages().length > 0 || pendingUploads().length > 0) {
+                <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                  @for (img of existingImages(); track img.id) {
+                    <div class="flex items-center gap-3 rounded-lg border border-border bg-card p-2">
+                      <img [src]="img.url" [alt]="img.alt" class="h-14 w-16 shrink-0 rounded object-cover" />
+                      <div class="min-w-0 flex-1">
+                        <div class="truncate text-xs font-medium text-foreground">{{ img.alt || 'Saved image' }}</div>
+                        <div class="text-[11px] text-muted-foreground">Uploaded</div>
+                      </div>
+                      <button
+                        hlmBtn
+                        variant="ghost"
+                        size="icon"
+                        type="button"
+                        (click)="removeExistingImage(img.id)"
+                        title="Remove image"
+                      >
+                        <svg lucideX [size]="14" class="text-rose-600" aria-hidden="true"></svg>
+                      </button>
+                    </div>
+                  }
+
+                  @for (upload of pendingUploads(); track $index) {
+                    <div class="flex items-center gap-3 rounded-lg border border-border bg-card p-2">
+                      <img [src]="upload.previewUrl" alt="Preview" class="h-14 w-16 shrink-0 rounded object-cover" />
+                      <div class="min-w-0 flex-1">
+                        <input
+                          hlmInput
+                          type="text"
+                          [value]="upload.alt"
+                          (input)="updatePendingAlt($index, $any($event.target).value)"
+                          placeholder="Image alt text (optional)"
+                          class="h-8 w-full text-xs"
+                        />
+                      </div>
+                      <button
+                        hlmBtn
+                        variant="ghost"
+                        size="icon"
+                        type="button"
+                        (click)="removePendingUpload($index)"
+                        title="Remove image"
+                      >
+                        <svg lucideX [size]="14" class="text-rose-600" aria-hidden="true"></svg>
+                      </button>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 border-t border-border bg-muted/20 px-6 py-4">
+            <button hlmBtn variant="outline" type="button" (click)="closeModal()">Cancel</button>
+            <button hlmBtn variant="default" type="submit" [disabled]="saving()">
+              {{ saving() ? 'Saving...' : editingItem() ? 'Save Changes' : 'Create Achievement' }}
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  }
+</div>

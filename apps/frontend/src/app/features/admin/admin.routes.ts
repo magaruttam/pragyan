@@ -36,8 +36,13 @@ import {
   LucideUsers,
   LucideWallet,
 } from '@lucide/angular';
+import type { AdminRole } from './models/admin.models';
 import { adminAuthGuard } from './guards/admin-auth.guard';
+import { adminRoleGuard } from './guards/admin-role.guard';
 import { AdminLayoutComponent } from './layout/admin-layout.component';
+
+/** Pages teachers and students may open as well as admins. */
+const ALL_ROLES: AdminRole[] = ['admin', 'teacher', 'student'];
 
 const placeholder = () =>
   import('./pages/placeholder/admin-module-placeholder.component').then(
@@ -51,9 +56,24 @@ export const ADMIN_ROUTES: Routes = [
       import('./pages/login/admin-login.component').then((m) => m.AdminLoginComponent),
   },
   {
+    path: 'forgot-password',
+    loadComponent: () =>
+      import('./pages/forgot-password/admin-forgot-password.component').then(
+        (m) => m.AdminForgotPasswordComponent,
+      ),
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () =>
+      import('./pages/reset-password/admin-reset-password.component').then(
+        (m) => m.AdminResetPasswordComponent,
+      ),
+  },
+  {
     path: '',
     component: AdminLayoutComponent,
     canActivate: [adminAuthGuard],
+    canActivateChild: [adminRoleGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       {
@@ -84,6 +104,13 @@ export const ADMIN_ROUTES: Routes = [
         path: 'teachers',
         loadComponent: () =>
           import('./pages/teachers/admin-teachers.component').then((m) => m.AdminTeachersComponent),
+      },
+      {
+        path: 'teachers/:id',
+        loadComponent: () =>
+          import('./pages/teachers/admin-teacher-detail.component').then(
+            (m) => m.AdminTeacherDetailComponent,
+          ),
       },
       {
         path: 'notices',
@@ -124,35 +151,79 @@ export const ADMIN_ROUTES: Routes = [
         loadComponent: () =>
           import('./pages/settings/admin-settings.component').then((m) => m.AdminSettingsComponent),
       },
-      // Placeholder routes for all remaining Laravel admin modules
-      { path: 'assets', loadComponent: placeholder, data: { title: 'Assets', section: 'Records', icon: LucideBox } },
-      { path: 'inventory', loadComponent: placeholder, data: { title: 'Stock / Inventory', section: 'Records', icon: LucideBoxes } },
-      { path: 'subjects', loadComponent: placeholder, data: { title: 'Subjects', section: 'Records', icon: LucideBook } },
-      { path: 'substitutes', loadComponent: placeholder, data: { title: 'Substitutes', section: 'Records', icon: LucideRepeat } },
-      { path: 'library/books', loadComponent: placeholder, data: { title: 'Books Catalog', section: 'Library', icon: LucideBookCopy } },
-      { path: 'library/circulation', loadComponent: placeholder, data: { title: 'Issue / Return', section: 'Library', icon: LucideBookOpen } },
-      { path: 'timetable', loadComponent: placeholder, data: { title: 'Timetable', section: 'Daily', icon: LucideCalendar } },
-      { path: 'attendance', loadComponent: placeholder, data: { title: 'Attendance', section: 'Daily', icon: LucideUserCheck } },
-      { path: 'ptm', loadComponent: placeholder, data: { title: 'Parent-Teacher Meetings (PTM)', section: 'Daily', icon: LucideUsers } },
-      { path: 'calendar', loadComponent: placeholder, data: { title: 'Calendar', section: 'Daily', icon: LucideCalendarDays } },
-      { path: 'lesson-plans', loadComponent: placeholder, data: { title: 'Lesson Planning', section: 'Daily', icon: LucidePenSquare } },
-      { path: 'teaching-logs', loadComponent: placeholder, data: { title: 'Teaching Logbook', section: 'Daily', icon: LucideNotebookPen } },
-      { path: 'exams', loadComponent: placeholder, data: { title: 'Exams', section: 'Academic', icon: LucideClipboardCheck } },
-      { path: 'results', loadComponent: placeholder, data: { title: 'Results / Marks', section: 'Academic', icon: LucideAward } },
-      { path: 'hall-tickets', loadComponent: placeholder, data: { title: 'Hall Tickets', section: 'Academic', icon: LucideTicket } },
-      { path: 'discipline', loadComponent: placeholder, data: { title: 'Discipline', section: 'Academic', icon: LucideShieldCheck } },
-      { path: 'conduct', loadComponent: placeholder, data: { title: 'Conduct', section: 'Academic', icon: LucideBadgeCheck } },
-      { path: 'activities', loadComponent: placeholder, data: { title: 'Activities', section: 'Academic', icon: LucideTrophy } },
-      { path: 'fees', loadComponent: placeholder, data: { title: 'Fees Collection', section: 'Finance', icon: LucideWallet } },
-      { path: 'fee-structure', loadComponent: placeholder, data: { title: 'Fee Structure', section: 'Finance', icon: LucideSlidersHorizontal } },
-      { path: 'payroll', loadComponent: placeholder, data: { title: 'Payroll / Salary', section: 'Finance', icon: LucideBanknote } },
-      { path: 'accounts', loadComponent: placeholder, data: { title: 'Daily Accounts', section: 'Finance', icon: LucideLandmark } },
-      { path: 'helpdesk', loadComponent: placeholder, data: { title: 'Helpdesk', section: 'Support', icon: LucideHeadset } },
-      { path: 'complaints', loadComponent: placeholder, data: { title: 'Complaints', section: 'Support', icon: LucideMessageSquare } },
-      { path: 'documents', loadComponent: placeholder, data: { title: 'Documents', section: 'Support', icon: LucideFolderOpen } },
-      { path: 'users', loadComponent: placeholder, data: { title: 'Users / Staff', section: 'Administration', icon: LucideUsers } },
+      {
+        path: 'subjects',
+        loadComponent: () =>
+          import('./pages/subjects/admin-subjects.component').then((m) => m.AdminSubjectsComponent),
+      },
+      {
+        path: 'timetable',
+        data: { roles: ALL_ROLES },
+        loadComponent: () =>
+          import('./pages/timetable/admin-timetable.component').then(
+            (m) => m.AdminTimetableComponent,
+          ),
+      },
+      {
+        path: 'timetable-today',
+        data: { roles: ALL_ROLES },
+        loadComponent: () =>
+          import('./pages/timetable/admin-timetable-today.component').then(
+            (m) => m.AdminTimetableTodayComponent,
+          ),
+      },
+      {
+        path: 'assignments',
+        data: { roles: ALL_ROLES },
+        loadComponent: () =>
+          import('./pages/assignments/admin-assignments.component').then(
+            (m) => m.AdminAssignmentsComponent,
+          ),
+      },
+      {
+        path: 'assignments/new',
+        data: { roles: ['teacher'] },
+        loadComponent: () =>
+          import('./pages/assignments/admin-assignment-form.component').then(
+            (m) => m.AdminAssignmentFormComponent,
+          ),
+      },
+      {
+        path: 'assignments/:id',
+        data: { roles: ALL_ROLES },
+        loadComponent: () =>
+          import('./pages/assignments/admin-assignment-detail.component').then(
+            (m) => m.AdminAssignmentDetailComponent,
+          ),
+      },
+      {
+        path: 'assignments/:id/edit',
+        data: { roles: ['teacher'] },
+        loadComponent: () =>
+          import('./pages/assignments/admin-assignment-form.component').then(
+            (m) => m.AdminAssignmentFormComponent,
+          ),
+      },
+      {
+        path: 'timetable-editor',
+        loadComponent: () =>
+          import('./pages/timetable/admin-timetable-editor.component').then(
+            (m) => m.AdminTimetableEditorComponent,
+          ),
+      },
+      {
+        path: 'timetable-setup',
+        loadComponent: () =>
+          import('./pages/timetable/admin-timetable-setup.component').then(
+            (m) => m.AdminTimetableSetupComponent,
+          ),
+      },
+      {
+        path: 'users',
+        loadComponent: () =>
+          import('./pages/users/admin-users.component').then((m) => m.AdminUsersComponent),
+      },
       { path: 'settings/marksheet', loadComponent: placeholder, data: { title: 'Marksheet Layout', section: 'Administration', icon: LucideLayoutTemplate } },
-      { path: 'settings/website', loadComponent: placeholder, data: { title: 'Website Content', section: 'Administration', icon: LucideGlobe } },
       {
         path: 'hero-slides',
         loadComponent: () =>
@@ -160,8 +231,42 @@ export const ADMIN_ROUTES: Routes = [
             (m) => m.AdminPublicPhotosComponent,
           ),
       },
+      {
+        path: 'achievements',
+        loadComponent: () =>
+          import('./pages/achievements/admin-achievements.component').then(
+            (m) => m.AdminAchievementsComponent,
+          ),
+      },
       { path: 'public-photos', redirectTo: 'hero-slides', pathMatch: 'full' },
-      { path: 'public-admissions', loadComponent: placeholder, data: { title: 'Public Admissions', section: 'Administration', icon: LucideMegaphone } },
+      {
+        path: 'admission-inquiries',
+        loadComponent: () =>
+          import('./pages/admission-inquiries/admin-admission-inquiries.component').then(
+            (m) => m.AdminAdmissionInquiriesComponent,
+          ),
+      },
+      {
+        path: 'admission-inquiries/:id',
+        loadComponent: () =>
+          import('./pages/admission-inquiries/admin-admission-inquiry-detail.component').then(
+            (m) => m.AdminAdmissionInquiryDetailComponent,
+          ),
+      },
+      {
+        path: 'contact-messages',
+        loadComponent: () =>
+          import('./pages/contact-messages/admin-contact-messages.component').then(
+            (m) => m.AdminContactMessagesComponent,
+          ),
+      },
+      {
+        path: 'contact-messages/:id',
+        loadComponent: () =>
+          import('./pages/contact-messages/admin-contact-message-detail.component').then(
+            (m) => m.AdminContactMessageDetailComponent,
+          ),
+      },
       {
         path: 'media',
         loadComponent: () =>
@@ -183,11 +288,15 @@ export const ADMIN_ROUTES: Routes = [
             (m) => m.AdminGalleryAlbumPhotosComponent,
           ),
       },
-      { path: 'public-pages', loadComponent: placeholder, data: { title: 'Public Pages', section: 'Administration', icon: LucideFileText } },
       { path: 'public-team', loadComponent: placeholder, data: { title: 'Public Team', section: 'Administration', icon: LucideUsers } },
       { path: 'public-identity', loadComponent: placeholder, data: { title: 'Public Identity & Visit', section: 'Administration', icon: LucideMapPin } },
-      { path: 'profile', loadComponent: placeholder, data: { title: 'My Account', section: 'Account', icon: LucideUserCircle } },
-      { path: 'about', loadComponent: placeholder, data: { title: 'About App', section: 'Account', icon: LucideInfo } },
+      {
+        path: 'profile',
+        data: { roles: ALL_ROLES },
+        loadComponent: () =>
+          import('./pages/profile/admin-profile.component').then((m) => m.AdminProfileComponent),
+      },
+      { path: 'about', loadComponent: placeholder, data: { title: 'About App', section: 'Account', icon: LucideInfo, roles: ALL_ROLES } },
     ],
   },
 ];

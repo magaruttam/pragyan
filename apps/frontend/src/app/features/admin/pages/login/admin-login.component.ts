@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { LucideEye, LucideEyeOff } from '@lucide/angular';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmInput } from '@spartan-ng/helm/input';
@@ -26,6 +26,7 @@ import { AdminDataService } from '../../services/admin-data.service';
 export class AdminLoginComponent {
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AdminAuthService);
+  private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly data = inject(AdminDataService);
 
@@ -44,6 +45,11 @@ export class AdminLoginComponent {
   constructor() {
     if (this.auth.isAuthenticated()) {
       void this.router.navigate(['/admin/dashboard']);
+    }
+
+    const emailParam = this.route.snapshot.queryParamMap.get('email');
+    if (emailParam) {
+      this.form.patchValue({ email: emailParam, password: '' });
     }
   }
 

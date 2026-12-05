@@ -12,7 +12,10 @@ import {
   LucideBoxes,
   LucideBriefcase,
   LucideCalendar,
+  LucideCalendarClock,
   LucideCalendarDays,
+  LucideCalendarRange,
+  LucideClipboardList,
   LucideClipboardCheck,
   LucideFileText,
   LucideFolderOpen,
@@ -33,6 +36,7 @@ import {
   LucidePenSquare,
   LucideRepeat,
   LucideSettings,
+  LucideSettings2,
   LucideShieldAlert,
   LucideShieldCheck,
   LucideSlidersHorizontal,
@@ -46,6 +50,7 @@ import {
 } from '@lucide/angular';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import type {
+  AdminClassGroup,
   AdminMenuSection,
   AdminNewsStory,
   AdminNotice,
@@ -93,91 +98,49 @@ export class AdminDataService {
       section: 'Records',
       items: [
         { label: 'Students', icon: LucideGraduationCap, route: '/admin/students' },
+        { label: 'Admission Inquiries', icon: LucideUserPlus, route: '/admin/admission-inquiries' },
+        { label: 'Contact Messages', icon: LucideMessageSquare, route: '/admin/contact-messages' },
         { label: 'Classes & Sections', icon: LucideLayers, route: '/admin/classes' },
-        { label: 'Assets', icon: LucideBox, route: '/admin/assets' },
-        { label: 'Stock / Inventory', icon: LucideBoxes, route: '/admin/inventory' },
         { label: 'Subjects', icon: LucideBook, route: '/admin/subjects' },
         { label: 'Teachers', icon: LucideBriefcase, route: '/admin/teachers' },
-        { label: 'Substitutes', icon: LucideRepeat, route: '/admin/substitutes' },
-      ],
-    },
-    {
-      section: 'Library',
-      items: [
-        { label: 'Books Catalog', icon: LucideBookCopy, route: '/admin/library/books' },
-        { label: 'Issue / Return', icon: LucideBookOpen, route: '/admin/library/circulation' },
       ],
     },
     {
       section: 'Daily',
       items: [
-        { label: 'Timetable', icon: LucideCalendar, route: '/admin/timetable' },
-        { label: 'Attendance', icon: LucideUserCheck, route: '/admin/attendance' },
+        {
+          label: 'Today',
+          icon: LucideCalendarClock,
+          route: '/admin/timetable-today',
+          roles: ['admin', 'teacher', 'student'],
+        },
+        {
+          label: 'Timetable',
+          icon: LucideCalendarDays,
+          route: '/admin/timetable',
+          roles: ['admin', 'teacher', 'student'],
+        },
+        {
+          label: 'Assignments',
+          icon: LucideClipboardList,
+          route: '/admin/assignments',
+          roles: ['admin', 'teacher', 'student'],
+        },
+        { label: 'Timetable Editor', icon: LucideCalendarRange, route: '/admin/timetable-editor' },
+        { label: 'Timetable Setup', icon: LucideSettings2, route: '/admin/timetable-setup' },
         { label: 'School Notices', icon: LucideMegaphone, route: '/admin/notices' },
-        { label: 'PTM', icon: LucideUsers, route: '/admin/ptm' },
-        { label: 'Calendar', icon: LucideCalendarDays, route: '/admin/calendar' },
-        { label: 'Lesson Planning', icon: LucidePenSquare, route: '/admin/lesson-plans' },
-        { label: 'Teaching Logbook', icon: LucideNotebookPen, route: '/admin/teaching-logs' },
-      ],
-    },
-    {
-      section: 'Academic',
-      items: [
-        { label: 'Exams', icon: LucideClipboardCheck, route: '/admin/exams' },
-        { label: 'Results / Marks', icon: LucideAward, route: '/admin/results' },
-        { label: 'Hall Tickets', icon: LucideTicket, route: '/admin/hall-tickets' },
-        { label: 'Discipline', icon: LucideShieldCheck, route: '/admin/discipline' },
-        { label: 'Conduct', icon: LucideBadgeCheck, route: '/admin/conduct' },
-        { label: 'Activities', icon: LucideTrophy, route: '/admin/activities' },
-      ],
-    },
-    {
-      section: 'Finance',
-      items: [
-        { label: 'Fees Collection', icon: LucideWallet, route: '/admin/fees' },
-        { label: 'Fee Structure', icon: LucideSlidersHorizontal, route: '/admin/fee-structure' },
-        { label: 'Payroll / Salary', icon: LucideBanknote, route: '/admin/payroll' },
-        { label: 'Daily Accounts', icon: LucideLandmark, route: '/admin/accounts' },
-      ],
-    },
-    {
-      section: 'Support',
-      items: [
-        {
-          label: 'Helpdesk',
-          icon: LucideHeadset,
-          route: '/admin/helpdesk',
-          badgeKey: 'helpdesk',
-        },
-        {
-          label: 'Complaints',
-          icon: LucideMessageSquare,
-          route: '/admin/complaints',
-          badgeKey: 'complaints',
-        },
-        { label: 'Documents', icon: LucideFolderOpen, route: '/admin/documents' },
-        { label: 'Notice Board', icon: LucideNewspaper, route: '/notices' },
       ],
     },
     {
       section: 'Administration',
       items: [
-        { label: 'Users / Staff', icon: LucideUsers, route: '/admin/users' },
+        { label: 'Users', icon: LucideUsers, route: '/admin/users' },
         { label: 'School Settings', icon: LucideSettings, route: '/admin/settings' },
-        { label: 'Website Content', icon: LucideGlobe, route: '/admin/settings/website' },
         { label: 'Hero Slides', icon: LucideImage, route: '/admin/hero-slides' },
-        { label: 'Admissions', icon: LucideMegaphone, route: '/admin/public-admissions' },
+        { label: 'Achievements', icon: LucideTrophy, route: '/admin/achievements' },
         { label: 'Media Library', icon: LucideImages, route: '/admin/media' },
         { label: 'News', icon: LucideNewspaper, route: '/admin/news' },
         { label: 'Gallery', icon: LucideImages, route: '/admin/gallery' },
-        { label: 'Pages', icon: LucideFileText, route: '/admin/public-pages' },
-      ],
-    },
-    {
-      section: 'Account',
-      items: [
-        { label: 'My Account', icon: LucideUserCircle, route: '/admin/profile' },
-        { label: 'About App', icon: LucideInfo, route: '/admin/about' },
       ],
     },
   ];
@@ -188,9 +151,8 @@ export class AdminDataService {
   });
 
   readonly classOptions = signal<string[]>([
-    'Nursery',
-    'LKG',
-    'UKG',
+    'EL1',
+    'EL2',
     'Class 1',
     'Class 2',
     'Class 3',
@@ -206,11 +168,15 @@ export class AdminDataService {
   private readonly studentsSubject = new BehaviorSubject<AdminStudent[]>([]);
   readonly students = toSignal(this.studentsSubject.asObservable(), { initialValue: [] });
 
+  private readonly classGroupsSubject = new BehaviorSubject<AdminClassGroup[]>([]);
+  readonly classGroups = toSignal(this.classGroupsSubject.asObservable(), { initialValue: [] });
+
   private readonly classesSubject = new BehaviorSubject<AdminSchoolClass[]>([]);
   readonly classes = toSignal(this.classesSubject.asObservable(), { initialValue: [] });
 
   private readonly teachersSubject = new BehaviorSubject<AdminTeacher[]>([]);
   readonly teachers = toSignal(this.teachersSubject.asObservable(), { initialValue: [] });
+  readonly teacherPositions = signal<{ id: number; name: string }[]>([]);
 
   private readonly noticesSubject = new BehaviorSubject<AdminNotice[]>([]);
   readonly notices = toSignal(this.noticesSubject.asObservable(), { initialValue: [] });
@@ -311,15 +277,42 @@ export class AdminDataService {
   }
 
   loadClasses(): void {
-    this.http.get<{ classes: AdminSchoolClass[] }>('/api/admin/classes').subscribe({
-      next: (res) => this.classesSubject.next(res.classes),
-    });
+    this.http
+      .get<{ classGroups?: AdminClassGroup[]; classes: AdminSchoolClass[] }>('/api/admin/classes')
+      .subscribe({
+        next: (res) => {
+          this.classGroupsSubject.next(res.classGroups ?? []);
+          this.classesSubject.next(res.classes ?? []);
+        },
+      });
   }
 
   loadTeachers(): void {
-    this.http.get<{ teachers: AdminTeacher[] }>('/api/admin/teachers').subscribe({
-      next: (res) => this.teachersSubject.next(res.teachers),
-    });
+    this.http
+      .get<{ teachers: AdminTeacher[]; positions?: { id: number; name: string }[] }>(
+        '/api/admin/teachers',
+      )
+      .subscribe({
+        next: (res) => {
+          this.teachersSubject.next(res.teachers);
+          if (res.positions) {
+            this.teacherPositions.set(res.positions);
+          }
+        },
+      });
+  }
+
+  getTeacher(id: number): Observable<{ teacher: AdminTeacher }> {
+    return this.http.get<{ teacher: AdminTeacher }>(`/api/admin/teachers/${id}`);
+  }
+
+  deleteTeacher(id: number): Observable<{ deleted: boolean }> {
+    return this.http.delete<{ deleted: boolean }>(`/api/admin/teachers/${id}`).pipe(
+      tap(() => {
+        this.teachersSubject.next(this.teachersSubject.value.filter((t) => t.id !== id));
+        this.loadDashboard();
+      }),
+    );
   }
 
   loadNotices(): void {
@@ -345,9 +338,15 @@ export class AdminDataService {
   }
 
   // --- Student Mutations ---
-  addStudent(payload: Omit<AdminStudent, 'id' | 'admNumber'>): Observable<{ student: AdminStudent }> {
+  addStudent(
+    payload: Omit<AdminStudent, 'id' | 'admNumber'> & { photoFile?: File | null },
+  ): Observable<{ student: AdminStudent }> {
+    const body = payload.photoFile
+      ? this.toStudentFormData(payload)
+      : this.toSnakeStudent(payload);
+
     return this.http
-      .post<{ student: AdminStudent }>('/api/admin/students', this.toSnakeStudent(payload))
+      .post<{ student: AdminStudent }>('/api/admin/students', body)
       .pipe(
         tap((res) => {
           this.studentsSubject.next([res.student, ...this.studentsSubject.value]);
@@ -356,16 +355,28 @@ export class AdminDataService {
       );
   }
 
-  updateStudent(id: number, payload: Partial<AdminStudent>): Observable<{ student: AdminStudent }> {
-    return this.http
-      .put<{ student: AdminStudent }>(`/api/admin/students/${id}`, this.toSnakeStudent(payload))
-      .pipe(
-        tap((res) => {
-          this.studentsSubject.next(
-            this.studentsSubject.value.map((s) => (s.id === id ? res.student : s)),
-          );
-        }),
-      );
+  updateStudent(
+    id: number,
+    payload: Partial<AdminStudent> & { photoFile?: File | null; removePhoto?: boolean },
+  ): Observable<{ student: AdminStudent }> {
+    const useMultipart = Boolean(payload.photoFile || payload.removePhoto);
+    const request$ = useMultipart
+      ? this.http.post<{ student: AdminStudent }>(
+          `/api/admin/students/${id}`,
+          this.toStudentFormData(payload, true),
+        )
+      : this.http.put<{ student: AdminStudent }>(
+          `/api/admin/students/${id}`,
+          this.toSnakeStudent(payload),
+        );
+
+    return request$.pipe(
+      tap((res) => {
+        this.studentsSubject.next(
+          this.studentsSubject.value.map((s) => (s.id === id ? res.student : s)),
+        );
+      }),
+    );
   }
 
   updateStudentStatus(id: number, status: StudentStatus): Observable<{ student: AdminStudent }> {
@@ -390,27 +401,88 @@ export class AdminDataService {
   }
 
   // --- Class Mutations ---
-  addClass(payload: Omit<AdminSchoolClass, 'id' | 'strength'>): void {
-    this.http
-      .post<{ schoolClass: AdminSchoolClass }>('/api/admin/classes', {
-        name: payload.name,
-        section: payload.section,
-      })
-      .subscribe({
-        next: (res) => {
-          this.classesSubject.next([...this.classesSubject.value, res.schoolClass]);
+  addClass(payload: {
+    className: string;
+    level?: string | null;
+    isActive: boolean;
+    sectionName?: string | null;
+    roomNumber?: string | null;
+    classTeacherId?: number | null;
+  }): Observable<{ classGroup: AdminClassGroup; schoolClass: AdminSchoolClass | null }> {
+    return this.http
+      .post<{ classGroup: AdminClassGroup; schoolClass: AdminSchoolClass | null }>(
+        '/api/admin/classes',
+        payload,
+      )
+      .pipe(
+        tap(() => {
+          this.loadClasses();
           this.loadDashboard();
-        },
-      });
+        }),
+      );
   }
 
-  deleteClass(id: number): void {
-    this.http.delete(`/api/admin/classes/${id}`).subscribe({
-      next: () => {
-        this.classesSubject.next(this.classesSubject.value.filter((c) => c.id !== id));
+  updateClass(
+    classId: number,
+    payload: { className: string; level?: string | null; isActive: boolean },
+  ): Observable<{ classGroup: AdminClassGroup }> {
+    return this.http
+      .put<{ classGroup: AdminClassGroup }>(`/api/admin/classes/${classId}`, payload)
+      .pipe(
+        tap(() => {
+          this.loadClasses();
+        }),
+      );
+  }
+
+  deleteClass(classId: number): Observable<{ deleted: boolean }> {
+    return this.http.delete<{ deleted: boolean }>(`/api/admin/classes/${classId}`).pipe(
+      tap(() => {
+        this.loadClasses();
         this.loadDashboard();
-      },
-    });
+      }),
+    );
+  }
+
+  addSection(payload: {
+    classId: number;
+    sectionName: string;
+    roomNumber?: string | null;
+    classTeacherId?: number | null;
+    isActive: boolean;
+  }): Observable<{ section: AdminSchoolClass }> {
+    return this.http.post<{ section: AdminSchoolClass }>('/api/admin/sections', payload).pipe(
+      tap(() => {
+        this.loadClasses();
+      }),
+    );
+  }
+
+  updateSection(
+    sectionId: number,
+    payload: {
+      classId: number;
+      sectionName: string;
+      roomNumber?: string | null;
+      classTeacherId?: number | null;
+      isActive: boolean;
+    },
+  ): Observable<{ section: AdminSchoolClass }> {
+    return this.http
+      .put<{ section: AdminSchoolClass }>(`/api/admin/sections/${sectionId}`, payload)
+      .pipe(
+        tap(() => {
+          this.loadClasses();
+        }),
+      );
+  }
+
+  deleteSection(sectionId: number): Observable<{ deleted: boolean }> {
+    return this.http.delete<{ deleted: boolean }>(`/api/admin/sections/${sectionId}`).pipe(
+      tap(() => {
+        this.loadClasses();
+      }),
+    );
   }
 
   // --- Teacher Mutations ---
@@ -435,6 +507,12 @@ export class AdminDataService {
     if (payload.address) form.append('address', payload.address);
     if (payload.qualification) form.append('qualification', payload.qualification);
     if (payload.specialization) form.append('specialization', payload.specialization);
+    if (payload.teacherPositionId !== undefined) {
+      form.append(
+        'teacher_position_id',
+        payload.teacherPositionId ? String(payload.teacherPositionId) : '',
+      );
+    }
     if (payload.joiningDate) form.append('joining_date', payload.joiningDate);
     if (payload.bio) form.append('bio', payload.bio);
     form.append('is_visible', payload.isVisible === false ? '0' : '1');
@@ -486,59 +564,47 @@ export class AdminDataService {
   // --- Notice Mutations ---
   saveNotice(
     id: number | null,
-    payload: Pick<
-      AdminNotice,
-      'title' | 'slug' | 'content' | 'date' | 'audience' | 'priority' | 'isUrgent' | 'scheduledFor'
-    >,
-  ): AdminNotice {
-    const body = {
-      title: payload.title,
-      slug: payload.slug,
-      content: payload.content,
-      date: payload.date,
-      audience: payload.audience,
-      priority: payload.priority,
-      is_urgent: payload.isUrgent,
-    };
-
-    if (id === null) {
-      this.http.post<{ notice: AdminNotice }>('/api/admin/notices', body).subscribe({
-        next: (res) => this.noticesSubject.next([res.notice, ...this.noticesSubject.value]),
-      });
-      return {
-        ...payload,
-        id: 0,
-        publicationState: 'draft',
-        revisionNumber: 1,
-        workflowState: 'draft',
-        publishedAt: null,
-        updatedAt: new Date().toISOString(),
-      };
+    payload: {
+      title: string;
+      content: string;
+      attachments?: File[];
+      removeAttachmentIds?: number[];
+    },
+  ): Observable<{ notice: AdminNotice }> {
+    const form = new FormData();
+    form.append('title', payload.title);
+    form.append('content', payload.content);
+    for (const removeId of payload.removeAttachmentIds ?? []) {
+      form.append('remove_attachment_ids[]', String(removeId));
+    }
+    for (const file of payload.attachments ?? []) {
+      form.append('attachments[]', file);
     }
 
-    this.http.put<{ notice: AdminNotice }>(`/api/admin/notices/${id}`, body).subscribe({
-      next: (res) => {
+    if (id === null) {
+      return this.http.post<{ notice: AdminNotice }>('/api/admin/notices', form).pipe(
+        tap((res) => {
+          this.noticesSubject.next([res.notice, ...this.noticesSubject.value]);
+        }),
+      );
+    }
+
+    form.append('_method', 'PUT');
+    return this.http.post<{ notice: AdminNotice }>(`/api/admin/notices/${id}`, form).pipe(
+      tap((res) => {
         this.noticesSubject.next(
           this.noticesSubject.value.map((n) => (n.id === id ? res.notice : n)),
         );
-      },
-    });
-    return this.noticesSubject.value.find((n) => n.id === id)!;
+      }),
+    );
   }
 
-  transitionNotice(
-    id: number,
-    action: 'submit' | 'approve' | 'publish' | 'withdraw' | 'archive' | 'restore',
-  ): void {
-    this.http
-      .patch<{ notice: AdminNotice }>(`/api/admin/notices/${id}/transition`, { action })
-      .subscribe({
-        next: (res) => {
-          this.noticesSubject.next(
-            this.noticesSubject.value.map((n) => (n.id === id ? res.notice : n)),
-          );
-        },
-      });
+  deleteNotice(id: number): Observable<{ deleted: boolean }> {
+    return this.http.delete<{ deleted: boolean }>(`/api/admin/notices/${id}`).pipe(
+      tap(() => {
+        this.noticesSubject.next(this.noticesSubject.value.filter((n) => n.id !== id));
+      }),
+    );
   }
 
   // --- News Mutations ---
@@ -624,6 +690,7 @@ export class AdminDataService {
     return {
       first_name: p.firstName,
       last_name: p.lastName,
+      email: p.email?.trim() || null,
       gender: p.gender,
       dob: p.dob,
       dob_bs: p.dobBs || null,
@@ -642,5 +709,31 @@ export class AdminDataService {
       hobbies: p.hobbies || null,
       has_allergies: Boolean(p.hasAllergies),
     };
+  }
+
+  private toStudentFormData(
+    p: Partial<AdminStudent> & { photoFile?: File | null; removePhoto?: boolean },
+    isUpdate = false,
+  ): FormData {
+    const form = new FormData();
+    if (isUpdate) {
+      form.append('_method', 'PUT');
+    }
+    const snake = this.toSnakeStudent(p);
+    for (const [key, val] of Object.entries(snake)) {
+      if (val === null || val === undefined) continue;
+      if (typeof val === 'boolean') {
+        form.append(key, val ? '1' : '0');
+      } else {
+        form.append(key, String(val));
+      }
+    }
+    if (p.photoFile) {
+      form.append('photo', p.photoFile);
+    }
+    if (p.removePhoto) {
+      form.append('remove_photo', '1');
+    }
+    return form;
   }
 }

@@ -1,10 +1,23 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { LucideBuilding2, LucideCheckCircle2, LucideLayoutTemplate, LucidePalette } from '@lucide/angular';
+import {
+  LucideBuilding2,
+  LucideCheckCircle2,
+  LucideLayoutTemplate,
+  LucidePalette,
+  LucideRotateCcw,
+} from '@lucide/angular';
+import { HlmBadge } from '@spartan-ng/helm/badge';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmCardImports } from '@spartan-ng/helm/card';
+import { HlmInput } from '@spartan-ng/helm/input';
+import { HlmLabel } from '@spartan-ng/helm/label';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
+import { HlmSeparator } from '@spartan-ng/helm/separator';
+import { HlmTextarea } from '@spartan-ng/helm/textarea';
 import { AdminDataService } from '../../services/admin-data.service';
 import { AdminFlashService } from '../../services/admin-flash.service';
-import { AdminPageHeaderComponent } from '../../shared/admin-page-header.component';
 
 @Component({
   selector: 'app-admin-settings',
@@ -12,11 +25,19 @@ import { AdminPageHeaderComponent } from '../../shared/admin-page-header.compone
   imports: [
     ReactiveFormsModule,
     RouterLink,
-    AdminPageHeaderComponent,
+    HlmBadge,
+    HlmButton,
+    HlmCardImports,
+    HlmInput,
+    HlmLabel,
+    HlmSelectImports,
+    HlmSeparator,
+    HlmTextarea,
     LucideLayoutTemplate,
     LucideCheckCircle2,
     LucideBuilding2,
     LucidePalette,
+    LucideRotateCcw,
   ],
   templateUrl: './admin-settings.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -25,6 +46,8 @@ export class AdminSettingsComponent {
   private readonly fb = inject(FormBuilder);
   private readonly data = inject(AdminDataService);
   private readonly flash = inject(AdminFlashService);
+
+  protected readonly settings = this.data.settings;
 
   protected readonly presets = [
     { label: 'Navy (default)', primary: '#0f2248', accent: '#16a34a' },
@@ -50,8 +73,39 @@ export class AdminSettingsComponent {
     accentColor: [this.data.settings().accentColor],
   });
 
+  protected readonly schoolInitials = computed(() => {
+    const name = this.form.controls.schoolName.value || this.settings().schoolName;
+    return name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() ?? '')
+      .join('');
+  });
+
+  constructor() {
+    effect(() => {
+      const current = this.data.settings();
+      if (!this.form.dirty) {
+        this.form.reset(current, { emitEvent: false });
+      }
+    });
+  }
+
+  protected isPresetActive(primary: string, accent: string): boolean {
+    return (
+      this.form.controls.primaryColor.value.toLowerCase() === primary.toLowerCase() &&
+      this.form.controls.accentColor.value.toLowerCase() === accent.toLowerCase()
+    );
+  }
+
   protected applyPreset(primary: string, accent: string): void {
     this.form.patchValue({ primaryColor: primary, accentColor: accent });
+    this.form.markAsDirty();
+  }
+
+  protected resetForm(): void {
+    this.form.reset(this.data.settings());
   }
 
   protected saveSettings(): void {
@@ -60,6 +114,7 @@ export class AdminSettingsComponent {
       return;
     }
     this.data.updateSettings(this.form.getRawValue());
+    this.form.markAsPristine();
     this.flash.success('School settings updated.');
   }
 }

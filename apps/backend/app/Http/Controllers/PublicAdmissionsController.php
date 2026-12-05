@@ -2,17 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\JsonResponse;
-
-use App\Services\PublicAdmissions\AdmissionCycleResolver;
 use App\Services\PublicPhotos\PublicPhotoSlots;
 use App\Support\SiteIdentity;
-use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
 
 class PublicAdmissionsController extends Controller
 {
     public function __construct(
-        private AdmissionCycleResolver $admissionCycleResolver,
         private PublicPhotoSlots $publicPhotoSlots,
     ) {}
 
@@ -20,7 +16,7 @@ class PublicAdmissionsController extends Controller
     {
         return response()->json([
             'identity' => SiteIdentity::publicProfile(),
-            'cycle' => $this->admissionCycleResolver->current(),
+            'cycle' => null,
             'heroPhoto' => $this->publicPhotoSlots->resolve('admissions_hero'),
         ]);
     }

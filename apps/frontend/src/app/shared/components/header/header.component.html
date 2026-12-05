@@ -10,19 +10,16 @@
 <header
   #siteHeader
   [class]="
-    'z-40 top-0 transition-[background-color,border-color,box-shadow,color] duration-300 ' +
-    (isHomePage() ? 'fixed inset-x-0 ' : 'sticky ') +
-    (isHeroOverlay()
-      ? 'hero-overlay bg-gradient-to-b from-[#0d1b2a]/60 via-[#0d1b2a]/25 to-transparent border-b border-transparent'
-      : 'bg-white/95 backdrop-blur-md border-b border-[var(--line)] ') +
-    (isScrolled() && !isHeroOverlay() ? 'shadow-[0_10px_30px_-10px_rgba(13,27,42,0.12)]' : '')
+    'sticky z-40 top-0 bg-white/95 backdrop-blur-md border-b border-[var(--line)] transition-[transform,box-shadow,background-color] duration-300 ease-out ' +
+    (isHeaderHidden() ? '-translate-y-full ' : 'translate-y-0 ') +
+    (isScrolled() && !isHeaderHidden() ? 'shadow-[0_10px_30px_-10px_rgba(13,27,42,0.12)]' : '')
   "
   (keydown.escape)="onEscape()"
 >
   <div
     [class]="
-      'mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] flex items-center justify-between gap-4 min-[1191px]:gap-6 transition-[min-height] duration-300 ' +
-      (isScrolled() ? 'min-h-[64px]' : 'min-h-[76px] min-[961px]:min-h-[84px]')
+      'mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] flex items-center justify-between gap-4 min-[1191px]:gap-6 transition-[min-height] duration-200 ' +
+      (isScrolled() ? 'min-h-[62px]' : 'min-h-[72px]')
     "
   >
     <app-brand data-header-brand (click)="onLogoClick()" />
@@ -41,7 +38,7 @@
         "
         aria-hidden="true"
       ></span>
-      @for (item of navigation; track item.to) {
+      @for (item of navigation(); track item.to) {
         @if (item.children?.length) {
           <div
             data-header-nav
@@ -53,7 +50,7 @@
               routerLinkActive="active"
               [class.active]="isChildActive(item.children)"
               [class]="
-                'relative flex items-center gap-1 px-2.5 whitespace-nowrap text-[13.5px] font-semibold transition-colors duration-180 [&.active]:after:content-[\'\'] [&.active]:after:absolute [&.active]:after:h-[2.5px] [&.active]:after:rounded-full [&.active]:after:bg-[var(--gold)] [&.active]:after:-bottom-px [&.active]:after:inset-x-2 ' +
+                'relative flex items-center gap-1 px-2.5 whitespace-nowrap text-[13.5px] font-semibold transition-colors duration-180 [&.active]:after:content-[\'\'] [&.active]:after:absolute [&.active]:after:h-[2.5px] [&.active]:after:rounded-full [&.active]:after:bg-[var(--blue)] [&.active]:after:-bottom-px [&.active]:after:inset-x-2 ' +
                 (isHeroOverlay()
                   ? 'text-white/90 hover:text-white [&.active]:text-white'
                   : 'text-[#3b4860] hover:text-[var(--blue-deep)] [&.active]:text-[var(--blue-deep)]')
@@ -118,7 +115,7 @@
           <a
             data-header-nav
             [class]="
-              'relative flex items-center px-2.5 whitespace-nowrap text-[13.5px] font-semibold transition-colors duration-180 [&.active]:after:content-[\'\'] [&.active]:after:absolute [&.active]:after:h-[2.5px] [&.active]:after:rounded-full [&.active]:after:bg-[var(--gold)] [&.active]:after:-bottom-px [&.active]:after:inset-x-2 ' +
+              'relative flex items-center px-2.5 whitespace-nowrap text-[13.5px] font-semibold transition-colors duration-180 [&.active]:after:content-[\'\'] [&.active]:after:absolute [&.active]:after:h-[2.5px] [&.active]:after:rounded-full [&.active]:after:bg-[var(--blue)] [&.active]:after:-bottom-px [&.active]:after:inset-x-2 ' +
               (isHeroOverlay()
                 ? 'text-white/90 hover:text-white [&.active]:text-white'
                 : 'text-[#3b4860] hover:text-[var(--blue-deep)] [&.active]:text-[var(--blue-deep)]')
@@ -136,6 +133,38 @@
     </nav>
 
     <div data-header-cta class="hidden min-[961px]:flex items-center gap-2.5 shrink-0">
+      <div
+        role="group"
+        aria-label="Language switcher"
+        class="inline-flex items-stretch overflow-hidden rounded-full border-[1.5px] border-[var(--blue)]/50 bg-white divide-x divide-[var(--blue)]/30 text-[11.5px] font-bold shadow-xs"
+      >
+        <button
+          type="button"
+          (click)="lang.setLanguage('ne')"
+          [attr.aria-pressed]="lang.isNepali()"
+          [class]="
+            'px-3 py-1.5 leading-none transition-colors cursor-pointer ' +
+            (lang.isNepali()
+              ? 'bg-[var(--blue-deep)] text-white'
+              : 'text-[#46536a] hover:bg-[var(--blue-light)]/50 hover:text-[var(--blue-deep)]')
+          "
+        >
+          नेपाली
+        </button>
+        <button
+          type="button"
+          (click)="lang.setLanguage('en')"
+          [attr.aria-pressed]="!lang.isNepali()"
+          [class]="
+            'px-3 py-1.5 leading-none transition-colors cursor-pointer ' +
+            (!lang.isNepali()
+              ? 'bg-[var(--blue-deep)] text-white'
+              : 'text-[#46536a] hover:bg-[var(--blue-light)]/50 hover:text-[var(--blue-deep)]')
+          "
+        >
+          EN
+        </button>
+      </div>
       @if (showAdminLogin()) {
         <a
           routerLink="/admin"
@@ -146,7 +175,8 @@
               : 'border-[var(--blue)]/45 bg-[var(--blue-light)]/35 text-[var(--blue-deep)] hover:border-[var(--blue)] hover:bg-[var(--blue-light)]')
           "
         >
-          <svg [class]="isHeroOverlay() ? 'text-white' : 'text-[var(--blue)]'" lucideLogIn [size]="14"></svg> Login
+          <svg [class]="isHeroOverlay() ? 'text-white' : 'text-[var(--blue)]'" lucideLogIn [size]="14"></svg>
+          {{ lang.pick('Login', 'लगइन') }}
         </a>
       }
       <a
@@ -159,7 +189,7 @@
         "
       >
         <svg class="shrink-0" lucideGraduationCap [size]="16"></svg>
-        Admission Inquiry
+        {{ lang.pick('Admission Inquiry', 'भर्ना सोधपुछ') }}
       </a>
     </div>
 
@@ -194,7 +224,7 @@
     <div
       class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] flex flex-col gap-1"
     >
-      @for (item of navigation; track item.to) {
+      @for (item of navigation(); track item.to) {
         @if (item.children?.length) {
           <div class="flex flex-col">
             <button
@@ -242,10 +272,38 @@
           </a>
         }
       }
-      <div class="mt-2">
+      <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
         <app-action-link to="/admissions" icon="diagonal">
-          Admission Inquiry
+          {{ lang.pick('Admission Inquiry', 'भर्ना सोधपुछ') }}
         </app-action-link>
+        <div
+          role="group"
+          aria-label="Language switcher"
+          class="inline-flex items-stretch overflow-hidden rounded-full border-[1.5px] border-[var(--blue)]/50 bg-white divide-x divide-[var(--blue)]/30 text-[11.5px] font-bold shadow-xs"
+        >
+          <button
+            type="button"
+            (click)="lang.setLanguage('ne')"
+            [attr.aria-pressed]="lang.isNepali()"
+            [class]="
+              'px-3 py-1.5 leading-none transition-colors cursor-pointer ' +
+              (lang.isNepali() ? 'bg-[var(--blue-deep)] text-white' : 'text-[#46536a]')
+            "
+          >
+            नेपाली
+          </button>
+          <button
+            type="button"
+            (click)="lang.setLanguage('en')"
+            [attr.aria-pressed]="!lang.isNepali()"
+            [class]="
+              'px-3 py-1.5 leading-none transition-colors cursor-pointer ' +
+              (!lang.isNepali() ? 'bg-[var(--blue-deep)] text-white' : 'text-[#46536a]')
+            "
+          >
+            EN
+          </button>
+        </div>
       </div>
     </div>
   </nav>

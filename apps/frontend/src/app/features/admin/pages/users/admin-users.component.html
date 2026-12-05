@@ -1,0 +1,274 @@
+<div class="flex flex-col gap-6">
+  <!-- Header -->
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-[#123552]">Users & Roles</h1>
+      <p class="text-sm text-muted-foreground">
+        View portal login accounts automatically created from Teachers and Students, manage roles, and control access.
+      </p>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section hlmCard>
+      <div hlmCardContent class="flex items-center justify-between pt-6">
+        <div>
+          <p class="text-xs font-medium text-muted-foreground">Total Users</p>
+          <p class="mt-1 text-2xl font-bold text-[#123552]">{{ stats().total }}</p>
+        </div>
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#eaf4fb] text-[#1c629e]">
+          <svg lucideUsers [size]="20" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section hlmCard>
+      <div hlmCardContent class="flex items-center justify-between pt-6">
+        <div>
+          <p class="text-xs font-medium text-muted-foreground">Active</p>
+          <p class="mt-1 text-2xl font-bold text-[#123552]">{{ stats().active }}</p>
+        </div>
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+          <svg lucideCheckCircle2 [size]="20" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section hlmCard>
+      <div hlmCardContent class="flex items-center justify-between pt-6">
+        <div>
+          <p class="text-xs font-medium text-muted-foreground">Inactive</p>
+          <p class="mt-1 text-2xl font-bold text-[#123552]">{{ stats().suspended }}</p>
+        </div>
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+          <svg lucideXCircle [size]="20" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section hlmCard>
+      <div hlmCardContent class="flex items-center justify-between pt-6">
+        <div>
+          <p class="text-xs font-medium text-muted-foreground">No Role</p>
+          <p class="mt-1 text-2xl font-bold text-[#123552]">{{ stats().no_role }}</p>
+        </div>
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+          <svg lucideShield [size]="20" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Filters -->
+  <section hlmCard>
+    <div hlmCardContent class="flex flex-wrap items-center justify-between gap-4 pt-6">
+      <hlm-tabs [tab]="statusTab()" (tabActivated)="onTabChange($event)">
+        <hlm-tabs-list>
+          <button hlmTabsTrigger="all" type="button">All ({{ counts().all }})</button>
+          <button hlmTabsTrigger="active" type="button">Active ({{ counts().active }})</button>
+          <button hlmTabsTrigger="inactive" type="button">Inactive ({{ counts().suspended }})</button>
+        </hlm-tabs-list>
+      </hlm-tabs>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <input
+          hlmInput
+          type="search"
+          [value]="searchQuery()"
+          (input)="onSearchChange($any($event.target).value)"
+          placeholder="Search name, email, phone..."
+          class="w-64"
+        />
+
+        <hlm-select [value]="roleFilter()" (valueChange)="onRoleFilterChange($event)">
+          <hlm-select-trigger class="w-44">
+            <hlm-select-value placeholder="All" />
+          </hlm-select-trigger>
+          <hlm-select-content *hlmSelectPortal>
+            <hlm-select-item value="All">All</hlm-select-item>
+            <hlm-select-item value="admin">Admin</hlm-select-item>
+            <hlm-select-item value="teacher">Teacher</hlm-select-item>
+            <hlm-select-item value="student">Student</hlm-select-item>
+          </hlm-select-content>
+        </hlm-select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Users Table -->
+  <section hlmCard class="overflow-hidden py-0">
+    <div hlmTableContainer>
+      <table hlmTable>
+        <thead hlmTHead>
+          <tr hlmTr>
+            <th hlmTh>User</th>
+            <th hlmTh>Email</th>
+            <th hlmTh>Role</th>
+            <th hlmTh>Phone</th>
+            <th hlmTh>Status</th>
+            <th hlmTh>Last Login</th>
+            <th hlmTh class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody hlmTBody>
+          @if (loading()) {
+            <tr hlmTr>
+              <td hlmTd colspan="7" class="py-10 text-center text-sm text-muted-foreground">
+                Loading users...
+              </td>
+            </tr>
+          } @else if (filteredCount() === 0) {
+            <tr hlmTr>
+              <td hlmTd colspan="7" class="py-10 text-center text-sm text-muted-foreground">
+                No users match the selected filters.
+              </td>
+            </tr>
+          } @else {
+            @for (user of users(); track user.id) {
+              <tr hlmTr>
+                <td hlmTd>
+                  <div class="flex items-center gap-3">
+                    <hlm-avatar class="h-9 w-9">
+                      @if (user.avatar_url) {
+                        <img hlmAvatarImage [src]="user.avatar_url" [alt]="user.name" class="object-cover" />
+                      }
+                      <span hlmAvatarFallback class="bg-[#eaf4fb] text-xs font-bold text-[#124c7b]">
+                        {{ initials(user.name) }}
+                      </span>
+                    </hlm-avatar>
+                    <div class="font-semibold text-[#123552]">{{ user.name }}</div>
+                  </div>
+                </td>
+                <td hlmTd class="text-sm text-muted-foreground">{{ user.email }}</td>
+                <td hlmTd>
+                  @if (user.user_role?.role === 'admin') {
+                    <span hlmBadge variant="default">{{ roleLabel(user.user_role?.role) }}</span>
+                  } @else if (user.user_role?.role) {
+                    <span hlmBadge variant="secondary">{{ roleLabel(user.user_role?.role) }}</span>
+                  } @else {
+                    <span hlmBadge variant="outline">No Role</span>
+                  }
+                </td>
+                <td hlmTd class="text-sm text-muted-foreground">{{ user.phone || '—' }}</td>
+                <td hlmTd>
+                  @if (user.status === 1) {
+                    <span hlmBadge variant="secondary" class="bg-emerald-50 text-emerald-700 border-emerald-200">
+                      Active
+                    </span>
+                  } @else {
+                    <span hlmBadge variant="destructive">Inactive</span>
+                  }
+                </td>
+                <td hlmTd class="text-sm text-muted-foreground">{{ formatDate(user.last_login_at) }}</td>
+                <td hlmTd class="text-right">
+                  <div class="inline-flex items-center justify-end gap-1">
+                    <button
+                      hlmBtn
+                      variant="ghost"
+                      size="icon"
+                      type="button"
+                      title="Edit User / Change Role"
+                      (click)="openEditModal(user)"
+                    >
+                      <svg lucidePencil [size]="15" aria-hidden="true"></svg>
+                    </button>
+                    @if (auth.currentUser()?.id !== user.id) {
+                      <button
+                        hlmBtn
+                        variant="ghost"
+                        size="icon"
+                        type="button"
+                        [title]="user.status === 1 ? 'Deactivate User' : 'Activate User'"
+                        (click)="toggleStatus(user)"
+                      >
+                        <svg lucideUserCheck [size]="15" aria-hidden="true"></svg>
+                      </button>
+                      <button
+                        hlmBtn
+                        variant="ghost"
+                        size="icon"
+                        type="button"
+                        title="Delete User"
+                        (click)="deleteUser(user)"
+                      >
+                        <svg lucideTrash2 [size]="15" class="text-rose-600" aria-hidden="true"></svg>
+                      </button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Edit Modal -->
+  @if (modalOpen()) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" (click)="closeModal()">
+      <section
+        hlmCard
+        class="w-full max-w-md shadow-xl"
+        (click)="$event.stopPropagation()"
+      >
+        <div hlmCardHeader>
+          <h2 hlmCardTitle>Edit User & Role</h2>
+          <p hlmCardDescription>
+            Update user details or change their portal role.
+          </p>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="saveUser()">
+          <div hlmCardContent class="space-y-4 pb-6">
+            @if (formError()) {
+              <div class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+                {{ formError() }}
+              </div>
+            }
+
+            <div>
+              <label hlmLabel for="user_name">Full Name</label>
+              <input hlmInput id="user_name" type="text" formControlName="name" class="mt-1.5 w-full" />
+            </div>
+
+            <div>
+              <label hlmLabel for="user_email">Email</label>
+              <input hlmInput id="user_email" type="email" formControlName="email" class="mt-1.5 w-full" />
+            </div>
+
+            <div>
+              <label hlmLabel for="user_phone">Phone</label>
+              <input hlmInput id="user_phone" type="text" formControlName="phone" class="mt-1.5 w-full" />
+            </div>
+
+            <div>
+              <label hlmLabel>Role</label>
+              <hlm-select
+                [value]="form.controls.role.value"
+                (valueChange)="form.controls.role.setValue($event || 'teacher')"
+              >
+                <hlm-select-trigger class="mt-1.5 w-full">
+                  <hlm-select-value placeholder="Select role" />
+                </hlm-select-trigger>
+                <hlm-select-content *hlmSelectPortal>
+                  <hlm-select-item value="admin">Admin</hlm-select-item>
+                  <hlm-select-item value="teacher">Teacher</hlm-select-item>
+                  <hlm-select-item value="student">Student</hlm-select-item>
+                </hlm-select-content>
+              </hlm-select>
+            </div>
+          </div>
+
+          <div hlmCardFooter class="flex items-center justify-end gap-2 border-t border-border pt-4">
+            <button hlmBtn variant="outline" type="button" (click)="closeModal()">Cancel</button>
+            <button hlmBtn variant="default" type="submit" [disabled]="saving()">
+              {{ saving() ? 'Saving...' : 'Save Changes' }}
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  }
+</div>

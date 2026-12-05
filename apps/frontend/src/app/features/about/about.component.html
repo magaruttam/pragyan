@@ -1,7 +1,7 @@
 <!-- Section 1: Hero / About Introduction -->
 <section
   class="relative isolate overflow-hidden bg-gradient-to-b from-[var(--sunlight)] via-white to-[#f4f8fe] py-8 sm:py-12 lg:py-14"
-  aria-label="About Pragyan Paathshala"
+  [attr.aria-label]="lang.pick('About Pragyan Paathshala', 'प्रज्ञान पाठशालाको बारेमा')"
 >
   <!-- Subtle decorative shapes -->
   <div
@@ -18,20 +18,23 @@
   >
     <!-- Left Content -->
     <div class="lg:col-span-6">
-      <app-eyebrow>About Pragyan Paathshala</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('About Pragyan Paathshala', 'प्रज्ञान पाठशालाको बारेमा') }}</app-eyebrow>
 
       <h1
         class="mt-4 text-4xl font-extrabold tracking-tight text-[var(--navy)] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]"
         style="font-family: var(--heading)"
       >
-        Growing Minds.<br />
-        <span class="text-[var(--blue)]">Building Futures.</span>
+        {{ lang.pick('Growing Minds.', 'मनको विकास।') }}<br />
+        <span class="text-[var(--blue)]">{{ lang.pick('Building Futures.', 'भविष्यको निर्माण।') }}</span>
       </h1>
 
       <p class="mt-5 max-w-xl text-base leading-relaxed text-[#46536a] sm:text-lg">
-        At Pragyan Paathshala, we believe every child has the potential to learn, grow, explore
-        and achieve. We provide a nurturing and engaging learning environment that inspires
-        curiosity, creativity, confidence and a lifelong love for learning.
+        {{
+          lang.pick(
+            'At Pragyan Paathshala, we believe every child has the potential to learn, grow, explore and achieve. We provide a nurturing and engaging learning environment that inspires curiosity, creativity, confidence and a lifelong love for learning.',
+            'प्रज्ञान पाठशालामा हामी विश्वास गर्छौं कि प्रत्येक बालबालिकामा सिक्ने, बढ्ने, अन्वेषण गर्ने र सफलता हासिल गर्ने क्षमता हुन्छ। हामी जिज्ञासा, सिर्जनशीलता, आत्मविश्वास र आजीवन सिकाइप्रतिको प्रेम जगाउने हेरचाहपूर्ण र आकर्षक सिकाइ वातावरण प्रदान गर्दछौं।'
+          )
+        }}
       </p>
 
       <div class="mt-7 flex flex-wrap items-center gap-4">
@@ -40,7 +43,7 @@
           (click)="scrollToStory()"
           class="inline-flex items-center gap-2 rounded-xl bg-[var(--blue)] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--blue-deep)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--blue)]"
         >
-          <span>Discover Our School</span>
+          <span>{{ lang.pick('Discover Our School', 'हाम्रो विद्यालय चिन्नुहोस्') }}</span>
           <svg lucideArrowDown [size]="16"></svg>
         </button>
 
@@ -48,7 +51,7 @@
           class="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white px-4 py-2 text-xs font-semibold text-[var(--navy)] shadow-xs"
         >
           <svg lucideMapPin [size]="14" class="text-[var(--blue)]"></svg>
-          <span>Latikoili, Birendranagar-9, Surkhet</span>
+          <span>{{ lang.pick('Latikoili, Birendranagar-9, Surkhet', 'लाटीकोइली, वीरेन्द्रनगर-९, सुर्खेत') }}</span>
         </span>
       </div>
     </div>
@@ -61,8 +64,13 @@
       ></div>
       <div class="overflow-hidden rounded-3xl border border-[var(--line)] bg-white p-2 shadow-lg">
         <img
-          src="/assets/images/learning-together.webp"
-          alt="Children working together and learning in a Pragyan Paathshala classroom"
+          src="/assets/images/image3.jpeg"
+          [alt]="
+            lang.pick(
+              'Children working together and learning in a Pragyan Paathshala classroom',
+              'प्रज्ञान पाठशालाको कक्षाकोठामा सँगै काम गर्दै र सिक्दै गरेका बालबालिकाहरू'
+            )
+          "
           class="aspect-[4/3] w-full rounded-2xl object-cover"
         />
       </div>
@@ -74,12 +82,14 @@
         <div
           class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--navy)] text-xs font-extrabold text-[var(--gold)]"
         >
-          2073
+          {{ lang.pick('2073', '२०७३') }}
         </div>
         <div>
-          <p class="text-xs font-bold text-[var(--navy)]">Established in 2073 BS</p>
+          <p class="text-xs font-bold text-[var(--navy)]">
+            {{ lang.pick('Established in 2073 BS', 'स्थापना वि.सं. २०७३') }}
+          </p>
           <p class="text-[11px] text-[var(--muted-ink)]">
-            Early Childhood through Grade 10
+            {{ lang.pick('Early Childhood through Grade 10', 'प्रारम्भिक बाल्यकालदेखि कक्षा १० सम्म') }}
           </p>
         </div>
       </div>
@@ -97,8 +107,13 @@
     <div class="order-2 lg:order-1 lg:col-span-5">
       <div class="relative overflow-hidden rounded-3xl border border-[var(--line)] bg-white p-2 shadow-md">
         <img
-          src="/assets/images/classroom.webp"
-          alt="Students engaged in collaborative learning at Pragyan Paathshala"
+          src="/assets/images/image2.jpeg"
+          [alt]="
+            lang.pick(
+              'Students engaged in collaborative learning at Pragyan Paathshala',
+              'प्रज्ञान पाठशालामा सहकार्यात्मक सिकाइमा संलग्न विद्यार्थीहरू'
+            )
+          "
           loading="lazy"
           class="aspect-[4/5] w-full rounded-2xl object-cover"
         />
@@ -106,10 +121,15 @@
           class="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/30 bg-[var(--navy)]/90 p-4 text-white backdrop-blur-sm"
         >
           <p class="text-[11px] font-bold uppercase tracking-widest text-[var(--gold)]">
-            Since 2073 BS
+            {{ lang.pick('Since 2073 BS', 'वि.सं. २०७३ देखि') }}
           </p>
           <p class="mt-1 text-sm font-semibold">
-            Guiding learners from early childhood foundations through Grade 10 in Surkhet.
+            {{
+              lang.pick(
+                'Guiding learners from early childhood foundations through Grade 10 in Surkhet.',
+                'सुर्खेतमा प्रारम्भिक बाल्यकालको आधारदेखि कक्षा १० सम्म विद्यार्थीहरूलाई मार्गदर्शन गर्दै।'
+              )
+            }}
           </p>
         </div>
       </div>
@@ -117,40 +137,56 @@
 
     <!-- Story Text Column -->
     <div class="order-1 lg:order-2 lg:col-span-7">
-      <app-eyebrow>Our Story</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Our Story', 'हाम्रो कथा') }}</app-eyebrow>
       <h2
         class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
         style="font-family: var(--heading)"
       >
-        Where Learning Inspires Growth
+        {{ lang.pick('Where Learning Inspires Growth', 'जहाँ सिकाइले विकासलाई प्रेरित गर्छ') }}
       </h2>
 
       <div class="mt-6 space-y-4 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
         <p>
-          Established in <strong class="font-semibold text-[var(--navy)]">2073 BS</strong>,
-          Pragyan Paathshala is committed to creating a joyful, meaningful, practical and
-          child-friendly learning environment where every child is encouraged to discover their
-          potential and grow with confidence.
+          {{ lang.pick('Established in', 'स्थापना') }}
+          <strong class="font-semibold text-[var(--navy)]">{{ lang.pick('2073 BS', 'वि.सं. २०७३') }}</strong>{{
+            lang.pick(
+              ', Pragyan Paathshala is committed to creating a joyful, meaningful, practical and child-friendly learning environment where every child is encouraged to discover their potential and grow with confidence.',
+              ' मा स्थापित प्रज्ञान पाठशाला रमाइलो, अर्थपूर्ण, व्यावहारिक र बालमैत्री सिकाइ वातावरण सिर्जना गर्न प्रतिबद्ध छ, जहाँ प्रत्येक बालबालिकालाई आफ्नो क्षमता चिन्न र आत्मविश्वासका साथ अगाडि बढ्न प्रोत्साहन गरिन्छ।'
+            )
+          }}
         </p>
         <p>
-          Located in
-          <strong class="font-semibold text-[var(--navy)]"
-            >Latikoili, Birendranagar-9, Surkhet</strong
-          >, Pragyan Paathshala believes that education is more than acquiring knowledge from
-          textbooks. It is about nurturing curiosity, creativity, discipline, compassion, critical
-          thinking and the confidence to face life&apos;s challenges.
+          {{ lang.pick('Located in', 'स्थित:') }}
+          <strong class="font-semibold text-[var(--navy)]">{{
+            lang.pick('Latikoili, Birendranagar-9, Surkhet', 'लाटीकोइली, वीरेन्द्रनगर-९, सुर्खेत')
+          }}</strong>{{
+            lang.pick(
+              ', Pragyan Paathshala believes that education is more than acquiring knowledge from textbooks. It is about nurturing curiosity, creativity, discipline, compassion, critical thinking and the confidence to face life\'s challenges.',
+              ' मा रहेको प्रज्ञान पाठशालाले शिक्षा केवल पाठ्यपुस्तकबाट ज्ञान प्राप्त गर्नु मात्र होइन भन्ने विश्वास गर्दछ। यो जिज्ञासा, सिर्जनशीलता, अनुशासन, करुणा, समालोचनात्मक सोच र जीवनका चुनौतीहरूको सामना गर्ने आत्मविश्वासको विकास हो।'
+            )
+          }}
         </p>
         <p>
-          With a student-centered approach to teaching and learning, we provide educational
-          opportunities that support the intellectual, emotional, social, physical and creative
-          development of every student. From the foundational years of early childhood education to
-          <strong class="font-semibold text-[var(--blue)]">Grade 10</strong>, we are dedicated to
-          guiding students through every stage of their educational journey.
+          {{
+            lang.pick(
+              'With a student-centered approach to teaching and learning, we provide educational opportunities that support the intellectual, emotional, social, physical and creative development of every student. From the foundational years of early childhood education to',
+              'शिक्षण र सिकाइमा विद्यार्थी-केन्द्रित दृष्टिकोणका साथ हामी प्रत्येक विद्यार्थीको बौद्धिक, भावनात्मक, सामाजिक, शारीरिक र सिर्जनात्मक विकासमा सहयोग पुग्ने शैक्षिक अवसरहरू प्रदान गर्दछौं। प्रारम्भिक बाल्यकालको आधारभूत वर्षदेखि'
+            )
+          }}
+          <strong class="font-semibold text-[var(--blue)]">{{ lang.pick('Grade 10', 'कक्षा १०') }}</strong>{{
+            lang.pick(
+              ', we are dedicated to guiding students through every stage of their educational journey.',
+              ' सम्म, हामी विद्यार्थीहरूलाई उनीहरूको शैक्षिक यात्राको प्रत्येक चरणमा मार्गदर्शन गर्न समर्पित छौं।'
+            )
+          }}
         </p>
         <p>
-          At Pragyan Paathshala, we strive to create an environment where students feel valued,
-          motivated, supported and inspired to become responsible individuals and capable citizens
-          of society.
+          {{
+            lang.pick(
+              'At Pragyan Paathshala, we strive to create an environment where students feel valued, motivated, supported and inspired to become responsible individuals and capable citizens of society.',
+              'प्रज्ञान पाठशालामा हामी यस्तो वातावरण सिर्जना गर्न प्रयासरत छौं जहाँ विद्यार्थीहरूले आफूलाई सम्मानित, प्रेरित र समर्थित महसुस गर्छन् तथा समाजका जिम्मेवार व्यक्ति र सक्षम नागरिक बन्न प्रेरित हुन्छन्।'
+            )
+          }}
         </p>
       </div>
     </div>
@@ -163,12 +199,12 @@
     class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)]"
   >
     <div class="mx-auto max-w-2xl text-center">
-      <app-eyebrow>Purpose &amp; Direction</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Purpose & Direction', 'उद्देश्य र दिशा') }}</app-eyebrow>
       <h2
         class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
         style="font-family: var(--heading)"
       >
-        Our Vision and Mission
+        {{ lang.pick('Our Vision and Mission', 'हाम्रो दृष्टिकोण र लक्ष्य') }}
       </h2>
     </div>
 
@@ -186,13 +222,15 @@
           class="mt-5 text-2xl font-bold text-[var(--navy)]"
           style="font-family: var(--heading)"
         >
-          Our Vision
+          {{ lang.pick('Our Vision', 'हाम्रो दृष्टिकोण') }}
         </h3>
         <p class="mt-3 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
-          To become a model school with a strong sense of social responsibility, committed to
-          identifying and nurturing the inherent talents of every child, empowering them to make the
-          most of opportunities for personal growth, and inspiring them to become capable,
-          responsible and good citizens of society and the nation.
+          {{
+            lang.pick(
+              'To become a model school with a strong sense of social responsibility, committed to identifying and nurturing the inherent talents of every child, empowering them to make the most of opportunities for personal growth, and inspiring them to become capable, responsible and good citizens of society and the nation.',
+              'सामाजिक उत्तरदायित्वको बलियो भावना सहितको एक नमुना विद्यालय बन्ने, प्रत्येक बालबालिकाको अन्तर्निहित प्रतिभाको पहिचान र विकास गर्न प्रतिबद्ध रहने, व्यक्तिगत विकासका अवसरहरूको अधिकतम सदुपयोग गर्न सशक्त बनाउने तथा समाज र राष्ट्रका सक्षम, जिम्मेवार र असल नागरिक बन्न प्रेरित गर्ने।'
+            )
+          }}
         </p>
       </article>
 
@@ -206,18 +244,24 @@
           <svg lucideTarget [size]="24"></svg>
         </div>
         <h3 class="mt-5 text-2xl font-bold text-white" style="font-family: var(--heading)">
-          Our Mission
+          {{ lang.pick('Our Mission', 'हाम्रो लक्ष्य') }}
         </h3>
         <div class="mt-3 space-y-3 text-[15px] leading-relaxed text-slate-200 sm:text-base">
           <p>
-            To provide quality education through a child-friendly, inclusive and engaging learning
-            environment that encourages students to learn according to their interests, abilities
-            and individual needs.
+            {{
+              lang.pick(
+                'To provide quality education through a child-friendly, inclusive and engaging learning environment that encourages students to learn according to their interests, abilities and individual needs.',
+                'विद्यार्थीहरूलाई उनीहरूको रुचि, क्षमता र व्यक्तिगत आवश्यकताअनुसार सिक्न प्रोत्साहन गर्ने बालमैत्री, समावेशी र आकर्षक सिकाइ वातावरणमार्फत गुणस्तरीय शिक्षा प्रदान गर्ने।'
+              )
+            }}
           </p>
           <p>
-            We aim to promote meaningful learning experiences, develop essential life skills,
-            nurture creativity and curiosity, encourage discipline and self-reliance, and foster
-            respect, empathy, cooperation and social responsibility in every student.
+            {{
+              lang.pick(
+                'We aim to promote meaningful learning experiences, develop essential life skills, nurture creativity and curiosity, encourage discipline and self-reliance, and foster respect, empathy, cooperation and social responsibility in every student.',
+                'हामी अर्थपूर्ण सिकाइ अनुभवहरूको प्रवर्द्धन गर्ने, आवश्यक जीवनोपयोगी सीप विकास गर्ने, सिर्जनशीलता र जिज्ञासा जगाउने, अनुशासन र आत्मनिर्भरता प्रोत्साहन गर्ने तथा प्रत्येक विद्यार्थीमा सम्मान, सहानुभूति, सहकार्य र सामाजिक उत्तरदायित्वको भावना विकास गर्ने लक्ष्य राख्दछौं।'
+              )
+            }}
           </p>
         </div>
       </article>
@@ -230,35 +274,49 @@
   class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] py-8 sm:py-12"
 >
   <div class="mx-auto max-w-3xl text-center">
-    <app-eyebrow>Our Educational Journey</app-eyebrow>
+    <app-eyebrow>{{ lang.pick('Our Educational Journey', 'हाम्रो शैक्षिक यात्रा') }}</app-eyebrow>
     <h2
       class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
       style="font-family: var(--heading)"
     >
-      A Journey of Learning from Early Childhood to Grade 10
+      {{
+        lang.pick(
+          'A Journey of Learning from Early Childhood to Grade 10',
+          'प्रारम्भिक बाल्यकालदेखि कक्षा १० सम्मको सिकाइ यात्रा'
+        )
+      }}
     </h2>
     <div class="mt-5 space-y-3 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
       <p>
-        Pragyan Paathshala provides a continuous learning journey from early childhood education
-        through Grade 10, supporting students as they grow from curious young learners into
-        confident, responsible and independent individuals.
+        {{
+          lang.pick(
+            'Pragyan Paathshala provides a continuous learning journey from early childhood education through Grade 10, supporting students as they grow from curious young learners into confident, responsible and independent individuals.',
+            'प्रज्ञान पाठशालाले प्रारम्भिक बाल्यकालको शिक्षादेखि कक्षा १० सम्म निरन्तर सिकाइ यात्रा प्रदान गर्दछ, जसले विद्यार्थीहरूलाई जिज्ञासु साना सिकारुबाट आत्मविश्वासी, जिम्मेवार र आत्मनिर्भर व्यक्ति बन्न सहयोग गर्दछ।'
+          )
+        }}
       </p>
       <p>
-        Our educational journey is designed to build strong foundations in the early years,
-        strengthen academic understanding in the middle grades, and prepare students for the
-        academic challenges, responsibilities and opportunities of secondary education.
+        {{
+          lang.pick(
+            'Our educational journey is designed to build strong foundations in the early years, strengthen academic understanding in the middle grades, and prepare students for the academic challenges, responsibilities and opportunities of secondary education.',
+            'हाम्रो शैक्षिक यात्रा प्रारम्भिक वर्षहरूमा बलियो आधार निर्माण गर्न, मध्य कक्षाहरूमा शैक्षिक समझलाई सुदृढ बनाउन र माध्यमिक शिक्षाका शैक्षिक चुनौती, जिम्मेवारी र अवसरहरूका लागि विद्यार्थीहरूलाई तयार पार्न तयार गरिएको छ।'
+          )
+        }}
       </p>
       <p>
-        Through supportive teachers, engaging learning activities, academic guidance and a
-        nurturing environment, we encourage our students to develop the knowledge, skills,
-        confidence and values they need for the next chapter of their lives.
+        {{
+          lang.pick(
+            'Through supportive teachers, engaging learning activities, academic guidance and a nurturing environment, we encourage our students to develop the knowledge, skills, confidence and values they need for the next chapter of their lives.',
+            'सहयोगी शिक्षक, आकर्षक सिकाइ गतिविधि, शैक्षिक मार्गदर्शन र हेरचाहपूर्ण वातावरणमार्फत हामी विद्यार्थीहरूलाई उनीहरूको जीवनको आगामी अध्यायका लागि आवश्यक ज्ञान, सीप, आत्मविश्वास र मूल्यहरू विकास गर्न प्रोत्साहन गर्दछौं।'
+          )
+        }}
       </p>
     </div>
   </div>
 
   <!-- 4-Step Pathway -->
   <div class="relative mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-    @for (item of journeySteps; track item.step; let last = $last) {
+    @for (item of journeySteps(); track item.step; let last = $last) {
       <article
         [class]="
           'relative flex flex-col rounded-2xl border p-6 transition hover:-translate-y-0.5 hover:shadow-md ' +
@@ -284,7 +342,7 @@
               (item.highlight ? 'text-[var(--gold)]' : 'text-[var(--muted-ink)]')
             "
           >
-            STEP {{ item.step }}
+            {{ lang.pick('STEP', 'चरण') }} {{ item.step }}
           </span>
         </div>
 
@@ -324,40 +382,52 @@
     class="mx-auto grid w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
   >
     <div class="lg:col-span-6">
-      <app-eyebrow>Teaching &amp; Learning Approach</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Teaching & Learning Approach', 'शिक्षण र सिकाइ दृष्टिकोण') }}</app-eyebrow>
       <h2
         class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
         style="font-family: var(--heading)"
       >
-        Learning Beyond the Classroom
+        {{ lang.pick('Learning Beyond the Classroom', 'कक्षाकोठाभन्दा बाहिरको सिकाइ') }}
       </h2>
 
       <div class="mt-5 space-y-3.5 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
         <p>
-          At Pragyan Paathshala, we believe every child is unique and deserves an opportunity to
-          learn, explore and grow at their own pace. Our teaching-learning approach focuses on
-          making education engaging, practical, interactive and meaningful.
+          {{
+            lang.pick(
+              'At Pragyan Paathshala, we believe every child is unique and deserves an opportunity to learn, explore and grow at their own pace. Our teaching-learning approach focuses on making education engaging, practical, interactive and meaningful.',
+              'प्रज्ञान पाठशालामा हामी विश्वास गर्छौं कि प्रत्येक बालबालिका अद्वितीय हुन्छन् र आफ्नै गतिमा सिक्ने, अन्वेषण गर्ने र बढ्ने अवसर पाउनुपर्छ। हाम्रो शिक्षण-सिकाइ दृष्टिकोण शिक्षालाई आकर्षक, व्यावहारिक, अन्तरक्रियात्मक र अर्थपूर्ण बनाउनेमा केन्द्रित छ।'
+            )
+          }}
         </p>
         <p>
-          We integrate child-centered teaching methods, creative activities, collaborative learning,
-          technology and diverse learning resources to make the learning process more effective and
-          enjoyable.
+          {{
+            lang.pick(
+              'We integrate child-centered teaching methods, creative activities, collaborative learning, technology and diverse learning resources to make the learning process more effective and enjoyable.',
+              'हामी सिकाइ प्रक्रियालाई अझ प्रभावकारी र रमाइलो बनाउन बाल-केन्द्रित शिक्षण विधि, सिर्जनात्मक गतिविधि, सहकार्यात्मक सिकाइ, प्रविधि र विविध सिकाइ स्रोतहरूको एकीकरण गर्दछौं।'
+            )
+          }}
         </p>
         <p>
-          By recognizing students&apos; interests, abilities and individual strengths, we aim to
-          create learning experiences that encourage confidence, independence, curiosity and
-          lifelong learning.
+          {{
+            lang.pick(
+              'By recognizing students\' interests, abilities and individual strengths, we aim to create learning experiences that encourage confidence, independence, curiosity and lifelong learning.',
+              'विद्यार्थीहरूको रुचि, क्षमता र व्यक्तिगत सबल पक्षहरूलाई पहिचान गर्दै, हामी आत्मविश्वास, आत्मनिर्भरता, जिज्ञासा र आजीवन सिकाइलाई प्रोत्साहन गर्ने सिकाइ अनुभवहरू सिर्जना गर्ने लक्ष्य राख्दछौं।'
+            )
+          }}
         </p>
         <p>
-          Our commitment goes beyond academic achievement. We focus on nurturing well-rounded
-          individuals equipped with knowledge, values, practical skills and a positive attitude
-          toward life.
+          {{
+            lang.pick(
+              'Our commitment goes beyond academic achievement. We focus on nurturing well-rounded individuals equipped with knowledge, values, practical skills and a positive attitude toward life.',
+              'हाम्रो प्रतिबद्धता शैक्षिक उपलब्धिमा मात्र सीमित छैन। हामी ज्ञान, नैतिक मूल्य, व्यावहारिक सीप र जीवनप्रतिको सकारात्मक दृष्टिकोणले सुसज्जित समग्र व्यक्तित्व निर्माणमा ध्यान केन्द्रित गर्दछौं।'
+            )
+          }}
         </p>
       </div>
 
       <!-- 6 Feature Highlights -->
       <div class="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        @for (item of approachHighlights; track item.title) {
+        @for (item of approachHighlights(); track item.title) {
           <div
             class="flex items-center gap-3 rounded-xl border border-[var(--line)] bg-white px-4 py-3 shadow-xs transition hover:border-[var(--blue)]/40 hover:shadow-sm"
           >
@@ -376,8 +446,13 @@
       <div class="grid grid-cols-2 gap-4">
         <div class="overflow-hidden rounded-3xl border border-[var(--line)] bg-white p-2 shadow-sm">
           <img
-            src="/assets/images/early-learning.webp"
-            alt="Students exploring hands-on learning materials"
+            src="/assets/images/image1.jpeg"
+            [alt]="
+              lang.pick(
+                'Students exploring hands-on learning materials',
+                'व्यावहारिक सिकाइ सामग्रीहरू प्रयोग गरी सिक्दै गरेका विद्यार्थीहरू'
+              )
+            "
             loading="lazy"
             class="aspect-[3/4] w-full rounded-2xl object-cover"
           />
@@ -386,8 +461,13 @@
           class="mt-8 overflow-hidden rounded-3xl border border-[var(--line)] bg-white p-2 shadow-sm"
         >
           <img
-            src="/assets/images/art.webp"
-            alt="Student engaged in creative painting activity"
+            src="/assets/images/image5.jpeg"
+            [alt]="
+              lang.pick(
+                'Student engaged in creative painting activity',
+                'सिर्जनात्मक चित्रकला गतिविधिमा संलग्न विद्यार्थी'
+              )
+            "
             loading="lazy"
             class="aspect-[3/4] w-full rounded-2xl object-cover"
           />
@@ -402,17 +482,17 @@
   class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] py-8 sm:py-12"
 >
   <div class="mx-auto max-w-2xl text-center">
-    <app-eyebrow>Our Core Values</app-eyebrow>
+    <app-eyebrow>{{ lang.pick('Our Core Values', 'हाम्रा मूल मूल्यहरू') }}</app-eyebrow>
     <h2
       class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
       style="font-family: var(--heading)"
     >
-      Values That Shape Every Learner
+      {{ lang.pick('Values That Shape Every Learner', 'प्रत्येक सिकारुलाई आकार दिने मूल्यहरू') }}
     </h2>
   </div>
 
   <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-    @for (val of coreValues; track val.title) {
+    @for (val of coreValues(); track val.title) {
       <article
         class="group rounded-2xl border border-[var(--line)] bg-white p-6 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-[var(--blue)]/40 hover:shadow-md"
       >
@@ -441,30 +521,36 @@
     class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)]"
   >
     <div class="mx-auto max-w-3xl text-center">
-      <app-eyebrow>Our Learning Environment</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Our Learning Environment', 'हाम्रो सिकाइ वातावरण') }}</app-eyebrow>
       <h2
         class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
         style="font-family: var(--heading)"
       >
-        A Supportive Environment for Every Child
+        {{ lang.pick('A Supportive Environment for Every Child', 'प्रत्येक बालबालिकाका लागि सहयोगी वातावरण') }}
       </h2>
       <div class="mt-4 space-y-3 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
         <p>
-          We strive to create a welcoming, supportive and engaging environment where students feel
-          comfortable expressing themselves, exploring ideas, developing friendships and
-          discovering their strengths.
+          {{
+            lang.pick(
+              'We strive to create a welcoming, supportive and engaging environment where students feel comfortable expressing themselves, exploring ideas, developing friendships and discovering their strengths.',
+              'हामी यस्तो स्वागतयोग्य, सहयोगी र आकर्षक वातावरण सिर्जना गर्न प्रयासरत छौं जहाँ विद्यार्थीहरूले सहज रूपमा आफ्ना विचार व्यक्त गर्न, नयाँ विचार अन्वेषण गर्न, मित्रता गाँस्न र आफ्नो सबल पक्ष पहिचान गर्न सकून्।'
+            )
+          }}
         </p>
         <p>
-          At Pragyan Paathshala, learning is encouraged through meaningful interactions,
-          participation, exploration and supportive guidance, helping every student grow
-          academically and personally.
+          {{
+            lang.pick(
+              'At Pragyan Paathshala, learning is encouraged through meaningful interactions, participation, exploration and supportive guidance, helping every student grow academically and personally.',
+              'प्रज्ञान पाठशालामा अर्थपूर्ण अन्तरक्रिया, सहभागिता, खोज र सहयोगी मार्गदर्शनमार्फत सिकाइलाई प्रोत्साहन गरिन्छ, जसले प्रत्येक विद्यार्थीलाई शैक्षिक र व्यक्तिगत रूपमा अगाडि बढ्न मद्दत गर्दछ।'
+            )
+          }}
         </p>
       </div>
     </div>
 
     <!-- Asymmetric Gallery Grid -->
     <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
-      @for (photo of environmentPhotos; track photo.src) {
+      @for (photo of environmentPhotos(); track photo.src) {
         <figure
           [class]="
             'group relative overflow-hidden rounded-2xl border border-[var(--line)] bg-white shadow-xs ' +
@@ -505,17 +591,21 @@
     ></div>
 
     <p class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--gold)]">
-      Join Our Community
+      {{ lang.pick('Join Our Community', 'हाम्रो समुदायमा जोडिनुहोस्') }}
     </p>
     <h2
       class="mx-auto mt-3 max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
       style="font-family: var(--heading)"
     >
-      Every Child. Every Potential. Every Future.
+      {{ lang.pick('Every Child. Every Potential. Every Future.', 'प्रत्येक बालबालिका। प्रत्येक क्षमता। प्रत्येक भविष्य।') }}
     </h2>
     <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
-      We welcome families to become part of the Pragyan Paathshala learning community, where every
-      child is encouraged to learn, grow and discover their potential.
+      {{
+        lang.pick(
+          'We welcome families to become part of the Pragyan Paathshala learning community, where every child is encouraged to learn, grow and discover their potential.',
+          'हामी परिवारहरूलाई प्रज्ञान पाठशाला सिकाइ समुदायको हिस्सा बन्न स्वागत गर्दछौं, जहाँ प्रत्येक बालबालिकालाई सिक्न, बढ्न र आफ्नो क्षमता पहिचान गर्न प्रोत्साहन गरिन्छ।'
+        )
+      }}
     </p>
 
     <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -523,14 +613,14 @@
         routerLink="/academics"
         class="inline-flex items-center gap-2 rounded-xl bg-[var(--gold)] px-6 py-3 text-sm font-bold text-[var(--navy)] shadow-sm transition hover:bg-[#ffe14d]"
       >
-        <span>Explore Our School</span>
+        <span>{{ lang.pick('Explore Our School', 'हाम्रो विद्यालय हेर्नुहोस्') }}</span>
         <svg lucideArrowRight [size]="16"></svg>
       </a>
       <a
         routerLink="/contact"
         class="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/20"
       >
-        <span>Contact Us</span>
+        <span>{{ lang.pick('Contact Us', 'सम्पर्क गर्नुहोस्') }}</span>
       </a>
     </div>
   </div>

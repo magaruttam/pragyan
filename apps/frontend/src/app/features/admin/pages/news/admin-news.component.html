@@ -19,21 +19,21 @@
   </div>
 
   <section class="ui-card overflow-hidden">
-    <div class="overflow-x-auto">
-      <table class="ui-table">
-        <thead>
-          <tr>
-            <th>Story</th>
-            <th>Public state</th>
-            <th>Live revision</th>
-            <th>Updated</th>
-            <th class="text-right">Actions</th>
+    <div hlmTableContainer>
+      <table hlmTable>
+        <thead hlmTHead>
+          <tr hlmTr>
+            <th hlmTh>Story</th>
+            <th hlmTh>Public state</th>
+            <th hlmTh>Live revision</th>
+            <th hlmTh>Updated</th>
+            <th hlmTh class="text-right">Actions</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody hlmTBody>
           @for (story of stories(); track story.id) {
-            <tr>
-              <td>
+            <tr hlmTr>
+              <td hlmTd>
                 <p class="font-semibold text-slate-900">{{ story.title }}</p>
                 <p class="mt-0.5 text-xs text-slate-500">
                   {{ story.slug || 'Slug will be chosen on publication' }}
@@ -42,12 +42,12 @@
                   }
                 </p>
               </td>
-              <td>
+              <td hlmTd>
                 <app-admin-badge [tone]="toneFor(story.publicationState)">
                   {{ story.publicationState }}
                 </app-admin-badge>
               </td>
-              <td class="text-sm text-slate-600">
+              <td hlmTd class="text-sm text-slate-600">
                 @if (story.publishedAt) {
                   Revision {{ story.revisionNumber }}
                   <span class="block text-xs text-slate-500">
@@ -57,10 +57,10 @@
                   &mdash;
                 }
               </td>
-              <td class="whitespace-nowrap text-sm text-slate-600">
+              <td hlmTd class="whitespace-nowrap text-sm text-slate-600">
                 {{ story.updatedAt | date: 'd MMM y, h:mm a' }}
               </td>
-              <td class="text-right">
+              <td hlmTd class="text-right">
                 <div class="inline-flex flex-wrap justify-end gap-2">
                   <a
                     [routerLink]="['/admin/news', story.id, 'edit']"
@@ -89,8 +89,8 @@
               </td>
             </tr>
           } @empty {
-            <tr>
-              <td colspan="5" class="px-4 py-10">
+            <tr hlmTr>
+              <td hlmTd colspan="5" class="px-4 py-10">
                 <app-admin-empty-state
                   [icon]="newspaperIcon"
                   title="No news stories yet"

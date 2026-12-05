@@ -4,6 +4,8 @@
   <span class="px-2 py-[3px] rounded-[5px] bg-[var(--blue-light)] text-[var(--blue-deep)]">
     {{ item().category }}
   </span>
-  <small class="text-[11px]">{{ metaLabel() }}</small>
+  @if (metaLabel()) {
+    <small class="text-[11px]">{{ metaLabel() }}</small>
+  }
 </p>
   

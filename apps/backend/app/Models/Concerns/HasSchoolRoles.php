@@ -2,22 +2,29 @@
 
 namespace App\Models\Concerns;
 
-use App\Models\PublicEditorialGrant;
 use App\Models\UserRole;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 trait HasSchoolRoles
 {
     private ?array $roleNamesCache = null;
 
-    public function userRoles(): HasMany
+    public function userRole(): BelongsTo
     {
-        return $this->hasMany(UserRole::class);
+        return $this->belongsTo(UserRole::class, 'role_id');
     }
 
     public function roleNames(): array
     {
-        return $this->roleNamesCache ??= $this->userRoles()->pluck('role')->all();
+        if ($this->roleNamesCache !== null) {
+            return $this->roleNamesCache;
+        }
+
+        $role = $this->relationLoaded('userRole')
+            ? $this->userRole?->role
+            : $this->userRole()->value('role');
+
+        return $this->roleNamesCache = $role ? [$role] : [];
     }
 
     public function hasRole(string ...$roles): bool
@@ -43,11 +50,6 @@ trait HasSchoolRoles
             }
         }
 
-        return PublicEditorialGrant::allows($permission)
-            && PublicEditorialGrant::isEligibleRecipient($this)
-            && PublicEditorialGrant::query()
-                ->where('user_id', $this->getKey())
-                ->where('permission', $permission)
-                ->exists();
+        return false;
     }
 }

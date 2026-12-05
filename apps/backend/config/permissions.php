@@ -4,14 +4,7 @@ return [
 
     'role_labels' => [
         'admin' => 'Admin',
-        'principal' => 'Principal',
-        'academic_coordinator' => 'Academic coordinator',
-        'discipline_coordinator' => 'Discipline coordinator',
-        'eca_coordinator' => 'ECA coordinator',
         'teacher' => 'Teacher',
-        'librarian' => 'Librarian',
-        'accountant' => 'Accountant',
-        'parent' => 'Parent',
         'student' => 'Student',
     ],
 
@@ -109,6 +102,13 @@ return [
         'notices.review' => 'Review public notices before publication',
         'notices.publish' => 'Publish, schedule, withdraw and archive public notices',
 
+        'timetable.view' => 'View published class and own teaching timetables',
+        'timetable.manage' => 'Manage bell schedule, timetable versions, entries and subject allocations',
+
+        'assignments.view' => 'View assignments: own as a teacher, own section as a student',
+        'assignments.manage' => 'Set, edit, publish and close assignments, and grade submissions',
+        'assignments.submit' => 'Hand in work for own assignments',
+
         'settings.view' => 'View school settings',
         'settings.manage' => 'Update school details, branding and academic defaults',
     ],
@@ -118,47 +118,6 @@ return [
 
         'admin' => ['*'],
 
-        'principal' => [
-            'lessonplans.view', 'teachinglogs.view',
-            'exams.view', 'marks.view', 'results.view', 'results.publish',
-            'discipline.view', 'discipline.manage',
-            'conduct.view',
-            'activities.view', 'fees.view',
-            'admissions.manage',
-            'helpdesk.view', 'helpdesk.create', 'helpdesk.manage',
-            'complaints.view', 'complaints.create', 'complaints.manage',
-            'documents.view', 'documents.manage',
-            'settings.view', 'settings.manage',
-        ],
-
-        'academic_coordinator' => [
-            'lessonplans.view', 'lessonplans.manage',
-            'teachinglogs.view',
-            'exams.view', 'exams.manage',
-            'marks.view', 'marks.enter', 'marks.lock',
-            'results.view',
-            'admissions.manage',
-            'helpdesk.view', 'helpdesk.create',
-            'complaints.view', 'complaints.create',
-            'documents.view', 'documents.manage',
-        ],
-
-        'discipline_coordinator' => [
-            'discipline.view', 'discipline.report', 'discipline.manage',
-            'conduct.view', 'conduct.manage',
-            'helpdesk.view', 'helpdesk.create',
-            'complaints.view', 'complaints.create',
-            'documents.view',
-        ],
-
-        'eca_coordinator' => [
-            'activities.view', 'activities.manage',
-            'calendar.view', 'calendar.manage',
-            'helpdesk.view', 'helpdesk.create',
-            'complaints.view', 'complaints.create',
-            'documents.view',
-        ],
-
         'teacher' => [
             'lessonplans.view', 'lessonplans.manage',
             'teachinglogs.view', 'teachinglogs.manage',
@@ -167,35 +126,16 @@ return [
             'helpdesk.view', 'helpdesk.create',
             'complaints.view', 'complaints.create',
             'documents.view',
+            'timetable.view',
+            'assignments.view', 'assignments.manage',
         ],
 
-        'librarian' => [
-            'library.manage',
-            'helpdesk.view', 'helpdesk.create',
-            'complaints.view', 'complaints.create',
-            'documents.view',
-        ],
-
-        'accountant' => [
-            'fees.view', 'fees.collect', 'fees.refund', 'fees.delete', 'fees.structure', 'fees.generate',
-            'payroll.view', 'payroll.manage', 'payroll.pay',
-            'accounts.view', 'accounts.manage',
-            'helpdesk.view', 'helpdesk.create', 'helpdesk.manage',
-            'complaints.view', 'complaints.create',
-            'documents.view',
-        ],
-
-        // Added: students and parents can use the support modules, and nothing else here.
         'student' => [
             'helpdesk.view', 'helpdesk.create',
             'complaints.view', 'complaints.create',
             'documents.view',
-        ],
-
-        'parent' => [
-            'helpdesk.view', 'helpdesk.create',
-            'complaints.view', 'complaints.create',
-            'documents.view',
+            'timetable.view',
+            'assignments.view', 'assignments.submit',
         ],
 
     ],

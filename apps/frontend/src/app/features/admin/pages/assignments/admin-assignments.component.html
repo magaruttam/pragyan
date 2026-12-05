@@ -1,0 +1,194 @@
+<div class="flex flex-col gap-6">
+  <app-admin-page-header
+    title="Assignments"
+    [subtitle]="
+      isStudent()
+        ? 'Homework set for your class. Open one to hand in your work.'
+        : isAdmin()
+          ? 'Every assignment set across the school.'
+          : 'Homework you set for your classes, and who has handed it in.'
+    "
+  >
+    @if (!isStudent()) {
+      <a actions hlmBtn size="sm" routerLink="/admin/assignments/new">
+        <svg lucidePlus [size]="15" aria-hidden="true"></svg>
+        <span>New assignment</span>
+      </a>
+    }
+  </app-admin-page-header>
+
+  @if (error()) {
+    <div hlmAlert variant="destructive">
+      <svg lucideAlertCircle [size]="16" aria-hidden="true"></svg>
+      <h4 hlmAlertTitle>Error</h4>
+      <p hlmAlertDescription>{{ error() }}</p>
+    </div>
+  }
+
+  @if (!loading() && assignments().length > 0) {
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+      <input
+        hlmInput
+        type="search"
+        class="w-full sm:w-72"
+        placeholder="Search title, class or subject"
+        aria-label="Search assignments"
+        [value]="search()"
+        (input)="search.set($any($event.target).value)"
+      />
+      @if (!isStudent()) {
+        <div class="w-full sm:w-44">
+          <hlm-select
+            [value]="statusFilter()"
+            (valueChange)="setStatusFilter($event)"
+            [itemToString]="statusFilterLabel"
+          >
+            <hlm-select-trigger size="sm" class="w-full" aria-label="Filter by status">
+              <hlm-select-value />
+            </hlm-select-trigger>
+            <hlm-select-content *hlmSelectPortal>
+              <hlm-select-item value="all">All statuses</hlm-select-item>
+              <hlm-select-item value="draft">Draft</hlm-select-item>
+              <hlm-select-item value="published">Open</hlm-select-item>
+              <hlm-select-item value="closed">Closed</hlm-select-item>
+            </hlm-select-content>
+          </hlm-select>
+        </div>
+      }
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="text-sm text-muted-foreground">Loading assignments…</p>
+  } @else if (assignments().length === 0 && !error()) {
+    <app-admin-empty-state
+      [icon]="emptyIcon"
+      title="No assignments yet"
+      [message]="
+        isStudent()
+          ? 'When your teachers set homework for your class, it shows up here.'
+          : 'Set homework for a whole class section at once.'
+      "
+    >
+      @if (!isStudent()) {
+        <a actions hlmBtn size="sm" routerLink="/admin/assignments/new">New assignment</a>
+      }
+    </app-admin-empty-state>
+  } @else if (isStudent()) {
+    <!-- Student: what is still to do, then everything else -->
+    <section class="flex flex-col gap-3" aria-labelledby="todo-heading">
+      <h2 id="todo-heading" class="text-base font-semibold text-foreground">
+        To do <span class="font-normal text-muted-foreground">({{ toDo().length }})</span>
+      </h2>
+      @if (toDo().length === 0) {
+        <p class="text-sm text-muted-foreground">Nothing left to hand in.</p>
+      } @else {
+        <ul class="divide-y divide-border border-y border-border">
+          @for (a of toDo(); track a.id) {
+            <li>
+              <a
+                [routerLink]="['/admin/assignments', a.id]"
+                class="flex flex-col gap-1 py-3 hover:bg-muted/40 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-2"
+              >
+                <span class="min-w-0">
+                  <span class="block truncate font-medium text-foreground">{{ a.title }}</span>
+                  <span class="block text-xs text-muted-foreground">{{ a.subject }} · {{ a.teacher }}</span>
+                </span>
+                <span
+                  class="shrink-0 text-sm"
+                  [class.text-destructive]="a.overdue"
+                  [class.text-muted-foreground]="!a.overdue"
+                >
+                  {{ a.overdue ? 'Overdue · was due' : 'Due' }} {{ formatDateTime(a.dueAt) }}
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    @if (done().length > 0) {
+      <section class="flex flex-col gap-3" aria-labelledby="done-heading">
+        <h2 id="done-heading" class="text-base font-semibold text-foreground">Handed in and closed</h2>
+        <ul class="divide-y divide-border border-y border-border">
+          @for (a of done(); track a.id) {
+            <li>
+              <a
+                [routerLink]="['/admin/assignments', a.id]"
+                class="flex items-center justify-between gap-4 py-3 hover:bg-muted/40 sm:px-2"
+              >
+                <span class="min-w-0">
+                  <span class="block truncate font-medium text-foreground">{{ a.title }}</span>
+                  <span class="block text-xs text-muted-foreground">{{ a.subject }} · due {{ formatDateTime(a.dueAt) }}</span>
+                </span>
+                <span class="flex shrink-0 flex-col items-end gap-1">
+                  @if (a.mySubmission; as mine) {
+                    <app-admin-badge [tone]="submissionTone(mine.status, mine.late)">
+                      {{ a.status === 'closed' && mine.status === 'pending' ? 'Missed' : submissionLabel(mine.status, mine.late) }}
+                    </app-admin-badge>
+                    @if (mine.marksObtained !== null) {
+                      <span class="text-sm font-medium tabular-nums text-foreground">{{ formatMarks(mine.marksObtained, a.totalMarks) }}</span>
+                    }
+                  }
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  } @else {
+    <!-- Teacher / admin -->
+    @if (filtered().length === 0) {
+      <p class="text-sm text-muted-foreground">No assignments match these filters.</p>
+    } @else {
+      <div hlmTableContainer class="tt-scroll">
+        <table hlmTable>
+          <thead hlmTHead>
+            <tr hlmTr>
+              <th hlmTh>Assignment</th>
+              <th hlmTh>Class</th>
+              <th hlmTh>Due</th>
+              <th hlmTh>Status</th>
+              <th hlmTh class="text-right">Handed in</th>
+              <th hlmTh class="text-right">Graded</th>
+            </tr>
+          </thead>
+          <tbody hlmTBody>
+            @for (a of filtered(); track a.id) {
+              <tr hlmTr>
+                <td hlmTd class="max-w-xs">
+                  <a [routerLink]="['/admin/assignments', a.id]" class="block truncate font-medium text-foreground hover:underline">
+                    {{ a.title }}
+                  </a>
+                  <div class="truncate text-xs text-muted-foreground">
+                    {{ a.subject }}@if (isAdmin()) { · {{ a.teacher }}}
+                  </div>
+                </td>
+                <td hlmTd class="whitespace-nowrap">{{ a.section }}</td>
+                <td
+                  hlmTd
+                  class="whitespace-nowrap text-sm"
+                  [class.text-destructive]="a.overdue && a.status === 'published'"
+                  [class.text-muted-foreground]="!(a.overdue && a.status === 'published')"
+                >
+                  {{ formatDateTime(a.dueAt) }}
+                </td>
+                <td hlmTd>
+                  <app-admin-badge [tone]="statusTone(a.status)">{{ statusLabels[a.status] }}</app-admin-badge>
+                </td>
+                <td hlmTd class="whitespace-nowrap text-right tabular-nums">
+                  {{ a.status === 'draft' ? '—' : (a.counts?.submitted ?? 0) + ' / ' + (a.counts?.students ?? 0) }}
+                </td>
+                <td hlmTd class="whitespace-nowrap text-right tabular-nums">
+                  {{ a.status === 'draft' ? '—' : (a.counts?.graded ?? 0) + ' / ' + (a.counts?.students ?? 0) }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+</div>

@@ -34,6 +34,7 @@ import {
 } from 'rxjs';
 import { PublicGalleryAlbum } from '../../core/models/gallery.models';
 import { GalleryService } from '../../core/services/gallery.service';
+import { LanguageService } from '../../core/services/language.service';
 
 @Component({
   selector: 'app-gallery-album-detail',
@@ -57,6 +58,7 @@ export class GalleryAlbumDetailComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly galleryService = inject(GalleryService);
+  protected readonly lang = inject(LanguageService);
   private readonly dialogRef = viewChild<ElementRef<HTMLDialogElement>>('lightboxDialog');
   private readonly retry$ = new Subject<void>();
 
@@ -120,7 +122,12 @@ export class GalleryAlbumDetailComponent {
               if (err instanceof HttpErrorResponse && err.status === 404) {
                 this.notFound.set(true);
               } else {
-                this.error.set('We could not load this album right now. Please try again.');
+                this.error.set(
+                  this.lang.pick(
+                    'We could not load this album right now. Please try again.',
+                    'अहिले यो एल्बम लोड गर्न सकिएन। कृपया पुनः प्रयास गर्नुहोस्।',
+                  ),
+                );
               }
               this.loading.set(false);
               return of(null);

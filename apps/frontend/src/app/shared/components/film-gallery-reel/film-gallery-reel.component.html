@@ -19,8 +19,8 @@
             (click)="onReelStillClick(idx)"
             [attr.aria-label]="
               idx === activeIndex()
-                ? 'Open ' + photo.alt + ' in letterboxed view'
-                : 'Focus ' + photo.alt
+                ? lang.pick('Open ' + photo.alt + ' in letterboxed view', photo.alt + ' ठूलो दृश्यमा खोल्नुहोस्')
+                : lang.pick('Focus ' + photo.alt, photo.alt + ' मा केन्द्रित गर्नुहोस्')
             "
             [style.transform]="getCardTransform(idx)"
             [style.opacity]="getCardOpacity(idx)"
@@ -66,7 +66,7 @@
       <button
         type="button"
         (click)="prevStill()"
-        aria-label="Previous still in reel"
+        [attr.aria-label]="lang.pick('Previous still in reel', 'अघिल्लो तस्बिर')"
         class="absolute left-3 sm:left-5 top-1/2 z-40 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] bg-white/95 text-[var(--navy)] shadow-md backdrop-blur-sm transition hover:border-[var(--blue)] hover:bg-[var(--blue)] hover:text-white cursor-pointer"
       >
         <svg lucideArrowLeft [size]="16" aria-hidden="true"></svg>
@@ -74,7 +74,7 @@
       <button
         type="button"
         (click)="nextStill()"
-        aria-label="Next still in reel"
+        [attr.aria-label]="lang.pick('Next still in reel', 'अर्को तस्बिर')"
         class="absolute right-3 sm:right-5 top-1/2 z-40 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] bg-white/95 text-[var(--navy)] shadow-md backdrop-blur-sm transition hover:border-[var(--blue)] hover:bg-[var(--blue)] hover:text-white cursor-pointer"
       >
         <svg lucideArrowRight [size]="16" aria-hidden="true"></svg>
@@ -107,7 +107,7 @@
       <button
         type="button"
         (click)="closeDetail()"
-        aria-label="Close image preview"
+        [attr.aria-label]="lang.pick('Close image preview', 'तस्बिर पूर्वावलोकन बन्द गर्नुहोस्')"
         class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/20 backdrop-blur-sm transition hover:bg-white/20 cursor-pointer"
       >
         <svg lucideX [size]="18" aria-hidden="true"></svg>
@@ -123,7 +123,7 @@
         <button
           type="button"
           (click)="prevDetail()"
-          aria-label="Previous photo"
+          [attr.aria-label]="lang.pick('Previous photo', 'अघिल्लो तस्बिर')"
           class="absolute left-3 sm:left-6 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/20 backdrop-blur-sm transition hover:bg-white/25 cursor-pointer"
         >
           <svg lucideArrowLeft [size]="18" aria-hidden="true"></svg>
@@ -140,7 +140,7 @@
         <button
           type="button"
           (click)="nextDetail()"
-          aria-label="Next photo"
+          [attr.aria-label]="lang.pick('Next photo', 'अर्को तस्बिर')"
           class="absolute right-3 sm:right-6 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/20 backdrop-blur-sm transition hover:bg-white/25 cursor-pointer"
         >
           <svg lucideArrowRight [size]="18" aria-hidden="true"></svg>
@@ -163,7 +163,7 @@
           (click)="closeDetail()"
           class="inline-flex items-center gap-1.5 rounded-full bg-[var(--gold)] px-4 py-1.5 text-xs font-bold text-[var(--navy)] transition hover:bg-[#ffe46b]"
         >
-          Open Album
+          {{ lang.pick('Open Album', 'एल्बम खोल्नुहोस्') }}
           <svg lucideArrowRight [size]="14" aria-hidden="true"></svg>
         </a>
       }

@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { LucideArrowLeft, LucideArrowRight } from '@lucide/angular';
+import { LanguageService } from '../../core/services/language.service';
 import { EyebrowComponent } from '../../shared/components/eyebrow/eyebrow.component';
 import type { PublicTeacher, PublicTeacherDetailResponse } from './teachers.models';
 
@@ -15,6 +16,7 @@ import type { PublicTeacher, PublicTeacherDetailResponse } from './teachers.mode
 export class TeacherDetailComponent {
   private readonly http = inject(HttpClient);
   private readonly route = inject(ActivatedRoute);
+  protected readonly lang = inject(LanguageService);
 
   protected readonly loading = signal(true);
   protected readonly notFound = signal(false);

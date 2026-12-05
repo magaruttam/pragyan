@@ -1,0 +1,133 @@
+<div class="tt-grid-wrap overflow-x-auto rounded-xl border border-border bg-card">
+  <table class="tt-grid w-full min-w-[720px] border-collapse text-sm">
+    <caption class="sr-only">
+      @if (mode() === 'section') {
+        Weekly timetable for the selected class
+      } @else {
+        Weekly teaching timetable
+      }
+    </caption>
+    <thead>
+      <tr class="bg-muted/40">
+        <th
+          scope="col"
+          class="sticky left-0 z-10 w-24 border-b border-r border-border bg-muted px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+        >
+          Period
+        </th>
+        @for (day of days(); track day.value) {
+          <th
+            scope="col"
+            class="border-b border-border px-2 py-2 text-left text-xs font-semibold uppercase tracking-wide"
+            [class.text-primary]="highlightDay() === day.value"
+            [class.text-muted-foreground]="highlightDay() !== day.value"
+          >
+            <span class="hidden sm:inline">{{ day.label }}</span>
+            <span class="sm:hidden">{{ day.short }}</span>
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (period of periods(); track period.id) {
+        @if (isLesson(period)) {
+          <tr>
+            <th
+              scope="row"
+              class="sticky left-0 z-10 border-b border-r border-border bg-card px-3 py-2 text-left align-top"
+            >
+              <span class="block font-semibold text-foreground">{{ period.name }}</span>
+              <span class="block text-xs font-normal text-muted-foreground"
+                >{{ period.start }}–{{ period.end }}</span
+              >
+            </th>
+            @for (day of days(); track day.value) {
+              @let entry = entryAt(day, period);
+              <td
+                class="h-16 border-b border-border p-1 align-top"
+                [class.tt-today]="highlightDay() === day.value"
+              >
+                @if (entry) {
+                  @if (editable()) {
+                    <button
+                      type="button"
+                      class="flex h-full w-full flex-col rounded-md px-2 py-1 text-left transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-ring"
+                      [class]="subjectClass(entry)"
+                      [attr.aria-label]="
+                        'Edit ' + entry.subject.name + ', ' + day.label + ' ' + period.name
+                      "
+                      (click)="onCell(day, period, entry)"
+                    >
+                      <ng-container
+                        *ngTemplateOutlet="cellBody; context: { $implicit: entry }"
+                      ></ng-container>
+                    </button>
+                  } @else {
+                    <div
+                      class="flex h-full flex-col rounded-md px-2 py-1"
+                      [class]="subjectClass(entry)"
+                    >
+                      <ng-container
+                        *ngTemplateOutlet="cellBody; context: { $implicit: entry }"
+                      ></ng-container>
+                    </div>
+                  }
+                } @else if (editable()) {
+                  <button
+                    type="button"
+                    class="tt-empty flex h-full w-full items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground transition hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
+                    [attr.aria-label]="'Add lesson, ' + day.label + ' ' + period.name"
+                    (click)="onCell(day, period, null)"
+                  >
+                    <svg lucidePlus [size]="14" class="print:hidden"></svg>
+                    <span class="sr-only">Add</span>
+                  </button>
+                } @else {
+                  <div
+                    class="tt-empty flex h-full items-center justify-center text-xs text-muted-foreground"
+                  >
+                    {{ mode() === 'teacher' ? 'Free' : 'Unassigned' }}
+                  </div>
+                }
+              </td>
+            }
+          </tr>
+        } @else {
+          <tr class="tt-break">
+            <th
+              scope="row"
+              class="sticky left-0 z-10 border-b border-r border-border bg-muted px-3 py-1.5 text-left"
+            >
+              <span class="block text-xs font-semibold text-muted-foreground">{{
+                period.name
+              }}</span>
+              <span class="block text-xs font-normal text-muted-foreground"
+                >{{ period.start }}–{{ period.end }}</span
+              >
+            </th>
+            <td
+              [attr.colspan]="days().length"
+              class="border-b border-border bg-muted px-3 py-1.5 text-left text-xs font-medium uppercase tracking-widest text-muted-foreground"
+            >
+              <span class="sticky left-28">{{ period.name }}</span>
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
+
+<ng-template #cellBody let-entry>
+  <span class="truncate font-semibold leading-tight text-foreground">{{ entry.subject.name }}</span>
+  <span class="truncate text-xs text-muted-foreground">
+    @if (mode() === 'section') {
+      {{ entry.teacher.shortName }}
+    } @else {
+      {{ entry.section.label }}
+    }
+  </span>
+  @if (entry.room) {
+    <span class="truncate text-xs text-muted-foreground">{{ entry.room.name }}</span>
+  }
+</ng-template>

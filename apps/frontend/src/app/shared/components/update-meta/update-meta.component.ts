@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import type { SchoolUpdate } from '../../../core/models/school.models';
+import { LanguageService } from '../../../core/services/language.service';
 
 @Component({
   selector: 'app-update-meta',
@@ -8,14 +9,14 @@ import type { SchoolUpdate } from '../../../core/models/school.models';
   templateUrl: './update-meta.component.html',
 })
 export class UpdateMetaComponent {
+  private readonly lang = inject(LanguageService);
   readonly item = input.required<SchoolUpdate>();
 
   protected readonly metaLabel = computed(() => {
     const current = this.item();
-    const prefix = current.sample ? 'Sample · ' : '';
-    const dateText = current.date
-      ? [current.date.gregorian, current.date.bikramSambat].filter(Boolean).join(' / ')
-      : 'No date published';
-    return `${prefix}${dateText}`;
+    if (current.date) {
+      return [current.date.gregorian, current.date.bikramSambat].filter(Boolean).join(' / ');
+    }
+    return current.sample ? '' : this.lang.pick('Official notice', 'आधिकारिक सूचना');
   });
 }

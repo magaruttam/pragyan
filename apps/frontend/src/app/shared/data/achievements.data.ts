@@ -21,6 +21,7 @@ export interface StudentAchievement {
   description: string;
   image: string;
   alt: string;
+  images?: { url: string; alt: string }[];
   date?: string;
   studentName?: string;
   grade?: string;
@@ -43,7 +44,7 @@ export const STUDENT_ACHIEVEMENTS: readonly StudentAchievement[] = [
       'Students collaborate in small groups to build practical classroom models, applying science and mathematics concepts through teamwork and curiosity.',
     details:
       'Project-based learning helps students move beyond memorization. Working together on physical models encourages observation, problem-solving, communication, and confidence in presenting ideas to peers and teachers.',
-    image: '/assets/images/learning-together.webp',
+    image: '/assets/images/image3.jpeg',
     alt: 'Students collaborating on a handmade classroom model at Pragyan Paathshala',
     date: 'Academic Session 2082/83',
     featured: true,
@@ -57,7 +58,7 @@ export const STUDENT_ACHIEVEMENTS: readonly StudentAchievement[] = [
       'Regular outdoor games and friendly inter-house sports build physical fitness, coordination, discipline, and mutual respect among students.',
     details:
       'Physical education and team sports are an essential part of student growth at Pragyan Paathshala, helping children learn fair play, resilience, and leadership on the field.',
-    image: '/assets/images/sports.webp',
+    image: '/assets/images/image6.jpeg',
     alt: 'Students playing outdoor football together on the school ground',
     date: 'Annual Sports Week',
     isDemo: true,
@@ -70,7 +71,7 @@ export const STUDENT_ACHIEVEMENTS: readonly StudentAchievement[] = [
       'Through painting, sketching, and craft workshops, students explore their imagination and share original visual stories with the school community.',
     details:
       'Creative arts sessions give every learner space to express ideas freely while developing focus, fine motor skills, and appreciation for culture and color.',
-    image: '/assets/images/art.webp',
+    image: '/assets/images/image5.jpeg',
     alt: 'Student painting colorful artwork during a school arts activity',
     date: 'Arts & Craft Showcase',
     isDemo: true,
@@ -83,7 +84,7 @@ export const STUDENT_ACHIEVEMENTS: readonly StudentAchievement[] = [
       'Guided outdoor activities connect classroom lessons with nature, encouraging students to observe plants, ask questions, and care for their surroundings.',
     details:
       'Eco-club and outdoor discovery activities help students develop curiosity about the natural world and practical habits of environmental stewardship.',
-    image: '/assets/images/outdoor.webp',
+    image: '/assets/images/image4.jpeg',
     alt: 'Students observing a young plant outdoors as part of practical learning',
     date: 'Eco & Discovery Activity',
     isDemo: true,
@@ -96,7 +97,7 @@ export const STUDENT_ACHIEVEMENTS: readonly StudentAchievement[] = [
       'Supportive teacher guidance and hands-on learning materials help young learners build strong early literacy, numeracy, and social confidence.',
     details:
       'Small-group activities in our early grades nurture curiosity and steady progress at each child’s own pace.',
-    image: '/assets/images/early-learning.webp',
+    image: '/assets/images/image1.jpeg',
     alt: 'Teacher guiding young learners with wooden learning blocks in class',
     date: 'Early Childhood & Primary',
     isDemo: true,

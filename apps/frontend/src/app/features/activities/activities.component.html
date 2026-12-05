@@ -1,7 +1,7 @@
 <!-- Section 1: Hero Section -->
 <section
   class="relative isolate flex min-h-[440px] items-center overflow-hidden bg-[var(--navy)] py-10 text-white sm:min-h-[420px] sm:py-14"
-  aria-label="Student Life at Pragyan Paathshala"
+  [attr.aria-label]="lang.pick('Student Life at Pragyan Paathshala', 'प्रज्ञान पाठशालामा विद्यार्थी जीवन')"
 >
   <img
     [src]="heroPhoto().src"
@@ -21,22 +21,24 @@
         class="inline-flex items-center gap-2 rounded-full border border-[var(--gold)]/50 bg-[var(--navy)]/75 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--gold-light)]"
       >
         <svg lucideSparkles [size]="14" class="text-[var(--gold)]"></svg>
-        <span>Student Life</span>
+        <span>{{ lang.pick('Student Life', 'विद्यार्थी जीवन') }}</span>
       </p>
 
       <h1
         class="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]"
         style="font-family: var(--heading)"
       >
-        Beyond the Classroom,<br />
-        <span class="text-[var(--gold)]">Into Life</span>
+        {{ lang.pick('Beyond the Classroom,', 'कक्षाकोठाभन्दा पर,') }}<br />
+        <span class="text-[var(--gold)]">{{ lang.pick('Into Life', 'जीवनतर्फ') }}</span>
       </h1>
 
       <p class="mt-5 text-base leading-relaxed text-slate-100 sm:text-lg">
-        At Pragyan Paathshala, learning goes beyond books and classrooms. We encourage students to
-        explore their interests, develop new skills, build confidence and enjoy every moment of
-        their school life. Through sports, creative activities, celebrations and practical
-        learning, we help students grow into confident, responsible and caring individuals.
+        {{
+          lang.pick(
+            'At Pragyan Paathshala, learning goes beyond books and classrooms. We encourage students to explore their interests, develop new skills, build confidence and enjoy every moment of their school life. Through sports, creative activities, celebrations and practical learning, we help students grow into confident, responsible and caring individuals.',
+            'प्रज्ञान पाठशालामा सिकाइ पुस्तक र कक्षाकोठाभन्दा पर फैलिएको छ। हामी विद्यार्थीहरूलाई आफ्नो रुचि अन्वेषण गर्न, नयाँ सीप विकास गर्न, आत्मविश्वास बढाउन र विद्यालय जीवनको प्रत्येक क्षण रमाइलोसँग बिताउन प्रोत्साहन गर्दछौं। खेलकुद, सिर्जनात्मक गतिविधि, उत्सव र व्यावहारिक सिकाइमार्फत हामी विद्यार्थीहरूलाई आत्मविश्वासी, जिम्मेवार र दयालु व्यक्ति बन्न मद्दत गर्दछौं।'
+          )
+        }}
       </p>
     </div>
   </div>
@@ -48,23 +50,29 @@
 >
   <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
     <div class="lg:col-span-6">
-      <app-eyebrow>Our Student Experience</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Our Student Experience', 'हाम्रो विद्यार्थी अनुभव') }}</app-eyebrow>
       <h2
         class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
         style="font-family: var(--heading)"
       >
-        A School Life Full of Learning and Joy
+        {{ lang.pick('A School Life Full of Learning and Joy', 'सिकाइ र खुसीले भरिएको विद्यालय जीवन') }}
       </h2>
       <div class="mt-5 space-y-4 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
         <p>
-          School is not only a place to learn subjects. It is also a place where students make
-          friends, discover their talents, learn good habits and build memories that last a
-          lifetime.
+          {{
+            lang.pick(
+              'School is not only a place to learn subjects. It is also a place where students make friends, discover their talents, learn good habits and build memories that last a lifetime.',
+              'विद्यालय विषयहरू पढ्ने ठाउँ मात्र होइन। यो त विद्यार्थीहरूले साथी बनाउने, आफ्नो प्रतिभा चिन्ने, असल बानी सिक्ने र जीवनभर रहने सम्झनाहरू निर्माण गर्ने थलो पनि हो।'
+            )
+          }}
         </p>
         <p>
-          At Pragyan Paathshala, we create opportunities for students to learn, play, express
-          themselves and work together. We believe every student has unique abilities, and we
-          encourage them to explore, learn and grow at their own pace.
+          {{
+            lang.pick(
+              'At Pragyan Paathshala, we create opportunities for students to learn, play, express themselves and work together. We believe every student has unique abilities, and we encourage them to explore, learn and grow at their own pace.',
+              'प्रज्ञान पाठशालामा हामी विद्यार्थीहरूका लागि सिक्ने, खेल्ने, आफूलाई अभिव्यक्त गर्ने र सँगै काम गर्ने अवसरहरू सिर्जना गर्दछौं। प्रत्येक विद्यार्थीमा अद्वितीय क्षमता हुन्छ भन्ने हाम्रो विश्वास छ, र हामी उनीहरूलाई आफ्नै गतिमा अन्वेषण गर्न, सिक्न र बढ्न प्रोत्साहन गर्दछौं।'
+            )
+          }}
         </p>
       </div>
     </div>
@@ -107,29 +115,44 @@
       <div
         class="flex flex-col justify-center rounded-2xl border border-[var(--line)] bg-white p-4 shadow-xs"
       >
-        <p class="text-xs font-bold uppercase tracking-wider text-[var(--blue)]">Active Spirit</p>
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--blue)]">
+          {{ lang.pick('Active Spirit', 'सक्रिय भावना') }}
+        </p>
         <p class="mt-1 text-sm font-semibold text-[var(--navy)]">
-          Building fitness, teamwork, discipline, and fair play every day.
+          {{
+            lang.pick(
+              'Building fitness, teamwork, discipline, and fair play every day.',
+              'हरेक दिन तन्दुरुस्ती, सामूहिक कार्य, अनुशासन र खेल भावनाको विकास।'
+            )
+          }}
         </p>
       </div>
     </div>
 
     <div class="order-1 lg:order-2 lg:col-span-6">
-      <app-eyebrow>Sports &amp; Games</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Sports & Games', 'खेलकुद तथा खेल') }}</app-eyebrow>
       <h2
         class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
         style="font-family: var(--heading)"
       >
-        Learn, Play and Stay Active
+        {{ lang.pick('Learn, Play and Stay Active', 'सिक्नुहोस्, खेल्नुहोस् र सक्रिय रहनुहोस्') }}
       </h2>
       <div class="mt-5 space-y-4 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
         <p>
-          Sports and games help students stay healthy, active and confident. They also teach
-          teamwork, discipline, respect and the importance of fair play.
+          {{
+            lang.pick(
+              'Sports and games help students stay healthy, active and confident. They also teach teamwork, discipline, respect and the importance of fair play.',
+              'खेलकुद र खेलहरूले विद्यार्थीहरूलाई स्वस्थ, सक्रिय र आत्मविश्वासी रहन मद्दत गर्दछन्। यिनले सामूहिक कार्य, अनुशासन, सम्मान र निष्पक्ष खेलको महत्व पनि सिकाउँछन्।'
+            )
+          }}
         </p>
         <p>
-          At Pragyan Paathshala, students take part in different sports and games that help them
-          develop physical fitness, teamwork and a positive attitude.
+          {{
+            lang.pick(
+              'At Pragyan Paathshala, students take part in different sports and games that help them develop physical fitness, teamwork and a positive attitude.',
+              'प्रज्ञान पाठशालामा विद्यार्थीहरूले शारीरिक तन्दुरुस्ती, सामूहिक कार्य र सकारात्मक दृष्टिकोण विकास गर्न मद्दत गर्ने विभिन्न खेलकुद र खेलहरूमा भाग लिन्छन्।'
+            )
+          }}
         </p>
       </div>
     </div>
@@ -142,21 +165,29 @@
     class="mx-auto grid w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
   >
     <div class="lg:col-span-6">
-      <app-eyebrow>Arts, Culture &amp; Creativity</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Arts, Culture & Creativity', 'कला, संस्कृति र सिर्जनशीलता') }}</app-eyebrow>
       <h2
         class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
         style="font-family: var(--heading)"
       >
-        Discover Your Creativity
+        {{ lang.pick('Discover Your Creativity', 'आफ्नो सिर्जनशीलता पहिचान गर्नुहोस्') }}
       </h2>
       <div class="mt-5 space-y-4 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
         <p>
-          Every student has a creative side. We provide opportunities for students to express their
-          ideas and talents through art, music, dance, drama and other creative activities.
+          {{
+            lang.pick(
+              'Every student has a creative side. We provide opportunities for students to express their ideas and talents through art, music, dance, drama and other creative activities.',
+              'प्रत्येक विद्यार्थीमा सिर्जनशील पक्ष हुन्छ। हामी विद्यार्थीहरूलाई कला, संगीत, नृत्य, नाटक र अन्य सिर्जनात्मक गतिविधिमार्फत आफ्ना विचार र प्रतिभा अभिव्यक्त गर्ने अवसर प्रदान गर्दछौं।'
+            )
+          }}
         </p>
         <p>
-          These activities help students develop confidence, imagination and the courage to express
-          themselves in their own way.
+          {{
+            lang.pick(
+              'These activities help students develop confidence, imagination and the courage to express themselves in their own way.',
+              'यी गतिविधिहरूले विद्यार्थीहरूलाई आत्मविश्वास, कल्पनाशक्ति र आफ्नै तरिकाले अभिव्यक्त गर्ने साहस विकास गर्न मद्दत गर्दछन्।'
+            )
+          }}
         </p>
       </div>
 
@@ -165,13 +196,13 @@
           class="inline-flex items-center gap-1.5 rounded-full border border-[var(--gold)]/60 bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--navy)]"
         >
           <svg lucidePalette [size]="14" class="text-[var(--blue)]"></svg>
-          <span>Drawing &amp; Painting</span>
+          <span>{{ lang.pick('Drawing & Painting', 'चित्रकला र रङरोगन') }}</span>
         </span>
         <span
           class="inline-flex items-center gap-1.5 rounded-full border border-[var(--gold)]/60 bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--navy)]"
         >
           <svg lucideSparkles [size]="14" class="text-[var(--blue)]"></svg>
-          <span>Music, Dance &amp; Drama</span>
+          <span>{{ lang.pick('Music, Dance & Drama', 'संगीत, नृत्य र नाटक') }}</span>
         </span>
       </div>
     </div>
@@ -202,22 +233,29 @@
   class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] py-8 sm:py-12"
 >
   <div class="mx-auto max-w-3xl text-center">
-    <app-eyebrow>Extracurricular Activities</app-eyebrow>
+    <app-eyebrow>{{ lang.pick('Extracurricular Activities', 'अतिरिक्त क्रियाकलाप') }}</app-eyebrow>
     <h2
       class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
       style="font-family: var(--heading)"
     >
-      Explore Your Interests and Talents
+      {{ lang.pick('Explore Your Interests and Talents', 'आफ्नो रुचि र प्रतिभा अन्वेषण गर्नुहोस्') }}
     </h2>
     <div class="mt-4 space-y-3 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
       <p>
-        Learning new things becomes more enjoyable when students can explore their interests. Our
-        extracurricular activities give students opportunities to discover their talents, develop
-        new skills and learn beyond the classroom.
+        {{
+          lang.pick(
+            'Learning new things becomes more enjoyable when students can explore their interests. Our extracurricular activities give students opportunities to discover their talents, develop new skills and learn beyond the classroom.',
+            'विद्यार्थीहरूले आफ्नो रुचि अन्वेषण गर्न पाउँदा नयाँ कुरा सिक्नु अझ रमाइलो हुन्छ। हाम्रा अतिरिक्त क्रियाकलापहरूले विद्यार्थीहरूलाई आफ्नो प्रतिभा चिन्न, नयाँ सीप विकास गर्न र कक्षाकोठाभन्दा बाहिर सिक्न अवसर प्रदान गर्दछन्।'
+          )
+        }}
       </p>
       <p>
-        Through different activities, students learn to work together, share ideas, solve problems
-        and take responsibility.
+        {{
+          lang.pick(
+            'Through different activities, students learn to work together, share ideas, solve problems and take responsibility.',
+            'विभिन्न गतिविधिमार्फत विद्यार्थीहरूले सँगै काम गर्न, विचार आदानप्रदान गर्न, समस्या समाधान गर्न र जिम्मेवारी लिन सिक्छन्।'
+          )
+        }}
       </p>
     </div>
   </div>
@@ -270,30 +308,44 @@
     </div>
 
     <div class="lg:col-span-7">
-      <app-eyebrow>Practical Discovery</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Practical Discovery', 'व्यावहारिक खोज') }}</app-eyebrow>
       <h2
         class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
         style="font-family: var(--heading)"
       >
-        Learning Through Real Experiences
+        {{ lang.pick('Learning Through Real Experiences', 'वास्तविक अनुभवमार्फत सिकाइ') }}
       </h2>
       <div class="mt-5 space-y-4 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
         <p>
-          We believe students learn better when they can connect classroom lessons with real-life
-          experiences. Practical activities, projects, experiments and educational visits help
-          students understand what they learn and develop curiosity about the world around them.
+          {{
+            lang.pick(
+              'We believe students learn better when they can connect classroom lessons with real-life experiences. Practical activities, projects, experiments and educational visits help students understand what they learn and develop curiosity about the world around them.',
+              'विद्यार्थीहरूले कक्षाकोठाको पाठलाई वास्तविक जीवनका अनुभवहरूसँग जोड्न सक्दा अझ राम्रोसँग सिक्छन् भन्ने हाम्रो विश्वास छ। व्यावहारिक गतिविधि, परियोजना, प्रयोग र शैक्षिक भ्रमणहरूले विद्यार्थीहरूलाई सिकेको कुरा बुझ्न र वरपरको संसारप्रति जिज्ञासा विकास गर्न मद्दत गर्दछन्।'
+            )
+          }}
         </p>
-        <p>We encourage students to ask questions, explore ideas and learn through experience.</p>
+        <p>
+          {{
+            lang.pick(
+              'We encourage students to ask questions, explore ideas and learn through experience.',
+              'हामी विद्यार्थीहरूलाई प्रश्न सोध्न, विचार अन्वेषण गर्न र अनुभवमार्फत सिक्न प्रोत्साहन गर्दछौं।'
+            )
+          }}
+        </p>
       </div>
 
       <div class="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div class="flex items-center gap-3 rounded-xl border border-[var(--line)] bg-white px-4 py-3">
           <svg lucideCompass [size]="18" class="shrink-0 text-[var(--blue)]"></svg>
-          <span class="text-sm font-semibold text-[var(--navy)]">Projects &amp; Experiments</span>
+          <span class="text-sm font-semibold text-[var(--navy)]">
+            {{ lang.pick('Projects & Experiments', 'परियोजना र प्रयोगहरू') }}
+          </span>
         </div>
         <div class="flex items-center gap-3 rounded-xl border border-[var(--line)] bg-white px-4 py-3">
           <svg lucideUsers [size]="18" class="shrink-0 text-[var(--blue)]"></svg>
-          <span class="text-sm font-semibold text-[var(--navy)]">Educational Visits &amp; Practice</span>
+          <span class="text-sm font-semibold text-[var(--navy)]">
+            {{ lang.pick('Educational Visits & Practice', 'शैक्षिक भ्रमण र अभ्यास') }}
+          </span>
         </div>
       </div>
     </div>
@@ -306,22 +358,29 @@
 >
   <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
     <div class="lg:col-span-5">
-      <app-eyebrow>Events &amp; Celebrations</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Events & Celebrations', 'कार्यक्रम र उत्सवहरू') }}</app-eyebrow>
       <h2
         class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
         style="font-family: var(--heading)"
       >
-        Celebrating Together
+        {{ lang.pick('Celebrating Together', 'सँगै उत्सव मनाउँदै') }}
       </h2>
       <div class="mt-5 space-y-4 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
         <p>
-          School events and celebrations bring students together and make school life more
-          enjoyable. They also help students learn about different cultures, traditions and values.
+          {{
+            lang.pick(
+              'School events and celebrations bring students together and make school life more enjoyable. They also help students learn about different cultures, traditions and values.',
+              'विद्यालयका कार्यक्रम र उत्सवहरूले विद्यार्थीहरूलाई एकसाथ ल्याउँछन् र विद्यालय जीवनलाई अझ रमाइलो बनाउँछन्। यिनले विद्यार्थीहरूलाई विभिन्न संस्कृति, परम्परा र मूल्यहरूबारे सिक्न पनि मद्दत गर्दछन्।'
+            )
+          }}
         </p>
         <p>
-          At Pragyan Paathshala, special occasions, cultural programs, school events and
-          celebrations give students opportunities to participate, share their talents and create
-          happy memories with their friends and teachers.
+          {{
+            lang.pick(
+              'At Pragyan Paathshala, special occasions, cultural programs, school events and celebrations give students opportunities to participate, share their talents and create happy memories with their friends and teachers.',
+              'प्रज्ञान पाठशालामा विशेष अवसर, सांस्कृतिक कार्यक्रम, विद्यालय समारोह र उत्सवहरूले विद्यार्थीहरूलाई सहभागी हुने, आफ्नो प्रतिभा प्रस्तुत गर्ने र साथी तथा शिक्षकहरूसँग खुसीका सम्झनाहरू सिर्जना गर्ने अवसर प्रदान गर्दछन्।'
+            )
+          }}
         </p>
       </div>
       <div class="mt-6">
@@ -329,7 +388,7 @@
           routerLink="/events"
           class="inline-flex items-center gap-2 text-sm font-bold text-[var(--blue-deep)] hover:underline underline-offset-4"
         >
-          <span>View School Events</span>
+          <span>{{ lang.pick('View School Events', 'विद्यालय कार्यक्रमहरू हेर्नुहोस्') }}</span>
           <svg lucideArrowRight [size]="16"></svg>
         </a>
       </div>
@@ -371,23 +430,30 @@
   >
     <div class="lg:col-span-6">
       <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--gold)]">
-        Student Achievements
+        {{ lang.pick('Student Achievements', 'विद्यार्थी उपलब्धिहरू') }}
       </p>
       <h2
         class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
         style="font-family: var(--heading)"
       >
-        Every Achievement Matters
+        {{ lang.pick('Every Achievement Matters', 'प्रत्येक उपलब्धि महत्वपूर्ण छ') }}
       </h2>
       <div class="mt-5 space-y-4 text-[15px] leading-relaxed text-slate-200 sm:text-base">
         <p>
-          We believe every achievement deserves appreciation. Whether it is success in academics,
-          sports, art, competitions or other activities, we encourage students to work hard and
-          take pride in their progress.
+          {{
+            lang.pick(
+              'We believe every achievement deserves appreciation. Whether it is success in academics, sports, art, competitions or other activities, we encourage students to work hard and take pride in their progress.',
+              'प्रत्येक उपलब्धि प्रशंसायोग्य हुन्छ भन्ने हाम्रो विश्वास छ। चाहे त्यो पढाइ, खेलकुद, कला, प्रतियोगिता वा अन्य गतिविधिमा प्राप्त सफलता होस्, हामी विद्यार्थीहरूलाई कडा परिश्रम गर्न र आफ्नो प्रगतिमा गर्व गर्न प्रोत्साहन गर्दछौं।'
+            )
+          }}
         </p>
         <p>
-          Recognizing students&apos; efforts helps them build confidence, stay motivated and
-          continue working towards their goals.
+          {{
+            lang.pick(
+              'Recognizing students\' efforts helps them build confidence, stay motivated and continue working towards their goals.',
+              'विद्यार्थीहरूको प्रयासलाई कदर गर्नाले उनीहरूमा आत्मविश्वास बढ्छ, उत्प्रेरणा कायम रहन्छ र आफ्ना लक्ष्यतर्फ निरन्तर अघि बढ्न मद्दत पुग्दछ।'
+            )
+          }}
         </p>
       </div>
     </div>
@@ -396,37 +462,57 @@
       <div class="rounded-2xl border border-white/15 bg-white/10 p-5">
         <svg lucideAward [size]="22" class="text-[var(--gold)]"></svg>
         <h3 class="mt-3 text-base font-bold text-white" style="font-family: var(--heading)">
-          Academic Progress
+          {{ lang.pick('Academic Progress', 'शैक्षिक प्रगति') }}
         </h3>
         <p class="mt-1 text-xs leading-relaxed text-slate-200">
-          Appreciating steady effort, curiosity, and personal improvement in class.
+          {{
+            lang.pick(
+              'Appreciating steady effort, curiosity, and personal improvement in class.',
+              'कक्षामा निरन्तर प्रयास, जिज्ञासा र व्यक्तिगत सुधारको कदर।'
+            )
+          }}
         </p>
       </div>
       <div class="rounded-2xl border border-white/15 bg-white/10 p-5">
         <svg lucideSparkles [size]="22" class="text-[var(--gold)]"></svg>
         <h3 class="mt-3 text-base font-bold text-white" style="font-family: var(--heading)">
-          Sports &amp; Creativity
+          {{ lang.pick('Sports & Creativity', 'खेलकुद र सिर्जनशीलता') }}
         </h3>
         <p class="mt-1 text-xs leading-relaxed text-slate-200">
-          Celebrating participation and effort in games, art, and cultural activities.
+          {{
+            lang.pick(
+              'Celebrating participation and effort in games, art, and cultural activities.',
+              'खेल, कला र सांस्कृतिक गतिविधिमा सहभागिता र प्रयासको सम्मान।'
+            )
+          }}
         </p>
       </div>
       <div class="rounded-2xl border border-white/15 bg-white/10 p-5">
         <svg lucideCheckCircle2 [size]="22" class="text-[var(--gold)]"></svg>
         <h3 class="mt-3 text-base font-bold text-white" style="font-family: var(--heading)">
-          Confidence &amp; Pride
+          {{ lang.pick('Confidence & Pride', 'आत्मविश्वास र गर्व') }}
         </h3>
         <p class="mt-1 text-xs leading-relaxed text-slate-200">
-          Helping students feel encouraged to take on new challenges.
+          {{
+            lang.pick(
+              'Helping students feel encouraged to take on new challenges.',
+              'नयाँ चुनौतीहरू स्वीकार गर्न विद्यार्थीहरूलाई प्रोत्साहित महसुस गराउने।'
+            )
+          }}
         </p>
       </div>
       <div class="rounded-2xl border border-white/15 bg-white/10 p-5">
         <svg lucideHeartHandshake [size]="22" class="text-[var(--gold)]"></svg>
         <h3 class="mt-3 text-base font-bold text-white" style="font-family: var(--heading)">
-          Positive Attitude
+          {{ lang.pick('Positive Attitude', 'सकारात्मक दृष्टिकोण') }}
         </h3>
         <p class="mt-1 text-xs leading-relaxed text-slate-200">
-          Valuing kindness, teamwork, and respectful effort alongside results.
+          {{
+            lang.pick(
+              'Valuing kindness, teamwork, and respectful effort alongside results.',
+              'नतिजासँगै दया, सामूहिक कार्य र सम्मानजनक प्रयासलाई महत्व दिने।'
+            )
+          }}
         </p>
       </div>
     </div>
@@ -439,21 +525,29 @@
 >
   <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
     <div class="lg:col-span-6">
-      <app-eyebrow>Student Wellbeing</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Student Wellbeing', 'विद्यार्थी कल्याण') }}</app-eyebrow>
       <h2
         class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
         style="font-family: var(--heading)"
       >
-        Growing in a Caring Environment
+        {{ lang.pick('Growing in a Caring Environment', 'हेरचाहपूर्ण वातावरणमा विकास') }}
       </h2>
       <div class="mt-5 space-y-4 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
         <p>
-          A happy and safe environment is important for every student&apos;s growth. We encourage
-          respect, kindness, cooperation and positive relationships among students, teachers and
-          the school community.
+          {{
+            lang.pick(
+              'A happy and safe environment is important for every student\'s growth. We encourage respect, kindness, cooperation and positive relationships among students, teachers and the school community.',
+              'प्रत्येक विद्यार्थीको विकासका लागि खुशी र सुरक्षित वातावरण महत्वपूर्ण हुन्छ। हामी विद्यार्थी, शिक्षक र विद्यालय समुदायबीच सम्मान, दया, सहकार्य र सकारात्मक सम्बन्धलाई प्रोत्साहन गर्दछौं।'
+            )
+          }}
         </p>
         <p>
-          Our goal is to help students feel valued, supported and confident as they learn and grow.
+          {{
+            lang.pick(
+              'Our goal is to help students feel valued, supported and confident as they learn and grow.',
+              'हाम्रो लक्ष्य विद्यार्थीहरूलाई सिक्ने र बढ्ने क्रममा सम्मानित, समर्थित र आत्मविश्वासी महसुस गराउनु हो।'
+            )
+          }}
         </p>
       </div>
 
@@ -462,13 +556,13 @@
           class="inline-flex items-center gap-2 rounded-xl border border-[var(--line)] bg-[#f8fafc] px-4 py-2.5 text-xs font-semibold text-[var(--navy)]"
         >
           <svg lucideShieldCheck [size]="16" class="text-[var(--blue)]"></svg>
-          <span>Safe &amp; Welcoming</span>
+          <span>{{ lang.pick('Safe & Welcoming', 'सुरक्षित र स्वागतयोग्य') }}</span>
         </span>
         <span
           class="inline-flex items-center gap-2 rounded-xl border border-[var(--line)] bg-[#f8fafc] px-4 py-2.5 text-xs font-semibold text-[var(--navy)]"
         >
           <svg lucideHeartHandshake [size]="16" class="text-[var(--blue)]"></svg>
-          <span>Respect &amp; Kindness</span>
+          <span>{{ lang.pick('Respect & Kindness', 'सम्मान र दया') }}</span>
         </span>
       </div>
     </div>
@@ -492,16 +586,20 @@
     class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)]"
   >
     <div class="mx-auto max-w-2xl text-center">
-      <app-eyebrow>Student Life Gallery</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Student Life Gallery', 'विद्यार्थी जीवन ग्यालरी') }}</app-eyebrow>
       <h2
         class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
         style="font-family: var(--heading)"
       >
-        Moments That Make School Special
+        {{ lang.pick('Moments That Make School Special', 'विद्यालयलाई विशेष बनाउने क्षणहरू') }}
       </h2>
       <p class="mt-4 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
-        Every school day brings new experiences, friendships, activities and memories. Explore some
-        of the moments that make life at Pragyan Paathshala special.
+        {{
+          lang.pick(
+            'Every school day brings new experiences, friendships, activities and memories. Explore some of the moments that make life at Pragyan Paathshala special.',
+            'प्रत्येक विद्यालय दिनले नयाँ अनुभव, मित्रता, गतिविधि र सम्झनाहरू ल्याउँछ। प्रज्ञान पाठशालाको जीवनलाई विशेष बनाउने केही क्षणहरू हेर्नुहोस्।'
+          )
+        }}
       </p>
     </div>
 
@@ -540,22 +638,30 @@
     class="rounded-3xl bg-gradient-to-br from-[var(--navy)] via-[var(--blue-deep)] to-[var(--blue)] px-6 py-12 text-center text-white shadow-lg sm:px-12 sm:py-16"
   >
     <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--gold)]">
-      Join Pragyan Paathshala
+      {{ lang.pick('Join Pragyan Paathshala', 'प्रज्ञान पाठशालामा जोडिनुहोस्') }}
     </p>
     <h2
       class="mx-auto mt-3 max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
       style="font-family: var(--heading)"
     >
-      Be Part of Our School Community
+      {{ lang.pick('Be Part of Our School Community', 'हाम्रो विद्यालय समुदायको हिस्सा बन्नुहोस्') }}
     </h2>
     <div class="mx-auto mt-4 max-w-2xl space-y-2 text-sm leading-relaxed text-slate-200 sm:text-base">
       <p>
-        Every child deserves an environment where they can learn, grow, explore and achieve their
-        potential.
+        {{
+          lang.pick(
+            'Every child deserves an environment where they can learn, grow, explore and achieve their potential.',
+            'प्रत्येक बालबालिकाले सिक्न, बढ्न, अन्वेषण गर्न र आफ्नो क्षमता हासिल गर्न सक्ने वातावरण पाउनुपर्छ।'
+          )
+        }}
       </p>
       <p>
-        At Pragyan Paathshala, we look forward to supporting every student on their journey of
-        learning and growth.
+        {{
+          lang.pick(
+            'At Pragyan Paathshala, we look forward to supporting every student on their journey of learning and growth.',
+            'प्रज्ञान पाठशालामा हामी प्रत्येक विद्यार्थीलाई सिकाइ र विकासको यात्रामा सहयोग गर्न तत्पर छौं।'
+          )
+        }}
       </p>
     </div>
 
@@ -564,14 +670,14 @@
         routerLink="/admissions"
         class="inline-flex items-center gap-2 rounded-xl bg-[var(--gold)] px-6 py-3 text-sm font-bold text-[var(--navy)] shadow-sm transition hover:bg-[#ffe14d]"
       >
-        <span>Explore Admissions</span>
+        <span>{{ lang.pick('Explore Admissions', 'भर्ना प्रक्रिया हेर्नुहोस्') }}</span>
         <svg lucideArrowRight [size]="16"></svg>
       </a>
       <a
         routerLink="/contact"
         class="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/20"
       >
-        <span>Contact Us</span>
+        <span>{{ lang.pick('Contact Us', 'सम्पर्क गर्नुहोस्') }}</span>
       </a>
     </div>
   </div>
@@ -589,7 +695,7 @@
     >
       <button
         type="button"
-        aria-label="Close image preview"
+        [attr.aria-label]="lang.pick('Close image preview', 'तस्बिर पूर्वावलोकन बन्द गर्नुहोस्')"
         (click)="closeLightbox()"
         class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[var(--navy)] shadow transition hover:bg-white"
       >

@@ -17,6 +17,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/ro
 import { LucideChevronDown, LucideGraduationCap, LucideLogIn, LucideMenu, LucideX } from '@lucide/angular';
 import gsap from 'gsap';
 import { filter, map, startWith } from 'rxjs';
+import { LanguageService } from '../../../core/services/language.service';
 import { SchoolContentService } from '../../../core/services/school-content.service';
 import { ActionLinkComponent } from '../action-link/action-link.component';
 import { BrandComponent } from '../brand/brand.component';
@@ -38,19 +39,24 @@ import { BrandComponent } from '../brand/brand.component';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './header.component.html',
+  host: {
+    class: 'block sticky top-0 z-40',
+  },
 })
 export class HeaderComponent {
   private readonly router = inject(Router);
   private readonly content = inject(SchoolContentService);
+  protected readonly lang = inject(LanguageService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly hostRef = inject(ElementRef<HTMLElement>);
   private readonly platformId = inject(PLATFORM_ID);
   private gsapCtx: gsap.Context | null = null;
 
-  protected readonly navigation = this.content.navigation;
+  protected readonly navigation = this.content.localizedNavigation;
   protected readonly menuOpen = signal(false);
   protected readonly expandedMobileItem = signal<string | null>(null);
   protected readonly isScrolled = signal(false);
+  protected readonly isHeaderHidden = signal(false);
   protected readonly scrollProgress = signal(0);
   protected readonly showAdminLogin = signal(false);
 
@@ -77,9 +83,7 @@ export class HeaderComponent {
   );
 
   protected readonly isHomePage = computed(() => this.currentPath() === '/');
-  protected readonly isHeroOverlay = computed(
-    () => this.isHomePage() && !this.isScrolled() && !this.menuOpen(),
-  );
+  protected readonly isHeroOverlay = computed(() => false);
   protected readonly isUpdatesPage = () => /^\/(?:events|notices)(?:\/|$)/.test(this.currentPath());
 
   protected isChildActive(children?: { to: string }[]): boolean {
@@ -105,6 +109,7 @@ export class HeaderComponent {
       .subscribe(() => {
         this.menuOpen.set(false);
         this.expandedMobileItem.set(null);
+        this.isHeaderHidden.set(false);
       });
 
     effect(() => {
@@ -154,27 +159,26 @@ export class HeaderComponent {
 
   private initScrollBehavior(): void {
     if (!isPlatformBrowser(this.platformId)) return;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.lastScrollY = window.scrollY;
 
     const onScroll = () => {
-      const currentY = window.scrollY;
+      const currentY = Math.max(0, window.scrollY);
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       this.scrollProgress.set(docHeight > 0 ? Math.min(100, Math.max(0, (currentY / docHeight) * 100)) : 0);
 
-      const headerEl = this.headerRef()?.nativeElement;
-      if (!headerEl || reducedMotion || this.menuOpen()) {
+      if (this.menuOpen()) {
+        this.isHeaderHidden.set(false);
         this.lastScrollY = currentY;
         return;
       }
 
       const delta = currentY - this.lastScrollY;
-      if (currentY > 140 && delta > 6 && !this.headerHidden) {
-        this.headerHidden = true;
-        gsap.to(headerEl, { yPercent: -100, duration: 0.28, ease: 'power2.out', overwrite: 'auto' });
-      } else if ((delta < -6 || currentY <= 80) && this.headerHidden) {
-        this.headerHidden = false;
-        gsap.to(headerEl, { yPercent: 0, duration: 0.32, ease: 'power3.out', overwrite: 'auto' });
+      if (currentY <= 40) {
+        this.isHeaderHidden.set(false);
+      } else if (delta > 0 && currentY > 80) {
+        this.isHeaderHidden.set(true);
+      } else if (delta < 0) {
+        this.isHeaderHidden.set(false);
       }
       this.lastScrollY = currentY;
     };

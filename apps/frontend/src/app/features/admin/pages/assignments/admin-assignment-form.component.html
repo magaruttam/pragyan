@@ -1,0 +1,216 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-center gap-3">
+    <a
+      hlmBtn
+      variant="outline"
+      size="sm"
+      [routerLink]="assignmentId ? ['/admin/assignments', assignmentId] : ['/admin/assignments']"
+    >
+      <svg lucideArrowLeft [size]="15" aria-hidden="true"></svg>
+      <span>Back</span>
+    </a>
+    <div>
+      <h1 class="ui-page-title">{{ isEditing ? 'Edit assignment' : 'New assignment' }}</h1>
+      <p class="ui-page-subtitle">
+        Set it once for the whole section. Every student in it sees it when you publish.
+      </p>
+    </div>
+  </div>
+
+  @if (error()) {
+    <div hlmAlert variant="destructive">
+      <svg lucideAlertCircle [size]="16" aria-hidden="true"></svg>
+      <h4 hlmAlertTitle>Could not save</h4>
+      <p hlmAlertDescription>{{ error() }}</p>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="text-sm text-muted-foreground">Loading…</p>
+  } @else if (!isEditing && options().length === 0) {
+    <div hlmAlert>
+      <svg lucideAlertCircle [size]="16" aria-hidden="true"></svg>
+      <h4 hlmAlertTitle>No classes to set work for</h4>
+      <p hlmAlertDescription>
+        You are not allocated any subject in a class yet. Ask the admin to add you in Timetable
+        Setup → Subject allocations.
+      </p>
+    </div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="save(false)" class="flex max-w-3xl flex-col gap-5">
+      <!-- Class and subject -->
+      <div class="flex flex-col gap-2">
+        <label hlmLabel for="assignment-target">
+          Class and subject <span class="text-destructive">*</span>
+        </label>
+        <hlm-select
+          id="assignment-target"
+          formControlName="target"
+          placeholder="Choose a class and subject"
+          [itemToString]="targetLabel"
+        >
+          <hlm-select-trigger class="w-full">
+            <hlm-select-value />
+          </hlm-select-trigger>
+          <hlm-select-content *hlmSelectPortal>
+            @for (o of options(); track o.sectionId + ':' + o.subjectId) {
+              <hlm-select-item [value]="o.sectionId + ':' + o.subjectId">
+                {{ o.section }} · {{ o.subject }}
+              </hlm-select-item>
+            }
+          </hlm-select-content>
+        </hlm-select>
+        @if (targetLocked()) {
+          <p class="text-xs text-muted-foreground">
+            The class and subject cannot change after publishing.
+          </p>
+        } @else if (targetTeacher()) {
+          <p class="text-xs text-muted-foreground">Set as {{ targetTeacher() }}.</p>
+        }
+        @if (form.controls.target.touched && form.controls.target.invalid) {
+          <p class="text-xs text-destructive">Choose a class and subject.</p>
+        }
+      </div>
+
+      <!-- Title -->
+      <div class="flex flex-col gap-2">
+        <label hlmLabel for="assignment-title">Title <span class="text-destructive">*</span></label>
+        <input
+          hlmInput
+          id="assignment-title"
+          formControlName="title"
+          maxlength="200"
+          placeholder="e.g. Fractions practice"
+        />
+        @if (form.controls.title.touched && form.controls.title.invalid) {
+          <p class="text-xs text-destructive">Give the assignment a title.</p>
+        }
+      </div>
+
+      <!-- Instructions -->
+      <div class="flex flex-col gap-2">
+        <label hlmLabel for="assignment-description">Instructions</label>
+        <textarea
+          hlmTextarea
+          id="assignment-description"
+          formControlName="description"
+          rows="6"
+          placeholder="What should students do? Which pages, which questions?"
+        ></textarea>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <!-- Due -->
+        <div class="flex flex-col gap-2">
+          <label hlmLabel for="assignment-due">Due <span class="text-destructive">*</span></label>
+          <input hlmInput id="assignment-due" type="datetime-local" formControlName="dueAt" />
+          @if (form.controls.dueAt.touched && form.controls.dueAt.invalid) {
+            <p class="text-xs text-destructive">Choose when it is due.</p>
+          }
+        </div>
+
+        <!-- Marks -->
+        <div class="flex flex-col gap-2">
+          <label hlmLabel for="assignment-marks">Total marks</label>
+          <input
+            hlmInput
+            id="assignment-marks"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            max="1000"
+            step="0.5"
+            formControlName="totalMarks"
+            placeholder="Leave empty if not marked"
+          />
+          @if (form.controls.totalMarks.invalid) {
+            <p class="text-xs text-destructive">Use a number from 0 to 1000.</p>
+          }
+        </div>
+      </div>
+
+      <!-- Files -->
+      <div class="flex flex-col gap-2">
+        <span hlmLabel>Files for students</span>
+
+        @for (file of visibleAttachments(); track file.id) {
+          <div class="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5">
+            <a
+              [href]="file.url"
+              target="_blank"
+              rel="noopener"
+              class="flex min-w-0 items-center gap-2.5 text-sm font-medium text-primary hover:underline"
+            >
+              <svg lucideFileText [size]="16" class="shrink-0" aria-hidden="true"></svg>
+              <span class="truncate">{{ file.name }}</span>
+            </a>
+            <button
+              hlmBtn
+              variant="ghost"
+              size="icon"
+              type="button"
+              (click)="removeExisting(file.id)"
+              [attr.aria-label]="'Remove ' + file.name"
+            >
+              <svg lucideX [size]="15" aria-hidden="true"></svg>
+            </button>
+          </div>
+        }
+
+        @for (file of selectedFiles(); track file.name + $index; let idx = $index) {
+          <div class="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5">
+            <div class="flex min-w-0 items-center gap-2.5">
+              <svg lucidePaperclip [size]="16" class="shrink-0 text-primary" aria-hidden="true"></svg>
+              <span class="truncate text-sm font-medium">{{ file.name }}</span>
+              <span class="shrink-0 text-xs text-muted-foreground">{{ fileSize(file.size) }}</span>
+            </div>
+            <button
+              hlmBtn
+              variant="ghost"
+              size="icon"
+              type="button"
+              (click)="removeSelectedFile(idx)"
+              [attr.aria-label]="'Remove ' + file.name"
+            >
+              <svg lucideX [size]="15" aria-hidden="true"></svg>
+            </button>
+          </div>
+        }
+
+        <label
+          for="assignment-files"
+          class="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-muted/20 px-4 py-4 text-center text-sm text-muted-foreground transition-colors hover:bg-muted/40"
+        >
+          <svg lucideUpload [size]="16" class="shrink-0" aria-hidden="true"></svg>
+          <span>Add worksheets or reading (PDF, Word, JPG, PNG, WebP · up to 10 MB each)</span>
+          <input
+            id="assignment-files"
+            type="file"
+            multiple
+            accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"
+            class="sr-only"
+            (change)="onFileSelected($event)"
+          />
+        </label>
+      </div>
+
+      <div class="flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:justify-end">
+        @if (isDraft()) {
+          <button hlmBtn variant="outline" type="submit" [disabled]="saving()">
+            <svg lucideSave [size]="15" aria-hidden="true"></svg>
+            <span>Save draft</span>
+          </button>
+          <button hlmBtn type="button" (click)="save(true)" [disabled]="saving()">
+            <svg lucideSend [size]="15" aria-hidden="true"></svg>
+            <span>{{ saving() ? 'Saving…' : 'Save and publish' }}</span>
+          </button>
+        } @else {
+          <button hlmBtn type="submit" [disabled]="saving()">
+            <svg lucideSave [size]="15" aria-hidden="true"></svg>
+            <span>{{ saving() ? 'Saving…' : 'Save changes' }}</span>
+          </button>
+        }
+      </div>
+    </form>
+  }
+</div>

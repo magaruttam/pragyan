@@ -9,7 +9,7 @@ function paths(file: string) {
 const examples: Record<string, string> = {
   'news/:slug': 'news/learning-stories',
   'events/:slug': 'events/school-activities',
-  'notices/:slug': 'notices/school-notice',
+  'notices/:slug': 'notices/1',
   '**': 'visual-not-found',
 };
 

@@ -1,0 +1,179 @@
+<div class="tt-page space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-foreground">Timetable</h1>
+      <p class="text-sm text-muted-foreground print:hidden">
+        @if (isAdmin()) {
+          Weekly schedule by class or by teacher.
+        } @else if (isTeacher()) {
+          Your teaching week, or any class's timetable.
+        } @else {
+          Your class's weekly schedule.
+        }
+      </p>
+    </div>
+    <div class="flex items-center gap-2 print:hidden">
+      <a hlmBtn variant="outline" size="sm" routerLink="/admin/timetable-today">
+        <svg lucideCalendarClock [size]="14" aria-hidden="true"></svg>
+        <span>Today</span>
+      </a>
+      <button
+        hlmBtn
+        variant="outline"
+        size="sm"
+        type="button"
+        (click)="print()"
+        [disabled]="!data()"
+      >
+        <svg lucidePrinter [size]="14" aria-hidden="true"></svg>
+        <span>Print</span>
+      </button>
+    </div>
+  </div>
+
+  @if (isAdmin() || isTeacher()) {
+    <div
+      class="flex flex-col gap-3 rounded-xl border border-border bg-muted/30 p-4 sm:flex-row sm:flex-wrap sm:items-center print:hidden"
+    >
+      <div
+        class="inline-flex rounded-lg border border-border bg-card p-0.5"
+        role="group"
+        aria-label="View by"
+      >
+        <button
+          type="button"
+          class="rounded-md px-3 py-1.5 text-sm font-medium transition"
+          [class]="
+            viewBy() === 'section'
+              ? 'bg-primary text-primary-foreground'
+              : 'text-muted-foreground hover:text-foreground'
+          "
+          [attr.aria-pressed]="viewBy() === 'section'"
+          (click)="setViewBy('section')"
+        >
+          Class
+        </button>
+        <button
+          type="button"
+          class="rounded-md px-3 py-1.5 text-sm font-medium transition"
+          [class]="
+            viewBy() === 'teacher'
+              ? 'bg-primary text-primary-foreground'
+              : 'text-muted-foreground hover:text-foreground'
+          "
+          [attr.aria-pressed]="viewBy() === 'teacher'"
+          (click)="setViewBy('teacher')"
+        >
+          {{ isTeacher() ? 'My timetable' : 'Teacher' }}
+        </button>
+      </div>
+
+      @if (viewBy() === 'section') {
+        <div class="w-full sm:w-52">
+          <hlm-select
+            [value]="sectionId()"
+            (valueChange)="setSection($event)"
+            placeholder="Choose a class"
+          >
+            <hlm-select-trigger size="sm" class="w-full" aria-label="Class">
+              <span class="truncate">{{ sectionText() }}</span>
+            </hlm-select-trigger>
+            <hlm-select-content *hlmSelectPortal>
+              @for (section of options()?.sections ?? []; track section.id) {
+                <hlm-select-item [value]="'' + section.id">{{ section.label }}</hlm-select-item>
+              }
+            </hlm-select-content>
+          </hlm-select>
+        </div>
+      } @else if (isAdmin()) {
+        <div class="w-full sm:w-56">
+          <hlm-select
+            [value]="teacherId()"
+            (valueChange)="setTeacher($event)"
+            placeholder="Choose a teacher"
+          >
+            <hlm-select-trigger size="sm" class="w-full" aria-label="Teacher">
+              <span class="truncate">{{ teacherText() }}</span>
+            </hlm-select-trigger>
+            <hlm-select-content *hlmSelectPortal>
+              @for (teacher of options()?.teachers ?? []; track teacher.id) {
+                <hlm-select-item [value]="'' + teacher.id">{{ teacher.name }}</hlm-select-item>
+              }
+            </hlm-select-content>
+          </hlm-select>
+        </div>
+      }
+
+      @if (isAdmin()) {
+        <div class="w-full sm:ml-auto sm:w-64">
+          <hlm-select
+            [value]="timetableId()"
+            (valueChange)="setTimetable($event)"
+            placeholder="Version"
+          >
+            <hlm-select-trigger size="sm" class="w-full" aria-label="Timetable version">
+              <span class="truncate">{{ versionText() }}</span>
+            </hlm-select-trigger>
+            <hlm-select-content *hlmSelectPortal>
+              @for (version of options()?.timetables ?? []; track version.id) {
+                <hlm-select-item [value]="'' + version.id">
+                  {{ version.name }} ({{ version.academicYear }}, {{ version.status }})
+                </hlm-select-item>
+              }
+            </hlm-select-content>
+          </hlm-select>
+        </div>
+      }
+    </div>
+  }
+
+  @if (error()) {
+    <div hlmAlert variant="destructive">
+      <h4 hlmAlertTitle>Timetable unavailable</h4>
+      <p hlmAlertDescription>{{ error() }}</p>
+    </div>
+  }
+
+  @if (data(); as view) {
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="text-lg font-semibold text-foreground">{{ heading() }}</h2>
+          @if (view.timetable; as version) {
+            <span class="text-sm text-muted-foreground"
+              >{{ version.name }} · {{ version.academicYear }}</span
+            >
+            @if (version.status !== 'published') {
+              <span hlmBadge variant="outline" class="capitalize">{{ version.status }}</span>
+            }
+          }
+        </div>
+        @if (view.summary; as summary) {
+          <p class="text-sm text-muted-foreground">
+            <span class="font-semibold text-foreground">{{ summary.totalPeriods }}</span>
+            periods/week ·
+            <span class="font-semibold text-foreground">{{ summary.freePeriods }}</span> free
+          </p>
+        }
+      </div>
+
+      @if (!view.timetable) {
+        <p
+          class="rounded-xl border border-border bg-card p-6 text-center text-sm text-muted-foreground"
+        >
+          No timetable has been published yet. Please check back later.
+        </p>
+      } @else if (view.periods.length === 0) {
+        <p
+          class="rounded-xl border border-border bg-card p-6 text-center text-sm text-muted-foreground"
+        >
+          The school day's periods and breaks have not been set up yet.
+        </p>
+      } @else {
+        <app-timetable-grid [data]="view" [highlightDay]="today" />
+      }
+    </section>
+  } @else if (loading()) {
+    <p class="text-sm text-muted-foreground">Loading timetable…</p>
+  }
+</div>

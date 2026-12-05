@@ -58,6 +58,7 @@ export const ACADEMIC_LEVELS: AcademicLevelItem[] = [
     id: 'early-childhood',
     step: '01',
     title: 'Early Childhood Education',
+    badge: 'EL1 – EL2',
     shortDescription:
       'Building curiosity, creativity, communication, social interaction, and foundational learning skills through age-appropriate experiences.',
     detailDescription:
@@ -69,48 +70,31 @@ export const ACADEMIC_LEVELS: AcademicLevelItem[] = [
       'Communication',
       'Foundational learning',
     ],
-    image: '/assets/images/early-learning.webp',
+    image: '/assets/images/image1.jpeg',
     alt: 'Young children exploring wooden learning materials with a teacher',
   },
   {
-    id: 'primary-level',
+    id: 'basic-level',
     step: '02',
-    title: 'Primary Level',
+    title: 'Basic Level',
+    badge: 'Class 1–8',
     shortDescription:
-      'Developing strong foundations in literacy, numeracy, communication, creativity, problem-solving, and essential academic knowledge.',
+      'Building strong foundations in literacy and numeracy, then deepening understanding, independent thinking, and collaboration through Class 8.',
     detailDescription:
-      'The primary years play an important role in building a strong academic foundation. Learning experiences aim to develop literacy, numeracy, communication, creativity, problem-solving, and essential knowledge.',
+      'The Basic Level covers Class 1 to 8. In the early grades, learning builds literacy, numeracy, communication, creativity, and essential knowledge. In the upper grades, students deepen their understanding, explore ideas, think independently, and strengthen their academic and personal skills.',
     highlights: [
-      'Foundational knowledge',
       'Literacy and numeracy',
-      'Communication',
-      'Creativity',
-      'Positive learning habits',
+      'Communication and creativity',
+      'Deeper understanding',
+      'Critical thinking',
+      'Independent learning',
     ],
-    image: '/assets/images/learning-together.webp',
+    image: '/assets/images/image3.jpeg',
     alt: 'Children working together on a classroom learning activity',
   },
   {
-    id: 'lower-secondary',
-    step: '03',
-    title: 'Lower Secondary Level',
-    shortDescription:
-      'Encouraging deeper understanding, independent thinking, exploration, collaboration, and academic and personal skill growth.',
-    detailDescription:
-      'Lower secondary education encourages students to deepen their understanding, explore ideas, develop independent thinking, and strengthen their academic and personal skills.',
-    highlights: [
-      'Deeper understanding',
-      'Critical thinking',
-      'Collaboration',
-      'Independent learning',
-      'Skill development',
-    ],
-    image: '/assets/images/outdoor.webp',
-    alt: 'Students exploring and learning together outdoors',
-  },
-  {
     id: 'secondary-level',
-    step: '04',
+    step: '03',
     title: 'Secondary Level',
     badge: 'Grades 9–10',
     shortDescription:
@@ -124,7 +108,7 @@ export const ACADEMIC_LEVELS: AcademicLevelItem[] = [
       'Critical thinking',
       'SEE preparation',
     ],
-    image: '/assets/images/classroom.webp',
+    image: '/assets/images/image2.jpeg',
     alt: 'Students collaborating at a desk in a Pragyan Paathshala classroom',
     highlight: true,
   },
@@ -212,7 +196,7 @@ export const STUDENT_ACTIVITIES: AcademicActivityItem[] = [
     description:
       'Encourage students to explore ideas, work on projects, develop creativity, and apply knowledge.',
     icon: LucideLightbulb,
-    image: '/assets/images/learning-together.webp',
+    image: '/assets/images/image3.jpeg',
     alt: 'Students collaborating on a handmade learning project',
   },
   {
@@ -225,7 +209,7 @@ export const STUDENT_ACTIVITIES: AcademicActivityItem[] = [
     title: 'Creative Learning',
     description: 'Encourage imagination, creativity, exploration, and expression.',
     icon: LucidePalette,
-    image: '/assets/images/art.webp',
+    image: '/assets/images/image5.jpeg',
     alt: 'Child painting with bright colors during a creative session',
   },
   {
@@ -239,7 +223,7 @@ export const STUDENT_ACTIVITIES: AcademicActivityItem[] = [
     description:
       'Encourage teamwork, cooperation, communication, and shared learning experiences.',
     icon: LucideUsers,
-    image: '/assets/images/sports.webp',
+    image: '/assets/images/image6.jpeg',
     alt: 'Children participating in group activities outdoors',
   },
   {
@@ -252,31 +236,31 @@ export const STUDENT_ACTIVITIES: AcademicActivityItem[] = [
 
 export const ENVIRONMENT_GALLERY: AcademicGalleryPhoto[] = [
   {
-    src: '/assets/images/learning-together.webp',
+    src: '/assets/images/image3.jpeg',
     alt: 'Students working together on a classroom project',
     caption: 'Classroom Learning & Collaboration',
     spanClass: 'md:col-span-2 md:row-span-2 min-h-[260px] md:min-h-[410px]',
   },
   {
-    src: '/assets/images/early-learning.webp',
+    src: '/assets/images/image1.jpeg',
     alt: 'Teacher interacting closely with young learners',
     caption: 'Teacher–Student Interaction',
     spanClass: 'min-h-[195px]',
   },
   {
-    src: '/assets/images/classroom.webp',
+    src: '/assets/images/image2.jpeg',
     alt: 'Students reading and discussing together at a desk',
     caption: 'Reading & Guided Study',
     spanClass: 'min-h-[195px]',
   },
   {
-    src: '/assets/images/art.webp',
+    src: '/assets/images/image5.jpeg',
     alt: 'Student engaged in practical creative work',
     caption: 'Practical & Creative Activities',
     spanClass: 'min-h-[195px]',
   },
   {
-    src: '/assets/images/sports.webp',
+    src: '/assets/images/image6.jpeg',
     alt: 'Students enjoying outdoor activities together',
     caption: 'Active School Life',
     spanClass: 'min-h-[195px]',

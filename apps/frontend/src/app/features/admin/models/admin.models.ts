@@ -1,11 +1,17 @@
 import type { Type } from '@angular/core';
 
+export type AdminRole = 'admin' | 'teacher' | 'student';
+
 export interface AdminUser {
   id: number;
   name: string;
   email: string;
   roleLabel: string;
   avatarUrl: string | null;
+  /** Machine-readable role; may be missing in sessions stored before it existed. */
+  role?: AdminRole | null;
+  teacherId?: number | null;
+  sectionId?: number | null;
 }
 
 export interface AdminMenuItem {
@@ -13,6 +19,8 @@ export interface AdminMenuItem {
   icon: Type<unknown>;
   route: string;
   badgeKey?: 'helpdesk' | 'complaints';
+  /** Roles that see this item. Omitted = admin only. */
+  roles?: AdminRole[];
 }
 
 export interface AdminMenuSection {
@@ -38,6 +46,7 @@ export interface AdminStudent {
   admNumber: string;
   firstName: string;
   lastName: string;
+  email?: string;
   gender: 'Male' | 'Female' | 'Other';
   dob: string;
   dobBs: string;
@@ -55,17 +64,28 @@ export interface AdminStudent {
   emergencyContact: string;
   hobbies: string;
   hasAllergies: boolean;
+  photo?: string;
+}
+
+export interface AdminClassGroup {
+  id: number;
+  className: string;
+  level: string | null;
+  isActive: boolean;
+  sectionsCount: number;
 }
 
 export interface AdminSchoolClass {
   id: number;
+  classId: number;
   name: string;
-  section: 'A' | 'B' | 'C' | 'D';
-  academicYear: string;
+  level: string | null;
+  section: string;
   room: string;
-  capacity: number;
-  strength: number;
+  roomNumber: string | null;
   classTeacher: string;
+  classTeacherId: number | null;
+  isActive: boolean;
   status: 'active' | 'inactive';
 }
 
@@ -84,6 +104,8 @@ export interface AdminTeacher {
   address: string;
   qualification: string;
   specialization: string;
+  teacherPositionId?: number | null;
+  positionName?: string;
   joiningDate: string;
   profileImage: string;
   bio: string;
@@ -93,20 +115,22 @@ export interface AdminTeacher {
 
 export type PublicationState = 'draft' | 'review' | 'approved' | 'scheduled' | 'published' | 'withdrawn' | 'archived';
 
+export interface AdminNoticeAttachment {
+  id: number;
+  url: string;
+  name: string;
+  mimeType?: string | null;
+  size?: number | null;
+}
+
 export interface AdminNotice {
   id: number;
   title: string;
-  slug: string | null;
   content: string;
-  date: string;
-  audience: 'all' | 'public' | 'teachers' | 'parents' | 'students' | 'staff';
-  priority: number | null;
-  publicationState: PublicationState;
-  revisionNumber: number;
-  workflowState: 'draft' | 'review' | 'approved' | 'published';
-  isUrgent: boolean;
-  publishedAt: string | null;
-  scheduledFor: string | null;
+  attachments?: AdminNoticeAttachment[];
+  attachmentUrl: string | null;
+  attachmentName: string | null;
+  createdAt?: string;
   updatedAt: string;
 }
 

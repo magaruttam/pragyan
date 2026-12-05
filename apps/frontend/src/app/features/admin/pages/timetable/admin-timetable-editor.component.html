@@ -1,0 +1,412 @@
+<div class="space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-foreground">Timetable Editor</h1>
+      <p class="text-sm text-muted-foreground">
+        Click an empty cell to add a lesson, or a lesson to change or remove it.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <a hlmBtn variant="outline" size="sm" routerLink="/admin/timetable-setup">
+        <svg lucideSettings2 [size]="14" aria-hidden="true"></svg>
+        <span>Periods &amp; allocations</span>
+      </a>
+      <button hlmBtn variant="outline" size="sm" type="button" (click)="openVersionModal()">
+        <svg lucideCopyPlus [size]="14" aria-hidden="true"></svg>
+        <span>New version</span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    class="flex flex-col gap-3 rounded-xl border border-border bg-muted/30 p-4 lg:flex-row lg:items-center"
+  >
+    <div class="w-full lg:w-72">
+      <hlm-select
+        [value]="timetableId()"
+        (valueChange)="setTimetable($event)"
+        placeholder="Choose a version"
+      >
+        <hlm-select-trigger size="sm" class="w-full" aria-label="Timetable version">
+          <span class="truncate">{{ versionText() }}</span>
+        </hlm-select-trigger>
+        <hlm-select-content *hlmSelectPortal>
+          @for (v of versions(); track v.id) {
+            <hlm-select-item [value]="'' + v.id"
+              >{{ v.name }} ({{ v.academicYear }}, {{ v.status }})</hlm-select-item
+            >
+          }
+        </hlm-select-content>
+      </hlm-select>
+    </div>
+    <div class="w-full lg:w-52">
+      <hlm-select
+        [value]="sectionId()"
+        (valueChange)="setSection($event)"
+        placeholder="Choose a class"
+      >
+        <hlm-select-trigger size="sm" class="w-full" aria-label="Class">
+          <span class="truncate">{{ sectionText() }}</span>
+        </hlm-select-trigger>
+        <hlm-select-content *hlmSelectPortal>
+          @for (section of options()?.sections ?? []; track section.id) {
+            <hlm-select-item [value]="'' + section.id">{{ section.label }}</hlm-select-item>
+          }
+        </hlm-select-content>
+      </hlm-select>
+    </div>
+
+    @if (version(); as v) {
+      <div class="flex flex-wrap items-center gap-2 lg:ml-auto">
+        <span
+          hlmBadge
+          [variant]="v.status === 'published' ? 'default' : 'outline'"
+          class="capitalize"
+          >{{ v.status }}</span
+        >
+        @if (v.status === 'draft') {
+          <button
+            hlmBtn
+            size="sm"
+            type="button"
+            [disabled]="busy()"
+            (click)="changeStatus('publish')"
+          >
+            <svg lucideSend [size]="14" aria-hidden="true"></svg>
+            <span>Publish</span>
+          </button>
+        }
+        @if (v.status !== 'archived') {
+          <button
+            hlmBtn
+            variant="outline"
+            size="sm"
+            type="button"
+            [disabled]="busy()"
+            (click)="changeStatus('archive')"
+          >
+            <svg lucideArchive [size]="14" aria-hidden="true"></svg>
+            <span>Archive</span>
+          </button>
+        } @else {
+          <button
+            hlmBtn
+            variant="outline"
+            size="sm"
+            type="button"
+            [disabled]="busy()"
+            (click)="changeStatus('restore')"
+          >
+            <svg lucideRotateCcw [size]="14" aria-hidden="true"></svg>
+            <span>Back to draft</span>
+          </button>
+        }
+        @if (v.status !== 'published') {
+          <button
+            hlmBtn
+            variant="ghost"
+            size="icon"
+            type="button"
+            class="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
+            aria-label="Delete version"
+            title="Delete version"
+            (click)="deleteVersion()"
+          >
+            <svg lucideTrash2 [size]="15"></svg>
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  @if (error()) {
+    <div hlmAlert variant="destructive">
+      <h4 hlmAlertTitle>Error</h4>
+      <p hlmAlertDescription>{{ error() }}</p>
+    </div>
+  }
+
+  @if (versions().length === 0 && options()) {
+    <p
+      class="rounded-xl border border-border bg-card p-6 text-center text-sm text-muted-foreground"
+    >
+      There are no timetable versions yet. Create one with “New version”.
+    </p>
+  }
+
+  @if (version()?.status === 'published') {
+    <p class="text-sm text-muted-foreground">
+      You are editing the published timetable: changes are visible to students and teachers straight
+      away.
+    </p>
+  } @else if (version()?.status === 'archived') {
+    <p class="text-sm text-muted-foreground">
+      Archived timetables are read-only. Move it back to draft to edit.
+    </p>
+  }
+
+  @if (data(); as view) {
+    <div class="grid gap-6 xl:grid-cols-[1fr_16rem]">
+      <app-timetable-grid [data]="view" [editable]="editable()" (cellClick)="openCell($event)" />
+
+      <aside
+        class="space-y-3 rounded-xl border border-border bg-card p-4"
+        aria-label="Subject load"
+      >
+        <div class="flex items-baseline justify-between">
+          <h2 class="text-sm font-semibold text-foreground">Subject load</h2>
+          <span class="text-xs text-muted-foreground"
+            >{{ scheduledTotal() }}/{{ allocatedTotal() }}</span
+          >
+        </div>
+        @for (row of load(); track row.subjectId) {
+          <div class="flex items-center gap-2 text-sm">
+            <span
+              class="tt-subject tt-dot tt-subject-{{ row.colorIndex }}"
+              aria-hidden="true"
+            ></span>
+            <span class="min-w-0 flex-1 truncate" [title]="row.teacher">{{ row.subject }}</span>
+            <span class="tabular-nums font-medium" [class]="loadTone(row)"
+              >{{ row.scheduled }}/{{ row.allocated }}</span
+            >
+          </div>
+          @if (row.status !== 'ok') {
+            <p class="-mt-1 pl-5 text-xs" [class]="loadTone(row)">
+              {{
+                row.status === 'under'
+                  ? row.allocated - row.scheduled + ' more needed'
+                  : row.scheduled - row.allocated + ' too many'
+              }}
+            </p>
+          }
+        } @empty {
+          <p class="text-xs text-muted-foreground">
+            No subjects are allocated to this class yet.
+            <a
+              routerLink="/admin/timetable-setup"
+              class="text-primary underline-offset-4 hover:underline"
+              >Add allocations</a
+            >.
+          </p>
+        }
+      </aside>
+    </div>
+  }
+
+  <!-- Cell modal -->
+  @if (cell(); as c) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+      (click)="closeModals()"
+    >
+      <div
+        class="w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-2xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tt-cell-title"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="flex items-center justify-between border-b border-border px-6 py-4">
+          <div>
+            <h3 id="tt-cell-title" class="text-lg font-bold tracking-tight text-foreground">
+              {{ c.entry ? 'Edit lesson' : 'Add lesson' }}
+            </h3>
+            <p class="mt-0.5 text-xs text-muted-foreground">
+              {{ sectionLabel() }} · {{ c.day.label }} · {{ c.period.name }} ({{
+                c.period.start
+              }}–{{ c.period.end }})
+            </p>
+          </div>
+          <button
+            hlmBtn
+            variant="ghost"
+            size="icon"
+            type="button"
+            class="h-8 w-8 text-base"
+            aria-label="Close"
+            (click)="closeModals()"
+          >
+            &times;
+          </button>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="saveCell()" class="space-y-4 p-6">
+          @if (formError()) {
+            <div
+              role="alert"
+              class="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs font-medium text-destructive"
+            >
+              {{ formError() }}
+            </div>
+          }
+
+          <div>
+            <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground"
+              >Subject <span class="text-destructive">*</span></label
+            >
+            <hlm-select
+              formControlName="subjectId"
+              placeholder="Choose a subject"
+              (valueChange)="onSubjectChange($event)"
+            >
+              <hlm-select-trigger class="w-full" aria-label="Subject">
+                <span class="truncate">{{ cellSubjectText() }}</span>
+              </hlm-select-trigger>
+              <hlm-select-content *hlmSelectPortal>
+                @for (row of load(); track row.subjectId) {
+                  <hlm-select-item [value]="'' + row.subjectId"
+                    >{{ row.subject }} ({{ row.scheduled }}/{{ row.allocated }})</hlm-select-item
+                  >
+                }
+              </hlm-select-content>
+            </hlm-select>
+          </div>
+
+          <div>
+            <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground"
+              >Teacher <span class="text-destructive">*</span></label
+            >
+            <hlm-select formControlName="teacherId" placeholder="Choose a teacher">
+              <hlm-select-trigger class="w-full" aria-label="Teacher">
+                <span class="truncate">{{ cellTeacherText() }}</span>
+              </hlm-select-trigger>
+              <hlm-select-content *hlmSelectPortal>
+                @for (t of teachers(); track t.id) {
+                  <hlm-select-item [value]="'' + t.id">{{ t.name }}</hlm-select-item>
+                }
+              </hlm-select-content>
+            </hlm-select>
+            @if (form.controls.subjectId.value && teachers().length === 0) {
+              <p class="mt-1.5 text-xs text-destructive">
+                The allocated teacher for this subject is busy in this slot.
+              </p>
+            } @else {
+              <p class="mt-1.5 text-xs text-muted-foreground">
+                Only allocated teachers who are free in this slot are listed.
+              </p>
+            }
+          </div>
+
+          <div>
+            <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">Room</label>
+            <hlm-select formControlName="roomId" placeholder="No room">
+              <hlm-select-trigger class="w-full" aria-label="Room">
+                <span class="truncate">{{ cellRoomText() }}</span>
+              </hlm-select-trigger>
+              <hlm-select-content *hlmSelectPortal>
+                <hlm-select-item value="">No room</hlm-select-item>
+                @for (r of rooms(); track r.id) {
+                  <hlm-select-item [value]="'' + r.id">{{ r.name }}</hlm-select-item>
+                }
+              </hlm-select-content>
+            </hlm-select>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 border-t border-border pt-4">
+            @if (c.entry) {
+              <button
+                hlmBtn
+                variant="ghost"
+                type="button"
+                class="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                (click)="removeCell()"
+              >
+                Remove
+              </button>
+            } @else {
+              <span></span>
+            }
+            <div class="flex gap-2">
+              <button hlmBtn variant="outline" type="button" (click)="closeModals()">Cancel</button>
+              <button hlmBtn type="submit" [disabled]="saving()">
+                {{ saving() ? 'Saving...' : 'Save' }}
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- New version modal -->
+  @if (versionModalOpen()) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+      (click)="closeModals()"
+    >
+      <div
+        class="w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-2xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tt-version-title"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="border-b border-border px-6 py-4">
+          <h3 id="tt-version-title" class="text-lg font-bold tracking-tight text-foreground">
+            New timetable version
+          </h3>
+          <p class="mt-0.5 text-xs text-muted-foreground">
+            Starts as a draft. Students and teachers see it only once published.
+          </p>
+        </div>
+        <form [formGroup]="versionForm" (ngSubmit)="createVersion()" class="space-y-4 p-6">
+          <div>
+            <label
+              hlmLabel
+              for="tt-version-name"
+              class="mb-1.5 block text-xs font-medium text-foreground"
+              >Name <span class="text-destructive">*</span></label
+            >
+            <input
+              hlmInput
+              id="tt-version-name"
+              type="text"
+              formControlName="name"
+              placeholder="e.g. Term 2 Timetable"
+              class="w-full"
+            />
+          </div>
+          <div>
+            <label
+              hlmLabel
+              for="tt-version-year"
+              class="mb-1.5 block text-xs font-medium text-foreground"
+              >Academic year <span class="text-destructive">*</span></label
+            >
+            <input
+              hlmInput
+              id="tt-version-year"
+              type="text"
+              formControlName="academicYear"
+              class="w-full"
+            />
+          </div>
+          <div>
+            <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground"
+              >Copy lessons from</label
+            >
+            <hlm-select formControlName="copyFromId" placeholder="Start empty">
+              <hlm-select-trigger class="w-full" aria-label="Copy lessons from">
+                <span class="truncate">{{ copyFromText() }}</span>
+              </hlm-select-trigger>
+              <hlm-select-content *hlmSelectPortal>
+                <hlm-select-item value="">Start empty</hlm-select-item>
+                @for (v of versions(); track v.id) {
+                  <hlm-select-item [value]="'' + v.id"
+                    >{{ v.name }} ({{ v.academicYear }})</hlm-select-item
+                  >
+                }
+              </hlm-select-content>
+            </hlm-select>
+          </div>
+          <div class="flex justify-end gap-2 border-t border-border pt-4">
+            <button hlmBtn variant="outline" type="button" (click)="closeModals()">Cancel</button>
+            <button hlmBtn type="submit" [disabled]="busy()">
+              {{ busy() ? 'Creating...' : 'Create draft' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

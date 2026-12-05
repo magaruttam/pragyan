@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Teacher;
+use App\Models\TeacherPosition;
+use App\Services\PortalUserProvisioner;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -16,7 +18,7 @@ class TeacherController extends Controller
     public function index(Request $request): JsonResponse
     {
         $statusTab = $request->get('tab', 'all');
-        $query = Teacher::query();
+        $query = Teacher::query()->with(['position', 'user.userRole']);
 
         if (in_array($statusTab, ['active', 'inactive'], true)) {
             $query->where('status', $statusTab);
@@ -42,6 +44,9 @@ class TeacherController extends Controller
 
         return response()->json([
             'teachers' => $teachers,
+            'positions' => TeacherPosition::where('is_active', true)
+                ->orderBy('name')
+                ->get(['id', 'name']),
             'counts' => [
                 'all' => $all->count(),
                 'active' => $all->where('status', 'active')->count(),
@@ -53,12 +58,21 @@ class TeacherController extends Controller
 
     public function show(Teacher $teacher): JsonResponse
     {
+        $teacher->load(['position', 'user.userRole']);
+
         return response()->json(['teacher' => $this->formatTeacher($teacher)]);
     }
 
-    public function store(Request $request): JsonResponse
+    public function store(Request $request, PortalUserProvisioner $provisioner): JsonResponse
     {
         $validated = $this->validateTeacher($request);
+        $password = $validated['password'] ?? null;
+        $roleOverride = $validated['role'] ?? null;
+        unset($validated['password'], $validated['role']);
+
+        if ($roleOverride !== null && $roleOverride !== 'teacher') {
+            abort_unless($request->user()?->hasRole('admin'), 403, 'Only an admin can assign the admin role.');
+        }
 
         $validated['slug'] = $this->resolveUniqueSlug(
             $validated['slug'] ?? null,
@@ -80,12 +94,36 @@ class TeacherController extends Controller
 
         $teacher = Teacher::create($validated);
 
+        $provisioner->syncForPerson(
+            $teacher,
+            $teacher->full_name,
+            $teacher->email,
+            'teacher',
+            [
+                'phone' => $teacher->phone,
+                'gender' => $teacher->gender,
+                'status' => $teacher->status,
+                'password' => $password,
+            ],
+            $roleOverride,
+        );
+
+        $teacher->load(['position', 'user.userRole']);
+
         return response()->json(['teacher' => $this->formatTeacher($teacher)], 201);
     }
 
-    public function update(Request $request, Teacher $teacher): JsonResponse
+    public function update(Request $request, Teacher $teacher, PortalUserProvisioner $provisioner): JsonResponse
     {
         $validated = $this->validateTeacher($request, $teacher);
+        $password = $validated['password'] ?? null;
+        $roleOverride = $validated['role'] ?? null;
+        unset($validated['password'], $validated['role']);
+
+        $currentRole = $teacher->user?->userRole?->role ?? 'teacher';
+        if ($roleOverride !== null && $roleOverride !== $currentRole) {
+            abort_unless($request->user()?->hasRole('admin'), 403, 'Only an admin can change a teacher role.');
+        }
 
         if (array_key_exists('slug', $validated) && filled($validated['slug'])) {
             $validated['slug'] = $this->resolveUniqueSlug(
@@ -121,7 +159,21 @@ class TeacherController extends Controller
 
         $teacher->update($validated);
 
-        return response()->json(['teacher' => $this->formatTeacher($teacher->fresh())]);
+        $provisioner->syncForPerson(
+            $teacher,
+            $teacher->full_name,
+            $teacher->email,
+            'teacher',
+            [
+                'phone' => $teacher->phone,
+                'gender' => $teacher->gender,
+                'status' => $teacher->status,
+                'password' => $password,
+            ],
+            $roleOverride,
+        );
+
+        return response()->json(['teacher' => $this->formatTeacher($teacher->fresh(['position', 'user.userRole']))]);
     }
 
     public function destroy(Teacher $teacher): JsonResponse
@@ -157,12 +209,15 @@ class TeacherController extends Controller
             'address' => 'nullable|string',
             'qualification' => 'nullable|string|max:150',
             'specialization' => 'nullable|string|max:150',
+            'teacher_position_id' => 'nullable|integer|exists:teacher_positions,id',
             'joining_date' => 'nullable|date',
             'profile_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'remove_profile_image' => 'sometimes|boolean',
             'bio' => 'nullable|string',
             'is_visible' => 'sometimes|boolean',
             'status' => 'required|string|in:active,inactive',
+            'role' => ['nullable', 'string', Rule::in(['teacher', 'admin'])],
+            'password' => 'nullable|string|min:6|max:255',
         ], [
             'profile_image.image' => 'Profile image must be a valid image file.',
             'profile_image.mimes' => 'Profile image must be a JPG, JPEG, PNG, or WEBP file.',
@@ -257,6 +312,8 @@ class TeacherController extends Controller
     {
         return [
             'id' => $t->id,
+            'userId' => $t->user_id,
+            'role' => $t->user?->userRole?->role ?? '',
             'slug' => $t->slug,
             'firstName' => $t->first_name,
             'middleName' => $t->middle_name ?? '',
@@ -268,6 +325,8 @@ class TeacherController extends Controller
             'address' => $t->address ?? '',
             'qualification' => $t->qualification ?? '',
             'specialization' => $t->specialization ?? '',
+            'teacherPositionId' => $t->teacher_position_id,
+            'positionName' => $t->position?->name ?? '',
             'joiningDate' => $t->joining_date?->format('Y-m-d') ?? '',
             'profileImage' => $t->profileImageUrl(),
             'bio' => $t->bio ?? '',

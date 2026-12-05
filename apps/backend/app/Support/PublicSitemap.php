@@ -151,12 +151,10 @@ final class PublicSitemap
             }
         }
 
-        $notices = $this->noticeVisibility->displayableQuery()->orderByDesc('published_at')->orderByDesc('id')->get();
+        $notices = $this->noticeVisibility->displayableQuery()->orderByDesc('created_at')->orderByDesc('id')->get();
         foreach ($notices as $notice) {
-            if (filled($notice->slug)) {
-                $translation = $this->translations->contentRevision(PublicTranslationSource::NOTICE, $notice);
-                $entries = [...$entries, ...$this->pair('/notices/'.$notice->slug, $this->lastModified($notice->published_at ?? $notice->updated_at), $translation !== null, $translation?->published_at)];
-            }
+            $translation = $this->translations->contentRevision(PublicTranslationSource::NOTICE, $notice);
+            $entries = [...$entries, ...$this->pair('/notices/'.$notice->id, $this->lastModified($notice->updated_at), $translation !== null, $translation?->published_at)];
         }
 
         return $entries;

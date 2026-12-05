@@ -49,7 +49,7 @@ class AuthenticatedSessionController extends Controller
             ], 422);
         }
 
-        if (($user->status ?? 'active') !== 'active') {
+        if (! $user->isActive()) {
             $this->hitLoginLimits($keys);
 
             return response()->json([
@@ -134,6 +134,9 @@ class AuthenticatedSessionController extends Controller
             'name' => $user->name,
             'email' => $user->email,
             'roleLabel' => $roleLabel,
+            'role' => $roles[0] ?? null,
+            'teacherId' => $user->teacher()->value('id'),
+            'sectionId' => $user->student()->value('section_id'),
             'avatarUrl' => method_exists($user, 'avatarUrl') ? $user->avatarUrl() : null,
         ];
     }

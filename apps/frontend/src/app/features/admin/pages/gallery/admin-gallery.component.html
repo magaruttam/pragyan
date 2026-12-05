@@ -59,16 +59,21 @@
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label class="mb-1.5 block text-xs font-semibold text-slate-700">Category</label>
-              <select
-                class="ui-input w-full"
-                [ngModel]="formCategoryId()"
-                (ngModelChange)="formCategoryId.set($event ? +$event : null)"
+              <hlm-select
+                [value]="formCategoryId() === null ? '' : '' + formCategoryId()"
+                (valueChange)="formCategoryId.set($event ? +$event : null)"
+                placeholder="Uncategorized"
               >
-                <option [ngValue]="null">Uncategorized</option>
-                @for (cat of categories(); track cat.id) {
-                  <option [ngValue]="cat.id">{{ cat.name }}</option>
-                }
-              </select>
+                <hlm-select-trigger class="w-full">
+                  <hlm-select-value />
+                </hlm-select-trigger>
+                <hlm-select-content *hlmSelectPortal>
+                  <hlm-select-item value="">Uncategorized</hlm-select-item>
+                  @for (cat of categories(); track cat.id) {
+                    <hlm-select-item [value]="'' + cat.id">{{ cat.name }}</hlm-select-item>
+                  }
+                </hlm-select-content>
+              </hlm-select>
             </div>
             <div>
               <label class="mb-1.5 block text-xs font-semibold text-slate-700">Event date</label>
@@ -145,26 +150,26 @@
       />
     } @else {
       <section class="ui-card mt-6 overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="ui-table">
-            <thead>
-              <tr>
-                <th class="w-12 text-center">#</th>
-                <th>Album</th>
-                <th>Category</th>
-                <th>Photos</th>
-                <th>Event Date</th>
-                <th>Visibility</th>
-                <th class="text-right">Actions</th>
+        <div hlmTableContainer>
+          <table hlmTable>
+            <thead hlmTHead>
+              <tr hlmTr>
+                <th hlmTh class="w-12 text-center">#</th>
+                <th hlmTh>Album</th>
+                <th hlmTh>Category</th>
+                <th hlmTh>Photos</th>
+                <th hlmTh>Event Date</th>
+                <th hlmTh>Visibility</th>
+                <th hlmTh class="text-right">Actions</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody hlmTBody>
               @for (album of albums(); track album.id; let idx = $index) {
-                <tr class="transition-colors hover:bg-slate-50/70">
-                  <td class="text-center text-xs font-medium text-slate-400">
+                <tr hlmTr>
+                  <td hlmTd class="text-center text-xs font-medium text-slate-400">
                     {{ (currentPage() - 1) * 30 + idx + 1 }}
                   </td>
-                  <td>
+                  <td hlmTd>
                     <a
                       [routerLink]="['/admin/gallery', album.id]"
                       class="group flex items-center gap-3"
@@ -200,7 +205,7 @@
                       </div>
                     </a>
                   </td>
-                  <td>
+                  <td hlmTd>
                     @if (album.category?.name; as catName) {
                       <span
                         class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700"
@@ -211,20 +216,20 @@
                       <span class="text-xs text-slate-400">Uncategorized</span>
                     }
                   </td>
-                  <td>
+                  <td hlmTd>
                     <span class="text-xs font-semibold text-slate-700">
                       {{ album.photos_count }} {{ album.photos_count === 1 ? 'photo' : 'photos' }}
                     </span>
                   </td>
-                  <td class="whitespace-nowrap text-xs text-slate-600">
+                  <td hlmTd class="whitespace-nowrap text-xs text-slate-600">
                     {{ album.event_date ? (album.event_date | date: 'd MMM y') : 'Not set' }}
                   </td>
-                  <td>
+                  <td hlmTd>
                     <app-admin-badge [tone]="album.is_active ? 'success' : 'neutral'">
                       {{ album.is_active ? 'Visible' : 'Hidden' }}
                     </app-admin-badge>
                   </td>
-                  <td class="text-right">
+                  <td hlmTd class="text-right">
                     <div class="inline-flex flex-wrap justify-end gap-1.5">
                       <button
                         type="button"
@@ -322,16 +327,21 @@
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label class="mb-1.5 block text-xs font-semibold text-slate-700">Category</label>
-            <select
-              class="ui-input w-full"
-              [ngModel]="formCategoryId()"
-              (ngModelChange)="formCategoryId.set($event ? +$event : null)"
+            <hlm-select
+              [value]="formCategoryId() === null ? '' : '' + formCategoryId()"
+              (valueChange)="formCategoryId.set($event ? +$event : null)"
+              placeholder="Uncategorized"
             >
-              <option [ngValue]="null">Uncategorized</option>
-              @for (cat of categories(); track cat.id) {
-                <option [ngValue]="cat.id">{{ cat.name }}</option>
-              }
-            </select>
+              <hlm-select-trigger class="w-full">
+                <hlm-select-value />
+              </hlm-select-trigger>
+              <hlm-select-content *hlmSelectPortal>
+                <hlm-select-item value="">Uncategorized</hlm-select-item>
+                @for (cat of categories(); track cat.id) {
+                  <hlm-select-item [value]="'' + cat.id">{{ cat.name }}</hlm-select-item>
+                }
+              </hlm-select-content>
+            </hlm-select>
           </div>
           <div>
             <label class="mb-1.5 block text-xs font-semibold text-slate-700">Event date</label>

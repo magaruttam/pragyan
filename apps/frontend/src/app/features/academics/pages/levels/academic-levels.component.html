@@ -1,23 +1,28 @@
 <!-- 1. Academic Hero Section -->
 <section
   class="relative isolate overflow-hidden bg-gradient-to-b from-[var(--sunlight)] via-white to-[#f4f8fe] py-8 sm:py-12 lg:py-14"
-  aria-label="Academic Levels at Pragyan Paathshala"
+  [attr.aria-label]="lang.pick('Academic Levels at Pragyan Paathshala', 'प्रज्ञान पाठशालामा शैक्षिक तहहरू')"
 >
   <div
     class="mx-auto grid w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
   >
     <div class="lg:col-span-6">
-      <app-eyebrow>Academic Levels · Early Childhood to Grade 10</app-eyebrow>
+      <app-eyebrow>{{
+        lang.pick('Academic Levels · Early Childhood to Grade 10', 'शैक्षिक तहहरू · प्रारम्भिक बाल्यकालदेखि कक्षा १० सम्म')
+      }}</app-eyebrow>
       <h1
         class="mt-4 text-4xl font-extrabold tracking-tight text-[var(--navy)] sm:text-5xl lg:leading-[1.1]"
         style="font-family: var(--heading)"
       >
-        Learning for Every Stage of Growth
+        {{ lang.pick('Learning for Every Stage of Growth', 'विकासको प्रत्येक चरणका लागि सिकाइ') }}
       </h1>
       <p class="mt-5 max-w-xl text-base leading-relaxed text-[#46536a] sm:text-lg">
-        At Pragyan Paathshala, we nurture curiosity, build strong foundations and inspire students
-        to grow academically, socially and personally. Our academic programs support learners at
-        every stage of their educational journey.
+        {{
+          lang.pick(
+            'At Pragyan Paathshala, we nurture curiosity, build strong foundations and inspire students to grow academically, socially and personally. Our academic programs support learners at every stage of their educational journey.',
+            'प्रज्ञान पाठशालामा हामी जिज्ञासालाई पोषण गर्छौं, बलियो आधार निर्माण गर्छौं र विद्यार्थीहरूलाई शैक्षिक, सामाजिक र व्यक्तिगत रूपमा अघि बढ्न प्रेरित गर्छौं। हाम्रा शैक्षिक कार्यक्रमहरूले सिकारुहरूलाई उनीहरूको शैक्षिक यात्राको प्रत्येक चरणमा सहयोग गर्दछन्।'
+          )
+        }}
       </p>
       <div class="mt-7 flex flex-wrap items-center gap-3">
         <button
@@ -25,7 +30,7 @@
           (click)="scrollToSection('academic-levels')"
           class="inline-flex items-center gap-2 rounded-xl bg-[var(--blue)] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--blue-deep)]"
         >
-          <span>Explore Our Academic Levels</span>
+          <span>{{ lang.pick('Explore Our Academic Levels', 'हाम्रा शैक्षिक तहहरू हेर्नुहोस्') }}</span>
           <svg lucideArrowRight [size]="16"></svg>
         </button>
       </div>
@@ -34,8 +39,13 @@
     <div class="relative lg:col-span-6">
       <div class="overflow-hidden rounded-3xl border border-[var(--line)] bg-white p-2 shadow-lg">
         <img
-          src="/assets/images/learning-together.webp"
-          alt="Students growing and learning together at Pragyan Paathshala"
+          src="/assets/images/image3.jpeg"
+          [alt]="
+            lang.pick(
+              'Students growing and learning together at Pragyan Paathshala',
+              'प्रज्ञान पाठशालामा सँगै बढ्दै र सिक्दै गरेका विद्यार्थीहरू'
+            )
+          "
           class="aspect-[4/3] w-full rounded-2xl object-cover"
         />
       </div>
@@ -48,8 +58,12 @@
           <svg lucideGraduationCap [size]="20"></svg>
         </span>
         <div>
-          <p class="text-xs font-bold text-[var(--navy)]">Early Childhood through Grade 10</p>
-          <p class="text-[11px] text-[var(--muted-ink)]">Latikoili, Birendranagar-9, Surkhet</p>
+          <p class="text-xs font-bold text-[var(--navy)]">
+            {{ lang.pick('Early Childhood through Grade 10', 'प्रारम्भिक बाल्यकालदेखि कक्षा १० सम्म') }}
+          </p>
+          <p class="text-[11px] text-[var(--muted-ink)]">
+            {{ lang.pick('Latikoili, Birendranagar-9, Surkhet', 'लाटीकोइली, वीरेन्द्रनगर-९, सुर्खेत') }}
+          </p>
         </div>
       </div>
     </div>
@@ -66,28 +80,34 @@
     class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)]"
   >
     <div class="max-w-3xl">
-      <app-eyebrow>Academic Programs</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Academic Programs', 'शैक्षिक कार्यक्रमहरू') }}</app-eyebrow>
       <h2
         id="academic-levels-heading"
         class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
         style="font-family: var(--heading)"
       >
-        Our Academic Levels
+        {{ lang.pick('Our Academic Levels', 'हाम्रा शैक्षिक तहहरू') }}
       </h2>
       <p class="mt-4 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
-        At Pragyan Paathshala, we provide a supportive and engaging learning environment for
-        students at every stage of their educational journey. Our academic programs are
-        thoughtfully designed to nurture curiosity, build strong foundations, encourage independent
-        thinking and prepare students for future challenges.
+        {{
+          lang.pick(
+            'At Pragyan Paathshala, we provide a supportive and engaging learning environment for students at every stage of their educational journey. Our academic programs are thoughtfully designed to nurture curiosity, build strong foundations, encourage independent thinking and prepare students for future challenges.',
+            'प्रज्ञान पाठशालामा हामी विद्यार्थीहरूलाई उनीहरूको शैक्षिक यात्राको प्रत्येक चरणमा सहयोगी र आकर्षक सिकाइ वातावरण प्रदान गर्दछौं। हाम्रा शैक्षिक कार्यक्रमहरू जिज्ञासा जगाउन, बलियो आधार निर्माण गर्न, स्वतन्त्र सोचलाई प्रोत्साहन गर्न र विद्यार्थीहरूलाई भविष्यका चुनौतीहरूका लागि तयार पार्न सोचविचारपूर्वक तयार गरिएका छन्।'
+          )
+        }}
       </p>
       <p class="mt-3 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
-        From early childhood development to secondary education, we focus on academic excellence,
-        creativity, confidence and character development.
+        {{
+          lang.pick(
+            'From early childhood development to secondary education, we focus on academic excellence, creativity, confidence and character development.',
+            'प्रारम्भिक बाल्यकाल विकासदेखि माध्यमिक शिक्षासम्म, हामी शैक्षिक उत्कृष्टता, सिर्जनशीलता, आत्मविश्वास र चरित्र निर्माणमा ध्यान केन्द्रित गर्दछौं।'
+          )
+        }}
       </p>
     </div>
 
     <div class="mt-7 flex flex-wrap items-center gap-2.5">
-      @for (level of levels; track level.id) {
+      @for (level of levels(); track level.id) {
         <button
           type="button"
           (click)="scrollToSection(level.id)"
@@ -107,7 +127,7 @@
   <div
     class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] space-y-12"
   >
-    @for (level of levels; track level.id; let idx = $index) {
+    @for (level of levels(); track level.id; let idx = $index) {
       <article
         [id]="level.id"
         class="scroll-mt-24 overflow-hidden rounded-3xl border border-[var(--line)] bg-white p-6 sm:p-8 lg:p-10 shadow-xs"
@@ -129,7 +149,7 @@
               <span
                 class="rounded-lg bg-[var(--blue-light)] px-3 py-1 text-xs font-extrabold text-[var(--blue-deep)]"
               >
-                STAGE {{ level.step }}
+                {{ lang.pick('STAGE', 'चरण') }} {{ level.step }}
               </span>
               <span
                 class="rounded-full bg-[color-mix(in_srgb,var(--gold)_24%,white)] px-3 py-1 text-xs font-bold text-[var(--navy)]"
@@ -152,7 +172,7 @@
               <div class="rounded-xl border border-[var(--line)] bg-[var(--bg)] p-4">
                 <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.06em] text-[var(--blue-deep)]">
                   <svg lucideTarget [size]="15"></svg>
-                  Learning Objectives
+                  {{ lang.pick('Learning Objectives', 'सिकाइ उद्देश्यहरू') }}
                 </p>
                 <ul class="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[#46536a]">
                   @for (obj of level.objectives; track obj) {
@@ -167,7 +187,7 @@
               <div class="rounded-xl border border-[var(--line)] bg-[var(--bg)] p-4">
                 <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.06em] text-[var(--blue-deep)]">
                   <svg lucideBookOpen [size]="15"></svg>
-                  Learning Areas
+                  {{ lang.pick('Learning Areas', 'सिकाइ क्षेत्रहरू') }}
                 </p>
                 <ul class="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[#46536a]">
                   @for (area of level.learningAreas; track area) {
@@ -182,17 +202,17 @@
 
             <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs leading-relaxed text-[#46536a]">
               <div class="rounded-xl border border-[var(--line)] p-3.5">
-                <strong class="block text-[var(--navy)]">Teaching Approach</strong>
+                <strong class="block text-[var(--navy)]">{{ lang.pick('Teaching Approach', 'शिक्षण दृष्टिकोण') }}</strong>
                 <span class="mt-1 block">{{ level.teachingApproach }}</span>
               </div>
               <div class="rounded-xl border border-[var(--line)] p-3.5">
-                <strong class="block text-[var(--navy)]">Student Activities</strong>
+                <strong class="block text-[var(--navy)]">{{ lang.pick('Student Activities', 'विद्यार्थी गतिविधिहरू') }}</strong>
                 <span class="mt-1 block">{{ level.studentActivities }}</span>
               </div>
               <div class="rounded-xl border border-[var(--line)] p-3.5">
                 <strong class="flex items-center gap-1.5 text-[var(--navy)]">
                   <svg class="text-[var(--blue)]" lucideUsers [size]="13"></svg>
-                  Learning Outcomes
+                  {{ lang.pick('Learning Outcomes', 'सिकाइ उपलब्धिहरू') }}
                 </strong>
                 <span class="mt-1 block">{{ level.learningOutcomes }}</span>
               </div>
@@ -200,7 +220,7 @@
 
             <div class="mt-6">
               <app-action-link to="/admissions" variant="primary" icon="diagonal">
-                Admission Inquiry for {{ level.title }}
+                {{ lang.pick('Admission Inquiry for ' + level.title, level.title + ' का लागि भर्ना सोधपुछ') }}
               </app-action-link>
             </div>
           </div>
@@ -218,22 +238,28 @@
     class="admission-band relative isolate overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-6 p-[clamp(25px,4.5vw,55px)] rounded-[22px] text-white bg-[var(--blue-deep)] after:content-[''] after:absolute after:-z-10 after:w-[390px] after:h-[390px] after:border after:border-[#fdd41936] after:rounded-full after:-right-[65px] after:-top-[190px] after:shadow-[0_0_0_28px_#fdd4190e,0_0_0_60px_#fdd4190e] [&_:focus-visible]:outline-[var(--gold)]"
   >
     <div class="max-w-2xl">
-      <app-eyebrow>Admissions · Early Childhood to Grade 10</app-eyebrow>
+      <app-eyebrow>{{
+        lang.pick('Admissions · Early Childhood to Grade 10', 'भर्ना · प्रारम्भिक बाल्यकालदेखि कक्षा १० सम्म')
+      }}</app-eyebrow>
       <h2 class="mt-3 text-[clamp(1.55rem,3.1vw,2.5rem)] font-bold leading-[1.15] [text-wrap:initial]">
-        Give Your Child a Strong Foundation for the Future
+        {{ lang.pick('Give Your Child a Strong Foundation for the Future', 'तपाईंको बालबालिकालाई भविष्यको लागि बलियो आधार दिनुहोस्') }}
       </h2>
       <p class="mt-2.5 text-[#edf3ff] text-[15px] sm:text-base">
-        Discover an environment where learning, creativity and personal growth go hand in hand.
-        Join Pragyan Paathshala and become part of our learning community.
+        {{
+          lang.pick(
+            'Discover an environment where learning, creativity and personal growth go hand in hand. Join Pragyan Paathshala and become part of our learning community.',
+            'सिकाइ, सिर्जनशीलता र व्यक्तिगत विकास सँगसँगै अघि बढ्ने वातावरणको अनुभव गर्नुहोस्। प्रज्ञान पाठशालामा जोडिनुहोस् र हाम्रो सिकाइ समुदायको हिस्सा बन्नुहोस्।'
+          )
+        }}
       </p>
     </div>
 
     <div class="flex flex-wrap items-center gap-3 shrink-0">
       <app-action-link to="/admissions" variant="gold" icon="diagonal">
-        Explore Admissions
+        {{ lang.pick('Explore Admissions', 'भर्ना प्रक्रिया हेर्नुहोस्') }}
       </app-action-link>
       <app-action-link to="/contact" variant="light-outline" icon="none">
-        Contact Our School
+        {{ lang.pick('Contact Our School', 'विद्यालयमा सम्पर्क गर्नुहोस्') }}
       </app-action-link>
     </div>
   </div>

@@ -31,21 +31,21 @@
     />
   } @else {
     <section class="ui-card overflow-hidden">
-      <div class="overflow-x-auto">
-        <table class="ui-table">
-          <thead>
-            <tr>
-              <th>Asset</th>
-              <th>Status</th>
-              <th>Consent</th>
-              <th>Updated</th>
-              <th class="text-right">Workflow &amp; Actions</th>
+      <div hlmTableContainer>
+        <table hlmTable>
+          <thead hlmTHead>
+            <tr hlmTr>
+              <th hlmTh>Asset</th>
+              <th hlmTh>Status</th>
+              <th hlmTh>Consent</th>
+              <th hlmTh>Updated</th>
+              <th hlmTh class="text-right">Workflow &amp; Actions</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody hlmTBody>
             @for (asset of assets(); track asset.id) {
-              <tr>
-                <td>
+              <tr hlmTr>
+                <td hlmTd>
                   <div class="flex items-center gap-3">
                     <div
                       class="flex h-12 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-100"
@@ -77,20 +77,20 @@
                     </div>
                   </div>
                 </td>
-                <td>
+                <td hlmTd>
                   <app-admin-badge [tone]="statusTone(asset)">
                     {{ asset.archived_at ? 'archived' : asset.status }}
                   </app-admin-badge>
                 </td>
-                <td>
+                <td hlmTd>
                   <app-admin-badge [tone]="consentTone(asset.consent_state)">
                     {{ asset.consent_state }}
                   </app-admin-badge>
                 </td>
-                <td class="whitespace-nowrap text-xs text-slate-500">
+                <td hlmTd class="whitespace-nowrap text-xs text-slate-500">
                   {{ asset.updated_at | date: 'd MMM y' }}
                 </td>
-                <td class="text-right">
+                <td hlmTd class="text-right">
                   <div class="inline-flex flex-wrap justify-end gap-1.5">
                     @if (!asset.archived_at && asset.status === 'draft' && canUpload()) {
                       <button
@@ -255,15 +255,20 @@
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label class="mb-1 block text-xs font-semibold text-slate-700">Category</label>
-            <select
-              class="ui-input w-full"
-              [ngModel]="uploadCategory()"
-              (ngModelChange)="uploadCategory.set($event)"
+            <hlm-select
+              [value]="uploadCategory()"
+              (valueChange)="uploadCategory.set($any($event) ?? '')"
+              placeholder="Select category"
             >
-              @for (cat of categories(); track cat) {
-                <option [value]="cat">{{ cat }}</option>
-              }
-            </select>
+              <hlm-select-trigger class="w-full">
+                <hlm-select-value />
+              </hlm-select-trigger>
+              <hlm-select-content *hlmSelectPortal>
+                @for (cat of categories(); track cat) {
+                  <hlm-select-item [value]="cat">{{ cat }}</hlm-select-item>
+                }
+              </hlm-select-content>
+            </hlm-select>
           </div>
           <div>
             <label class="mb-1 block text-xs font-semibold text-slate-700">Photographer credit</label>
@@ -336,16 +341,21 @@
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label class="mb-1 block text-xs font-semibold text-slate-700">Category</label>
-            <select
-              class="ui-input w-full"
-              [ngModel]="editCategory()"
-              (ngModelChange)="editCategory.set($event)"
+            <hlm-select
+              [value]="editCategory()"
+              (valueChange)="editCategory.set($any($event) ?? '')"
+              placeholder="None"
             >
-              <option value="">None</option>
-              @for (cat of categories(); track cat) {
-                <option [value]="cat">{{ cat }}</option>
-              }
-            </select>
+              <hlm-select-trigger class="w-full">
+                <hlm-select-value />
+              </hlm-select-trigger>
+              <hlm-select-content *hlmSelectPortal>
+                <hlm-select-item value="">None</hlm-select-item>
+                @for (cat of categories(); track cat) {
+                  <hlm-select-item [value]="cat">{{ cat }}</hlm-select-item>
+                }
+              </hlm-select-content>
+            </hlm-select>
           </div>
           <div>
             <label class="mb-1 block text-xs font-semibold text-slate-700">Photographer credit</label>

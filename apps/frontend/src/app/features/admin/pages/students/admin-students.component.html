@@ -31,75 +31,68 @@
 
         <div class="lg:col-span-2">
           <label class="mb-1 block text-[11px] font-semibold text-slate-600">Class</label>
-          <select
-            [value]="classFilter()"
-            (change)="classFilter.set($any($event.target).value)"
-            class="h-9 w-full rounded-lg border border-[#cbd5e1] bg-white px-2.5 text-xs text-[#123552] focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
-          >
-            <option value="">All Classes</option>
-            @for (cls of classOptions(); track cls) {
-              <option [value]="cls">{{ cls }}</option>
-            }
-          </select>
+          <hlm-select [value]="classFilter()" (valueChange)="classFilter.set($any($event) ?? '')" placeholder="All Classes">
+            <hlm-select-trigger class="w-full" size="sm">
+              <hlm-select-value />
+            </hlm-select-trigger>
+            <hlm-select-content *hlmSelectPortal>
+              <hlm-select-item value="">All Classes</hlm-select-item>
+              @for (cls of classOptions(); track cls) {
+                <hlm-select-item [value]="cls">{{ cls }}</hlm-select-item>
+              }
+            </hlm-select-content>
+          </hlm-select>
         </div>
 
         <div class="lg:col-span-2">
           <label class="mb-1 block text-[11px] font-semibold text-slate-600">Gender</label>
-          <select
-            [value]="genderFilter()"
-            (change)="genderFilter.set($any($event.target).value)"
-            class="h-9 w-full rounded-lg border border-[#cbd5e1] bg-white px-2.5 text-xs text-[#123552] focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
-          >
-            <option value="">All Genders</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-            <option value="Other">Other</option>
-          </select>
+          <hlm-select [value]="genderFilter()" (valueChange)="genderFilter.set($any($event) ?? '')" placeholder="All Genders">
+            <hlm-select-trigger class="w-full" size="sm">
+              <hlm-select-value />
+            </hlm-select-trigger>
+            <hlm-select-content *hlmSelectPortal>
+              <hlm-select-item value="">All Genders</hlm-select-item>
+              <hlm-select-item value="Male">Male</hlm-select-item>
+              <hlm-select-item value="Female">Female</hlm-select-item>
+              <hlm-select-item value="Other">Other</hlm-select-item>
+            </hlm-select-content>
+          </hlm-select>
         </div>
 
         <div class="lg:col-span-1">
           <label class="mb-1 block text-[11px] font-semibold text-slate-600">House</label>
-          <select
-            [value]="houseFilter()"
-            (change)="houseFilter.set($any($event.target).value)"
-            class="h-9 w-full rounded-lg border border-[#cbd5e1] bg-white px-2 text-xs text-[#123552] focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
-          >
-            <option value="">All</option>
-            <option value="Red">Red</option>
-            <option value="Blue">Blue</option>
-            <option value="Green">Green</option>
-            <option value="Yellow">Yellow</option>
-          </select>
+          <hlm-select [value]="houseFilter()" (valueChange)="houseFilter.set($any($event) ?? '')" placeholder="All">
+            <hlm-select-trigger class="w-full" size="sm">
+              <hlm-select-value />
+            </hlm-select-trigger>
+            <hlm-select-content *hlmSelectPortal>
+              <hlm-select-item value="">All</hlm-select-item>
+              <hlm-select-item value="Red">Red</hlm-select-item>
+              <hlm-select-item value="Blue">Blue</hlm-select-item>
+              <hlm-select-item value="Green">Green</hlm-select-item>
+              <hlm-select-item value="Yellow">Yellow</hlm-select-item>
+            </hlm-select-content>
+          </hlm-select>
         </div>
 
         <div class="lg:col-span-2">
           <label class="mb-1 block text-[11px] font-semibold text-slate-600">Academic Year</label>
-          <select
-            [value]="yearFilter()"
-            (change)="onYearFilterChange($any($event.target).value)"
-            class="h-9 w-full rounded-lg border border-[#cbd5e1] bg-white px-2.5 text-xs text-[#123552] focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
-          >
-            <option value="">All Years</option>
-            @for (year of academicYears(); track year) {
-              <option [value]="year">
-                {{ year }} {{ year === defaultAcademicYear() ? '(Current)' : '' }}
-              </option>
-            }
-          </select>
+          <hlm-select [value]="yearFilter()" (valueChange)="onYearFilterChange($any($event) ?? '')" placeholder="All Years">
+            <hlm-select-trigger class="w-full" size="sm">
+              <hlm-select-value />
+            </hlm-select-trigger>
+            <hlm-select-content *hlmSelectPortal>
+              <hlm-select-item value="">All Years</hlm-select-item>
+              @for (year of academicYears(); track year) {
+                <hlm-select-item [value]="year">
+                  {{ year }} {{ year === defaultAcademicYear() ? '(Current)' : '' }}
+                </hlm-select-item>
+              }
+            </hlm-select-content>
+          </hlm-select>
         </div>
 
-        <div class="flex items-end justify-between gap-2 lg:col-span-2">
-          <label
-            class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[#cbd5e1] bg-white px-2.5 text-xs font-semibold text-rose-600 transition hover:bg-rose-50/60"
-          >
-            <input
-              type="checkbox"
-              [checked]="allergyFilter()"
-              (change)="allergyFilter.set($any($event.target).checked)"
-              class="rounded border-slate-300 text-rose-600 focus:ring-rose-500"
-            />
-            <span>Allergies</span>
-          </label>
+        <div class="flex items-end justify-end gap-2 lg:col-span-2">
           <button
             type="button"
             (click)="clearFilters()"
@@ -112,36 +105,39 @@
     </div>
 
     <!-- Students Table -->
-    <div class="overflow-x-auto">
-      <table class="w-full border-collapse text-left text-sm">
-        <thead>
-          <tr
-            class="border-b border-[#e4eaf2] bg-[#f8fafc] text-[11px] font-bold uppercase tracking-wider text-slate-500"
-          >
-            <th class="px-4 py-3">Adm #</th>
-            <th class="px-4 py-3">Student</th>
-            <th class="px-4 py-3">EAL</th>
-            <th class="px-4 py-3">Class</th>
-            <th class="px-4 py-3">Status</th>
-            <th class="px-4 py-3">House</th>
-            <th class="px-4 py-3">Allergies</th>
-            <th class="px-4 py-3 text-right">Actions</th>
+    <div hlmTableContainer>
+      <table hlmTable>
+        <thead hlmTHead>
+          <tr hlmTr>
+            <th hlmTh>Student</th>
+            <th hlmTh>Class</th>
+            <th hlmTh>Status</th>
+            <th hlmTh>House</th>
+            <th hlmTh class="text-right">Actions</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-gray-200 text-xs">
+        <tbody hlmTBody class="text-xs">
           @for (student of filteredStudents(); track student.id) {
             <tr
+              hlmTr
               (click)="openDetail(student.id)"
-              class="cursor-pointer transition hover:bg-[#f0f7fc]/70"
+              class="cursor-pointer"
             >
-              <td class="p-4 font-bold text-indigo-600">{{ student.admNumber }}</td>
-              <td class="p-4">
+              <td hlmTd>
                 <div class="flex items-center space-x-2">
-                  <span
-                    class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-900 text-[10px] font-bold text-white"
-                  >
-                    {{ initials(student) }}
-                  </span>
+                  @if (student.photo) {
+                    <img
+                      [src]="student.photo"
+                      [alt]="student.firstName + ' ' + student.lastName"
+                      class="h-8 w-8 shrink-0 rounded-full object-cover border border-border"
+                    />
+                  } @else {
+                    <span
+                      class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-900 text-[10px] font-bold text-white"
+                    >
+                      {{ initials(student) }}
+                    </span>
+                  }
                   <div class="font-semibold text-gray-900">
                     {{ student.firstName }} {{ student.lastName }}
                     <br />
@@ -151,13 +147,8 @@
                   </div>
                 </div>
               </td>
-              <td class="p-4">
-                <span class="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
-                  {{ student.eal }}
-                </span>
-              </td>
-              <td class="p-4 font-medium text-gray-700">{{ student.classApplied }}</td>
-              <td class="p-4">
+              <td hlmTd class="font-medium text-gray-700">{{ student.classApplied }}</td>
+              <td hlmTd>
                 <span
                   [class]="
                     'rounded-full px-2.5 py-1 text-[10px] font-bold uppercase ' +
@@ -167,126 +158,45 @@
                   {{ student.status.replace('_', ' ') }}
                 </span>
               </td>
-              <td class="p-4">
+              <td hlmTd>
                 <span
-                  [class]="
-                    'rounded px-2 py-0.5 text-[10px] font-bold text-white ' +
-                    houseClass(student.house)
-                  "
+                  class="inline-flex items-center rounded-md border border-border bg-muted px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground"
                 >
                   {{ student.house }}
                 </span>
               </td>
-              <td class="p-4">
-                @if (student.hasAllergies) {
-                  <span class="inline-flex items-center gap-1 font-bold text-rose-600">
-                    <svg lucideAlertTriangle [size]="13"></svg> Allergy
-                  </span>
-                } @else {
-                  <span class="text-gray-400">&mdash;</span>
-                }
-              </td>
-              <td class="p-4 text-right" (click)="$event.stopPropagation()">
-                <div class="inline-flex items-center space-x-1">
+              <td hlmTd class="text-right" (click)="$event.stopPropagation()">
+                <div class="inline-flex items-center gap-1">
                   <button
-                    type="button"
-                    (click)="
-                      quickModal.set({
-                        type: 'Fee Summary',
-                        studentName: student.firstName + ' ' + student.lastName,
-                      })
-                    "
-                    class="rounded bg-emerald-50 p-1.5 text-emerald-600 hover:bg-emerald-100"
-                    title="Fee Summary"
-                  >
-                    <svg lucideCoins [size]="14"></svg>
-                  </button>
-                  <button
-                    type="button"
-                    (click)="
-                      quickModal.set({
-                        type: 'Attendance',
-                        studentName: student.firstName + ' ' + student.lastName,
-                      })
-                    "
-                    class="rounded bg-blue-50 p-1.5 text-blue-600 hover:bg-blue-100"
-                    title="Attendance"
-                  >
-                    <svg lucideCalendar [size]="14"></svg>
-                  </button>
-                  <button
-                    type="button"
-                    (click)="
-                      quickModal.set({
-                        type: 'Results',
-                        studentName: student.firstName + ' ' + student.lastName,
-                      })
-                    "
-                    class="rounded bg-purple-50 p-1.5 text-purple-600 hover:bg-purple-100"
-                    title="Results"
-                  >
-                    <svg lucideBarChart3 [size]="14"></svg>
-                  </button>
-                  <button
-                    type="button"
-                    (click)="
-                      quickModal.set({
-                        type: 'Parents',
-                        studentName: student.firstName + ' ' + student.lastName,
-                      })
-                    "
-                    class="rounded bg-sky-50 p-1.5 text-sky-600 hover:bg-sky-100"
-                    title="Parents"
-                  >
-                    <svg lucideUsers [size]="14"></svg>
-                  </button>
-                  <button
-                    type="button"
-                    (click)="
-                      quickModal.set({
-                        type: 'ID Card',
-                        studentName: student.firstName + ' ' + student.lastName,
-                      })
-                    "
-                    class="rounded bg-amber-50 p-1.5 text-amber-600 hover:bg-amber-100"
-                    title="ID Card"
-                  >
-                    <svg lucideContact [size]="14"></svg>
-                  </button>
-                  <button
+                    hlmBtn
+                    variant="ghost"
+                    size="icon"
                     type="button"
                     (click)="openEditModal(student)"
-                    class="rounded bg-indigo-50 p-1.5 text-indigo-600 hover:bg-indigo-100"
+                    class="h-8 w-8 text-muted-foreground hover:text-foreground"
                     title="Edit Student"
+                    aria-label="Edit Student"
                   >
-                    <svg lucidePencil [size]="14"></svg>
+                    <svg lucidePencil [size]="15"></svg>
                   </button>
-                  <select
-                    [value]="student.status"
-                    (change)="changeStatus(student.id, $event)"
-                    title="Change Status"
-                    class="w-24 rounded border-gray-300 p-1 text-[10px]"
-                  >
-                    <option value="active">Active</option>
-                    <option value="inactive">Inactive</option>
-                    <option value="transferred">Transferred</option>
-                    <option value="passed_out">Passed Out</option>
-                    <option value="suspended">Suspended</option>
-                  </select>
                   <button
+                    hlmBtn
+                    variant="ghost"
+                    size="icon"
                     type="button"
                     (click)="deleteStudent(student.id, student.firstName + ' ' + student.lastName)"
-                    class="rounded bg-rose-50 p-1.5 text-rose-600 hover:bg-rose-100"
+                    class="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
                     title="Delete"
+                    aria-label="Delete Student"
                   >
-                    <svg lucideTrash2 [size]="14"></svg>
+                    <svg lucideTrash2 [size]="15"></svg>
                   </button>
                 </div>
               </td>
             </tr>
           } @empty {
-            <tr>
-              <td colspan="8" class="px-6 py-12 text-center">
+            <tr hlmTr>
+              <td hlmTd colspan="5" class="px-6 py-12 text-center">
                 @if (studentsLoading()) {
                   <p class="text-sm font-semibold text-[#123552]">Loading students...</p>
                   <p class="mt-1 text-xs text-slate-500">Fetching records from server.</p>
@@ -323,28 +233,31 @@
   <!-- Add / Edit Student Modal -->
   @if (addModalOpen() || editModalOpen()) {
     <div
-      class="fixed inset-0 z-50 flex items-center justify-center bg-[#123552]/40 p-4 backdrop-blur-xs"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
       (click)="closeAllModals()"
     >
       <div
-        class="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#e4eaf2] bg-white shadow-2xl"
+        class="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-2xl"
         (click)="$event.stopPropagation()"
       >
         <!-- Modal Header -->
-        <div class="flex shrink-0 items-center justify-between border-b border-[#e4eaf2] bg-white px-6 py-4">
+        <div class="flex shrink-0 items-center justify-between border-b border-border bg-card px-6 py-4">
           <div>
-            <h3 class="text-lg font-bold tracking-tight text-[#123552]">
+            <h3 class="text-lg font-bold tracking-tight text-foreground">
               {{ editModalOpen() ? 'Edit Student' : 'Add Student' }}
             </h3>
-            <p class="mt-0.5 text-xs text-slate-500">
+            <p class="mt-0.5 text-xs text-muted-foreground">
               Enter personal, academic, and medical details below.
             </p>
           </div>
           <button
+            hlmBtn
+            variant="ghost"
+            size="icon"
             type="button"
             aria-label="Close modal"
             (click)="closeAllModals()"
-            class="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e4eaf2] bg-[#f8fafc] text-base font-semibold text-slate-500 transition hover:bg-slate-100 hover:text-[#123552]"
+            class="h-8 w-8 text-base"
           >
             &times;
           </button>
@@ -355,233 +268,289 @@
           (ngSubmit)="editModalOpen() ? saveEditedStudent() : saveNewStudent()"
           class="flex min-h-0 flex-1 flex-col"
         >
-          <div class="flex-1 space-y-5 overflow-y-auto bg-[#f8fafc]/50 p-6">
+          <div class="flex-1 space-y-5 overflow-y-auto bg-card p-6">
             @if (formError(); as errMsg) {
               <div
                 role="alert"
-                class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700"
+                class="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs font-semibold text-destructive"
               >
                 {{ errMsg }}
               </div>
             }
             <!-- Personal Information -->
-            <section class="rounded-xl border border-[#e4eaf2] bg-white p-4 sm:p-5">
+            <section hlmCard class="p-4 sm:p-5">
               <h4
-                class="mb-4 border-b border-[#e4eaf2] pb-2 text-xs font-bold uppercase tracking-wider text-[#1c629e]"
+                class="mb-4 border-b border-border pb-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
               >
                 Personal Information
               </h4>
+              <div class="mb-4 flex flex-wrap items-center gap-4 rounded-xl border border-border bg-muted/20 p-3">
+                @if (photoPreviewUrl()) {
+                  <img
+                    [src]="photoPreviewUrl()"
+                    alt="Student preview"
+                    class="h-14 w-14 rounded-full object-cover border border-border"
+                  />
+                } @else {
+                  <div class="flex h-14 w-14 items-center justify-center rounded-full bg-muted text-xs font-bold text-muted-foreground">
+                    Photo
+                  </div>
+                }
+                <div class="flex-1 min-w-[200px]">
+                  <label hlmLabel class="mb-1 block text-xs font-medium text-foreground">
+                    Student Photo
+                  </label>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      (change)="onPhotoSelected($event)"
+                      class="block w-full max-w-xs text-xs text-muted-foreground file:mr-3 file:rounded-lg file:border-0 file:bg-primary/10 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-primary hover:file:bg-primary/20 cursor-pointer"
+                    />
+                    @if (photoPreviewUrl()) {
+                      <button
+                        hlmBtn
+                        variant="outline"
+                        size="sm"
+                        type="button"
+                        (click)="clearSelectedPhoto()"
+                      >
+                        Remove
+                      </button>
+                    }
+                  </div>
+                  <p class="mt-1 text-[11px] text-muted-foreground">JPG, PNG, or WEBP up to 5 MB.</p>
+                </div>
+              </div>
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
-                    First Name <span class="text-rose-500">*</span>
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
+                    First Name <span class="text-destructive">*</span>
                   </label>
                   <input
+                    hlmInput
                     type="text"
                     formControlName="firstName"
                     required
                     placeholder="e.g. Aarav"
-                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                    class="w-full"
                   />
                 </div>
                 <div>
-                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
-                    Last Name <span class="text-rose-500">*</span>
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
+                    Last Name <span class="text-destructive">*</span>
                   </label>
                   <input
+                    hlmInput
                     type="text"
                     formControlName="lastName"
                     required
                     placeholder="e.g. Sharma"
-                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                    class="w-full"
                   />
                 </div>
                 <div>
-                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
-                    Gender <span class="text-rose-500">*</span>
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
+                    Email (Portal Login)
                   </label>
-                  <select
-                    formControlName="gender"
-                    required
-                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3 text-sm text-[#123552] transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                  <input
+                    hlmInput
+                    type="email"
+                    formControlName="email"
+                    placeholder="e.g. student@gmail.com"
+                    class="w-full"
+                  />
+                </div>
+                <div>
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
+                    Gender <span class="text-destructive">*</span>
+                  </label>
+                  <hlm-select formControlName="gender" placeholder="Select gender">
+                    <hlm-select-trigger class="w-full">
+                      <hlm-select-value />
+                    </hlm-select-trigger>
+                    <hlm-select-content *hlmSelectPortal>
+                      <hlm-select-item value="Male">Male</hlm-select-item>
+                      <hlm-select-item value="Female">Female</hlm-select-item>
+                      <hlm-select-item value="Other">Other</hlm-select-item>
+                    </hlm-select-content>
+                  </hlm-select>
+                </div>
+                <div>
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
+                    Date of Birth <span class="text-destructive">*</span>
+                  </label>
+                  <hlm-date-picker
+                    [date]="parseIsoDate(studentForm.controls.dob.value)"
+                    (dateChange)="onDateControlChange('dob', $event)"
+                    captionLayout="dropdown"
                   >
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                    <option value="Other">Other</option>
-                  </select>
+                    <hlm-date-picker-trigger class="w-full" placeholder="Select date of birth" />
+                  </hlm-date-picker>
                 </div>
                 <div>
-                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
-                    Date of Birth <span class="text-rose-500">*</span>
-                  </label>
-                  <input
-                    type="date"
-                    formControlName="dob"
-                    required
-                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
-                  />
-                </div>
-                <div>
-                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
-                    Date of Birth (B.S.)
-                  </label>
-                  <input
-                    type="text"
-                    formControlName="dobBs"
-                    placeholder="e.g. 2069-01-15 (B.S.)"
-                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
-                  />
-                </div>
-                <div>
-                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
                     Languages Spoken
                   </label>
                   <input
+                    hlmInput
                     type="text"
                     formControlName="languagesSpoken"
                     placeholder="e.g. English, Nepali"
-                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                    class="w-full"
                   />
                 </div>
                 <div class="sm:col-span-2">
-                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">Address</label>
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">Address</label>
                   <input
+                    hlmInput
                     type="text"
                     formControlName="address"
                     placeholder="e.g. Birendranagar, Surkhet"
-                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                    class="w-full"
                   />
                 </div>
               </div>
             </section>
 
             <!-- Academic Information -->
-            <section class="rounded-xl border border-[#e4eaf2] bg-white p-4 sm:p-5">
+            <section hlmCard class="p-4 sm:p-5">
               <h4
-                class="mb-4 border-b border-[#e4eaf2] pb-2 text-xs font-bold uppercase tracking-wider text-[#1c629e]"
+                class="mb-4 border-b border-border pb-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
               >
                 Academic Information
               </h4>
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
-                    Class <span class="text-rose-500">*</span>
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
+                    Class <span class="text-destructive">*</span>
                   </label>
-                  <select
-                    formControlName="classApplied"
-                    required
-                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3 text-sm text-[#123552] transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
-                  >
-                    @for (cls of classOptions(); track cls) {
-                      <option [value]="cls">{{ cls }}</option>
-                    }
-                  </select>
+                  <hlm-select formControlName="classApplied" placeholder="Select class">
+                    <hlm-select-trigger class="w-full">
+                      <hlm-select-value />
+                    </hlm-select-trigger>
+                    <hlm-select-content *hlmSelectPortal>
+                      @for (cls of classOptions(); track cls) {
+                        <hlm-select-item [value]="cls">{{ cls }}</hlm-select-item>
+                      }
+                    </hlm-select-content>
+                  </hlm-select>
                 </div>
                 <div>
-                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">Roll No</label>
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">Roll No</label>
                   <input
+                    hlmInput
                     type="number"
                     formControlName="rollNo"
                     min="1"
-                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                    class="w-full"
                   />
                 </div>
                 <div>
-                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
-                    Academic Year <span class="text-rose-500">*</span>
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
+                    Academic Year <span class="text-destructive">*</span>
                   </label>
                   <input
+                    hlmInput
                     type="text"
                     formControlName="academicYear"
                     required
-                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                    class="w-full"
                   />
                 </div>
                 <div>
-                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">House</label>
-                  <select
-                    formControlName="house"
-                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3 text-sm text-[#123552] transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
-                  >
-                    <option value="Red">Red</option>
-                    <option value="Blue">Blue</option>
-                    <option value="Green">Green</option>
-                    <option value="Yellow">Yellow</option>
-                  </select>
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">House</label>
+                  <hlm-select formControlName="house" placeholder="Select house">
+                    <hlm-select-trigger class="w-full">
+                      <hlm-select-value />
+                    </hlm-select-trigger>
+                    <hlm-select-content *hlmSelectPortal>
+                      <hlm-select-item value="Red">Red</hlm-select-item>
+                      <hlm-select-item value="Blue">Blue</hlm-select-item>
+                      <hlm-select-item value="Green">Green</hlm-select-item>
+                      <hlm-select-item value="Yellow">Yellow</hlm-select-item>
+                    </hlm-select-content>
+                  </hlm-select>
                 </div>
                 <div>
-                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
                     English Level (EAL)
                   </label>
                   <input
+                    hlmInput
                     type="text"
                     formControlName="eal"
                     placeholder="e.g. Native, Beginner"
-                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                    class="w-full"
                   />
                 </div>
                 <div>
-                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
                     Admission Date
                   </label>
-                  <input
-                    type="date"
-                    formControlName="admissionDate"
-                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
-                  />
+                  <hlm-date-picker
+                    [date]="parseIsoDate(studentForm.controls.admissionDate.value)"
+                    (dateChange)="onDateControlChange('admissionDate', $event)"
+                    captionLayout="dropdown"
+                  >
+                    <hlm-date-picker-trigger class="w-full" placeholder="Select admission date" />
+                  </hlm-date-picker>
                 </div>
               </div>
             </section>
 
             <!-- Medical & Additional Details -->
-            <section class="rounded-xl border border-[#e4eaf2] bg-white p-4 sm:p-5">
+            <section hlmCard class="p-4 sm:p-5">
               <h4
-                class="mb-4 border-b border-[#e4eaf2] pb-2 text-xs font-bold uppercase tracking-wider text-[#1c629e]"
+                class="mb-4 border-b border-border pb-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
               >
                 Medical &amp; Additional Details
               </h4>
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
                     Blood Group
                   </label>
                   <input
+                    hlmInput
                     type="text"
                     formControlName="bloodGroup"
                     placeholder="e.g. A+"
-                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                    class="w-full"
                   />
                 </div>
                 <div>
-                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">
                     Emergency Contact
                   </label>
                   <input
+                    hlmInput
                     type="text"
                     formControlName="emergencyContact"
                     placeholder="Phone / Name"
-                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                    class="w-full"
                   />
                 </div>
                 <div class="sm:col-span-2">
-                  <label class="mb-1.5 block text-xs font-semibold text-[#123552]">Hobbies</label>
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium text-foreground">Hobbies</label>
                   <input
+                    hlmInput
                     type="text"
                     formControlName="hobbies"
                     placeholder="e.g. Football, Coding"
-                    class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 transition focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
+                    class="w-full"
                   />
                 </div>
                 <div class="sm:col-span-2">
                   <label
                     for="student_has_allergies"
-                    class="inline-flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#e4eaf2] bg-[#f8fafc] px-3.5 py-2.5 text-xs font-semibold text-[#123552] transition hover:border-rose-200 hover:bg-rose-50/50"
+                    class="inline-flex cursor-pointer items-center gap-2.5 rounded-lg border border-border bg-muted/50 px-3.5 py-2.5 text-xs font-medium text-foreground transition hover:bg-muted"
                   >
                     <input
                       type="checkbox"
                       id="student_has_allergies"
                       formControlName="hasAllergies"
-                      class="h-4 w-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500"
+                      class="h-4 w-4 rounded border-input text-primary focus:ring-ring"
                     />
                     <span>Has Allergies / Medical Notes</span>
                   </label>
@@ -592,19 +561,21 @@
 
           <!-- Modal Footer -->
           <div
-            class="flex shrink-0 items-center justify-end gap-2.5 border-t border-[#e4eaf2] bg-white px-6 py-4"
+            class="flex shrink-0 items-center justify-end gap-2.5 border-t border-border bg-card px-6 py-4"
           >
             <button
+              hlmBtn
+              variant="outline"
               type="button"
               (click)="closeAllModals()"
-              class="rounded-xl border border-[#e4eaf2] bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-[#123552]"
             >
               Cancel
             </button>
             <button
+              hlmBtn
+              variant="default"
               type="submit"
               [disabled]="saving()"
-              class="rounded-xl bg-[#1c629e] px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#124c7b] disabled:cursor-not-allowed disabled:opacity-60"
             >
               @if (saving()) {
                 Saving...

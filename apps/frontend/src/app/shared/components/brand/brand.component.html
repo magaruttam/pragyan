@@ -4,7 +4,7 @@
   [attr.aria-label]="school().name + ' home'"
 >
   <img
-    class="block shrink-0 w-[72px] h-[36px] min-[380px]:w-[82px] min-[380px]:h-[40px] sm:w-[96px] sm:h-[46px] md:w-[104px] md:h-[50px] object-cover object-center transition-all duration-200 in-[.site-footer]:w-[96px] in-[.site-footer]:h-[46px] in-[.site-footer]:rounded-xl in-[.site-footer]:bg-white in-[.site-footer]:shadow-sm in-[.hero-overlay]:rounded-lg in-[.hero-overlay]:bg-white/95 in-[.hero-overlay]:px-1.5 in-[.hero-overlay]:py-0.5 in-[.hero-overlay]:shadow-sm"
+    class="block shrink-0 w-[72px] h-[36px] min-[380px]:w-[82px] min-[380px]:h-[40px] sm:w-[96px] sm:h-[46px] md:w-[100px] md:h-[46px] object-cover object-center transition-all duration-200 in-[.site-footer]:w-[96px] in-[.site-footer]:h-[46px] in-[.site-footer]:rounded-xl in-[.site-footer]:bg-white in-[.site-footer]:shadow-sm"
     src="/assets/images/logo-pragaya.png"
     width="384"
     height="166"
@@ -12,15 +12,22 @@
   />
   <span class="flex min-w-0 flex-col justify-center gap-0.5 sm:gap-1">
     <strong
-      class="block truncate font-[var(--heading)] font-bold text-[13.5px] min-[380px]:text-[14.5px] sm:text-base leading-none tracking-[-0.03em]"
+      class="block truncate font-[var(--heading)] font-bold text-[13.5px] min-[380px]:text-[14.5px] sm:text-base leading-none tracking-[-0.03em] text-[var(--navy)] in-[.site-footer]:text-white in-[.hero-overlay]:text-white"
     >
-      {{ school().name }}
+      {{ lang.isNepali() ? school().nepali : school().name }}
     </strong>
-    <small
-      class="block truncate text-[var(--blue-deep)] in-[.site-footer]:text-[#ccd9ef] in-[.hero-overlay]:text-white/80 text-[7px] min-[380px]:text-[7.5px] sm:text-[8.5px] leading-none font-bold tracking-[0.03em] sm:tracking-[0.045em] uppercase transition-colors duration-200"
-    >
-      International School Award 2020-23
-    </small>
+    <span class="flex min-w-0 items-center gap-1.5">
+      <img
+        class="block shrink-0 h-3 sm:h-3 w-auto object-contain in-[.site-footer]:hidden"
+        src="assets/images/international-school-award.jpg"
+        alt=""
+      />
+      <small
+        class="block truncate text-[var(--blue-deep)] in-[.site-footer]:text-[#ccd9ef] in-[.hero-overlay]:text-white/80 text-[7px] min-[380px]:text-[7.5px] sm:text-[8.5px] leading-none font-bold tracking-[0.03em] sm:tracking-[0.045em] uppercase transition-colors duration-200"
+      >
+        {{ lang.isNepali() ? 'अन्तर्राष्ट्रिय विद्यालय पुरस्कार २०२०-२३' : 'International School Award 2020-23' }}
+      </small>
+    </span>
   </span>
 </a>
   

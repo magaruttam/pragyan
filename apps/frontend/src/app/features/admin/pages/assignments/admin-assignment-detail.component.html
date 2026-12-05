@@ -1,0 +1,372 @@
+<div class="flex flex-col gap-6">
+  <div>
+    <a hlmBtn variant="outline" size="sm" routerLink="/admin/assignments">
+      <svg lucideArrowLeft [size]="15" aria-hidden="true"></svg>
+      <span>All assignments</span>
+    </a>
+  </div>
+
+  @if (error()) {
+    <div hlmAlert variant="destructive">
+      <svg lucideAlertCircle [size]="16" aria-hidden="true"></svg>
+      <h4 hlmAlertTitle>Error</h4>
+      <p hlmAlertDescription>{{ error() }}</p>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="text-sm text-muted-foreground">Loading…</p>
+  } @else if (assignment(); as a) {
+    <!-- Heading -->
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="ui-page-title wrap-break-word">{{ a.title }}</h1>
+          @if (!isStudent()) {
+            <app-admin-badge [tone]="statusTone(a.status)">{{ statusLabels[a.status] }}</app-admin-badge>
+          }
+        </div>
+        <p class="ui-page-subtitle">{{ a.section }} · {{ a.subject }} · {{ a.teacher }}</p>
+      </div>
+
+      @if (!isStudent()) {
+        <div class="flex flex-wrap gap-2">
+          @if (a.status === 'draft') {
+            <button hlmBtn size="sm" type="button" (click)="changeStatus('publish')" [disabled]="busy()">
+              <svg lucideSend [size]="14" aria-hidden="true"></svg>
+              <span>Publish</span>
+            </button>
+          }
+          @if (a.status === 'published') {
+            <button hlmBtn variant="outline" size="sm" type="button" (click)="changeStatus('close')" [disabled]="busy()">
+              <svg lucideLock [size]="14" aria-hidden="true"></svg>
+              <span>Close</span>
+            </button>
+          }
+          @if (a.status === 'closed') {
+            <button hlmBtn variant="outline" size="sm" type="button" (click)="changeStatus('reopen')" [disabled]="busy()">
+              <svg lucideUnlock [size]="14" aria-hidden="true"></svg>
+              <span>Reopen</span>
+            </button>
+          }
+          <a hlmBtn variant="outline" size="sm" [routerLink]="['/admin/assignments', a.id, 'edit']">
+            <svg lucidePencil [size]="14" aria-hidden="true"></svg>
+            <span>Edit</span>
+          </a>
+          <button hlmBtn variant="destructive" size="sm" type="button" (click)="remove()" [disabled]="busy()">
+            <svg lucideTrash2 [size]="14" aria-hidden="true"></svg>
+            <span>Delete</span>
+          </button>
+        </div>
+      }
+    </div>
+
+    <!-- Facts -->
+    <dl class="grid grid-cols-2 gap-x-6 gap-y-3 border-y border-border py-4 text-sm sm:grid-cols-4">
+      <div>
+        <dt class="text-xs text-muted-foreground">Due</dt>
+        <dd class="font-medium" [class.text-destructive]="dueWarning()">
+          {{ formatDateTime(a.dueAt) }}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-xs text-muted-foreground">Marks</dt>
+        <dd class="font-medium">{{ a.totalMarks ?? 'Not marked' }}</dd>
+      </div>
+      @if (!isStudent() && a.status !== 'draft' && progress(); as c) {
+        <div>
+          <dt class="text-xs text-muted-foreground">Handed in</dt>
+          <dd class="font-medium tabular-nums">{{ c.submitted }} of {{ c.students }}</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-muted-foreground">Graded</dt>
+          <dd class="font-medium tabular-nums">{{ c.graded }} of {{ c.students }}</dd>
+        </div>
+      }
+    </dl>
+
+    @if (a.status === 'draft' && !isStudent()) {
+      <div hlmAlert>
+        <svg lucideAlertCircle [size]="16" aria-hidden="true"></svg>
+        <h4 hlmAlertTitle>Draft</h4>
+        <p hlmAlertDescription>Students cannot see this yet. Publish it to send it to {{ a.section }}.</p>
+      </div>
+    }
+
+    <!-- Instructions and files -->
+    <section class="flex max-w-3xl flex-col gap-3" aria-labelledby="instructions-heading">
+      <h2 id="instructions-heading" class="text-base font-semibold text-foreground">Instructions</h2>
+      @if (a.description) {
+        <p class="whitespace-pre-line text-sm leading-relaxed text-foreground">{{ a.description }}</p>
+      } @else {
+        <p class="text-sm text-muted-foreground">No written instructions.</p>
+      }
+      @if (a.attachments.length > 0) {
+        <ul class="flex flex-col gap-2">
+          @for (file of a.attachments; track file.id) {
+            <li>
+              <a
+                [href]="file.url"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex max-w-full items-center gap-2 text-sm font-medium text-primary hover:underline"
+              >
+                <svg lucideFileText [size]="16" class="shrink-0" aria-hidden="true"></svg>
+                <span class="truncate">{{ file.name }}</span>
+                <span class="shrink-0 text-xs font-normal text-muted-foreground">{{ fileSize(file.size) }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    @if (isStudent()) {
+      <!-- Student: own work -->
+      <section class="flex max-w-3xl flex-col gap-4 border-t border-border pt-6" aria-labelledby="work-heading">
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 id="work-heading" class="text-base font-semibold text-foreground">Your work</h2>
+          @if (mine(); as m) {
+            <app-admin-badge [tone]="submissionTone(m.status, m.late)">{{ submissionLabel(m.status, m.late) }}</app-admin-badge>
+          }
+        </div>
+
+        @if (mine(); as m) {
+          @if (m.status === 'graded') {
+            <div class="flex flex-col gap-2 border-l-4 border-primary bg-muted/40 px-4 py-3">
+              @if (m.marksObtained !== null) {
+                <p class="text-2xl font-semibold tabular-nums text-foreground">
+                  {{ formatMarks(m.marksObtained, a.totalMarks) }}
+                </p>
+              }
+              @if (m.feedback) {
+                <p class="whitespace-pre-line text-sm text-foreground">{{ m.feedback }}</p>
+              }
+            </div>
+          }
+
+          @if (m.submittedAt) {
+            <p class="text-xs text-muted-foreground">
+              Handed in {{ formatDateTime(m.submittedAt) }}@if (m.late) { · after the due date}
+            </p>
+          }
+        }
+
+        @if (canSubmit()) {
+          @if (submitError()) {
+            <p role="alert" class="text-sm text-destructive">{{ submitError() }}</p>
+          }
+          <div class="flex flex-col gap-2">
+            <label hlmLabel for="answer-text">Answer</label>
+            <textarea
+              hlmTextarea
+              id="answer-text"
+              rows="6"
+              placeholder="Type your answer here, or attach photos of your notebook below."
+              [value]="answer()"
+              (input)="answer.set($any($event.target).value)"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            @for (file of keptFiles(); track file.id) {
+              <div class="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5">
+                <a [href]="file.url" target="_blank" rel="noopener" class="flex min-w-0 items-center gap-2.5 text-sm font-medium text-primary hover:underline">
+                  <svg lucideFileText [size]="16" class="shrink-0" aria-hidden="true"></svg>
+                  <span class="truncate">{{ file.name }}</span>
+                </a>
+                <button hlmBtn variant="ghost" size="icon" type="button" (click)="removeKeptFile(file.id)" [attr.aria-label]="'Remove ' + file.name">
+                  <svg lucideX [size]="15" aria-hidden="true"></svg>
+                </button>
+              </div>
+            }
+            @for (file of newFiles(); track file.name + $index; let idx = $index) {
+              <div class="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5">
+                <div class="flex min-w-0 items-center gap-2.5">
+                  <svg lucidePaperclip [size]="16" class="shrink-0 text-primary" aria-hidden="true"></svg>
+                  <span class="truncate text-sm font-medium">{{ file.name }}</span>
+                  <span class="shrink-0 text-xs text-muted-foreground">{{ fileSize(file.size) }}</span>
+                </div>
+                <button hlmBtn variant="ghost" size="icon" type="button" (click)="removeNewFile(idx)" [attr.aria-label]="'Remove ' + file.name">
+                  <svg lucideX [size]="15" aria-hidden="true"></svg>
+                </button>
+              </div>
+            }
+            <label
+              for="work-files"
+              class="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-muted/20 px-4 py-4 text-center text-sm text-muted-foreground transition-colors hover:bg-muted/40"
+            >
+              <svg lucideUpload [size]="16" class="shrink-0" aria-hidden="true"></svg>
+              <span>Attach files or photos (PDF, Word, JPG, PNG, WebP · up to 10 MB each)</span>
+              <input
+                id="work-files"
+                type="file"
+                multiple
+                accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"
+                class="sr-only"
+                (change)="onFileSelected($event)"
+              />
+            </label>
+          </div>
+
+          <div class="flex justify-end">
+            <button hlmBtn type="button" (click)="submitWork()" [disabled]="busy()" class="w-full sm:w-auto">
+              <svg lucideSend [size]="15" aria-hidden="true"></svg>
+              <span>{{ busy() ? 'Sending…' : mine()?.status === 'submitted' ? 'Update my work' : 'Hand in' }}</span>
+            </button>
+          </div>
+        } @else if (mine(); as m) {
+          @if (m.answerText) {
+            <p class="whitespace-pre-line text-sm text-foreground">{{ m.answerText }}</p>
+          }
+          @for (file of m.files; track file.id) {
+            <a [href]="file.url" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+              <svg lucideFileText [size]="16" aria-hidden="true"></svg>
+              <span class="truncate">{{ file.name }}</span>
+            </a>
+          }
+          @if (a.status === 'closed' && m.status === 'pending') {
+            <p class="text-sm text-muted-foreground">This assignment is closed. Ask your teacher if you still need to hand it in.</p>
+          }
+        }
+      </section>
+    } @else if (a.status !== 'draft') {
+      <!-- Teacher / admin: class list -->
+      <section class="flex flex-col gap-3 border-t border-border pt-6" aria-labelledby="class-heading">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="class-heading" class="text-base font-semibold text-foreground">Class list</h2>
+          @if (pending() > 0) {
+            <p class="text-xs text-muted-foreground">{{ pending() }} not handed in yet. Work given on paper can be graded too.</p>
+          }
+        </div>
+
+        @if (submissions().length === 0) {
+          <p class="text-sm text-muted-foreground">No students are in {{ a.section }} yet.</p>
+        } @else {
+          <div hlmTableContainer class="tt-scroll">
+            <table hlmTable>
+              <thead hlmTHead>
+                <tr hlmTr>
+                  <th hlmTh>Student</th>
+                  <th hlmTh>Status</th>
+                  <th hlmTh>Handed in</th>
+                  <th hlmTh class="text-right">Marks</th>
+                  <th hlmTh class="text-right"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody hlmTBody>
+                @for (s of submissions(); track s.id) {
+                  <tr hlmTr>
+                    <td hlmTd>
+                      <button type="button" class="text-left font-medium text-foreground hover:underline" (click)="openGrading(s)">
+                        {{ s.student }}
+                      </button>
+                      @if (s.rollNo) {
+                        <div class="text-xs text-muted-foreground">Roll {{ s.rollNo }}</div>
+                      }
+                    </td>
+                    <td hlmTd>
+                      <app-admin-badge [tone]="submissionTone(s.status, s.late)">{{ submissionLabel(s.status, s.late) }}</app-admin-badge>
+                    </td>
+                    <td hlmTd class="whitespace-nowrap text-sm text-muted-foreground">
+                      {{ s.submittedAt ? formatDateTime(s.submittedAt) : '—' }}
+                      @if (s.files.length > 0) {
+                        <span class="ml-1 inline-flex items-center gap-1" [attr.aria-label]="s.files.length + ' files'">
+                          <svg lucidePaperclip [size]="12" aria-hidden="true"></svg>{{ s.files.length }}
+                        </span>
+                      }
+                    </td>
+                    <td hlmTd class="whitespace-nowrap text-right tabular-nums">
+                      {{ formatMarks(s.marksObtained, a.totalMarks) || '—' }}
+                    </td>
+                    <td hlmTd class="text-right">
+                      <button hlmBtn variant="outline" size="sm" type="button" (click)="openGrading(s)">
+                        {{ s.status === 'graded' ? 'Review' : s.status === 'submitted' ? 'Grade' : 'Open' }}
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+    }
+  }
+</div>
+
+<!-- Grading dialog -->
+@if (grading(); as g) {
+  <div
+    class="fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-4"
+    (click)="closeGrading()"
+  >
+    <div
+      class="flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl border border-border bg-card text-card-foreground shadow-2xl sm:rounded-2xl"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="grade-title"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="flex items-center justify-between border-b border-border px-5 py-4">
+        <div class="min-w-0">
+          <h3 id="grade-title" class="truncate text-lg font-bold tracking-tight text-foreground">{{ g.student }}</h3>
+          <p class="mt-0.5 text-xs text-muted-foreground">
+            {{ submissionLabel(g.status, g.late) }}@if (g.submittedAt) { · {{ formatDateTime(g.submittedAt) }}}
+          </p>
+        </div>
+        <button hlmBtn variant="ghost" size="icon" type="button" aria-label="Close" (click)="closeGrading()">
+          <svg lucideX [size]="16" aria-hidden="true"></svg>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-4 overflow-y-auto px-5 py-4">
+        <div class="flex flex-col gap-2">
+          <h4 class="text-sm font-semibold text-foreground">Their work</h4>
+          @if (g.answerText) {
+            <p class="whitespace-pre-line rounded-lg bg-muted/40 px-3 py-2 text-sm text-foreground">{{ g.answerText }}</p>
+          }
+          @for (file of g.files; track file.id) {
+            <a [href]="file.url" target="_blank" rel="noopener" class="inline-flex max-w-full items-center gap-2 text-sm font-medium text-primary hover:underline">
+              <svg lucideFileText [size]="16" class="shrink-0" aria-hidden="true"></svg>
+              <span class="truncate">{{ file.name }}</span>
+            </a>
+          }
+          @if (!g.answerText && g.files.length === 0) {
+            <p class="text-sm text-muted-foreground">Nothing handed in online. You can still grade work given on paper.</p>
+          }
+        </div>
+
+        <form [formGroup]="gradeForm" (ngSubmit)="saveGrade()" class="flex flex-col gap-4 border-t border-border pt-4">
+          @if (gradeError()) {
+            <p role="alert" class="text-sm text-destructive">{{ gradeError() }}</p>
+          }
+          <div class="flex flex-col gap-2">
+            <label hlmLabel for="grade-marks">
+              Marks @if (assignment()?.totalMarks !== null) { (out of {{ assignment()?.totalMarks }}) }
+            </label>
+            <input
+              hlmInput
+              id="grade-marks"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              [attr.max]="assignment()?.totalMarks"
+              step="0.5"
+              class="w-full sm:w-40"
+              formControlName="marksObtained"
+            />
+          </div>
+          <div class="flex flex-col gap-2">
+            <label hlmLabel for="grade-feedback">Feedback</label>
+            <textarea hlmTextarea id="grade-feedback" rows="4" formControlName="feedback" placeholder="What went well, what to fix"></textarea>
+          </div>
+          <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <button hlmBtn variant="outline" type="button" (click)="closeGrading()">Cancel</button>
+            <button hlmBtn type="submit" [disabled]="busy()">{{ busy() ? 'Saving…' : 'Save grade' }}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+}

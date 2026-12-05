@@ -1,52 +1,86 @@
 <section
-  class="bg-white py-8 sm:py-12 border-b border-[var(--line)]"
+  [class]="
+    'bg-white border-b border-[var(--line)] ' +
+    (compactIntro() ? 'py-8 sm:py-12' : 'pt-6 pb-12')
+  "
   aria-labelledby="achievement-showcase-heading"
 >
   <div
     class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)]"
   >
     <!-- Header -->
-    <div data-ach-header class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-      <div class="max-w-3xl">
-        <app-eyebrow>Student Achievement Showcase</app-eyebrow>
+    <div
+      data-ach-header
+      [class]="
+        'flex flex-col sm:flex-row sm:items-end justify-between gap-4 ' +
+        (compactIntro() ? '' : 'mb-7 border-b border-[var(--line)] pb-5')
+      "
+    >
+      <div class="max-w-2xl">
+        @if (compactIntro()) {
+          <app-eyebrow>{{ lang.pick('Achievements', 'उपलब्धिहरू') }}</app-eyebrow>
+        }
         <h2
           id="achievement-showcase-heading"
-          class="mt-3 text-[clamp(1.75rem,3vw,2.6rem)] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--navy)]"
+          [class]="
+            'font-bold leading-tight tracking-[-0.02em] text-[var(--navy)] ' +
+            (compactIntro()
+              ? 'mt-3 text-[clamp(1.75rem,3vw,2.5rem)]'
+              : 'text-2xl sm:text-[1.75rem]')
+          "
         >
-          Celebrating Excellence, Inspiring Tomorrow
+          {{ lang.pick('Student Achievements', 'विद्यार्थी उपलब्धिहरू') }}
         </h2>
-        <p class="mt-2.5 text-base sm:text-lg font-medium text-[var(--blue-deep)]">
-          Every achievement tells a story of dedication, curiosity and determination.
+        <p class="mt-1.5 text-sm sm:text-[15px] leading-relaxed text-[var(--muted-ink)]">
+          {{
+            lang.pick(
+              'Milestones across academics, sports, arts, and co-curricular life.',
+              'शिक्षा, खेलकुद, कला र सह-क्रियाकलापमा विद्यार्थीका उपलब्धिहरू।'
+            )
+          }}
         </p>
-
-        @if (!compactIntro()) {
-          <div class="mt-3.5 space-y-2.5 text-[15px] leading-[1.7] text-[var(--muted-ink)]">
-            <p>
-              At Pragyan Paathshala, we believe every student has the potential to achieve something
-              extraordinary. We celebrate achievements in academics, sports, creativity and beyond,
-              recognizing the effort, discipline and passion that help our students grow into
-              confident individuals.
-            </p>
-            <p>
-              From classroom accomplishments to extracurricular milestones, every success reflects
-              the spirit of learning, perseverance and excellence that we nurture at our school.
-            </p>
-          </div>
-        }
       </div>
 
       @if (showViewAll()) {
         <div class="shrink-0">
           <app-action-link to="/achievements" variant="primary">
-            View All Achievements
+            {{ lang.pick('View All Achievements', 'सबै उपलब्धिहरू हेर्नुहोस्') }}
           </app-action-link>
+        </div>
+      } @else if (achievements().length > 0) {
+        <div
+          class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--blue-light)]/70 px-4 py-2 text-xs font-semibold text-[var(--blue-deep)]"
+        >
+          <svg lucideAward [size]="15" aria-hidden="true"></svg>
+          <span>
+            {{ filteredAchievements().length }}
+            {{
+              filteredAchievements().length === 1
+                ? lang.pick('Achievement', 'उपलब्धि')
+                : lang.pick('Achievements', 'उपलब्धिहरू')
+            }}
+          </span>
         </div>
       }
     </div>
 
+    @if (!compactIntro() && categories().length > 1) {
+      <app-filters
+        [categories]="categories()"
+        [active]="activeCategory()"
+        [label]="lang.pick('Filter achievements by category', 'वर्ग अनुसार उपलब्धि छान्नुहोस्')"
+        (categoryChange)="onCategoryChange($event)"
+      />
+    }
+
     <!-- Clean 3-Column Achievement Grid -->
     @if (filteredAchievements().length > 0) {
-      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div
+        [class]="
+          (compactIntro() ? 'mt-8 ' : '') +
+          'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
+        "
+      >
         @for (item of filteredAchievements(); track item.id) {
           <article
             data-ach-card
@@ -60,6 +94,13 @@
                 loading="lazy"
                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
+              @if ((item.images?.length ?? 0) > 1) {
+                <span
+                  class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-[#0d1b2a]/75 backdrop-blur-sm px-2.5 py-1 text-[11px] font-semibold text-white"
+                >
+                  1 / {{ item.images!.length }}
+                </span>
+              }
             </div>
 
             <div class="flex flex-1 flex-col p-5">
@@ -90,7 +131,7 @@
                   } @else if (item.grade) {
                     {{ item.grade }}
                   } @else {
-                    Student Highlight
+                    {{ lang.pick('Student Highlight', 'विद्यार्थी झलक') }}
                   }
                 </span>
                 <button
@@ -98,12 +139,35 @@
                   (click)="$event.stopPropagation(); openModal(item)"
                   class="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-[var(--blue)] group-hover:text-[var(--navy)] transition-colors cursor-pointer"
                 >
-                  Details
+                  {{ lang.pick('Details', 'विवरण') }}
                   <svg lucideChevronRight [size]="14" aria-hidden="true"></svg>
                 </button>
               </div>
             </div>
           </article>
+        }
+      </div>
+    } @else {
+      <div class="mx-auto max-w-lg rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-10 text-center">
+        <div
+          class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--blue-light)] text-[var(--blue)]"
+        >
+          <svg lucideAward [size]="22" aria-hidden="true"></svg>
+        </div>
+        <h3 class="text-lg font-bold text-[var(--navy)]">
+          {{ lang.pick('No achievements found', 'कुनै उपलब्धि फेला परेन') }}
+        </h3>
+        <p class="mt-2 text-sm text-[var(--muted-ink)]">
+          {{ lang.pick('No achievements match this category yet.', 'यस वर्गमा हाल कुनै उपलब्धि छैनन्।') }}
+        </p>
+        @if (activeCategory() !== 'All') {
+          <button
+            type="button"
+            (click)="onCategoryChange('All')"
+            class="mt-4 inline-flex items-center rounded-full bg-[var(--blue)] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[var(--blue-deep)]"
+          >
+            {{ lang.pick('Show all achievements', 'सबै उपलब्धिहरू हेर्नुहोस्') }}
+          </button>
         }
       </div>
     }
@@ -126,19 +190,83 @@
       <button
         type="button"
         (click)="closeModal()"
-        aria-label="Close achievement details"
+        [attr.aria-label]="lang.pick('Close achievement details', 'उपलब्धि विवरण बन्द गर्नुहोस्')"
         class="absolute top-3.5 right-3.5 z-10 inline-grid h-9 w-9 place-items-center rounded-full bg-white/90 text-[var(--navy)] shadow transition hover:bg-[var(--gold)]"
       >
         <svg lucideX [size]="18"></svg>
       </button>
 
-      <div class="relative aspect-[16/9] w-full bg-[var(--navy)]">
-        <img [src]="active.image" [alt]="active.alt" class="h-full w-full object-cover" />
+      <div
+        class="relative aspect-[16/9] w-full overflow-hidden bg-[var(--navy)] select-none touch-pan-y"
+        aria-roledescription="carousel"
+        [attr.aria-label]="active.title"
+        (pointerdown)="onImagePointerDown($event)"
+        (pointerup)="onImagePointerUp($event)"
+        (pointercancel)="onImagePointerCancel()"
+      >
+        <div
+          class="flex h-full w-full transition-transform duration-300 ease-out"
+          [style.transform]="'translateX(-' + activeImageIndex() * 100 + '%)'"
+        >
+          @for (img of activeImages(); track img.url + $index) {
+            <img
+              [src]="img.url"
+              [alt]="img.alt"
+              draggable="false"
+              class="h-full w-full shrink-0 object-cover"
+            />
+          }
+        </div>
+
         @if (active.isDemo) {
           <span
             class="absolute top-3.5 left-3.5 rounded-full bg-[#0d1b2a]/80 backdrop-blur-sm px-3 py-1 text-[11px] font-semibold text-white"
           >
-            Sample Showcase
+            {{ lang.pick('Sample Showcase', 'नमुना प्रदर्शनी') }}
+          </span>
+        }
+
+        @if (activeImages().length > 1) {
+          <button
+            type="button"
+            (click)="$event.stopPropagation(); stepImage(-1)"
+            [attr.aria-label]="lang.pick('Previous image', 'अघिल्लो तस्बिर')"
+            class="absolute top-1/2 left-3 -translate-y-1/2 inline-grid h-9 w-9 place-items-center rounded-full bg-white/90 text-[var(--navy)] shadow transition hover:bg-[var(--gold)] cursor-pointer"
+          >
+            <svg lucideChevronLeft [size]="18"></svg>
+          </button>
+
+          <button
+            type="button"
+            (click)="$event.stopPropagation(); stepImage(1)"
+            [attr.aria-label]="lang.pick('Next image', 'अर्को तस्बिर')"
+            class="absolute top-1/2 right-3 -translate-y-1/2 inline-grid h-9 w-9 place-items-center rounded-full bg-white/90 text-[var(--navy)] shadow transition hover:bg-[var(--gold)] cursor-pointer"
+          >
+            <svg lucideChevronRight [size]="18"></svg>
+          </button>
+
+          <div
+            class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-full bg-[#0d1b2a]/65 backdrop-blur-sm px-3 py-1.5"
+          >
+            @for (img of activeImages(); track img.url + $index; let idx = $index) {
+              <button
+                type="button"
+                (click)="$event.stopPropagation(); selectImage(idx)"
+                [attr.aria-label]="lang.pick('View image', 'तस्बिर हेर्नुहोस्') + ' ' + (idx + 1)"
+                [class]="
+                  'h-2 rounded-full transition-all cursor-pointer ' +
+                  (activeImageIndex() === idx
+                    ? 'w-5 bg-white'
+                    : 'w-2 bg-white/50 hover:bg-white/80')
+                "
+              ></button>
+            }
+          </div>
+
+          <span
+            class="absolute bottom-3 right-3 rounded-full bg-[#0d1b2a]/75 backdrop-blur-sm px-2.5 py-1 text-[11px] font-semibold text-white"
+          >
+            {{ activeImageIndex() + 1 }} / {{ activeImages().length }}
           </span>
         }
       </div>
@@ -196,17 +324,17 @@
               class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--line)] px-3 py-2 text-xs font-semibold text-[var(--navy)] hover:bg-[var(--bg)]"
             >
               <svg lucideChevronLeft [size]="15"></svg>
-              Previous
+              {{ lang.pick('Previous', 'अघिल्लो') }}
             </button>
             <span class="text-xs font-medium text-[var(--muted-ink)]">
-              {{ selectedIndex() + 1 }} of {{ filteredAchievements().length }}
+              {{ selectedIndex() + 1 }} {{ lang.pick('of', '/') }} {{ filteredAchievements().length }}
             </span>
             <button
               type="button"
               (click)="stepModal(1)"
               class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--line)] px-3 py-2 text-xs font-semibold text-[var(--navy)] hover:bg-[var(--bg)]"
             >
-              Next
+              {{ lang.pick('Next', 'अर्को') }}
               <svg lucideChevronRight [size]="15"></svg>
             </button>
           </div>

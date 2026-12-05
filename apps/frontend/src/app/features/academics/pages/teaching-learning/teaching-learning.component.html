@@ -6,26 +6,34 @@
     class="mx-auto grid w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
   >
     <div class="lg:col-span-6">
-      <app-eyebrow>Teaching &amp; Learning</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Teaching & Learning', 'शिक्षण र सिकाइ') }}</app-eyebrow>
       <h1
         class="mt-4 text-4xl font-extrabold tracking-tight text-[var(--navy)] sm:text-5xl"
         style="font-family: var(--heading)"
       >
-        Encouraging Curiosity,<br />
-        <span class="text-[var(--blue)]">Inspiring Understanding</span>
+        {{ lang.pick('Encouraging Curiosity,', 'जिज्ञासालाई प्रोत्साहन,') }}<br />
+        <span class="text-[var(--blue)]">{{ lang.pick('Inspiring Understanding', 'बुझाइलाई प्रेरणा') }}</span>
       </h1>
       <p class="mt-5 max-w-xl text-base leading-relaxed text-[#46536a] sm:text-lg">
-        Meaningful education begins with curiosity. We believe learning experiences should
-        encourage students to ask questions, explore ideas, participate actively, and develop a
-        deeper understanding of the world around them.
+        {{
+          lang.pick(
+            'Meaningful education begins with curiosity. We believe learning experiences should encourage students to ask questions, explore ideas, participate actively, and develop a deeper understanding of the world around them.',
+            'अर्थपूर्ण शिक्षा जिज्ञासाबाट सुरु हुन्छ। सिकाइ अनुभवहरूले विद्यार्थीहरूलाई प्रश्न सोध्न, विचार अन्वेषण गर्न, सक्रिय रूपमा सहभागी हुन र वरपरको संसारको गहिरो बुझाइ विकास गर्न प्रोत्साहन गर्नुपर्छ भन्ने हाम्रो विश्वास छ।'
+          )
+        }}
       </p>
     </div>
 
     <div class="lg:col-span-6">
       <div class="overflow-hidden rounded-3xl border border-[var(--line)] bg-white p-2 shadow-lg">
         <img
-          src="/assets/images/early-learning.webp"
-          alt="Interactive teaching and student discovery in a classroom"
+          src="/assets/images/image1.jpeg"
+          [alt]="
+            lang.pick(
+              'Interactive teaching and student discovery in a classroom',
+              'कक्षाकोठामा अन्तरक्रियात्मक शिक्षण र विद्यार्थी खोज'
+            )
+          "
           class="aspect-[4/3] w-full rounded-2xl object-cover"
         />
       </div>
@@ -38,22 +46,25 @@
   class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] py-8 sm:py-12"
 >
   <div class="mx-auto max-w-3xl text-center">
-    <app-eyebrow>Our Learning Philosophy</app-eyebrow>
+    <app-eyebrow>{{ lang.pick('Our Learning Philosophy', 'हाम्रो सिकाइ दर्शन') }}</app-eyebrow>
     <h2
       class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
       style="font-family: var(--heading)"
     >
-      Learning Through Participation and Discovery
+      {{ lang.pick('Learning Through Participation and Discovery', 'सहभागिता र खोजमार्फत सिकाइ') }}
     </h2>
     <p class="mt-4 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
-      Learning becomes meaningful when students actively participate in the process. Through
-      engagement, exploration, collaboration, and reflection, students can develop knowledge,
-      confidence, and skills that support their academic journey.
+      {{
+        lang.pick(
+          'Learning becomes meaningful when students actively participate in the process. Through engagement, exploration, collaboration, and reflection, students can develop knowledge, confidence, and skills that support their academic journey.',
+          'विद्यार्थीहरूले प्रक्रियामा सक्रिय रूपमा भाग लिँदा सिकाइ अर्थपूर्ण बन्दछ। संलग्नता, खोज, सहकार्य र चिन्तनमार्फत विद्यार्थीहरूले आफ्नो शैक्षिक यात्रालाई सघाउने ज्ञान, आत्मविश्वास र सीप विकास गर्न सक्छन्।'
+        )
+      }}
     </p>
   </div>
 
   <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-    @for (item of principles; track item.title) {
+    @for (item of principles(); track item.title) {
       <article
         class="group rounded-2xl border border-[var(--line)] bg-white p-6 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-[var(--blue)]/40 hover:shadow-md"
       >
@@ -81,8 +92,13 @@
     <div class="lg:col-span-6">
       <div class="overflow-hidden rounded-3xl border border-[var(--line)] bg-white p-2 shadow-md">
         <img
-          src="/assets/images/learning-together.webp"
-          alt="Students and educators collaborating together"
+          src="/assets/images/image3.jpeg"
+          [alt]="
+            lang.pick(
+              'Students and educators collaborating together',
+              'सँगै सहकार्य गरिरहेका विद्यार्थी र शिक्षकहरू'
+            )
+          "
           loading="lazy"
           class="aspect-[4/3] w-full rounded-2xl object-cover"
         />
@@ -90,24 +106,27 @@
     </div>
 
     <div class="lg:col-span-6">
-      <app-eyebrow>Teachers &amp; Students</app-eyebrow>
+      <app-eyebrow>{{ lang.pick('Teachers & Students', 'शिक्षक र विद्यार्थी') }}</app-eyebrow>
       <h2
         class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
         style="font-family: var(--heading)"
       >
-        Learning Together, Growing Together
+        {{ lang.pick('Learning Together, Growing Together', 'सँगै सिक्दै, सँगै बढ्दै') }}
       </h2>
       <p class="mt-4 text-[15px] leading-relaxed text-[#46536a] sm:text-base">
-        Teachers play an important role in guiding students, encouraging participation, supporting
-        learning progress, and creating an environment where students feel encouraged to explore and
-        develop.
+        {{
+          lang.pick(
+            'Teachers play an important role in guiding students, encouraging participation, supporting learning progress, and creating an environment where students feel encouraged to explore and develop.',
+            'शिक्षकहरूले विद्यार्थीहरूलाई मार्गदर्शन गर्न, सहभागिता प्रोत्साहन गर्न, सिकाइ प्रगतिमा सहयोग गर्न र विद्यार्थीहरूले अन्वेषण तथा विकास गर्न प्रोत्साहित महसुस गर्ने वातावरण सिर्जना गर्न महत्वपूर्ण भूमिका खेल्दछन्।'
+          )
+        }}
       </p>
       <div class="mt-6">
         <a
           routerLink="/teachers"
           class="inline-flex items-center gap-2 text-sm font-bold text-[var(--blue-deep)] hover:underline underline-offset-4"
         >
-          <span>Meet Our Teachers</span>
+          <span>{{ lang.pick('Meet Our Teachers', 'हाम्रा शिक्षकहरूलाई चिन्नुहोस्') }}</span>
           <svg lucideArrowRight [size]="16"></svg>
         </a>
       </div>
@@ -120,17 +139,17 @@
   class="mx-auto w-[min(100%-32px,1440px)] min-[461px]:w-[min(100%-40px,1440px)] min-[711px]:w-[min(100%-64px,1440px)] py-8 sm:py-12"
 >
   <div class="mx-auto max-w-2xl text-center">
-    <app-eyebrow>Our Learning Environment</app-eyebrow>
+    <app-eyebrow>{{ lang.pick('Our Learning Environment', 'हाम्रो सिकाइ वातावरण') }}</app-eyebrow>
     <h2
       class="mt-3 text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl"
       style="font-family: var(--heading)"
     >
-      Classrooms Built for Exploration
+      {{ lang.pick('Classrooms Built for Exploration', 'खोजका लागि निर्मित कक्षाकोठाहरू') }}
     </h2>
   </div>
 
   <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
-    @for (photo of gallery; track photo.src) {
+    @for (photo of gallery(); track photo.src) {
       <figure
         [class]="
           'group relative overflow-hidden rounded-2xl border border-[var(--line)] bg-white shadow-xs ' +
@@ -161,21 +180,21 @@
     class="rounded-3xl bg-gradient-to-br from-[var(--navy)] via-[var(--blue-deep)] to-[var(--blue)] px-6 py-12 text-center text-white shadow-lg sm:px-12"
   >
     <h2 class="text-2xl font-extrabold sm:text-3xl" style="font-family: var(--heading)">
-      Discover Our Approach to Education
+      {{ lang.pick('Discover Our Approach to Education', 'शिक्षाप्रतिको हाम्रो दृष्टिकोण चिन्नुहोस्') }}
     </h2>
     <div class="mt-7 flex flex-wrap justify-center gap-3.5">
       <a
         routerLink="/academics/levels"
         class="inline-flex items-center gap-2 rounded-xl bg-[var(--gold)] px-6 py-3 text-sm font-bold text-[var(--navy)] transition hover:bg-[#ffe14d]"
       >
-        <span>Explore Academic Levels</span>
+        <span>{{ lang.pick('Explore Academic Levels', 'शैक्षिक तहहरू हेर्नुहोस्') }}</span>
         <svg lucideArrowRight [size]="16"></svg>
       </a>
       <a
         routerLink="/contact"
         class="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/20"
       >
-        <span>Contact Our School</span>
+        <span>{{ lang.pick('Contact Our School', 'विद्यालयमा सम्पर्क गर्नुहोस्') }}</span>
       </a>
     </div>
   </div>

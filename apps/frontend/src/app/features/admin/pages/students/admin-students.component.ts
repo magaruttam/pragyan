@@ -2,16 +2,18 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
-  LucideAlertTriangle,
-  LucideBarChart3,
-  LucideCalendar,
-  LucideCoins,
-  LucideContact,
   LucidePencil,
   LucideTrash2,
-  LucideUsers,
 } from '@lucide/angular';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmCardImports } from '@spartan-ng/helm/card';
+import { HlmDatePickerImports } from '@spartan-ng/helm/date-picker';
+import { HlmInput } from '@spartan-ng/helm/input';
+import { HlmLabel } from '@spartan-ng/helm/label';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
+import { HlmTableImports } from '@spartan-ng/helm/table';
 import type { AdminStudent, StudentHouse, StudentStatus } from '../../models/admin.models';
+import { AdminConfirmService } from '../../services/admin-confirm.service';
 import { AdminDataService } from '../../services/admin-data.service';
 import { AdminFlashService } from '../../services/admin-flash.service';
 
@@ -20,12 +22,13 @@ import { AdminFlashService } from '../../services/admin-flash.service';
   standalone: true,
   imports: [
     ReactiveFormsModule,
-    LucideAlertTriangle,
-    LucideCoins,
-    LucideCalendar,
-    LucideBarChart3,
-    LucideUsers,
-    LucideContact,
+    HlmTableImports,
+    HlmButton,
+    HlmCardImports,
+    HlmDatePickerImports,
+    HlmInput,
+    HlmLabel,
+    HlmSelectImports,
     LucidePencil,
     LucideTrash2,
   ],
@@ -40,6 +43,7 @@ export class AdminStudentsComponent {
   private readonly router = inject(Router);
   private readonly data = inject(AdminDataService);
   private readonly flash = inject(AdminFlashService);
+  private readonly confirm = inject(AdminConfirmService);
 
   protected readonly classOptions = this.data.classOptions;
   protected readonly academicYears = this.data.academicYears;
@@ -61,6 +65,9 @@ export class AdminStudentsComponent {
   protected readonly editingStudentId = signal<number | null>(null);
   protected readonly saving = signal(false);
   protected readonly formError = signal<string | null>(null);
+  protected readonly selectedPhotoFile = signal<File | null>(null);
+  protected readonly photoPreviewUrl = signal<string>('');
+  protected readonly removeExistingPhoto = signal(false);
   protected readonly quickModal = signal<{ type: string; studentName: string } | null>(null);
 
   constructor() {
@@ -96,7 +103,7 @@ export class AdminStudentsComponent {
       if (year && s.academicYear !== year) return false;
       if (allergyOnly && !s.hasAllergies) return false;
       if (search) {
-        const hay = `${s.admNumber} ${s.firstName} ${s.lastName} ${s.classApplied}`.toLowerCase();
+        const hay = `${s.admNumber} ${s.firstName} ${s.lastName} ${s.email ?? ''} ${s.classApplied}`.toLowerCase();
         if (!hay.includes(search)) return false;
       }
       return true;
@@ -106,6 +113,7 @@ export class AdminStudentsComponent {
   protected readonly studentForm = this.fb.nonNullable.group({
     firstName: ['', Validators.required],
     lastName: ['', Validators.required],
+    email: ['', Validators.email],
     gender: ['Male' as 'Male' | 'Female' | 'Other', Validators.required],
     dob: ['', Validators.required],
     dobBs: [''],
@@ -144,11 +152,51 @@ export class AdminStudentsComponent {
     void this.router.navigate(['/admin/students', id]);
   }
 
+  protected parseIsoDate(value: string | null | undefined): Date | undefined {
+    if (!value) return undefined;
+    const parts = value.slice(0, 10).split('-').map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return undefined;
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+
+  protected onDateControlChange(controlName: 'dob' | 'admissionDate', date: Date | null): void {
+    if (!date) {
+      this.studentForm.controls[controlName].setValue('');
+      return;
+    }
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    this.studentForm.controls[controlName].setValue(`${y}-${m}-${d}`);
+  }
+
+  protected onPhotoSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    this.selectedPhotoFile.set(file);
+    this.removeExistingPhoto.set(false);
+    const reader = new FileReader();
+    reader.onload = () => this.photoPreviewUrl.set(String(reader.result ?? ''));
+    reader.readAsDataURL(file);
+  }
+
+  protected clearSelectedPhoto(): void {
+    this.selectedPhotoFile.set(null);
+    this.photoPreviewUrl.set('');
+    this.removeExistingPhoto.set(true);
+  }
+
   protected openAddModal(): void {
     this.formError.set(null);
+    this.selectedPhotoFile.set(null);
+    this.photoPreviewUrl.set('');
+    this.removeExistingPhoto.set(false);
     this.studentForm.reset({
       firstName: '',
       lastName: '',
+      email: '',
       gender: 'Male',
       dob: '',
       dobBs: '',
@@ -173,9 +221,13 @@ export class AdminStudentsComponent {
   protected openEditModal(student: AdminStudent): void {
     this.formError.set(null);
     this.editingStudentId.set(student.id);
+    this.selectedPhotoFile.set(null);
+    this.photoPreviewUrl.set(student.photo ?? '');
+    this.removeExistingPhoto.set(false);
     this.studentForm.patchValue({
       firstName: student.firstName,
       lastName: student.lastName,
+      email: student.email ?? '',
       gender: student.gender,
       dob: student.dob ? student.dob.slice(0, 10) : '',
       dobBs: student.dobBs,
@@ -205,7 +257,12 @@ export class AdminStudentsComponent {
     }
     this.saving.set(true);
     this.formError.set(null);
-    this.data.addStudent(this.studentForm.getRawValue()).subscribe({
+    this.data
+      .addStudent({
+        ...this.studentForm.getRawValue(),
+        photoFile: this.selectedPhotoFile(),
+      })
+      .subscribe({
       next: () => {
         this.saving.set(false);
         this.addModalOpen.set(false);
@@ -227,7 +284,13 @@ export class AdminStudentsComponent {
     }
     this.saving.set(true);
     this.formError.set(null);
-    this.data.updateStudent(id, this.studentForm.getRawValue()).subscribe({
+    this.data
+      .updateStudent(id, {
+        ...this.studentForm.getRawValue(),
+        photoFile: this.selectedPhotoFile(),
+        removePhoto: this.removeExistingPhoto(),
+      })
+      .subscribe({
       next: () => {
         this.saving.set(false);
         this.editModalOpen.set(false);
@@ -248,8 +311,13 @@ export class AdminStudentsComponent {
     });
   }
 
-  protected deleteStudent(id: number, name: string): void {
-    if (!confirm(`Delete ${name}? This cannot be undone.`)) return;
+  protected async deleteStudent(id: number, name: string): Promise<void> {
+    const ok = await this.confirm.ask({
+      title: 'Delete Student',
+      message: `Delete ${name}? This cannot be undone.`,
+      confirmText: 'Delete Student',
+    });
+    if (!ok) return;
     this.data.deleteStudent(id).subscribe({
       next: () => this.flash.success(`${name} deleted.`),
       error: (err) => this.flash.error(this.extractApiError(err, `Failed to delete ${name}.`)),

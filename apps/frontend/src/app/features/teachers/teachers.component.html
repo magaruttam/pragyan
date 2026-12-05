@@ -1,7 +1,7 @@
 <app-page-intro
-  label="Teachers"
-  title="Teachers"
-  description="Meet the dedicated educators guiding our students every day."
+  [label]="lang.pick('Teachers', 'शिक्षकहरू')"
+  [title]="lang.pick('Teachers', 'शिक्षकहरू')"
+  [description]="lang.pick('Meet the dedicated educators guiding our students every day.', 'हाम्रा विद्यार्थीहरूलाई हरेक दिन मार्गदर्शन गर्ने समर्पित शिक्षकहरूलाई चिन्नुहोस्।')"
 />
 
 <section
@@ -9,12 +9,12 @@
 >
   <!-- Section Header -->
   <div class="mb-8 max-w-2xl">
-    <app-eyebrow>Our Faculty</app-eyebrow>
+    <app-eyebrow>{{ lang.pick('Our Faculty', 'हाम्रा संकाय सदस्य') }}</app-eyebrow>
     <h2 class="mt-3 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
-      Meet Our Teachers
+      {{ lang.pick('Meet Our Teachers', 'हाम्रा शिक्षकहरूलाई भेट्नुहोस्') }}
     </h2>
     <p class="mt-2.5 text-sm leading-relaxed text-[var(--muted-ink)] sm:text-[15px]">
-      Dedicated educators, inspiring minds, and shaping the future of every student.
+      {{ lang.pick('Dedicated educators, inspiring minds, and shaping the future of every student.', 'प्रत्येक विद्यार्थीको भविष्य उज्ज्वल बनाउन र सिर्जनशीलता जगाउन समर्पित शिक्षकहरू।') }}
     </p>
   </div>
 
@@ -22,7 +22,7 @@
   <div
     class="mb-10 flex items-center gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0"
     role="group"
-    aria-label="Filter teachers by subject"
+    [attr.aria-label]="lang.pick('Filter teachers by subject', 'विषय अनुसार शिक्षक छान्नुहोस्')"
   >
     @for (subject of subjectFilters(); track subject) {
       <button
@@ -36,7 +36,7 @@
             : 'border-[var(--line)] bg-white text-[#485770] hover:border-[#9eb8f1] hover:text-[var(--blue-deep)]')
         "
       >
-        {{ subject }}
+        {{ subject === 'All Teachers' ? lang.pick('All Teachers', 'सबै शिक्षक') : subject }}
       </button>
     }
   </div>
@@ -56,9 +56,11 @@
     </div>
   } @else if (visibleTeachers().length === 0) {
     <div class="rounded-2xl border border-[var(--line)] bg-white px-6 py-14 text-center">
-      <p class="text-base font-semibold text-[var(--ink)]">No teachers found in this subject</p>
+      <p class="text-base font-semibold text-[var(--ink)]">
+        {{ lang.pick('No teachers found in this subject', 'यस विषयमा कुनै शिक्षक फेला परेनन्') }}
+      </p>
       <p class="mt-1.5 text-sm text-[var(--muted-ink)]">
-        Try selecting another subject or view all teachers.
+        {{ lang.pick('Try selecting another subject or view all teachers.', 'अर्को विषय छान्नुहोस् वा सबै शिक्षकहरू हेर्नुहोस्।') }}
       </p>
       @if (activeSubject() !== 'All Teachers') {
         <button
@@ -66,7 +68,7 @@
           (click)="selectSubject('All Teachers')"
           class="mt-5 inline-flex items-center rounded-full border border-[var(--line)] bg-white px-4 py-2 text-xs font-semibold text-[var(--blue-deep)] transition hover:border-[#9eb8f1]"
         >
-          Show All Teachers
+          {{ lang.pick('Show All Teachers', 'सबै शिक्षक देखाउनुहोस्') }}
         </button>
       }
     </div>
@@ -113,14 +115,14 @@
               } @else if (teacher.qualification) {
                 <span>{{ teacher.qualification }}</span>
               } @else {
-                <span>Faculty Member</span>
+                <span>{{ lang.pick('Faculty Member', 'संकाय सदस्य') }}</span>
               }
             </p>
 
             <div
               class="mt-2.5 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--blue-deep)] opacity-80 transition-opacity duration-200 group-hover:opacity-100"
             >
-              <span>View Profile</span>
+              <span>{{ lang.pick('View Profile', 'प्रोफाइल हेर्नुहोस्') }}</span>
               <svg
                 lucideArrowRight
                 [size]="13"

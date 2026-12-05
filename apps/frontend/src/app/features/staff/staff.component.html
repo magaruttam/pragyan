@@ -1,7 +1,7 @@
 <app-page-intro
-  label="Teachers & Staff"
-  title="Teachers & Staff"
-  description="Meet the people who support children’s learning, creativity, and wellbeing."
+  [label]="lang.pick('Teachers & Staff', 'शिक्षक तथा कर्मचारी')"
+  [title]="lang.pick('Teachers & Staff', 'शिक्षक तथा कर्मचारी')"
+  [description]="lang.pick('Meet the people who support children’s learning, creativity, and wellbeing.', 'बालबालिकाको सिकाइ, सिर्जनशीलता र समग्र हितमा समर्पित हाम्रा शिक्षक तथा कर्मचारीहरूलाई चिन्नुहोस्।')"
 />
 
 <section
@@ -9,18 +9,17 @@
 >
   <div class="mb-7 flex flex-col min-[711px]:flex-row justify-between gap-4 min-[711px]:items-end">
     <div>
-      <app-eyebrow>Our educators</app-eyebrow>
-      <h2 class="mt-3">Meet the team</h2>
+      <app-eyebrow>{{ lang.pick('Our educators', 'हाम्रा शिक्षकहरू') }}</app-eyebrow>
+      <h2 class="mt-3">{{ lang.pick('Meet the team', 'हाम्रो टिम') }}</h2>
     </div>
     <p class="w-[min(100%,420px)] text-[13px] text-[var(--muted-ink)]">
-      Illustrative placeholder profiles showing how teachers and staff can be presented once
-      verified details are provided by the school.
+      {{ lang.pick('Illustrative placeholder profiles showing how teachers and staff can be presented once verified details are provided by the school.', 'विद्यालयबाट प्रमाणित विवरण प्राप्त भएपछि शिक्षक तथा कर्मचारीहरूको परिचय कसरी प्रस्तुत गरिन्छ भन्ने देखाउने नमुना विवरणहरू।') }}
     </p>
   </div>
 
   <app-filters
     [categories]="departments()"
-    label="Filter teachers and staff by department"
+    [label]="lang.pick('Filter teachers and staff by department', 'विभाग अनुसार शिक्षक तथा कर्मचारी छान्नुहोस्')"
     [active]="department()"
     (categoryChange)="department.set($event)"
   />
@@ -40,7 +39,7 @@
           <span
             class="absolute right-3 bottom-3 rounded-[5px] bg-[#111c2acc] px-2 py-0.5 text-[9px] leading-[1.55] tracking-[0.01em] text-white"
           >
-            Illustrative image
+            {{ lang.pick('Illustrative image', 'नमुना तस्बिर') }}
           </span>
         </div>
         <div class="p-5">

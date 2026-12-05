@@ -3,7 +3,6 @@
 namespace App\Console\Commands;
 
 use App\Services\News\NewsPublisher;
-use App\Services\Notices\NoticePublisher;
 use App\Services\PublicPages\PublicPagePublisher;
 use App\Services\PublicTeam\PublicTeamProfilePublisher;
 use App\Services\PublicTranslations\PublicTranslationPublisher;
@@ -29,7 +28,6 @@ class ReleaseDuePublicContent extends Command
      */
     public function handle(
         NewsPublisher $newsPublisher,
-        NoticePublisher $noticePublisher,
         PublicPagePublisher $publicPagePublisher,
         PublicTeamProfilePublisher $publicTeamProfilePublisher,
         PublicTranslationPublisher $translationPublisher,
@@ -50,9 +48,6 @@ class ReleaseDuePublicContent extends Command
 
             $this->releaseWorkflow('News', function () use ($newsPublisher, $now): void {
                 $newsPublisher->releaseDue($now);
-            }, $failures);
-            $this->releaseWorkflow('Notices', function () use ($noticePublisher, $now): void {
-                $noticePublisher->releaseDue($now);
             }, $failures);
             $this->releaseWorkflow('Public Pages', function () use ($publicPagePublisher, $now): void {
                 $publicPagePublisher->releaseDue($now);

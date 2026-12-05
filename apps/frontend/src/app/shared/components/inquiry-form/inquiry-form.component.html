@@ -1,37 +1,28 @@
 <form
   class="grid gap-5 p-[clamp(20px,3vw,32px)] border border-[var(--line)] rounded-2xl bg-white shadow-[var(--shadow)]"
   [formGroup]="form"
-  (ngSubmit)="previewInquiry()"
-  [attr.aria-describedby]="noteId"
+  (ngSubmit)="submitInquiry()"
   autocomplete="off"
   novalidate
 >
   <div>
     <h2 class="text-[clamp(1.35rem,2.2vw,1.8rem)] font-bold text-[var(--navy)]">
-      {{ isAdmissions() ? 'Admission Inquiry' : 'Send Us a Message' }}
+      {{ isAdmissions() ? lang.pick('Admission Inquiry', 'भर्ना सोधपुछ') : lang.pick('Send Us a Message', 'हामीलाई सन्देश पठाउनुहोस्') }}
     </h2>
     <p class="mt-1 text-sm text-[var(--muted-ink)]">
       {{
         isAdmissions()
-          ? 'Share basic details about your child to preview an admission inquiry.'
-          : 'Have a question about classes, admissions or school life? Write to our office.'
+          ? lang.pick('Share basic details about your child and our school office will contact you.', 'आफ्नो नानीबाबुको आधारभूत विवरण राख्नुहोस्, विद्यालय कार्यालयले तपाईंलाई सम्पर्क गर्नेछ।')
+          : lang.pick('Have a question about classes, admissions or school life? Write to our office.', 'कक्षा, भर्ना वा विद्यालय जीवनबारे कुनै प्रश्न छ? हाम्रो कार्यालयलाई लेख्नुहोस्।')
       }}
     </p>
-  </div>
-
-  <div
-    class="flex items-start gap-2.5 w-full px-3.5 py-2.5 rounded-xl border border-[var(--blue)]/15 text-[var(--blue-deep)] bg-[var(--blue-light)] text-[13px] leading-snug"
-    [id]="noteId"
-  >
-    <svg class="shrink-0 mt-0.5 text-[var(--blue)]" lucideInfo [size]="17"></svg>
-    <p>Preview only. Use sample details; no messages are sent or saved.</p>
   </div>
 
   <div class="grid grid-cols-1 min-[520px]:grid-cols-2 w-full gap-4">
     @if (isAdmissions()) {
       <div class="flex flex-col gap-1.5">
         <label hlmLabel [for]="noteId + '-student'" class="text-[var(--ink)] font-semibold text-[13px]">
-          Student name <span class="text-red-600">*</span>
+          {{ lang.pick('Student name', 'विद्यार्थीको नाम') }} <span class="text-red-600">*</span>
         </label>
         <input
           hlmInput
@@ -40,17 +31,17 @@
           [class.border-red-500]="isInvalid('student')"
           formControlName="student"
           required
-          placeholder="Sample student name"
+          [placeholder]="lang.pick('Sample student name', 'नमुना विद्यार्थीको नाम')"
         />
         @if (isInvalid('student')) {
-          <p class="text-xs text-red-600">Please enter the student name.</p>
+          <p class="text-xs text-red-600">{{ lang.pick('Please enter the student name.', 'कृपया विद्यार्थीको नाम लेख्नुहोस्।') }}</p>
         }
       </div>
     }
 
     <div class="flex flex-col gap-1.5">
       <label hlmLabel [for]="noteId + '-guardian'" class="text-[var(--ink)] font-semibold text-[13px]">
-        Parent / guardian name <span class="text-red-600">*</span>
+        {{ lang.pick('Parent / guardian name', 'अभिभावकको नाम') }} <span class="text-red-600">*</span>
       </label>
       <input
         hlmInput
@@ -59,16 +50,16 @@
         [class.border-red-500]="isInvalid('guardian')"
         formControlName="guardian"
         required
-        placeholder="Sample guardian name"
+        [placeholder]="lang.pick('Parent or guardian name', 'अभिभावकको नाम')"
       />
       @if (isInvalid('guardian')) {
-        <p class="text-xs text-red-600">Please enter a parent or guardian name.</p>
+        <p class="text-xs text-red-600">{{ lang.pick('Please enter a parent or guardian name.', 'कृपया अभिभावकको नाम लेख्नुहोस्।') }}</p>
       }
     </div>
 
     <div class="flex flex-col gap-1.5">
       <label hlmLabel [for]="noteId + '-phone'" class="text-[var(--ink)] font-semibold text-[13px]">
-        Contact number <span class="text-red-600">*</span>
+        {{ lang.pick('Contact number', 'सम्पर्क नम्बर') }} <span class="text-red-600">*</span>
       </label>
       <input
         hlmInput
@@ -78,16 +69,16 @@
         formControlName="phone"
         type="tel"
         required
-        placeholder="e.g. 9800000000"
+        [placeholder]="lang.pick('e.g. 9800000000', 'जस्तै ९८००००००००')"
       />
       @if (isInvalid('phone')) {
-        <p class="text-xs text-red-600">Please enter a contact number.</p>
+        <p class="text-xs text-red-600">{{ lang.pick('Please enter a contact number.', 'कृपया सम्पर्क नम्बर लेख्नुहोस्।') }}</p>
       }
     </div>
 
     <div class="flex flex-col gap-1.5">
       <label hlmLabel [for]="noteId + '-email'" class="text-[var(--ink)] font-semibold text-[13px]">
-        Email address <span class="text-red-600">*</span>
+        {{ lang.pick('Email address', 'इमेल ठेगाना') }} <span class="text-red-600">*</span>
       </label>
       <input
         hlmInput
@@ -100,13 +91,13 @@
         placeholder="name@example.com"
       />
       @if (isInvalid('email')) {
-        <p class="text-xs text-red-600">Please enter a valid email address.</p>
+        <p class="text-xs text-red-600">{{ lang.pick('Please enter a valid email address.', 'कृपया मान्य इमेल ठेगाना लेख्नुहोस्।') }}</p>
       }
     </div>
 
     <div class="flex flex-col gap-1.5" [class.min-[520px]:col-span-2]="isAdmissions()">
       <label hlmLabel [for]="noteId + '-grade'" class="text-[var(--ink)] font-semibold text-[13px]">
-        {{ isAdmissions() ? 'Preferred grade' : 'Student grade or level' }}
+        {{ isAdmissions() ? lang.pick('Preferred grade', 'चाहिएको कक्षा') : lang.pick('Student grade or level', 'विद्यार्थीको कक्षा वा तह') }}
         <span class="text-red-600">*</span>
       </label>
       <select
@@ -116,24 +107,24 @@
         formControlName="grade"
         required
       >
-        <option value="" disabled>Select a grade</option>
+        <option value="" disabled>{{ lang.pick('Select a grade', 'कक्षा छान्नुहोस्') }}</option>
         @for (grade of gradeOptions(); track grade) {
           <option [value]="grade">{{ grade }}</option>
         }
         @if (!isAdmissions()) {
-          <option value="Not applicable">Not applicable</option>
+          <option value="Not applicable">{{ lang.pick('Not applicable', 'लागू नहुने') }}</option>
         }
       </select>
       @if (isInvalid('grade')) {
-        <p class="text-xs text-red-600">Please select a grade or level.</p>
+        <p class="text-xs text-red-600">{{ lang.pick('Please select a grade or level.', 'कृपया कक्षा वा तह छान्नुहोस्।') }}</p>
       }
     </div>
 
     <div class="flex flex-col gap-1.5 col-span-full">
       <label hlmLabel [for]="noteId + '-message'" class="text-[var(--ink)] font-semibold text-[13px]">
-        Message
+        {{ lang.pick('Message', 'सन्देश') }}
         @if (isAdmissions()) {
-          <span class="text-[var(--muted-ink)] font-normal">(optional)</span>
+          <span class="text-[var(--muted-ink)] font-normal">{{ lang.pick('(optional)', '(ऐच्छिक)') }}</span>
         } @else {
           <span class="text-red-600">*</span>
         }
@@ -146,10 +137,10 @@
         formControlName="message"
         rows="4"
         [required]="!isAdmissions()"
-        placeholder="What would you like to ask the school?"
+        [placeholder]="lang.pick('What would you like to ask the school?', 'विद्यालयलाई के सोध्न चाहनुहुन्छ?')"
       ></textarea>
       @if (isInvalid('message')) {
-        <p class="text-xs text-red-600">Please write your message.</p>
+        <p class="text-xs text-red-600">{{ lang.pick('Please write your message.', 'कृपया आफ्नो सन्देश लेख्नुहोस्।') }}</p>
       }
     </div>
   </div>
@@ -158,19 +149,39 @@
     <button
       hlmBtn
       type="submit"
-      class="inline-flex items-center justify-center gap-2 min-h-[45px] px-5 border border-transparent rounded-lg font-bold text-[13px] leading-[1.2] whitespace-nowrap text-white bg-[var(--blue)] shadow-[0_5px_12px_#1c629e26] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--blue-deep)] hover:shadow-[0_7px_16px_#124c7b3b] h-auto"
+      [disabled]="submitting()"
+      class="inline-flex items-center justify-center gap-2 min-h-[45px] px-5 border border-transparent rounded-lg font-bold text-[13px] leading-[1.2] whitespace-nowrap text-white bg-[var(--blue)] shadow-[0_5px_12px_#1c629e26] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--blue-deep)] hover:shadow-[0_7px_16px_#124c7b3b] disabled:opacity-60 disabled:pointer-events-none h-auto"
     >
-      {{ isAdmissions() ? 'Preview inquiry' : 'Preview message' }}
+      @if (isAdmissions()) {
+        {{ submitting() ? lang.pick('Submitting...', 'पठाउँदै...') : lang.pick('Submit inquiry', 'सोधपुछ पठाउनुहोस्') }}
+      } @else {
+        {{ submitting() ? lang.pick('Sending...', 'पठाउँदै...') : lang.pick('Send message', 'सन्देश पठाउनुहोस्') }}
+      }
       <svg lucideArrowRight [size]="17"></svg>
     </button>
 
-    @if (checked()) {
+    @if (submitted()) {
       <div
         role="status"
         class="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-[#16763b] font-semibold text-[13px]"
       >
         <svg lucideCheck [size]="17" class="shrink-0"></svg>
-        <span>All required fields are complete. Nothing was sent or saved.</span>
+        <span>
+          {{
+            isAdmissions()
+              ? lang.pick('Thank you! Your admission inquiry has been submitted. Our office will contact you soon.', 'धन्यवाद! तपाईंको भर्ना सोधपुछ पठाइएको छ। हाम्रो कार्यालयले छिट्टै सम्पर्क गर्नेछ।')
+              : lang.pick('Thank you! Your message has been sent. Our office will contact you soon.', 'धन्यवाद! तपाईंको सन्देश पठाइएको छ। हाम्रो कार्यालयले छिट्टै सम्पर्क गर्नेछ।')
+          }}
+        </span>
+      </div>
+    }
+
+    @if (submitError()) {
+      <div
+        role="alert"
+        class="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2 text-red-700 font-semibold text-[13px]"
+      >
+        <span>{{ submitError() }}</span>
       </div>
     }
   </div>

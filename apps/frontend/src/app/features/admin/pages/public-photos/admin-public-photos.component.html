@@ -1,250 +1,425 @@
-<div class="space-y-5">
-  <!-- Header & Add Button -->
-  <div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex flex-col gap-6">
+  <!-- Page Header -->
+  <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
-      <h2 class="text-xl font-bold tracking-tight text-[#123552] sm:text-2xl">Hero Slides</h2>
-      <p class="mt-0.5 text-xs text-slate-500">
+      <h1 class="text-2xl font-bold tracking-tight text-[#123552]">Hero Slides</h1>
+      <p class="text-sm text-muted-foreground">
         Organize the banner images displayed in the homepage hero carousel.
       </p>
     </div>
-    <button
-      type="button"
-      (click)="openUploadModal()"
-      class="inline-flex items-center gap-1.5 rounded-xl bg-[#1c629e] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#124c7b]"
-    >
-      <svg lucideUpload [size]="15"></svg>
-      <span>+ Add Hero Slide</span>
+    <button hlmBtn variant="default" type="button" (click)="openUploadModal()">
+      <svg lucidePlus [size]="16" aria-hidden="true"></svg>
+      Add Hero Slide
     </button>
   </div>
 
-  <!-- Hero Slides List -->
-  <section class="overflow-hidden rounded-2xl border border-[#e4eaf2] bg-white shadow-sm">
-    <div class="flex items-center justify-between border-b border-[#e4eaf2] bg-[#f8fafc] px-5 py-3.5">
-      <div class="flex items-center gap-2">
-        <svg lucideImage [size]="16" class="text-[#1c629e]"></svg>
-        <h3 class="text-sm font-bold text-[#123552]">
-          Hero Slides ({{ slides().length }})
-        </h3>
-      </div>
-      <span class="text-[11px] text-slate-500">
-        Active slides appear in order on the public homepage.
-      </span>
-    </div>
+  <!-- Filter & Status Bar -->
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <hlm-tabs [tab]="filterTab()" (tabActivated)="setFilterTab($event)">
+      <hlm-tabs-list aria-label="Filter hero slides">
+        <button hlmTabsTrigger="all" type="button">
+          All
+          <span hlmBadge variant="secondary" class="ml-1.5 px-1.5 text-[10px]">
+            {{ slides().length }}
+          </span>
+        </button>
+        <button hlmTabsTrigger="active" type="button">
+          Active
+          <span hlmBadge variant="secondary" class="ml-1.5 px-1.5 text-[10px]">
+            {{ activeCount() }}
+          </span>
+        </button>
+        <button hlmTabsTrigger="hidden" type="button">
+          Hidden
+          <span hlmBadge variant="secondary" class="ml-1.5 px-1.5 text-[10px]">
+            {{ hiddenCount() }}
+          </span>
+        </button>
+      </hlm-tabs-list>
+    </hlm-tabs>
 
-    @if (loading()) {
-      <div class="p-10 text-center text-sm font-semibold text-[#123552]">Loading hero slides...</div>
-    } @else if (slides().length === 0) {
-      <div class="p-12 text-center">
-        <p class="text-sm font-semibold text-[#123552]">No custom hero slides uploaded yet</p>
-        <p class="mt-1 text-xs text-slate-500">
-          The homepage currently shows the default built-in school images.
-        </p>
-        <button
-          type="button"
-          (click)="openUploadModal()"
-          class="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#1c629e] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#124c7b]"
+    <p class="text-xs text-muted-foreground">
+      @if (filterTab() === 'all') {
+        Active slides appear in order (#1, #2, …) on the public homepage.
+      } @else {
+        Switch to <strong class="font-medium text-foreground">All</strong> to reorder slides.
+      }
+    </p>
+  </div>
+
+  <!-- Content -->
+  @if (loading()) {
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+      @for (item of [1, 2, 3]; track item) {
+        <section hlmCard class="overflow-hidden py-0">
+          <hlm-skeleton class="aspect-video w-full rounded-none" />
+          <div hlmCardContent class="space-y-3 p-4">
+            <hlm-skeleton class="h-3.5 w-24" />
+            <div class="flex gap-2">
+              <hlm-skeleton class="h-8 flex-1" />
+              <hlm-skeleton class="h-8 w-16" />
+            </div>
+            <div class="flex items-center justify-between border-t border-border pt-3">
+              <div class="flex gap-1.5">
+                <hlm-skeleton class="h-7 w-7" />
+                <hlm-skeleton class="h-7 w-7" />
+              </div>
+              <hlm-skeleton class="h-7 w-28" />
+            </div>
+          </div>
+        </section>
+      }
+    </div>
+  } @else if (slides().length === 0) {
+    <section hlmCard>
+      <div hlmCardContent class="flex flex-col items-center justify-center py-14 text-center">
+        <div
+          class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-dashed border-border bg-muted/50 text-muted-foreground"
         >
-          <svg lucideUpload [size]="14"></svg>
-          <span>+ Add Hero Slide</span>
+          <svg lucideImage [size]="22" aria-hidden="true"></svg>
+        </div>
+        <h2 class="text-base font-semibold text-foreground">No custom hero slides uploaded yet</h2>
+        <p class="mt-1 max-w-sm text-sm text-muted-foreground">
+          The homepage currently shows the default built-in school images. Upload a banner to customize it.
+        </p>
+        <button hlmBtn variant="default" type="button" class="mt-5" (click)="openUploadModal()">
+          <svg lucidePlus [size]="16" aria-hidden="true"></svg>
+          Add Hero Slide
         </button>
       </div>
-    } @else {
-      <div class="grid grid-cols-1 gap-5 p-5 md:grid-cols-2 xl:grid-cols-3">
-        @for (slide of slides(); track slide.id; let idx = $index; let first = $first; let last = $last) {
-          <article
-            class="group flex flex-col overflow-hidden rounded-2xl border border-[#e4eaf2] bg-white shadow-xs transition hover:border-[#c8dce9] hover:shadow-md"
-          >
-            <!-- Banner Preview -->
-            <div class="relative aspect-video w-full overflow-hidden bg-slate-100">
-              <img
-                [src]="slide.src"
-                [alt]="slide.alt"
-                class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
-              />
+    </section>
+  } @else if (filteredSlides().length === 0) {
+    <section hlmCard>
+      <div hlmCardContent class="flex flex-col items-center justify-center py-12 text-center">
+        <p class="text-sm font-medium text-foreground">
+          No {{ filterTab() }} hero slides.
+        </p>
+        <button
+          hlmBtn
+          variant="outline"
+          size="sm"
+          type="button"
+          class="mt-3"
+          (click)="setFilterTab('all')"
+        >
+          Show All Slides
+        </button>
+      </div>
+    </section>
+  } @else {
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+      @for (
+        slide of filteredSlides();
+        track slide.id;
+        let idx = $index;
+        let first = $first;
+        let last = $last
+      ) {
+        <article
+          hlmCard
+          class="group flex flex-col overflow-hidden py-0 transition-shadow hover:shadow-md"
+        >
+          <!-- Banner Preview -->
+          <div class="relative aspect-video w-full overflow-hidden bg-muted">
+            <img
+              [src]="slide.src"
+              [alt]="slide.alt"
+              [class]="
+                'h-full w-full object-cover transition duration-300 group-hover:scale-[1.02] ' +
+                (slide.isActive ? '' : 'opacity-55 grayscale-[30%]')
+              "
+            />
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/30"
+            ></div>
+
+            <!-- Order Pill -->
+            <span
+              class="absolute left-3 top-3 inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-black/65 px-2 text-xs font-semibold text-white backdrop-blur-xs"
+            >
+              #{{ slide.sortOrder || idx + 1 }}
+            </span>
+
+            <!-- Status Pill -->
+            <button
+              type="button"
+              (click)="toggleActive(slide)"
+              [title]="slide.isActive ? 'Click to hide from homepage' : 'Click to show on homepage'"
+              [class]="
+                'absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold shadow-xs backdrop-blur-xs transition ' +
+                (slide.isActive
+                  ? 'bg-emerald-600/90 text-white hover:bg-emerald-700'
+                  : 'bg-zinc-900/80 text-zinc-200 hover:bg-zinc-900')
+              "
+            >
               <span
-                class="absolute left-3 top-3 inline-flex h-7 min-w-7 items-center justify-center rounded-lg bg-[#123552]/85 px-2 text-xs font-bold text-white backdrop-blur-xs"
-              >
-                #{{ idx + 1 }}
-              </span>
-              <button
-                type="button"
-                (click)="toggleActive(slide)"
-                [title]="slide.isActive ? 'Click to hide from homepage' : 'Click to show on homepage'"
                 [class]="
-                  'absolute right-3 top-3 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase shadow-xs backdrop-blur-xs transition ' +
-                  (slide.isActive
-                    ? 'bg-emerald-600/90 text-white hover:bg-emerald-700'
-                    : 'bg-slate-800/80 text-slate-200 hover:bg-slate-900')
+                  'h-1.5 w-1.5 rounded-full ' +
+                  (slide.isActive ? 'bg-emerald-200' : 'bg-zinc-400')
                 "
+              ></span>
+              {{ slide.isActive ? 'Active' : 'Hidden' }}
+            </button>
+          </div>
+
+          <!-- Card Body -->
+          <div hlmCardContent class="flex flex-1 flex-col justify-between gap-4 p-4">
+            <div class="space-y-1.5">
+              <label
+                hlmLabel
+                [for]="'slide-alt-' + slide.id"
+                class="text-xs font-medium text-muted-foreground"
               >
-                {{ slide.isActive ? 'Active' : 'Hidden' }}
-              </button>
+                Alt Text / Caption
+              </label>
+              <div class="flex items-center gap-2">
+                <input
+                  hlmInput
+                  [id]="'slide-alt-' + slide.id"
+                  type="text"
+                  [ngModel]="draftAltById()[slide.id] ?? slide.alt"
+                  (ngModelChange)="setDraftAlt(slide.id, $event)"
+                  (keydown.enter)="isAltDirty(slide) && saveAlt(slide)"
+                  placeholder="Describe this banner..."
+                  class="min-w-0 flex-1"
+                />
+                <button
+                  hlmBtn
+                  type="button"
+                  size="sm"
+                  [variant]="isAltDirty(slide) ? 'default' : 'outline'"
+                  [disabled]="!isAltDirty(slide) || savingId() === slide.id"
+                  (click)="saveAlt(slide)"
+                  title="Save alt text"
+                >
+                  <svg lucideCheck [size]="14" aria-hidden="true"></svg>
+                  <span>{{ savingId() === slide.id ? 'Saving...' : 'Save' }}</span>
+                </button>
+              </div>
             </div>
 
-            <!-- Card Body -->
-            <div class="flex flex-1 flex-col justify-between gap-3 p-4">
-              <div>
-                <label class="mb-1 block text-[11px] font-semibold text-slate-500">
-                  Alt Text / Caption
-                </label>
-                <div class="flex items-center gap-2">
-                  <input
-                    type="text"
-                    [ngModel]="draftAltById()[slide.id] ?? slide.alt"
-                    (ngModelChange)="setDraftAlt(slide.id, $event)"
-                    placeholder="Describe this banner..."
-                    class="h-9 min-w-0 flex-1 rounded-lg border border-[#cbd5e1] bg-white px-2.5 text-xs text-[#123552] focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
-                  />
-                  <button
-                    type="button"
-                    (click)="saveAlt(slide)"
-                    title="Save alt text"
-                    class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-[#eaf4fb] px-3 text-xs font-semibold text-[#1c629e] transition hover:bg-[#d8ecfa]"
-                  >
-                    <svg lucideCheck [size]="13"></svg>
-                    <span>Save</span>
-                  </button>
-                </div>
+            <!-- Card Footer Actions -->
+            <div class="flex items-center justify-between border-t border-border pt-3">
+              <div class="flex items-center gap-1">
+                <button
+                  hlmBtn
+                  variant="outline"
+                  size="icon-sm"
+                  type="button"
+                  [disabled]="filterTab() !== 'all' || first"
+                  (click)="moveSlide(idx, -1)"
+                  title="Move earlier"
+                  aria-label="Move slide earlier"
+                >
+                  <svg lucideArrowLeft [size]="14" aria-hidden="true"></svg>
+                </button>
+                <button
+                  hlmBtn
+                  variant="outline"
+                  size="icon-sm"
+                  type="button"
+                  [disabled]="filterTab() !== 'all' || last"
+                  (click)="moveSlide(idx, 1)"
+                  title="Move later"
+                  aria-label="Move slide later"
+                >
+                  <svg lucideArrowRight [size]="14" aria-hidden="true"></svg>
+                </button>
               </div>
 
-              <div class="flex items-center justify-between border-t border-[#f1f5f9] pt-3">
-                <div class="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    [disabled]="first"
-                    (click)="moveSlide(idx, -1)"
-                    title="Move earlier"
-                    class="inline-flex h-8 items-center gap-1 rounded-lg border border-[#e4eaf2] bg-white px-2.5 text-xs font-semibold text-[#123552] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    <svg lucideArrowUp [size]="13"></svg>
-                  </button>
-                  <button
-                    type="button"
-                    [disabled]="last"
-                    (click)="moveSlide(idx, 1)"
-                    title="Move later"
-                    class="inline-flex h-8 items-center gap-1 rounded-lg border border-[#e4eaf2] bg-white px-2.5 text-xs font-semibold text-[#123552] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    <svg lucideArrowDown [size]="13"></svg>
-                  </button>
-                </div>
+              <div class="flex items-center gap-1">
+                <button
+                  hlmBtn
+                  variant="ghost"
+                  size="sm"
+                  type="button"
+                  (click)="toggleActive(slide)"
+                  [title]="slide.isActive ? 'Hide from homepage' : 'Show on homepage'"
+                >
+                  @if (slide.isActive) {
+                    <svg lucideEyeOff [size]="14" aria-hidden="true"></svg>
+                    <span>Hide</span>
+                  } @else {
+                    <svg lucideEye [size]="14" aria-hidden="true"></svg>
+                    <span>Show</span>
+                  }
+                </button>
 
                 <button
+                  hlmBtn
+                  variant="ghost"
+                  size="sm"
                   type="button"
+                  class="text-destructive hover:bg-destructive/10 hover:text-destructive"
                   (click)="deleteSlide(slide)"
                   title="Delete slide"
-                  class="inline-flex h-8 items-center gap-1.5 rounded-lg border border-rose-200 bg-white px-2.5 text-xs font-semibold text-rose-600 transition hover:bg-rose-50"
                 >
-                  <svg lucideTrash2 [size]="13"></svg>
+                  <svg lucideTrash2 [size]="14" aria-hidden="true"></svg>
                   <span>Delete</span>
                 </button>
               </div>
             </div>
-          </article>
-        }
-      </div>
-    }
-  </section>
+          </div>
+        </article>
+      }
+    </div>
+  }
 
   <!-- Upload Hero Slide Modal -->
   @if (uploadModalOpen()) {
     <div
-      class="fixed inset-0 z-50 flex items-center justify-center bg-[#123552]/40 p-4 backdrop-blur-xs"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
       (click)="closeUploadModal()"
     >
-      <div
-        class="w-full max-w-lg overflow-hidden rounded-2xl border border-[#e4eaf2] bg-white shadow-2xl"
+      <section
+        hlmCard
+        class="w-full max-w-lg overflow-hidden py-0 shadow-2xl"
         (click)="$event.stopPropagation()"
       >
-        <div class="flex items-center justify-between border-b border-[#e4eaf2] bg-white px-6 py-4">
-          <div>
-            <h3 class="text-lg font-bold tracking-tight text-[#123552]">Add Hero Slide</h3>
-            <p class="mt-0.5 text-xs text-slate-500">
+        <div hlmCardHeader class="flex flex-row items-start justify-between border-b border-border px-6 py-4">
+          <div class="space-y-1">
+            <h2 hlmCardTitle class="text-lg">Add Hero Slide</h2>
+            <p hlmCardDescription>
               Upload a banner image for the homepage hero carousel.
             </p>
           </div>
           <button
+            hlmBtn
+            variant="ghost"
+            size="icon"
             type="button"
             aria-label="Close modal"
             (click)="closeUploadModal()"
-            class="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e4eaf2] bg-[#f8fafc] text-base font-semibold text-slate-500 transition hover:bg-slate-100 hover:text-[#123552]"
           >
-            &times;
+            <svg lucideX [size]="16" aria-hidden="true"></svg>
           </button>
         </div>
 
-        <div class="space-y-4 p-6">
+        <div hlmCardContent class="space-y-4 p-6">
           @if (uploadError(); as errMsg) {
-            <div
-              role="alert"
-              class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700"
-            >
-              {{ errMsg }}
+            <div hlmAlert variant="destructive">
+              <div hlmAlertDescription>{{ errMsg }}</div>
             </div>
           }
 
-          <div>
-            <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
-              Banner Image (JPG, PNG, WebP, AVIF · max 10MB)
+          <div class="space-y-2">
+            <label hlmLabel for="hero-slide-file">
+              Banner Image <span class="font-normal text-muted-foreground">(JPG, PNG, WebP, AVIF · max 10MB)</span>
             </label>
+
             <input
               #fileInput
+              id="hero-slide-file"
               type="file"
               accept="image/jpeg,image/png,image/webp,image/avif"
               (change)="onFileSelected($event)"
-              class="block w-full cursor-pointer rounded-xl border border-[#cbd5e1] bg-[#f8fafc] px-3 py-2 text-xs text-[#123552] file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[#1c629e] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#124c7b]"
+              class="sr-only"
             />
+
             @if (previewUrl(); as preview) {
-              <div class="mt-3 overflow-hidden rounded-xl border border-[#e4eaf2]">
-                <img [src]="preview" alt="Selected preview" class="h-40 w-full object-cover" />
+              <div class="relative overflow-hidden rounded-xl border border-border bg-muted">
+                <img [src]="preview" alt="Selected preview" class="aspect-video w-full object-cover" />
+                <div class="flex items-center justify-between border-t border-border bg-card/95 px-3 py-2 text-xs">
+                  <span class="truncate font-medium text-foreground">
+                    {{ selectedFile()?.name }}
+                  </span>
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      hlmBtn
+                      variant="outline"
+                      size="xs"
+                      type="button"
+                      (click)="fileInput.click()"
+                    >
+                      Change
+                    </button>
+                    <button
+                      hlmBtn
+                      variant="ghost"
+                      size="xs"
+                      type="button"
+                      class="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                      (click)="clearSelectedFile(fileInput)"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
               </div>
+            } @else {
+              <button
+                type="button"
+                (click)="fileInput.click()"
+                (dragover)="onDragOver($event)"
+                (dragleave)="onDragLeave($event)"
+                (drop)="onDrop($event)"
+                [class]="
+                  'flex w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-4 py-8 text-center transition ' +
+                  (isDragging()
+                    ? 'border-primary bg-primary/5'
+                    : 'border-border bg-muted/40 hover:border-primary/50 hover:bg-muted/70')
+                "
+              >
+                <div
+                  class="mb-2.5 flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary"
+                >
+                  <svg lucideUpload [size]="18" aria-hidden="true"></svg>
+                </div>
+                <span class="text-sm font-medium text-foreground">
+                  Click to choose an image or drag and drop
+                </span>
+                <span class="mt-1 text-xs text-muted-foreground">
+                  Recommended 16:9 landscape banner (e.g. 1920 × 1080)
+                </span>
+              </button>
             }
           </div>
 
-          <div>
-            <label class="mb-1.5 block text-xs font-semibold text-[#123552]">
-              Alt Text / Description
-            </label>
+          <div class="space-y-1.5">
+            <label hlmLabel for="hero-slide-alt">Alt Text / Description</label>
             <input
+              hlmInput
+              id="hero-slide-alt"
               type="text"
               [ngModel]="altText()"
               (ngModelChange)="altText.set($event)"
               placeholder="e.g. Children learning together in classroom"
-              class="h-10 w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-sm text-[#123552] placeholder:text-slate-400 focus:border-[#1c629e] focus:outline-none focus:ring-2 focus:ring-[#1c629e]/15"
             />
           </div>
 
-          <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#123552]">
+          <label class="inline-flex cursor-pointer items-center gap-2.5 text-sm text-foreground">
             <input
               type="checkbox"
               [ngModel]="isActive()"
               (ngModelChange)="isActive.set($event)"
-              class="h-4 w-4 rounded border-slate-300 text-[#1c629e] focus:ring-[#1c629e]"
+              class="h-4 w-4 rounded border-input accent-primary"
             />
             <span>Show on homepage immediately</span>
           </label>
         </div>
 
-        <div class="flex items-center justify-end gap-2.5 border-t border-[#e4eaf2] bg-white px-6 py-4">
+        <div hlmCardFooter class="flex items-center justify-end gap-2 border-t border-border px-6 py-4">
           <button
+            hlmBtn
+            variant="outline"
             type="button"
             [disabled]="uploading()"
             (click)="closeUploadModal()"
-            class="rounded-xl border border-[#e4eaf2] bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-60"
           >
             Cancel
           </button>
           <button
+            hlmBtn
+            variant="default"
             type="button"
             [disabled]="uploading() || !selectedFile()"
             (click)="uploadSlide(fileInput)"
-            class="inline-flex items-center gap-1.5 rounded-xl bg-[#1c629e] px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#124c7b] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <svg lucideUpload [size]="14"></svg>
+            <svg lucideUpload [size]="14" aria-hidden="true"></svg>
             <span>{{ uploading() ? 'Uploading...' : 'Upload Slide' }}</span>
           </button>
         </div>
-      </div>
+      </section>
     </div>
   }
 </div>

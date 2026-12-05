@@ -1,0 +1,771 @@
+<div class="space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-foreground">Timetable Setup</h1>
+      <p class="text-sm text-muted-foreground">
+        School day timings, who teaches what to each class, and shared rooms.
+      </p>
+    </div>
+    <a hlmBtn variant="outline" size="sm" routerLink="/admin/timetable-editor">
+      <svg lucideCalendarRange [size]="14" aria-hidden="true"></svg>
+      <span>Open editor</span>
+    </a>
+  </div>
+
+  <div
+    class="flex max-w-full overflow-x-auto rounded-lg border border-border bg-card p-0.5 sm:inline-flex"
+    role="tablist"
+    aria-label="Setup sections"
+  >
+    @for (
+      t of [
+        { key: 'periods', label: 'Periods & breaks' },
+        { key: 'allocations', label: 'Who teaches what' },
+        { key: 'rooms', label: 'Shared rooms' },
+      ];
+      track t.key
+    ) {
+      <button
+        type="button"
+        role="tab"
+        class="flex-1 whitespace-nowrap rounded-md px-1.5 py-1.5 text-xs font-medium transition sm:flex-none sm:px-3 sm:text-sm"
+        [class]="
+          tab() === t.key
+            ? 'bg-primary text-primary-foreground'
+            : 'text-muted-foreground hover:text-foreground'
+        "
+        [attr.aria-selected]="tab() === t.key"
+        (click)="tab.set($any(t.key))"
+      >
+        {{ t.label }}
+      </button>
+    }
+  </div>
+
+  @switch (tab()) {
+    @case ('periods') {
+      <section hlmCard class="overflow-hidden py-0">
+        <div class="flex items-center justify-between border-b border-border bg-muted/30 p-4">
+          <div class="space-y-1">
+            <p class="text-sm text-foreground">
+              The periods and breaks of one school day. Every class follows these timings.
+            </p>
+            <p class="text-xs text-muted-foreground">
+              {{ lessonPeriodsPerDay() }} lesson periods a day ×
+              {{ options()?.days?.length ?? 0 }} school days = {{ lessonSlots() }} lesson periods a
+              week.
+            </p>
+          </div>
+          <button hlmBtn size="sm" type="button" (click)="openPeriod()">
+            <svg lucidePlus [size]="14" aria-hidden="true"></svg>
+            <span>Add period</span>
+          </button>
+        </div>
+        <div hlmTableContainer>
+          <table hlmTable>
+            <thead hlmTHead>
+              <tr hlmTr>
+                <th hlmTh>Order</th>
+                <th hlmTh>Name</th>
+                <th hlmTh>Time</th>
+                <th hlmTh>Type</th>
+                <th hlmTh class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody hlmTBody>
+              @for (p of periods(); track p.id) {
+                <tr hlmTr>
+                  <td hlmTd class="tabular-nums text-muted-foreground">{{ p.sortOrder }}</td>
+                  <td hlmTd class="font-semibold text-foreground">{{ p.name }}</td>
+                  <td hlmTd class="tabular-nums">{{ p.start }}–{{ p.end }}</td>
+                  <td hlmTd class="capitalize">{{ p.type }}</td>
+                  <td hlmTd class="text-right">
+                    <button
+                      hlmBtn
+                      variant="ghost"
+                      size="icon"
+                      type="button"
+                      class="h-8 w-8"
+                      [attr.aria-label]="'Edit ' + p.name"
+                      (click)="openPeriod(p)"
+                    >
+                      <svg lucidePencil [size]="15"></svg>
+                    </button>
+                    <button
+                      hlmBtn
+                      variant="ghost"
+                      size="icon"
+                      type="button"
+                      class="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                      [attr.aria-label]="'Delete ' + p.name"
+                      (click)="removePeriod(p)"
+                    >
+                      <svg lucideTrash2 [size]="15"></svg>
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr hlmTr>
+                  <td hlmTd colspan="5" class="py-8 text-center text-sm text-muted-foreground">
+                    No periods yet. Add the first one.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+    @case ('allocations') {
+      <section hlmCard class="overflow-hidden py-0">
+        <div
+          class="flex flex-col gap-3 border-b border-border bg-muted/30 p-4 lg:flex-row lg:items-center lg:justify-between"
+        >
+          <div class="space-y-1">
+            <p class="text-sm text-foreground">
+              Choose who teaches each subject in each class, and how many periods a week.
+            </p>
+            <p class="text-xs text-muted-foreground">
+              A subject can have a different teacher in every class. The timetable editor only
+              offers the teacher chosen here.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div
+              class="inline-flex rounded-lg border border-border bg-card p-0.5"
+              role="tablist"
+              aria-label="Show by"
+            >
+              @for (
+                v of [
+                  { key: 'class', label: 'By class' },
+                  { key: 'teacher', label: 'By teacher' },
+                ];
+                track v.key
+              ) {
+                <button
+                  type="button"
+                  role="tab"
+                  class="rounded-md px-3 py-1 text-sm font-medium transition"
+                  [class]="
+                    allocationView() === v.key
+                      ? 'bg-muted text-foreground'
+                      : 'text-muted-foreground hover:text-foreground'
+                  "
+                  [attr.aria-selected]="allocationView() === v.key"
+                  (click)="allocationView.set($any(v.key))"
+                >
+                  {{ v.label }}
+                </button>
+              }
+            </div>
+            <button hlmBtn size="sm" type="button" (click)="openNewAllocation()">
+              <svg lucidePlus [size]="14" aria-hidden="true"></svg>
+              <span>Assign teacher</span>
+            </button>
+          </div>
+        </div>
+
+        @if (allocationView() === 'class') {
+          <div
+            class="flex flex-col gap-3 border-b border-border px-4 py-3 md:flex-row md:items-center md:justify-between"
+          >
+            <div class="flex items-center gap-1.5">
+              <button
+                hlmBtn
+                variant="outline"
+                size="icon"
+                type="button"
+                class="h-8 w-8 shrink-0"
+                aria-label="Previous class"
+                [disabled]="!canStepBack()"
+                (click)="stepGrade(-1)"
+              >
+                <svg lucideChevronLeft [size]="15" aria-hidden="true"></svg>
+              </button>
+              <div class="w-48">
+                <hlm-select [value]="gradeId()" (valueChange)="setGrade($event)">
+                  <hlm-select-trigger size="sm" class="w-full" aria-label="Show class">
+                    <span class="truncate">{{ gradeText() }}</span>
+                  </hlm-select-trigger>
+                  <hlm-select-content *hlmSelectPortal>
+                    <hlm-select-item value="all">All classes</hlm-select-item>
+                    @for (g of grades(); track g.classId) {
+                      <hlm-select-item [value]="'' + g.classId">
+                        <span class="whitespace-nowrap">{{ g.name }}</span>
+                        @if (!g.complete) {
+                          <span class="ml-1 whitespace-nowrap text-xs text-destructive"
+                            >· not planned</span
+                          >
+                        }
+                      </hlm-select-item>
+                    }
+                  </hlm-select-content>
+                </hlm-select>
+              </div>
+              <button
+                hlmBtn
+                variant="outline"
+                size="icon"
+                type="button"
+                class="h-8 w-8 shrink-0"
+                aria-label="Next class"
+                [disabled]="!canStepForward()"
+                (click)="stepGrade(1)"
+              >
+                <svg lucideChevronRight [size]="15" aria-hidden="true"></svg>
+              </button>
+            </div>
+            @if (incompleteSections().length) {
+              <p class="text-xs text-muted-foreground">
+                Not fully planned:
+                @for (plan of incompleteSections().slice(0, 6); track plan.id; let last = $last) {
+                  <button
+                    type="button"
+                    class="font-medium text-primary underline-offset-4 hover:underline"
+                    (click)="showSection(plan)"
+                  >
+                    {{ plan.label }}</button>{{ last ? '' : ',' }}
+                }
+                @if (incompleteSections().length > 6) {
+                  and {{ incompleteSections().length - 6 }} more
+                }
+              </p>
+            } @else if (sectionPlans().length) {
+              <p class="text-xs text-muted-foreground">Every class has its week fully planned.</p>
+            }
+          </div>
+          <div class="tt-scroll overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-border">
+                  <th
+                    scope="col"
+                    class="sticky left-0 z-10 min-w-32 bg-card px-4 py-3 sm:min-w-40 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+                  >
+                    Subject
+                  </th>
+                  @for (section of visibleSections(); track section.id) {
+                    <th
+                      scope="col"
+                      class="min-w-36 px-2 py-3 text-left sm:min-w-40 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+                    >
+                      {{ section.label }}
+                    </th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (subject of gridSubjects(); track subject.id) {
+                  <tr class="border-b border-border">
+                    <th
+                      scope="row"
+                      class="sticky left-0 z-10 bg-card px-4 py-2 text-left font-semibold text-foreground"
+                    >
+                      <span
+                        class="tt-subject tt-dot tt-subject-{{
+                          subject.colorIndex
+                        }} mr-2 align-middle"
+                        aria-hidden="true"
+                      ></span
+                      >{{ subject.name }}
+                    </th>
+                    @for (section of visibleSections(); track section.id) {
+                      @let a = allocationFor(section.id, subject.id);
+                      <td class="px-2 py-1.5">
+                        @if (a) {
+                          <button
+                            type="button"
+                            class="tt-subject tt-subject-{{
+                              subject.colorIndex
+                            }} block w-full rounded-md px-3 py-2 text-left transition hover:opacity-80"
+                            [attr.aria-label]="
+                              'Change ' + subject.name + ' in ' + section.label + ', ' + a.teacher
+                            "
+                            (click)="openAllocation(a)"
+                          >
+                            <span class="block truncate font-medium text-foreground">{{
+                              a.teacher
+                            }}</span>
+                            <span class="block text-xs text-muted-foreground"
+                              >{{ a.periodsPerWeek }} periods a week</span
+                            >
+                          </button>
+                        } @else {
+                          <button
+                            type="button"
+                            class="flex w-full items-center gap-1.5 rounded-md border border-dashed border-border px-3 py-2 text-left text-xs text-muted-foreground transition hover:border-primary hover:text-primary"
+                            [attr.aria-label]="
+                              'Assign a ' + subject.name + ' teacher to ' + section.label
+                            "
+                            (click)="openCell(section.id, subject.id)"
+                          >
+                            <svg lucidePlus [size]="12" aria-hidden="true"></svg>
+                            <span>Assign</span>
+                            <span class="sr-only">{{ subject.name }}, {{ section.label }}</span>
+                          </button>
+                        }
+                      </td>
+                    }
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td
+                      [attr.colspan]="visibleSections().length + 1"
+                      class="px-4 py-8 text-center text-sm text-muted-foreground"
+                    >
+                      No subjects are taught yet. Use “Assign teacher” or show all subjects below.
+                    </td>
+                  </tr>
+                }
+              </tbody>
+              <tfoot>
+                <tr class="bg-muted/30">
+                  <th
+                    scope="row"
+                    class="sticky left-0 z-10 bg-card px-4 py-3 text-left text-xs font-semibold text-muted-foreground"
+                  >
+                    Week planned
+                  </th>
+                  @for (section of visibleSections(); track section.id) {
+                    <td
+                      class="px-4 py-3 text-xs font-medium tabular-nums"
+                      [class]="planTone(section.status)"
+                    >
+                      {{ planText(section) }}
+                    </td>
+                  }
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <div
+            class="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-3 text-xs text-muted-foreground"
+          >
+            <span>Each class has {{ lessonSlots() }} lesson periods a week.</span>
+            @if (unusedSubjectCount() > 0 || showAllSubjects()) {
+              <button
+                type="button"
+                class="font-medium text-primary underline-offset-4 hover:underline"
+                (click)="showAllSubjects.set(!showAllSubjects())"
+              >
+                {{
+                  showAllSubjects()
+                    ? 'Hide subjects not taught'
+                    : 'Show all subjects (' + unusedSubjectCount() + ' not taught yet)'
+                }}
+              </button>
+            }
+          </div>
+        } @else {
+          <div class="border-b border-border px-4 py-3">
+            <div class="relative w-full sm:w-72">
+              <svg
+                lucideSearch
+                [size]="14"
+                class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                aria-hidden="true"
+              ></svg>
+              <input
+                hlmInput
+                type="search"
+                class="h-8 w-full pl-8"
+                placeholder="Search teacher, subject or class"
+                aria-label="Search teachers"
+                [value]="teacherSearch()"
+                (input)="teacherSearch.set($any($event.target).value)"
+              />
+            </div>
+          </div>
+          <ul class="divide-y divide-border">
+            @for (t of visibleTeacherPlans(); track t.id) {
+              <li class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate font-semibold text-foreground">{{ t.name }}</p>
+                    <p class="text-xs text-muted-foreground">
+                      @if (t.total) {
+                        {{ t.total }} periods a week · {{ t.classCount }}
+                        {{ t.classCount === 1 ? 'class' : 'classes' }}
+                      } @else {
+                        Not teaching any class yet
+                      }
+                    </p>
+                  </div>
+                  <button
+                    hlmBtn
+                    variant="ghost"
+                    size="icon"
+                    type="button"
+                    class="h-8 w-8 shrink-0"
+                    [attr.aria-label]="'Assign a subject to ' + t.name"
+                    (click)="openNewAllocation(t.id)"
+                  >
+                    <svg lucidePlus [size]="15"></svg>
+                  </button>
+                </div>
+                @if (t.subjects.length) {
+                  <div class="mt-2 space-y-1.5">
+                    @for (subject of t.subjects; track subject.subjectId) {
+                      <div
+                        class="tt-subject tt-subject-{{
+                          subject.colorIndex
+                        }} rounded-md px-3 py-1.5 text-xs"
+                      >
+                        <div class="flex items-baseline justify-between gap-2">
+                          <span class="font-semibold text-foreground">{{ subject.subject }}</span>
+                          <span class="shrink-0 tabular-nums text-muted-foreground"
+                            >{{ subject.periods }} periods</span
+                          >
+                        </div>
+                        <div class="mt-0.5 flex flex-wrap gap-x-2 gap-y-0.5">
+                          @for (a of subject.allocations; track a.id) {
+                            <button
+                              type="button"
+                              class="text-foreground underline-offset-4 hover:text-primary hover:underline"
+                              [attr.aria-label]="
+                                'Change ' +
+                                a.subject +
+                                ' in ' +
+                                a.section +
+                                ', ' +
+                                a.periodsPerWeek +
+                                ' periods'
+                              "
+                              [title]="a.periodsPerWeek + ' periods a week'"
+                              (click)="openAllocation(a)"
+                            >
+                              {{ shortSection(a.section) }}
+                            </button>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+                }
+              </li>
+            } @empty {
+              <li class="px-4 py-8 text-center text-sm text-muted-foreground">
+                {{
+                  teacherSearch()
+                    ? 'No teacher matches that search.'
+                    : 'No teachers yet. Add teachers first.'
+                }}
+              </li>
+            }
+          </ul>
+          <p class="border-t border-border px-4 py-3 text-xs text-muted-foreground">
+            Click a class to change its teacher or periods.
+            @if (unassignedTeacherCount() > 0) {
+              {{ unassignedTeacherCount() }}
+              {{ unassignedTeacherCount() === 1 ? 'teacher has' : 'teachers have' }} no classes yet.
+            }
+          </p>
+        }
+      </section>
+    }
+    @case ('rooms') {
+      <section hlmCard class="overflow-hidden py-0">
+        <div class="flex items-center justify-between border-b border-border bg-muted/30 p-4">
+          <div class="space-y-1">
+            <p class="text-sm text-foreground">
+              Labs, halls and other places that classes take turns using.
+            </p>
+            <p class="text-xs text-muted-foreground">
+              The timetable stops two classes being booked into the same place at the same time.
+              Normal classrooms don't need to be added.
+            </p>
+          </div>
+          <button hlmBtn size="sm" type="button" (click)="openRoom()">
+            <svg lucidePlus [size]="14" aria-hidden="true"></svg>
+            <span>Add shared room</span>
+          </button>
+        </div>
+        <div hlmTableContainer>
+          <table hlmTable>
+            <thead hlmTHead>
+              <tr hlmTr>
+                <th hlmTh>Name</th>
+                <th hlmTh>Type</th>
+                <th hlmTh class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody hlmTBody>
+              @for (r of rooms(); track r.id) {
+                <tr hlmTr>
+                  <td hlmTd class="font-semibold text-foreground">{{ r.name }}</td>
+                  <td hlmTd class="capitalize text-muted-foreground">{{ r.type || '—' }}</td>
+                  <td hlmTd class="text-right">
+                    <button
+                      hlmBtn
+                      variant="ghost"
+                      size="icon"
+                      type="button"
+                      class="h-8 w-8"
+                      [attr.aria-label]="'Edit ' + r.name"
+                      (click)="openRoom(r)"
+                    >
+                      <svg lucidePencil [size]="15"></svg>
+                    </button>
+                    <button
+                      hlmBtn
+                      variant="ghost"
+                      size="icon"
+                      type="button"
+                      class="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                      [attr.aria-label]="'Delete ' + r.name"
+                      (click)="removeRoom(r)"
+                    >
+                      <svg lucideTrash2 [size]="15"></svg>
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr hlmTr>
+                  <td hlmTd colspan="3" class="py-8 text-center text-sm text-muted-foreground">
+                    No shared rooms yet. Add labs, halls or other places classes take turns using.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+  }
+
+  @if (modal(); as kind) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+      (click)="closeModal()"
+    >
+      <div
+        class="w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-2xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tt-setup-title"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="border-b border-border px-6 py-4">
+          <h3 id="tt-setup-title" class="text-lg font-bold tracking-tight text-foreground">
+            @if (kind === 'allocations') {
+              @if (allocationLocked()) {
+                {{ allocationSubjectText() }} · {{ allocationSectionText() }}
+              } @else {
+                Assign a teacher
+              }
+            } @else {
+              {{ editingId() ? 'Edit' : 'Add' }} {{ kind === 'periods' ? 'period' : 'shared room' }}
+            }
+          </h3>
+        </div>
+        <div class="space-y-4 p-6">
+          @if (formError()) {
+            <div
+              role="alert"
+              class="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs font-medium text-destructive"
+            >
+              {{ formError() }}
+            </div>
+          }
+
+          @if (kind === 'periods') {
+            <form
+              [formGroup]="periodForm"
+              id="tt-setup-form"
+              (ngSubmit)="save()"
+              class="grid grid-cols-2 gap-4"
+            >
+              <div class="col-span-2 sm:col-span-1">
+                <label hlmLabel for="tt-p-name" class="mb-1.5 block text-xs font-medium"
+                  >Name *</label
+                >
+                <input
+                  hlmInput
+                  id="tt-p-name"
+                  formControlName="name"
+                  placeholder="P1 or Break"
+                  class="w-full"
+                />
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <label hlmLabel class="mb-1.5 block text-xs font-medium">Type *</label>
+                <hlm-select formControlName="type">
+                  <hlm-select-trigger class="w-full" aria-label="Type"
+                    ><span class="truncate capitalize">{{
+                      periodTypeValue()
+                    }}</span></hlm-select-trigger
+                  >
+                  <hlm-select-content *hlmSelectPortal>
+                    @for (type of periodTypes; track type) {
+                      <hlm-select-item [value]="type"
+                        ><span class="capitalize">{{ type }}</span></hlm-select-item
+                      >
+                    }
+                  </hlm-select-content>
+                </hlm-select>
+              </div>
+              <div>
+                <label hlmLabel for="tt-p-start" class="mb-1.5 block text-xs font-medium"
+                  >Start *</label
+                >
+                <input
+                  hlmInput
+                  id="tt-p-start"
+                  type="time"
+                  formControlName="start"
+                  class="w-full"
+                />
+              </div>
+              <div>
+                <label hlmLabel for="tt-p-end" class="mb-1.5 block text-xs font-medium"
+                  >End *</label
+                >
+                <input hlmInput id="tt-p-end" type="time" formControlName="end" class="w-full" />
+              </div>
+              <div>
+                <label hlmLabel for="tt-p-order" class="mb-1.5 block text-xs font-medium"
+                  >Order</label
+                >
+                <input
+                  hlmInput
+                  id="tt-p-order"
+                  type="number"
+                  min="0"
+                  formControlName="sortOrder"
+                  class="w-full"
+                />
+              </div>
+            </form>
+          } @else if (kind === 'rooms') {
+            <form [formGroup]="roomForm" id="tt-setup-form" (ngSubmit)="save()" class="space-y-4">
+              <div>
+                <label hlmLabel for="tt-r-name" class="mb-1.5 block text-xs font-medium"
+                  >Name *</label
+                >
+                <input
+                  hlmInput
+                  id="tt-r-name"
+                  formControlName="name"
+                  placeholder="Computer Lab"
+                  class="w-full"
+                />
+              </div>
+              <div>
+                <label hlmLabel for="tt-r-type" class="mb-1.5 block text-xs font-medium"
+                  >Type</label
+                >
+                <input
+                  hlmInput
+                  id="tt-r-type"
+                  formControlName="type"
+                  placeholder="lab, hall, library…"
+                  class="w-full"
+                />
+              </div>
+            </form>
+          } @else {
+            <form
+              [formGroup]="allocationForm"
+              id="tt-setup-form"
+              (ngSubmit)="save()"
+              class="space-y-4"
+            >
+              @if (!allocationLocked()) {
+                <div>
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium">Class *</label>
+                  <hlm-select formControlName="sectionId" placeholder="Choose a class">
+                    <hlm-select-trigger class="w-full" aria-label="Class"
+                      ><span class="truncate">{{
+                        allocationSectionText()
+                      }}</span></hlm-select-trigger
+                    >
+                    <hlm-select-content *hlmSelectPortal>
+                      @for (s of options()?.sections ?? []; track s.id) {
+                        <hlm-select-item [value]="'' + s.id">{{ s.label }}</hlm-select-item>
+                      }
+                    </hlm-select-content>
+                  </hlm-select>
+                </div>
+                <div>
+                  <label hlmLabel class="mb-1.5 block text-xs font-medium">Subject *</label>
+                  <hlm-select formControlName="subjectId" placeholder="Choose a subject">
+                    <hlm-select-trigger class="w-full" aria-label="Subject"
+                      ><span class="truncate">{{
+                        allocationSubjectText()
+                      }}</span></hlm-select-trigger
+                    >
+                    <hlm-select-content *hlmSelectPortal>
+                      @for (s of options()?.subjects ?? []; track s.id) {
+                        <hlm-select-item [value]="'' + s.id">{{ s.name }}</hlm-select-item>
+                      }
+                    </hlm-select-content>
+                  </hlm-select>
+                </div>
+              }
+              <div>
+                <label hlmLabel class="mb-1.5 block text-xs font-medium">Teacher *</label>
+                <hlm-select formControlName="teacherId" placeholder="Choose a teacher">
+                  <hlm-select-trigger class="w-full" aria-label="Teacher"
+                    ><span class="truncate">{{ allocationTeacherText() }}</span></hlm-select-trigger
+                  >
+                  <hlm-select-content *hlmSelectPortal>
+                    @for (t of options()?.teachers ?? []; track t.id) {
+                      <hlm-select-item [value]="'' + t.id">{{ t.name }}</hlm-select-item>
+                    }
+                  </hlm-select-content>
+                </hlm-select>
+                @if (editingId()) {
+                  <p class="mt-1.5 text-xs text-muted-foreground">
+                    If you change the teacher, lessons already in the timetable for this subject and
+                    class move to them.
+                  </p>
+                }
+              </div>
+              <div>
+                <label hlmLabel for="tt-a-ppw" class="mb-1.5 block text-xs font-medium"
+                  >Periods per week *</label
+                >
+                <input
+                  hlmInput
+                  id="tt-a-ppw"
+                  type="number"
+                  min="1"
+                  max="60"
+                  formControlName="periodsPerWeek"
+                  class="w-full"
+                />
+                <p class="mt-1.5 text-xs text-muted-foreground">
+                  How many lessons of this subject the class has each week.
+                  @if (allocationSectionPlan(); as plan) {
+                    {{ plan.label }} has {{ plan.planned }} of {{ lessonSlots() }} periods planned
+                    so far.
+                  }
+                </p>
+              </div>
+            </form>
+          }
+
+          <div class="flex flex-wrap justify-end gap-2 border-t border-border pt-4">
+            @if (kind === 'allocations' && editingId()) {
+              <button
+                hlmBtn
+                variant="ghost"
+                type="button"
+                class="mr-auto basis-full justify-start text-destructive sm:basis-auto hover:bg-destructive/10 hover:text-destructive"
+                (click)="removeEditingAllocation()"
+              >
+                <svg lucideTrash2 [size]="14" aria-hidden="true"></svg>
+                <span>Remove from class</span>
+              </button>
+            }
+            <button hlmBtn variant="outline" type="button" (click)="closeModal()">Cancel</button>
+            <button hlmBtn type="submit" form="tt-setup-form" [disabled]="saving()">
+              {{ saving() ? 'Saving...' : 'Save' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

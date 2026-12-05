@@ -72,15 +72,23 @@
           </div>
         </div>
 
-        <label for="remember_me" class="inline-flex items-center gap-2 cursor-pointer select-none">
-          <input
-            id="remember_me"
-            type="checkbox"
-            formControlName="remember"
-            class="h-4 w-4 rounded border-[var(--line)] text-[var(--blue)] focus:ring-[var(--blue)]"
-          />
-          <span class="text-sm text-[var(--muted-ink)]">Remember me</span>
-        </label>
+        <div class="flex items-center justify-between gap-2">
+          <label for="remember_me" class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input
+              id="remember_me"
+              type="checkbox"
+              formControlName="remember"
+              class="h-4 w-4 rounded border-[var(--line)] text-[var(--blue)] focus:ring-[var(--blue)]"
+            />
+            <span class="text-sm text-[var(--muted-ink)]">Remember me</span>
+          </label>
+          <a
+            routerLink="/admin/forgot-password"
+            class="text-sm font-medium text-[var(--blue)] hover:text-[var(--blue-deep)] transition-colors"
+          >
+            Forgot password?
+          </a>
+        </div>
 
         <button
           hlmBtn

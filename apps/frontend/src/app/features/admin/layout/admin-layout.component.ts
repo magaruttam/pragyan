@@ -13,19 +13,23 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import {
-  LucideChevronLeft,
   LucideLogOut,
-  LucideMenu,
   LucideMoon,
   LucideSearch,
   LucideSun,
   LucideUser,
-  LucideX,
 } from '@lucide/angular';
+import { HlmAvatarImports } from '@spartan-ng/helm/avatar';
+import { HlmBreadcrumbImports } from '@spartan-ng/helm/breadcrumb';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmInput } from '@spartan-ng/helm/input';
+import { HlmSeparator } from '@spartan-ng/helm/separator';
+import { HlmSidebarImports } from '@spartan-ng/helm/sidebar';
 import { filter } from 'rxjs';
 import { AdminAuthService } from '../services/admin-auth.service';
 import { AdminDataService } from '../services/admin-data.service';
 import { AdminFlashService } from '../services/admin-flash.service';
+import { AdminConfirmDialogComponent } from '../shared/admin-confirm-dialog.component';
 import { AdminFlashComponent } from '../shared/admin-flash.component';
 
 @Component({
@@ -36,14 +40,18 @@ import { AdminFlashComponent } from '../shared/admin-flash.component';
     RouterLink,
     RouterLinkActive,
     NgComponentOutlet,
+    AdminConfirmDialogComponent,
     AdminFlashComponent,
-    LucideChevronLeft,
-    LucideX,
+    HlmSidebarImports,
+    HlmSeparator,
+    HlmBreadcrumbImports,
+    HlmAvatarImports,
+    HlmButton,
+    HlmInput,
     LucideUser,
     LucideMoon,
     LucideSun,
     LucideLogOut,
-    LucideMenu,
     LucideSearch,
   ],
   templateUrl: './admin-layout.component.html',
@@ -63,9 +71,7 @@ export class AdminLayoutComponent {
   private readonly profileMenuRef = viewChild<ElementRef<HTMLElement>>('profileMenu');
   private readonly searchMenuRef = viewChild<ElementRef<HTMLElement>>('searchMenu');
 
-  protected readonly collapsed = signal(this.readStorage('sidebarCollapsed') === '1');
   protected readonly darkMode = signal(this.readStorage('darkMode') === '1');
-  protected readonly mobileOpen = signal(false);
   protected readonly profileMenuOpen = signal(false);
   protected readonly searchQuery = signal('');
   protected readonly searchOpen = signal(false);
@@ -73,16 +79,33 @@ export class AdminLayoutComponent {
   protected readonly settings = this.data.settings;
   protected readonly user = this.auth.currentUser;
   protected readonly badges = this.data.sidebarBadges;
-  protected readonly menuSections = this.data.menuSections;
+  protected readonly menuSections = computed(() => {
+    const role = this.auth.role();
+    return this.data.menuSections
+      .map((group) => ({
+        ...group,
+        items: group.items.filter((item) => role === 'admin' || item.roles?.includes(role)),
+      }))
+      .filter((group) => group.items.length > 0);
+  });
   protected readonly currentYear = new Date().getFullYear();
 
   protected readonly schoolName = computed(() => this.settings().schoolName);
   protected readonly academicYear = computed(() => this.settings().academicYear);
   protected readonly currentRoute = signal(this.router.url.split('?')[0]);
 
+  protected readonly userInitials = computed(() => {
+    const name = this.user()?.name?.trim() || 'SA';
+    return name
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() ?? '')
+      .join('');
+  });
+
   protected readonly currentBreadcrumb = computed(() => {
     const path = this.currentRoute();
-    for (const group of this.menuSections) {
+    for (const group of this.menuSections()) {
       const matched = group.items.find(
         (item) => path === item.route || path.startsWith(item.route + '/'),
       );
@@ -101,7 +124,7 @@ export class AdminLayoutComponent {
 
   protected readonly searchResults = computed(() => {
     const q = this.searchQuery().trim().toLowerCase();
-    const items = this.menuSections.flatMap((group) =>
+    const items = this.menuSections().flatMap((group) =>
       group.items.map((item) => ({
         section: group.section,
         label: item.label,
@@ -119,7 +142,12 @@ export class AdminLayoutComponent {
   });
 
   constructor() {
-    this.data.loadAll();
+    // Admin-wide lists come from staff-only endpoints; teachers and students don't need them.
+    if (this.auth.role() === 'admin') {
+      this.data.loadAll();
+    }
+    // Refresh the stored user so role-based menus follow the server (older sessions lack a role).
+    this.auth.refreshMe$().subscribe({ error: () => undefined });
 
     effect(() => {
       if (typeof document !== 'undefined') {
@@ -133,7 +161,6 @@ export class AdminLayoutComponent {
         takeUntilDestroyed(),
       )
       .subscribe((event) => {
-        this.mobileOpen.set(false);
         this.profileMenuOpen.set(false);
         this.searchOpen.set(false);
         const path = event.urlAfterRedirects.split('?')[0];
@@ -143,28 +170,12 @@ export class AdminLayoutComponent {
       });
   }
 
-  protected toggleCollapse(): void {
-    this.collapsed.update((prev) => {
-      const next = !prev;
-      this.writeStorage('sidebarCollapsed', next ? '1' : '0');
-      return next;
-    });
-  }
-
   protected toggleDarkMode(): void {
     this.darkMode.update((prev) => {
       const next = !prev;
       this.writeStorage('darkMode', next ? '1' : '0');
       return next;
     });
-  }
-
-  protected openMobile(): void {
-    this.mobileOpen.set(true);
-  }
-
-  protected closeMobile(): void {
-    this.mobileOpen.set(false);
   }
 
   protected toggleProfileMenu(): void {
@@ -222,9 +233,6 @@ export class AdminLayoutComponent {
     }
     if (this.profileMenuOpen()) {
       this.profileMenuOpen.set(false);
-    }
-    if (this.mobileOpen()) {
-      this.closeMobile();
     }
   }
 

@@ -5,17 +5,19 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class Student extends Model
 {
     use HasFactory;
 
     protected $fillable = [
+        'user_id',
         'adm_number',
         'first_name',
         'last_name',
+        'email',
         'gender',
         'dob',
         // Bikram Sambat DOB as a plain string (e.g. "2069-01-15").
@@ -29,6 +31,7 @@ class Student extends Model
         'eal',
         'class_applied',
         'school_class_id',   // link to the school_classes table
+        'section_id',
         'academic_year',
         'roll_no',
         'status',
@@ -74,23 +77,42 @@ class Student extends Model
         });
     }
 
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
     public function schoolClass(): BelongsTo
     {
         return $this->belongsTo(SchoolClass::class);
     }
 
-    public function attendances(): HasMany
+    public function section(): BelongsTo
     {
-        return $this->hasMany(Attendance::class);
+        return $this->belongsTo(Section::class);
     }
 
-    public function parents(): BelongsToMany
+    public function assignmentRows(): HasMany
     {
-        return $this->belongsToMany(ParentModel::class, 'parent_student', 'student_id', 'parent_id');
+        return $this->hasMany(AssignmentStudent::class);
     }
 
     public function getFullNameAttribute(): string
     {
         return trim($this->first_name.' '.$this->last_name);
+    }
+
+    public function photoUrl(): string
+    {
+        $path = trim((string) $this->photo);
+        if ($path === '') {
+            return '';
+        }
+
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '/')) {
+            return $path;
+        }
+
+        return Storage::disk('r2')->url($path);
     }
 }

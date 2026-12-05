@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideNewspaper, LucidePencil, LucidePlus, LucideShieldCheck } from '@lucide/angular';
+import { HlmTableImports } from '@spartan-ng/helm/table';
 import type { BadgeTone, PublicationState } from '../../models/admin.models';
 import { AdminDataService } from '../../services/admin-data.service';
 import { AdminFlashService } from '../../services/admin-flash.service';
@@ -18,6 +19,7 @@ import { AdminPageHeaderComponent } from '../../shared/admin-page-header.compone
     AdminPageHeaderComponent,
     AdminBadgeComponent,
     AdminEmptyStateComponent,
+    HlmTableImports,
     LucidePlus,
     LucideShieldCheck,
     LucidePencil,

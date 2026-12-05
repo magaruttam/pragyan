@@ -14,6 +14,8 @@ import {
   LucideTrash2,
   LucideX,
 } from '@lucide/angular';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
+import { HlmTableImports } from '@spartan-ng/helm/table';
 import { AdminGalleryAlbum, AdminGalleryCategory } from '../../models/gallery-admin.models';
 import { AdminFlashService } from '../../services/admin-flash.service';
 import { AdminGalleryService } from '../../services/admin-gallery.service';
@@ -31,6 +33,8 @@ import { AdminPageHeaderComponent } from '../../shared/admin-page-header.compone
     AdminPageHeaderComponent,
     AdminBadgeComponent,
     AdminEmptyStateComponent,
+    HlmSelectImports,
+    HlmTableImports,
     LucidePlus,
     LucideFolderPlus,
     LucideImage,

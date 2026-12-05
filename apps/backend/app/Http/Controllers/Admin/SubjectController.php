@@ -21,12 +21,19 @@ class SubjectController extends Controller
             });
         }
 
-        $subjects = $query->latest()->paginate(10)->withQueryString();
+        $subjects = $query->latest()->get();
 
-        // Fetch classes to display in the create/edit modal checkboxes or dropdowns
-        $classes = class_exists(SchoolClass::class) ? SchoolClass::all() : [];
+        $classes = class_exists(SchoolClass::class)
+            ? SchoolClass::orderBy('class_name')->get()->map(fn (SchoolClass $c) => [
+                'id' => $c->id,
+                'className' => $c->class_name,
+            ])
+            : [];
 
-        return response()->json(compact('subjects', 'classes'));
+        return response()->json([
+            'subjects' => $subjects,
+            'classes' => $classes,
+        ]);
     }
 
     public function store(Request $request)
@@ -39,9 +46,12 @@ class SubjectController extends Controller
             'assigned_classes' => 'nullable|array',
         ]);
 
-        Subject::create($validated);
+        $subject = Subject::create($validated);
 
-        return response()->json(["message" => 'Subject created successfully!']);
+        return response()->json([
+            'message' => 'Subject created successfully!',
+            'subject' => $subject,
+        ], 201);
     }
 
     public function update(Request $request, Subject $subject)
@@ -56,7 +66,10 @@ class SubjectController extends Controller
 
         $subject->update($validated);
 
-        return response()->json(["message" => 'Subject updated successfully!']);
+        return response()->json([
+            'message' => 'Subject updated successfully!',
+            'subject' => $subject->fresh(),
+        ]);
     }
 
     public function destroy(Subject $subject)
