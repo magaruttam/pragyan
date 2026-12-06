@@ -579,7 +579,7 @@ export class HomeComponent {
         this.lang.pick('Students learning together in a classroom', 'कक्षाकोठामा सँगै सिक्दै विद्यार्थीहरू'),
       ),
       caption: this.lang.pick('Classroom Collaboration', 'कक्षाकोठा सहकार्य'),
-      spanClass: 'md:col-span-2 md:row-span-2 min-h-[240px] md:min-h-[380px]',
+      spanClass: 'md:col-span-2 md:row-span-2',
     },
     {
       ...this.pickSectionPhoto(
@@ -589,7 +589,7 @@ export class HomeComponent {
         this.lang.pick('Creative arts activity', 'सिर्जनशील कला गतिविधि'),
       ),
       caption: this.lang.pick('Creative Expression', 'सिर्जनशील अभिव्यक्ति'),
-      spanClass: 'min-h-[180px]',
+      spanClass: '',
     },
     {
       ...this.pickSectionPhoto(
@@ -599,7 +599,7 @@ export class HomeComponent {
         this.lang.pick('Students playing outdoors', 'बाहिर खेल्दै विद्यार्थीहरू'),
       ),
       caption: this.lang.pick('Sports & Play', 'खेलकुद र मनोरञ्जन'),
-      spanClass: 'min-h-[180px]',
+      spanClass: '',
     },
     {
       ...this.pickSectionPhoto(
@@ -609,7 +609,7 @@ export class HomeComponent {
         this.lang.pick('Teacher guiding young learners', 'साना विद्यार्थीहरूलाई मार्गदर्शन गर्दै शिक्षक'),
       ),
       caption: this.lang.pick('Caring Guidance', 'स्नेहपूर्ण मार्गदर्शन'),
-      spanClass: 'min-h-[180px]',
+      spanClass: '',
     },
     {
       ...this.pickSectionPhoto(
@@ -619,7 +619,7 @@ export class HomeComponent {
         this.lang.pick('Outdoor discovery', 'बाहिरी अन्वेषण'),
       ),
       caption: this.lang.pick('Outdoor Discovery', 'बाहिरी अन्वेषण'),
-      spanClass: 'min-h-[180px]',
+      spanClass: '',
     },
   ]);
 

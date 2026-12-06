@@ -504,12 +504,15 @@
       </div>
     </div>
 
-    <div data-gsap-stagger-group class="mt-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+    <div
+      data-gsap-stagger-group
+      class="mt-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 md:auto-rows-[185px] lg:auto-rows-[200px] gap-4"
+    >
       @for (item of dynamicLifePhotos(); track item.caption) {
         <figure
           data-gsap-card
           [class]="
-            'group relative overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg)] ' +
+            'group relative overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg)] min-h-0 h-[220px] sm:h-[200px] md:h-full ' +
             item.spanClass
           "
         >
