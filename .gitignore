@@ -7,3 +7,5 @@ out-tsc/
 *.log
 .env
 .wrangler/
+
+SECURITY_AUDIT.md

@@ -37,10 +37,21 @@ return new class extends Migration
         }
 
         $indexes = collect(Schema::getIndexes('teachers'))->pluck('name')->all();
+        $foreignKeys = collect(Schema::getForeignKeys('teachers'));
 
-        Schema::table('teachers', function (Blueprint $table) use ($indexes): void {
+        Schema::table('teachers', function (Blueprint $table) use ($indexes, $foreignKeys): void {
             if (Schema::hasColumn('teachers', 'user_id')) {
-                $table->dropConstrainedForeignId('user_id');
+                if ($foreignKeys->contains(
+                    fn (array $foreignKey): bool => in_array('user_id', $foreignKey['columns'], true)
+                )) {
+                    $table->dropForeign(['user_id']);
+                }
+
+                if (in_array('teachers_user_id_unique', $indexes, true)) {
+                    $table->dropUnique('teachers_user_id_unique');
+                }
+
+                $table->dropColumn('user_id');
             }
 
             if (in_array('teachers_username_unique', $indexes, true)) {
